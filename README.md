@@ -8,12 +8,12 @@ Forex, oltin va kripto uchun jonli grafik va tahlil paneli. Telefonda ham, kompy
 
 | Tab | Nima bor |
 | --- | --- |
-| **Asosiy** | Birinchi ochilishda 3 qadamli sozlash (kalit, balans va risk, bildirishnoma). Keyin: ochiq savdolar, ikki robot (Intraday M15 va Skalp M1) holati bitta tugma bilan yoqish/oʻchirish, oxirgi xabarlar, iqtisodiy taqvim va yangiliklar. |
+| **Asosiy** | Birinchi ochilishda 3 qadamli sozlash (kalit, balans va risk, bildirishnoma). Keyin: ochiq savdolar, «Bugun» kartasi (kunlik natija va zarar limiti), ikki robot (Intraday M15 va Skalp M1), skaner (3–4 juftlik), bugungi reja, oxirgi xabarlar, iqtisodiy taqvim va yangiliklar. |
 | **Grafik** | Intraday robot: M15/H1/H4/D1 jonli grafik, setap, lot va konfluens. «TradingView» tugmasi bilan TradingViewʼning toʻliq grafigiga oʻtiladi. |
 | **Skalping** | Skalp robot: M1/M5 grafik, Fibonacci OTE setapi, lot, uchta TP. «TradingView» koʻrinishi ham bor. |
 | **AI tahlil** | Claude bilan skrinshot tahlili, «Signal va lot» kalkulyatori (kalitsiz ham ishlaydi), fundamental tahlil. |
-| **Jurnal** | Yopilgan savdolar, haqiqiy yutuq foizi, faylga yuklab olish va tiklash. |
-| **Sozlama** (tepadagi ⚙ tugma) | Twelve Data va Claude kalitlari, balans va risk, ogohlantirish chegaralari, skalp sozlamalari, ilovani oʻrnatish. |
+| **Jurnal** | Toʻrt boʻlim: **Savdolarim** (jurnal, balans egri chizigʻi, sessiya/kun/tur boʻyicha natija, MT5 hisobotini import qilish), **Robot** (robot topgan har setapning avtomatik natijasi), **Backtest** (robotni oʻtgan shamlarda sinash), **Mashq** (oʻtgan kunni sham-sham ochib, pulsiz BUY/SELL mashqi). |
+| **Sozlama** (tepadagi ⚙ tugma) | Twelve Data va Claude kalitlari, balans, risk va kunlik himoya, ogohlantirish chegaralari, skalp sozlamalari, skaner juftliklari, Telegram bot, MT5 koʻrsatkichi, ilovani oʻrnatish. |
 
 Eski havolalar ishlayveradi: `#signal` → AI tahlil, `#tradingview` → Grafik (TradingView koʻrinishi).
 
@@ -29,6 +29,15 @@ Eski havolalar ishlayveradi: `#signal` → AI tahlil, `#tradingview` → Grafik 
 - **Ogohlantirishlar** — bal chegaradan oshsa, narx kirish zonasiga kelsa, skalp tasdigʻi chiqsa, ochiq savdoda biror narsa oʻzgarsa, kill zone boshlansa yoki muhim yangilikka 15 daqiqa qolsa: ovoz va telefon bildirishnomasi.
 - **Claudesiz ham ishlaydi** — grafik, avto-tahlil, skalping, savdo kuzatuvi va lot hisobi uchun faqat bepul Twelve Data kaliti kerak. Fundamental tahlil boʻlmasa, bal texnik shartlardan hisoblanadi.
 - **Jurnal** — savdo natijalarini belgilab, haqiqiy yutuq foizini koʻrasiz. Faylga yuklab olish va tiklash mumkin.
+- **Robot statistikasi** — robot topgan har setap virtual savdo sifatida sinaladi (limit kirish, robotning boshqaruv rejasi bilan chiqish): bal, sessiya va robot boʻyicha TP1 foizi va oʻrtacha R.
+- **Backtest** — robot oʻtgan shamlarda qadam-baqadam yuradi (fon oqimida, sahifa qotmaydi): intraday 5000 tagacha M15, skalp 5000 tagacha M1 sham.
+- **Kunlik himoya** — kunlik zarar limiti (%), kuniga savdo soni, ketma-ket stopdan keyin tanaffus. Limitga yetsangiz ogohlantiradi.
+- **Skaner** — tanlangan 3 tagacha juftlik M15 da kuzatiladi; bal chegaradan oshsa xabar beradi.
+- **Bugungi reja** — H4/H1/M15 trendi, kechagi va Osiyo high/low, premium/discount, sessiyalar vaqti, muhim yangiliklar.
+- **Mashq** — oʻtgan kunning tasodifiy joyi ochiladi, keyingi shamlar yashirin: BUY/SELL qilib, natijani koʻrasiz.
+- **MT5 importi** — MT5 «Tarix → Hisobot (HTML)» faylidan yopilgan pozitsiyalar jurnalga qoʻshiladi.
+- **Telegram bot (24/7)** — sayt yopiq boʻlsa ham setap, ertalabki reja va savdo kuzatuvi xabarlari (pastda).
+- **MT5 koʻrsatkichi** — bot darajalarini MT5 grafigida broker narxida chizadi, push xabar yuboradi, savdo qilmaydi (pastda).
 
 ## Boshlash
 
@@ -39,6 +48,25 @@ Eski havolalar ishlayveradi: `#signal` → AI tahlil, `#tradingview` → Grafik 
 5. Ixtiyoriy: [platform.claude.com](https://platform.claude.com/) da Claude API kaliti yarating va ⚙ Sozlamada kiriting — AI tahlil va yangiliklar yoqiladi.
 
 Telefonda ilova sifatida oʻrnatish: Android (Chrome) — menyu ⋮ → «Ilovani oʻrnatish»; iPhone (Safari) — Ulashish → «Bosh ekranga».
+
+## Telegram bot (24/7)
+
+Bot foydalanuvchining oʻz Google hisobida, **Google Apps Script**ʼda har daqiqada bepul ishlaydi. Robotlar sayt bilan bir xil kodda (`assets/engine.js`, `assets/scalp.js`, `assets/lab.js`); `bot/build.js` ularni bot yadrosi bilan bitta `bot/Code.gs` fayliga yigʻadi.
+
+1. Telegramʼda @BotFather → `/newbot` → token.
+2. Saytda ⚙ Sozlama → Telegram bot: tokenni joylang, «Bot kodini nusxalash».
+3. script.google.com → yangi loyiha → kodni joylang → saqlang.
+4. Saytda «Kalit matnini nusxalash» → Apps Script ⚙ Loyiha sozlamalari → Script properties → `AITT_BOT`.
+5. `ornatish` funksiyasini **Run** qiling va ruxsat bering.
+6. Telegramʼda botga saytdagi kodni yuboring — «Ulandi ✅».
+
+Buyruqlar: `/holat`, `/reja`, `/kirdim` (oxirgi signalni kuzatish), `/yopdim`, `/savdolar`, `/balans 1500`, `/risk 1`, `/instrument EURUSD`, `/pauza`, `/davom`.
+
+Bot kill zone atrofida (yoki tanlansa, ish kuni davomida) ishlaydi va kuniga 400 tadan koʻp Twelve Data soʻrovi yubormaydi. Bal fundamental va yangilik filtrisiz — faqat texnik shartlardan.
+
+## MT5 koʻrsatkichi
+
+`mt5/AITT_Signals.mq5` — Expert Advisor, lekin **savdo qilmaydi**: bot Web appʼidan (Apps Script → Deploy → Web app) signalni oʻqib, zonalar va SL/TP chiziqlarini broker narxiga moslab chizadi, MetaTrader push xabarini yuboradi. MT5 «WebRequest» roʻyxatiga `https://script.google.com` va `https://script.googleusercontent.com` qoʻshilishi kerak.
 
 ## Maxfiylik
 
@@ -52,6 +80,9 @@ Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorag
 - Kuzatuv sayt ochiq turganda ishlaydi; telefon brauzerni fonda toʻxtatsa, xabar kelmaydi. SL va TP ni MT5 ning oʻzida qoʻying, 24/7 xabar uchun darajalarni TradingView yoki MT5 alertiga kiriting.
 - Savdo kuzatuvi Twelve Data narxiga qaraydi: brokerdagi haqiqiy SL/TP ijrosi biroz farq qilishi mumkin. Kerak boʻlsa savdoni «Qayta ochish» yoki «Tahrirlash» bilan tuzating.
 - Claude API Claude obunasidan alohida, ishlatilganiga qarab toʻlanadi.
+- Robot statistikasi va backtest — oʻtgan natija; kelajakni kafolatlamaydi. Spred (skalpda — sozlamadagi qiymat), komissiya, sirpanish va yangilik filtri hisobga olinmagan. 30–50 tadan kam yopilgan savdo boʻyicha xulosa qilmang.
+- Telegram bot Google Apps Script kvotalari doirasida ishlaydi (oddiy hisob: kuniga 90 daqiqa jadval vaqti, 20 000 ta tashqi soʻrov).
+- `AITT_Signals.mq5` MetaEditorʼda kompilyatsiya qilinadi; bu repozitoriyda kompilyatsiya tekshiruvi yoʻq — xato chiqsa, xabarini yuboring.
 
 ## Fayllar
 
@@ -62,6 +93,11 @@ Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorag
 | `assets/app.js` | Ilova mantiqi: maʼlumot, grafik, lot, Claude, jurnal |
 | `assets/engine.js` | SMC/ICT avto-tahlil dvigateli |
 | `assets/scalp.js` | Skalping dvigateli, ochiq savdoni boshqarish va «keyin nima boʻladi» tahlili |
+| `assets/lab.js` | Umumiy modul: instrumentlar, sessiyalar, bal, lot, robot statistikasi, backtest |
+| `assets/bt.js` | Backtest fon oqimi (Web Worker) |
+| `bot/core.js`, `bot/gas.js` | Telegram bot yadrosi va Google Apps Script ulanishi |
+| `bot/Code.gs` | Apps Scriptʼga joylanadigan tayyor fayl (`node bot/build.js` yigʻadi) |
+| `mt5/AITT_Signals.mq5` | MT5 signal koʻrsatkichi (savdo qilmaydi) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Ilova sifatida oʻrnatish va oflayn ochilish |
 | `assets/vendor/` | TradingView Lightweight Charts™ 4.2.0 (Apache-2.0) |
 

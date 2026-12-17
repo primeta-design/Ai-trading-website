@@ -1,0 +1,183 @@
+/* AI treyding tahlilchisi — umumiy hisob moduli.
+   Sayt, backtest (Web Worker) va Telegram bot (Node) bir xil kodni ishlatadi:
+   instrumentlar, sessiyalar, konfluens bali, lot, robot statistikasi va backtest. */
+(function(G){
+'use strict';
+
+const INS={
+ XAUUSD:{n:'oltin',tv:'OANDA:XAUUSD',cs:100,pip:.1,q:'USD',cur:'USD',dp:2,rn:5},
+ XAGUSD:{n:'kumush',tv:'OANDA:XAGUSD',cs:5000,pip:.01,q:'USD',cur:'USD',dp:3,rn:.25},
+ EURUSD:{tv:'OANDA:EURUSD',cs:1e5,pip:1e-4,q:'USD',cur:'EUR, USD',dp:5,rn:.005},
+ GBPUSD:{tv:'OANDA:GBPUSD',cs:1e5,pip:1e-4,q:'USD',cur:'GBP, USD',dp:5,rn:.005},
+ AUDUSD:{tv:'OANDA:AUDUSD',cs:1e5,pip:1e-4,q:'USD',cur:'AUD, USD',dp:5,rn:.005},
+ USDJPY:{tv:'OANDA:USDJPY',cs:1e5,pip:.01,q:'JPY',base:1,cur:'USD, JPY',dp:3,rn:.5},
+ USDCAD:{tv:'OANDA:USDCAD',cs:1e5,pip:1e-4,q:'CAD',base:1,cur:'USD, CAD',dp:5,rn:.005},
+ USDCHF:{tv:'OANDA:USDCHF',cs:1e5,pip:1e-4,q:'CHF',base:1,cur:'USD, CHF',dp:5,rn:.005},
+ GBPJPY:{tv:'OANDA:GBPJPY',cs:1e5,pip:.01,q:'JPY',cur:'GBP, JPY',dp:3,rn:.5},
+ EURJPY:{tv:'OANDA:EURJPY',cs:1e5,pip:.01,q:'JPY',cur:'EUR, JPY',dp:3,rn:.5},
+ BTCUSD:{n:'Bitcoin',tv:'BITSTAMP:BTCUSD',cs:1,pip:1,q:'USD',cur:'USD',dp:2,c:1,pt:1,rn:500},
+ ETHUSD:{n:'Ethereum',tv:'BITSTAMP:ETHUSD',cs:1,pip:1,q:'USD',cur:'USD',dp:2,c:1,pt:1,rn:25},
+ US30:{n:'Dow Jones index',tv:'OANDA:US30USD',cs:1,pip:1,q:'USD',cur:'USD',dp:1,pt:1,rn:100},
+ NAS100:{n:'Nasdaq 100 index',tv:'OANDA:NAS100USD',cs:1,pip:1,q:'USD',cur:'USD',dp:1,pt:1,rn:50},
+ CUSTOM:{tv:'',cs:1,pip:1e-4,q:'USD',cur:'',dp:5}
+};
+const TD={XAUUSD:'XAU/USD',XAGUSD:'XAG/USD',EURUSD:'EUR/USD',GBPUSD:'GBP/USD',AUDUSD:'AUD/USD',USDJPY:'USD/JPY',USDCAD:'USD/CAD',USDCHF:'USD/CHF',GBPJPY:'GBP/JPY',EURJPY:'EUR/JPY',BTCUSD:'BTC/USD',ETHUSD:'ETH/USD'};
+const W=[['htf','Katta taymfreym trendi mos',14],['shift','Kichik TF da CHoCH / BOS',12],['sweep','Likvidlik olingan (sweep)',12],['ob','Order block zonasi',10],['fvg','FVG (imbalans)',9],['pd','Premium / discount, OTE',9],['snr','Kuchli S/R darajasi',8],['crt','CRT modeli',4],['kz','Kill zone vaqti',6],['fund','Fundamental yoʻnalish mos',10],['rr','R:R kamida 1:2',6]];
+const fmtN=(v,dp)=>{if(v==null||!Number.isFinite(+v))return'—';const p=(+v).toFixed(dp).split('.'),ng=p[0][0]==='-',i=(ng?p[0].slice(1):p[0]).replace(/\B(?=(\d{3})+(?!\d))/g,',');return(ng?'-':'')+i+(p[1]?'.'+p[1]:'')};
+
+/* ---------- sessiyalar (New York vaqti boʻyicha) ---------- */
+let NYF=null;try{NYF=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'})}catch(e){}
+/* AQSh sharqiy vaqti: martning 2-yakshanbasi 02:00 dan noyabrning 1-yakshanbasi 02:00 gacha UTC−4, qolgan vaqtda UTC−5 */
+function nyOff(ms){const y=new Date(ms).getUTCFullYear(),sun=(m,k)=>{const dw=new Date(Date.UTC(y,m,1)).getUTCDay();return 1+((7-dw)%7)+7*(k-1)};return ms>=Date.UTC(y,2,sun(2,2),7)&&ms<Date.UTC(y,10,sun(10,1),6)?-240:-300}
+function nyAt(d){
+ if(NYF){try{const p=NYF.formatToParts(d),g=k=>(p.find(x=>x.type===k)||{}).value,h=+g('hour'),m=+g('minute');if(Number.isFinite(h)&&Number.isFinite(m)&&g('weekday'))return{wd:g('weekday'),t:(h%24)*60+m}}catch(e){}}
+ const x=new Date(d.getTime()+nyOff(d.getTime())*6e4);return{wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getUTCDay()],t:x.getUTCHours()*60+x.getUTCMinutes()};
+}
+const sesKeyT=t=>t>=1200||t<120?'as':t<420?'lo':t<720?'ny':'x';
+const SES={as:'Osiyo',lo:'London',ny:'New York',x:'Boshqa vaqt'};
+function sesKey(ms){const p=nyAt(new Date(ms));return p?sesKeyT(p.t):'x'}
+function sessAt(d,crypto){
+ d=d||new Date();const p=nyAt(d);if(!p)return{kz:false,label:'—',closed:false,next:null,ny:'',key:'x',t:0,wd:''};
+ const t=p.t,wd=p.wd;
+ const closed=!crypto&&(wd==='Sat'||(wd==='Sun'&&t<1020)||(wd==='Fri'&&t>=1020));
+ const z=[['London kill zone',120,300,1],['New York kill zone',420,600,1],['London close',600,720,0],['Osiyo sessiyasi',1200,1440,0]].find(x=>t>=x[1]&&t<x[2]);
+ const sb=[[180,240],[600,660],[840,900]].some(x=>t>=x[0]&&t<x[1]);
+ const kz=!closed&&(!!(z&&z[3])||sb);
+ const label=closed?'Bozor yopiq (dam olish)':z?z[0]+(sb?' · Silver Bullet':''):sb?'Silver Bullet oynasi':'Sessiyalar oraligʻi';
+ const nx=[[120,'London kill zone'],[420,'New York kill zone']].map(([a,n])=>({n,m:(((a-t)%1440)+1440)%1440||1440})).sort((a,b)=>a.m-b.m)[0];
+ return{kz,label,closed,next:{n:nx.n,at:d.getTime()+nx.m*6e4},ny:String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),key:sesKeyT(t),t,wd};
+}
+/* NY vaqtidagi daqiqani (0–1439) shu kunning haqiqiy vaqtiga aylantirish */
+function nyToday(min,ref){
+ ref=ref||new Date();const p=nyAt(ref);if(!p)return null;
+ const base=ref.getTime()-p.t*6e4;let x=base+min*6e4;
+ for(let k=0;k<2;k++){const q=nyAt(new Date(x));if(!q)break;const diff=(q.t-min+1440)%1440;if(!diff)break;x-=(diff>720?diff-1440:diff)*6e4}
+ return x;
+}
+
+/* ---------- konfluens bali ---------- */
+function scoreCore(A,o){
+ o=o||{};if(!A||A.dir==='none')return null;
+ const dir=A.dir,c={};
+ for(const k of['htf','shift','sweep','ob','fvg','pd','snr','crt']){const x=(A.checks||{})[k]||{};c[k]={ok:!!x.ok,note:x.note||''}}
+ const E=o.E!=null?o.E:(A.el+A.eh)/2,r=A.range;
+ if(r&&r.high>r.low&&E){const pos=(E-r.low)/(r.high-r.low),ote=dir==='buy'?pos>=.21&&pos<=.38:pos>=.62&&pos<=.79;c.pd=pos<0||pos>1?{ok:false,note:'Kirish narxi diapazondan tashqarida'}:{ok:dir==='buy'?pos<.5:pos>.5,note:`Kirish diapazonning ${Math.round(pos*100)}% qismida — ${pos<.5?'discount':'premium'}${ote?', OTE ichida':''}`}}
+ c.kz={ok:!!(o.kz&&o.kz.kz),note:o.kz?o.kz.label:''};
+ c.fund=o.fund||{ok:false,na:true,note:'Fundamental hisobga olinmadi — bal texnik shartlardan hisoblandi.'};
+ let rr=o.rr1;
+ if(rr===undefined){const R=A.sl!=null?Math.abs(E-A.sl):0;rr=R>0&&A.t1!=null?(A.t1-E)*(dir==='buy'?1:-1)/R:null}
+ c.rr={ok:rr!=null&&rr>=2,note:rr!=null?`TP1 gacha 1:${rr.toFixed(2)}`:'Hisoblanmadi'};
+ const tot=W.reduce((a,[k,,w])=>a+(c[k].na?0:w),0);
+ let sc=Math.round(W.reduce((a,[k,,w])=>a+(c[k].ok?w:0),0)/tot*100);
+ const gate=o.gate||null;if(gate)sc=Math.min(sc,50);
+ return{sc,c,gate};
+}
+
+/* ---------- lot ---------- */
+function lotCore(E,SL,T1,T2,o){
+ o=o||{};const bal=o.bal,rp=o.rp,cs0=o.cs,add=Math.max(0,o.add||0),q=o.q;
+ const r={E,SL,T1,T2,ok:false};
+ if(!(E>0&&SL>0)||E===SL){r.msg='Kirish va stop-loss narxini kiriting.';return r}
+ r.dir=SL<E?'buy':'sell';r.dist=Math.abs(E-SL);
+ if(!(q>0)){r.msg=o.qmsg||'Valyuta kursi nomaʼlum.';return r}
+ if(!(cs0>0)){r.msg='1 lot hajmini kiriting.';return r}
+ if(!(bal>0&&rp>0)){r.msg='Balans va risk foizini kiriting.';return r}
+ const vpl=cs0*q,risk=bal*rp/100,raw=risk/((r.dist+add)*vpl);
+ let lot=Math.floor(raw/0.01+1e-9)*0.01;r.min=lot<0.01;if(r.min)lot=0.01;
+ Object.assign(r,{lot,raw,risk,vpl,bal,real:lot*(r.dist+add)*vpl,ok:true});
+ const s=r.dir==='buy'?1:-1;
+ if(T1!=null){r.rr1=(T1-r.E)*s/r.dist;r.p1=(T1-r.E)*s*lot*vpl}
+ if(T2!=null){r.rr2=(T2-r.E)*s/r.dist;r.p2=(T2-r.E)*s*lot*vpl}
+ return r;
+}
+/* 1 lotning 1 narx birligidagi qiymati (USD) — kurs kerak boʻlmagan juftliklar uchun */
+function vplOf(key,price){const I=INS[key];if(!I)return null;if(I.q==='USD')return I.cs;if(I.base&&price>0)return I.cs/price;return null}
+
+/* ---------- robot statistikasi: har setap virtual savdo sifatida ---------- */
+const EXPM={scalp:[30,240],swing:[480,4320]};
+function mkRec(o){
+ const mode=o.src==='scalp'?'scalp':'swing',mk=!!o.market;
+ return{id:Math.floor(o.t).toString(36)+Math.random().toString(36).slice(2,6),key:o.key,src:o.src,sym:o.sym,tds:o.tds||null,dir:o.dir,
+  e:o.e,sl0:o.sl,sl:o.sl,t1:o.t1,t2:o.t2==null?null:o.t2,t3:o.t3==null?null:o.t3,sc:o.sc==null?null:o.sc,scm:o.sc==null?null:o.sc,
+  model:o.model||'',dp:o.dp==null?2:o.dp,t:o.t,created:o.t,opened:mk?o.t:null,ses:sesKey(o.t),kz:!!o.kz,mode,st:mk?'open':'pending',
+  fl:{},part:0,real:0,R:null,res:null,lt:0};
+}
+function advance(rec,bars,o){
+ if(!rec||rec.st==='closed'||!bars||bars.length<2)return false;
+ const X=G.SCALP;if(!X)return false;
+ let r=null;try{r=X.manage(rec,{bars,tf:o.tf,sb:o.sb||bars,stf:o.stf||'',now:o.now,fmt:v=>String(v)})}catch(e){r=null}
+ if(!r)return false;
+ const T=r.T;
+ for(const k of['st','sl','slAt','opened','lt','fl','part','real','best','worst','R','res','exit','xt'])if(T[k]!==undefined)rec[k]=T[k];
+ const[pm,om]=EXPM[rec.mode]||EXPM.swing;
+ if(rec.st==='pending'&&o.now-rec.created>pm*6e4){rec.st='closed';rec.res='exp';rec.R=null;rec.xt=o.now}
+ else if(rec.st==='open'&&rec.opened&&o.now-rec.opened>om*6e4){
+  const s=rec.dir==='buy'?1:-1,R0=Math.abs(rec.e-rec.sl0),R=rec.real+(1-rec.part)*(r.price-rec.e)*s/R0;
+  rec.st='closed';rec.R=Math.round(R*100)/100;rec.res='time';rec.exit=r.price;rec.xt=o.now}
+ if(rec.res==='skip')rec.R=null;
+ return true;
+}
+const bucket=r=>r.scm==null?'—':r.scm>=90?'90+':r.scm>=75?'75–89':r.scm>=60?'60–74':'60 dan past';
+function aggr(a){
+ const d=a.filter(r=>r.st==='closed'&&r.R!=null),w=d.filter(r=>r.fl&&r.fl.tp1).length,sum=d.reduce((s,r)=>s+r.R,0);
+ return{n:a.length,done:d.length,miss:a.filter(r=>r.res==='skip'||r.res==='exp').length,open:a.filter(r=>r.st!=='closed').length,
+  win:d.length?w/d.length:null,avg:d.length?sum/d.length:null,sum,plus:d.filter(r=>r.R>.05).length,minus:d.filter(r=>r.R<-.05).length};
+}
+function summary(recs){
+ const all=(recs||[]).filter(Boolean),grp=fn=>{const m={};for(const r of all){const k=fn(r);(m[k]=m[k]||[]).push(r)}const o={};for(const k in m)o[k]=aggr(m[k]);return o};
+ const seq=all.filter(r=>r.st==='closed'&&r.R!=null).sort((a,b)=>(a.xt||0)-(b.xt||0));
+ let eq=0,pk=0,dd=0;const curve=[];for(const r of seq){eq+=r.R;pk=Math.max(pk,eq);dd=Math.max(dd,pk-eq);curve.push([r.xt,+eq.toFixed(2)])}
+ return{all:aggr(all),dd:+dd.toFixed(2),curve,byB:grp(bucket),byS:grp(r=>r.ses||'x'),bySrc:grp(r=>r.src),byModel:grp(r=>(r.model||'—').replace(/\s*\+\s*/g,' + '))};
+}
+
+/* ---------- backtest: oʻtgan shamlarda qadam-baqadam yurish ---------- */
+function tail(a,k){return a.length>k?a.slice(a.length-k):a}
+function walkIntra(o){
+ const S=G.SMC,X=G.SCALP,M=o.M15,H1=o.H1,H4=o.H4,fmt=o.fmt||(v=>String(v)),recs=[],byKey=new Map();
+ const n=M.length,from=Math.max(120,o.from||0);let j1=-1,j4=-1,lastP=0;
+ for(let i=from;i<n;i++){
+  const Tc=M[i].t+900,now=Tc*1000;
+  while(j1+1<H1.length&&H1[j1+1].t+3600<=Tc)j1++;
+  while(j4+1<H4.length&&H4[j4+1].t+14400<=Tc)j4++;
+  const m=M.slice(Math.max(0,i+1-300),i+1);
+  const e1=j1>=0?H1[j1].t+3600:0,e4=j4>=0?H4[j4].t+14400:0;
+  const h1=H1.slice(Math.max(0,j1+1-300),j1+1).concat(X.agg(m.filter(b=>b.t>=e1),60));
+  const h4=H4.slice(Math.max(0,j4+1-200),j4+1).concat(X.agg(m.filter(b=>b.t>=e4),240));
+  let A=null;try{A=S.build(m,h1,h4,fmt)}catch(e){A=null}
+  if(A&&A.dir!=='none'&&A.st!=null&&(A.state==='wait'||A.state==='in')){
+   const kz=sessAt(new Date(now-1),o.crypto),key=A.dir+'|'+A.st;let rec=byKey.get(key);
+   const R=scoreCore(A,{kz});
+   if(!rec){const mk=A.state==='in';rec=mkRec({src:'intra',key,sym:o.sym,dir:A.dir,e:mk?m[m.length-1].c:(A.el+A.eh)/2,market:mk,sl:A.sl,t1:A.t1,t2:A.t2,sc:R?R.sc:null,t:now-1,model:A.model,dp:o.dp,kz:kz.kz});
+    if((rec.e-rec.sl0)*(A.dir==='buy'?1:-1)>0){recs.push(rec);byKey.set(key,rec)}}
+   else if(rec.st==='pending'&&R&&R.sc>(rec.scm==null?-1:rec.scm))rec.scm=R.sc;
+  }
+  const live=recs.filter(r=>r.st!=='closed');
+  if(live.length){const b=M.slice(Math.max(0,i-400),i+1);for(const r of live)advance(r,b,{tf:900,sb:b,stf:'M15',now})}
+  if(o.onProg&&i-lastP>=50){lastP=i;o.onProg((i-from)/(n-from))}
+ }
+ return recs;
+}
+function walkScalp(o){
+ const X=G.SCALP,M1=o.M1,M15=o.M15,fmt=o.fmt||(v=>String(v)),recs=[],byKey=new Map();
+ const n=M1.length,from=Math.max(200,o.from||0);let j=-1,lastP=0;
+ for(let i=from;i<=n;i++){
+  const m1=M1.slice(Math.max(0,i-600),i),T=m1[m1.length-1].t,Tc=T+60,now=Tc*1000;
+  while(j+1<M15.length&&M15[j+1].t+900<=Tc)j++;
+  const e15=j>=0?M15[j].t+900:0;
+  const m15=M15.slice(Math.max(0,j+1-300),j+1).concat(X.agg(m1.filter(b=>b.t>=e15),15));
+  const kz=sessAt(new Date(now-1),o.crypto);
+  let r=null;try{r=X.build(m1,m15,{fmt,rn:o.rn,spread:o.spread||0,kz:kz.kz,kzLabel:kz.label})}catch(e){r=null}
+  if(r&&r.dir!=='none'&&r.e!=null&&(r.state==='go'||r.state==='pending')&&r.choch&&r.fib){
+   const key=r.dir+'|'+r.fib.t0+'|'+r.choch.t2;
+   if(!byKey.has(key)){const mk=r.state==='go',e=mk?r.price:r.e;
+    if((e-r.sl)*(r.dir==='buy'?1:-1)>0){const rec=mkRec({src:'scalp',key,sym:o.sym,dir:r.dir,e,market:mk,sl:r.sl,t1:r.t1,t2:r.t2,t3:r.t3,sc:r.score,t:now-1,model:r.model,dp:o.dp,kz:kz.kz});recs.push(rec);byKey.set(key,rec)}}
+  }
+  const live=recs.filter(x=>x.st!=='closed');
+  if(live.length){const b=tail(m1,400),sb=X.agg(m1,5);for(const x of live)advance(x,b,{tf:60,sb,stf:'M5',now})}
+  if(o.onProg&&i-lastP>=100){lastP=i;o.onProg((i-from)/(n+1-from))}
+ }
+ return recs;
+}
+
+G.LAB={INS,TD,W,SES,fmtN,nyAt,sesKey,sessAt,nyToday,scoreCore,lotCore,vplOf,mkRec,advance,summary,bucket,walkIntra,walkScalp};
+})(typeof window!=='undefined'?window:typeof self!=='undefined'?self:globalThis);
