@@ -734,7 +734,7 @@ return{run,cfgOf};
    2) tick() — jadval chaqiradi: Telegram buyruqlari, setaplar, savdo kuzatuvi.
    3) doGet() — MT5 koʻrsatkichi uchun signal (Web app sifatida joylansa).
    4) sinov() — botga sinov xabari. toxtatish() — jadvalni oʻchirish. */
-function aittRaw_(){var p=PropertiesService.getScriptProperties().getProperty('AITT_BOT');if(p)return p;return typeof AITT_BOT_CFG!=='undefined'?AITT_BOT_CFG:''}
+function aittRaw_(){var e=typeof AITT_BOT_CFG!=='undefined'?String(AITT_BOT_CFG):'',p=PropertiesService.getScriptProperties().getProperty('AITT_BOT')||'',ok=function(x){try{var j=JSON.parse(Utilities.newBlob(Utilities.base64Decode(x.trim().replace(/^AITT1:/,''))).getDataAsString('UTF-8'));return!!(j&&j.v===1&&j.td&&j.tg&&j.code)}catch(z){return false}};if(e&&ok(e))return e;if(p&&ok(p))return p;return e||p}
 function aittEnv_(){
   var P=PropertiesService.getScriptProperties(),CA=CacheService.getScriptCache();
   function fetch_(u,o){var r=UrlFetchApp.fetch(u,Object.assign({muteHttpExceptions:true,followRedirects:true},o||{}));return{code:r.getResponseCode(),text:r.getContentText()}}
