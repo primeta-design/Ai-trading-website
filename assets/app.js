@@ -412,7 +412,7 @@ async function claude(prompt,{images=[],web=false,signal}={}){
  return{text,sources:srcs.filter(s=>/^https:\/\//i.test(s.url)&&!seen.has(s.url)&&seen.add(s.url))};
 }
 function aiErr(e){
- if(!e)return'Xato.';if(e.name==='AbortError')return'Toʻxtatildi.';if(e.code==='nokey')return'AI uchun Sozlama tabida Claude API kalitini kiriting.';if(e.code==='json')return'Javobni oʻqib boʻlmadi. Qayta urinib koʻring.';
+ if(!e)return'Xato.';if(e.name==='AbortError')return'Toʻxtatildi.';if(e.code==='nokey')return'AI uchun ⚙ Sozlamada Claude API kalitini kiriting.';if(e.code==='json')return'Javobni oʻqib boʻlmadi. Qayta urinib koʻring.';
  const s=e.status,m=String(e.message||'');
  if(s===401)return'Claude API kaliti notoʻgʻri.';if(s===403)return'Bu kalitga ruxsat yoʻq.';if(s===429)return'Claude limiti: biroz kuting.';if(s===400&&/credit|balance/i.test(m))return'Claude hisobida mablagʻ yetarli emas.';if(s===529||s>=500)return'Claude hozir band — keyinroq urinib koʻring.';
  if(e instanceof TypeError)return'Claude bilan aloqa yoʻq — internetni tekshiring.';return'Claude: '+str(m,160);
@@ -423,7 +423,7 @@ async function fund(sig){const s=sym(),r=await claude(pFund(),{web:true,signal:s
 async function runAI(kind){
  if(S.busy)return;
  const say=m=>{(kind==='data'?$('ais'):$('st')).textContent=m};
- if(!KEY.get('an')){say('AI tahlil uchun Sozlama tabida Claude API kalitini kiriting. Kalitsiz avto-tahlil «Grafik» tabida ishlaydi.');return}
+ if(!KEY.get('an')){say('AI tahlil uchun ⚙ Sozlamada Claude API kalitini kiriting. Kalitsiz avto-tahlil «Grafik» tabida ishlaydi.');return}
  let images=[];
  if(kind==='shot'){
   if($('sym').value==='CUSTOM'&&!$('csym').value.trim()){say('Instrument belgisini kiriting.');return}
@@ -508,7 +508,7 @@ async function td(path,params){
 }
 function tdErr(e,j){
  const tf=j.tf,k=j.s+'|'+tf,msg=str(e&&e.message,200),stt=e&&e.status,mj=j.s===tdSym()&&MAIN.includes(tf),sj=j.s===tdSym()&&tf==='M1';
- if(e&&e.code==='nokey'){cmsg('Twelve Data kaliti kerak','Grafik uchun Sozlama tabida bepul Twelve Data API kalitini kiriting.',true,'settings');scMsg('Twelve Data kaliti kerak','Skalping uchun Sozlama tabida bepul Twelve Data API kalitini kiriting.',true);return}
+ if(e&&e.code==='nokey'){cmsg('Twelve Data kaliti kerak','Grafik uchun ⚙ Sozlamada bepul Twelve Data API kalitini kiriting.',true,'settings');scMsg('Twelve Data kaliti kerak','Skalping uchun ⚙ Sozlamada bepul Twelve Data API kalitini kiriting.',true);return}
  if(stt===401||stt===403||/api ?key|apikey/i.test(msg)){POLL.stop=true;cmsg('Twelve Data kaliti ishlamadi',msg||'Kalitni tekshiring.',true,'settings');scMsg('Twelve Data kaliti ishlamadi',msg||'Kalitni tekshiring.',true);return}
  if(stt===429||/credits|limit/i.test(msg)){const day=/day|daily/i.test(msg);POLL.until=Date.now()+(day?9e5:6e4);const t=day?'Twelve Data kunlik limiti (800 soʻrov) tugadi — limit yangilanganda davom etadi.':'Twelve Data daqiqalik limiti tugadi — 1 daqiqadan keyin davom etadi.';if(BARS[S.ctf])lst(t);else if(mj)cmsg('Biroz kuting',t,false);if(CACHE[tdSym()+'|M1'])slst(t);else if(sj)scMsg('Biroz kuting',t,false);return}
  POLL.err[k]=Date.now()+(stt===404||stt===400?6e5:3e4);
@@ -552,7 +552,7 @@ async function pump(){
 function clearChart(){if(cs){cs.setData([]);for(const p of pls)cs.removePriceLine(p);pls=[];prim.set({z:[],l:[]})}drawn=null}
 function startLive(){
  S.liveOn=true;POLL.stop=false;
- if(!KEY.get('td')){cmsg('Twelve Data kaliti kerak','Grafik uchun Sozlama tabida bepul Twelve Data API kalitini kiriting.',true,'settings');renderLive();return}
+ if(!KEY.get('td')){cmsg('Twelve Data kaliti kerak','Grafik uchun ⚙ Sozlamada bepul Twelve Data API kalitini kiriting.',true,'settings');renderLive();return}
  const s=tdSym();
  if(!s){BARS={};S.auto=null;clearChart();renderLive();cmsg('Bu instrument jonli grafikda yoʻq',$('sym').value==='CUSTOM'?'Asosiy tabida instrument belgisini kiriting (masalan GBPAUD).':'Twelve Data indekslarni bermaydi. Yuqoridagi «TradingView» koʻrinishida koʻring.',false);return}
  if(LV.sym!==s){BARS={};S.auto=null;S.lastAuto=null;S.lastState=null;POLL.err={};clearChart();renderLive();LV.sym=s}
@@ -689,7 +689,7 @@ function smarks(){
 function stfBtns(){for(const b of $('stfs').children)b.setAttribute('aria-pressed',String(b.dataset.tf===SC.tf))}
 function startScalp(){
  SC.on=true;LS.set('scon',1);POLL.stop=false;
- if(!KEY.get('td')){scMsg('Twelve Data kaliti kerak','Skalping uchun Sozlama tabida bepul Twelve Data API kalitini kiriting.',true);renderScalp();return}
+ if(!KEY.get('td')){scMsg('Twelve Data kaliti kerak','Skalping uchun ⚙ Sozlamada bepul Twelve Data API kalitini kiriting.',true);renderScalp();return}
  const s=tdSym();if(!s){scMsg('Bu instrument skalpingda yoʻq','Twelve Data indekslarni bermaydi. Oltin, forex yoki kriptoni tanlang.',false);renderScalp();return}
  if(!CACHE[s+'|M1'])scMsg('Grafik yuklanmoqda…',s+' · M1 · Twelve Data',false);
  ensurePoll();pump();renderScalp();
@@ -741,7 +741,7 @@ function tradeHTML(t){
  const F=v=>v==null?'—':f(v,t.dp),s=t.dir==='buy'?1:-1,R0=Math.abs(t.e-t.sl0)||0,pd=t.st==='pending',op=t.st==='open'||pd,fl=t.fl||{};
  const pr=pd?null:op?t.price:t.exit,R=pr==null||!R0?null:op?(t.real||0)+(1-(t.part||0))*(pr-t.e)*s/R0:t.R,usd=R!=null&&t.vpl?R*R0*t.lot*t.vpl:null;
  const lv=[['Kirish',F(t.e)],[`SL${fl.be||fl.tp1?' (surilgan)':''}`,F(t.sl)],[`TP1${fl.tp1?' ✓':''}`,F(t.t1)],[`TP2${fl.tp2?' ✓':''}`,F(t.t2)]];if(t.t3!=null)lv.push(['TP3',F(t.t3)]);
- const st=!KEY.get('td')?'Kuzatish uchun Twelve Data kaliti kerak (Sozlama tabi).':!t.tds?'Bu instrument narxi Twelve Data da yoʻq — avtomatik kuzatib boʻlmaydi.':op&&t.price==null?'Narx kutilmoqda…':'';
+ const st=!KEY.get('td')?'Kuzatish uchun Twelve Data kaliti kerak (⚙ Sozlama).':!t.tds?'Bu instrument narxi Twelve Data da yoʻq — avtomatik kuzatib boʻlmaydi.':op&&t.price==null?'Narx kutilmoqda…':'';
  const nx=t.tds&&t.price!=null&&!pd&&t.res!=='skip'?nextFor(t):null,dk=k=>{const v=S.dopen[k+t.id];return v==null?k==='nx'&&op:v};
  const conf=S.tconf&&S.tconf.id===t.id&&S.tconf.until>Date.now();
  return `<article class="card trade t-${t.dir}" aria-label="${esc(t.sym+' '+D(t.dir))} savdosi">
@@ -903,7 +903,7 @@ $('go').addEventListener('click',()=>runAI('shot'));
 $('stop').addEventListener('click',()=>{if(ctl)ctl.abort()});
 $('fgo').addEventListener('click',async()=>{
  if(S.fbusy){if(fctl)fctl.abort();return}
- if(!KEY.get('an')){fst('Fundamental tahlil uchun Sozlama tabida Claude API kalitini kiriting. Jonli taqvim va yangiliklar Asosiy tabida bor.');return}
+ if(!KEY.get('an')){fst('Fundamental tahlil uchun ⚙ Sozlamada Claude API kalitini kiriting. Jonli taqvim va yangiliklar Asosiy tabida bor.');return}
  S.fbusy=true;fctl=new AbortController();$('fgo').textContent='Toʻxtatish';const t0=Date.now(),tm=setInterval(()=>fst(`Internetdan qidirilmoqda… ${Math.round((Date.now()-t0)/1000)} s`),1000);
  try{await fund(fctl.signal);fst('Yangilandi · '+hm(Date.now()))}catch(e){fst(aiErr(e))}
  clearInterval(tm);S.fbusy=false;fctl=null;$('fgo').textContent='Yangilash';renderAll();checkAlerts();checkLive();
