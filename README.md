@@ -25,7 +25,7 @@ Telefonda ilova sifatida oʻrnatish: Android (Chrome) — menyu ⋮ → «Ilovan
 
 ## Maxfiylik
 
-Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView vidjetlari alohida, himoyalangan (sandbox) oynada ochiladi va kalitlarga kira olmaydi.
+Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
 ## Cheklovlar
 
@@ -43,7 +43,6 @@ Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorag
 | `assets/style.css` | Dizayn |
 | `assets/app.js` | Ilova mantiqi: maʼlumot, grafik, lot, Claude, jurnal |
 | `assets/engine.js` | SMC/ICT avto-tahlil dvigateli |
-| `tv.html` | TradingView vidjetlari uchun alohida sahifa |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Ilova sifatida oʻrnatish va oflayn ochilish |
 | `assets/vendor/` | TradingView Lightweight Charts™ 4.2.0 (Apache-2.0) |
 

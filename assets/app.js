@@ -557,12 +557,14 @@ function recompute(){
 }
 function tfBtns(){for(const b of $('tfs').children)b.setAttribute('aria-pressed',String(b.dataset.tf===S.ctf))}
 
-/* ---------- TradingView vidjetlari (alohida, himoyalangan oynada) ---------- */
+/* ---------- TradingView vidjetlari (boshqa domenda ochiladi — kalitlarga kira olmaydi) ---------- */
 function ccode(){const m={USD:'us',EUR:'eu',GBP:'gb',JPY:'jp',AUD:'au',CAD:'ca',CHF:'ch',NZD:'nz',CNY:'cn'},set=new Set(['us']);for(const c of String(ins().cur||'').split(/[ ,]+/))if(m[c])set.add(m[c]);return[...set].join(',')}
-function tvURL(w,extra){return 'tv.html?'+new URLSearchParams(Object.assign({w,s:tvSym(),t:theme()},extra)).toString()}
+const tzName=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Etc/UTC'}catch{return'Etc/UTC'}};
+function tvChartURL(){return 'https://s.tradingview.com/widgetembed/?'+new URLSearchParams({symbol:tvSym(),interval:{M15:'15',H1:'60',H4:'240',D1:'D'}[S.ctf]||'15',theme:theme(),style:'1',locale:'en',timezone:tzName(),withdateranges:'1',hidesidetoolbar:'0',symboledit:'1',saveimage:'1',studies:'[]',hideideas:'1'}).toString()}
+function tvWidgetURL(name,cfg){const c=Object.assign({width:'100%',height:'100%',colorTheme:theme(),isTransparent:false,locale:'en',support_host:'https://www.tradingview.com'},cfg);return `https://s.tradingview.com/embed-widget/${name}/?locale=en&v=${encodeURIComponent(tvSym()+'|'+theme())}#`+encodeURIComponent(JSON.stringify(c))}
 function renderTV(){
  if(S.tab!=='tradingview')return;const key=[tvSym(),theme(),S.ctf].join('|');if(S.tvKey===key)return;S.tvKey=key;
- $('tvc').src=tvURL('chart',{i:{M15:'15',H1:'60',H4:'240',D1:'D'}[S.ctf]||'15'});$('tvcal').src=tvURL('cal',{c:ccode()});$('tvnews').src=tvURL('news',{});
+ $('tvc').src=tvChartURL();$('tvcal').src=tvWidgetURL('events',{importanceFilter:'0,1',countryFilter:ccode()});$('tvnews').src=tvWidgetURL('timeline',{feedMode:'symbol',symbol:tvSym(),displayMode:'regular'});
 }
 
 /* ---------- tablar ---------- */

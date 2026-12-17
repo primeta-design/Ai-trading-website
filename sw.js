@@ -1,6 +1,6 @@
 /* Service worker: sayt fayllarini keshlaydi (oflayn ochilishi uchun) va bildirishnomani bosganda saytni ochadi. API soʻrovlari keshlanmaydi. */
-const V='aitt-v1';
-const ASSETS=['./','./index.html','./tv.html','./assets/style.css','./assets/app.js','./assets/engine.js','./assets/vendor/lightweight-charts.standalone.production.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
+const V='aitt-v2';
+const ASSETS=['./','./index.html','./assets/style.css','./assets/app.js','./assets/engine.js','./assets/vendor/lightweight-charts.standalone.production.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
