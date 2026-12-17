@@ -832,13 +832,13 @@ const box=(title,inner)=>`<div style="font-family:Arial,sans-serif;max-width:480
 function sendCode(e){
  const u=user(e);if(!u)return{ok:false,err:'not_invited'};
  const c=CA(),n=+(c.get('AR_'+e)||0),g=+(c.get('AR_all')||0);
- if(n>=5||g>=60)return{ok:false,err:'rate'};
+ if(n>=8||g>=60)return{ok:false,err:'rate'};
  const code=String(parseInt(sha(Utilities.getUuid()+now()).slice(0,10),16)%1000000).padStart(6,'0');
  c.put('AC_'+e,JSON.stringify({h:sha(code+'|'+e),exp:now()+6e5,n:0}),600);
- c.put('AR_'+e,String(n+1),3600);c.put('AR_all',String(g+1),3600);
  mail(e,`Kirish kodi: ${code} — AI treyding tahlilchisi`,
   `Kirish kodingiz: ${code}\n\nKod 10 daqiqa amal qiladi. Uni hech kimga aytmang.\nAgar siz soʻramagan boʻlsangiz, bu xatni eʼtiborsiz qoldiring.`,
   box('Kirish kodi',`<p style="font-size:34px;letter-spacing:8px;font-weight:bold;margin:8px 0">${code}</p><p>Kod 10 daqiqa amal qiladi. Uni hech kimga aytmang.</p><p style="color:#525d75">Agar siz soʻramagan boʻlsangiz, bu xatni eʼtiborsiz qoldiring.</p>`));
+ c.put('AR_'+e,String(n+1),3600);c.put('AR_all',String(g+1),3600);
  return{ok:true};
 }
 function verify(e,code,dev){
@@ -951,4 +951,9 @@ function kirishniSinash(){
  const o=AUTH.owner();
  if(!o)throw new Error('Egasi emaili aniqlanmadi. Script properties ga OWNER_EMAIL qoʻshing.');
  console.log('Egasi: '+o+'. Saytda shu email bilan kirasiz. Web app manzili: '+(ScriptApp.getService().getUrl()||'hali joylanmagan (Deploy → New deployment → Web app)'));
+}
+
+function limitniTozalash(){
+ const c=CacheService.getScriptCache(),o=AUTH.owner();c.removeAll(['AR_all','AR_'+o,'AC_'+o]);
+ console.log('Kod yuborish limiti tozalandi. Saytda «Kod yuborish» ni qayta bosing.');
 }
