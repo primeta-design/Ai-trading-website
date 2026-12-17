@@ -13,26 +13,31 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 
-<header class="band" style="padding-block:22px">
+<header class="hdr">
 <div class="w">
- <div><h1>AI treyding tahlilchisi</h1><p>Jonli grafik · SMC, ICT, SNR, CRT · fundamental · lot hisobi</p></div>
- <div id="clk"><div><span id="now" class="n">--:--</span> <span id="kz" class="kz">Sessiya…</span></div><span id="kzn"></span></div>
+ <div class="hw">
+  <div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff" fill-opacity=".16"/><path d="M14 8v24M26 6v22" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="11" y="13" width="6" height="12" rx="1.5" fill="#fff"/><rect x="23" y="10" width="6" height="11" rx="1.5" fill="#5fe0a6"/></svg><div><h1>AI treyding tahlilchisi</h1><p class="sub">Oltin, forex va kripto: jonli tahlil, lot va savdo kuzatuvi</p></div></div>
+  <div id="clk"><span id="now" class="n">--:--</span><span id="kz" class="kz">Sessiya…</span></div>
+ </div>
+ <div id="rib" class="rib" role="img" aria-label="Bugungi savdo sessiyalari"></div>
+ <div class="rlab" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+ <p id="kzn"></p>
 </div>
 </header>
-<nav class="tabs band" style="padding-block:0" aria-label="Boʻlimlar"><div class="w" role="tablist">
- <a id="t-signal" role="tab" href="#signal" aria-selected="true">Signal</a>
- <a id="t-grafik" role="tab" href="#grafik" aria-selected="false">Grafik</a>
- <a id="t-skalping" role="tab" href="#skalping" aria-selected="false">Skalping</a>
- <a id="t-tradingview" role="tab" href="#tradingview" aria-selected="false">TradingView</a>
- <a id="t-sozlama" role="tab" href="#sozlama" aria-selected="false">Sozlama</a>
+<nav class="tabs" aria-label="Boʻlimlar"><div class="w" role="tablist">
+ <a id="t-signal" role="tab" href="#signal" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></g></svg><span>Signal</span></a>
+ <a id="t-grafik" role="tab" href="#grafik" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18M17 5v14"/><rect x="4.5" y="7" width="5" height="9" rx="1"/><rect x="14.5" y="9" width="5" height="6" rx="1"/></g></svg><span>Grafik</span></a>
+ <a id="t-skalping" role="tab" href="#skalping" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></g></svg><span>Skalping</span></a>
+ <a id="t-tradingview" role="tab" href="#tradingview" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 15 3.5-4 3 2.5L18 8"/></g></svg><span>TradingView</span></a>
+ <a id="t-sozlama" role="tab" href="#sozlama" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></g></svg><span>Sozlama</span></a>
 </div></nav>
 
 <div id="v-signal">
-<main class="band" style="padding-top:20px">
+<main class="band">
 <div class="w">
 <div id="trades1" class="trades"></div>
 <section id="start" class="card start" hidden aria-labelledby="hst">
@@ -42,31 +47,31 @@
   <li><a href="#sozlama">Sozlama</a> tabiga kalitni joylang. Shundan keyin jonli grafik va avto-signal ishlaydi.</li>
   <li>Ixtiyoriy: Claude API kalitini qoʻshsangiz, AI chuqur tahlil va yangiliklar ham ishlaydi.</li>
  </ol>
- <a class="btn" href="#sozlama" style="justify-self:start">Sozlamaga oʻtish</a>
+ <a class="btn p" href="#sozlama" style="justify-self:start">Sozlamaga oʻtish</a>
 </section>
 
 <section class="card zone" aria-labelledby="hg">
- <div class="row" style="justify-content:space-between"><h2 id="hg">Grafik</h2><a class="btn" href="#tradingview">TradingView</a></div>
+ <div class="fh"><h2 id="hg">Tahlil</h2><a class="btn sm" href="#tradingview">TradingView</a></div>
  <div>
   <div><label for="sym">Instrument</label><select id="sym">
    <option value="XAUUSD">XAUUSD — oltin</option><option value="EURUSD">EURUSD</option><option value="GBPUSD">GBPUSD</option><option value="USDJPY">USDJPY</option><option value="AUDUSD">AUDUSD</option><option value="USDCAD">USDCAD</option><option value="USDCHF">USDCHF</option><option value="GBPJPY">GBPJPY</option><option value="EURJPY">EURJPY</option><option value="XAGUSD">XAGUSD — kumush</option><option value="BTCUSD">BTCUSD</option><option value="ETHUSD">ETHUSD</option><option value="US30">US30 — Dow Jones</option><option value="NAS100">NAS100 — Nasdaq</option><option value="CUSTOM">Boshqa…</option>
   </select></div>
  </div>
  <div id="csw" hidden><label for="csym">Instrument belgisi</label><input id="csym" autocomplete="off" placeholder="masalan GBPAUD"></div>
- <p class="mute">Skrinshotsiz ishlash uchun <a href="#grafik">Jonli grafik</a> tabini oching. Yoki TradingView yoki MT5 dagi 2–3 taymfreym (H4, H1, M15) skrinshotini shu yerga yuklang — Claude tahlil qiladi.</p>
+ <p class="mute">Skrinshotsiz ishlash uchun <a href="#grafik">Grafik</a> tabini oching. Yoki TradingView yoki MT5 dagi 2–3 taymfreym (H4, H1, M15) skrinshotini shu yerga yuklang — Claude tahlil qiladi.</p>
  <label class="drop" for="files"><span>Skrinshot yuklash<br><span class="mute">yoki shu yerga tashlang, joylang</span></span><input id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
  <div id="th" class="th"></div>
  <div><label for="note">Izoh (ixtiyoriy)</label><input id="note" autocomplete="off" placeholder="masalan: H4, H1, M15 · London sessiyasi"></div>
  <label class="chk"><input id="wfund" type="checkbox" checked> Fundamental tahlil ham (internetdan yangiliklar)</label>
- <div class="row"><button id="go" class="p">Tahlil qilish</button><button id="stop" hidden>Toʻxtatish</button></div>
+ <div class="acts"><button id="go" class="p">Tahlil qilish</button><button id="stop" hidden>Toʻxtatish</button></div>
  <p id="st" class="mute" aria-live="polite"></p>
  <hr>
  <h3>Hisob va risk</h3>
  <div class="g2">
   <div><label for="bal">Balans</label><input id="bal" type="number" inputmode="decimal" min="0" step="any" value="1000"></div>
-  <div><label for="acct">Hisob</label><select id="acct"><option value="USD">Standart (USD)</option><option value="USC">Cent (USC)</option></select></div>
+  <div><label for="acct">Hisob</label><select id="acct"><option value="USD">Standart</option><option value="USC">Cent (USC)</option></select></div>
   <div><label for="risk">Bitta savdoda risk, %</label><input id="risk" type="number" inputmode="decimal" min="0" step="0.1" value="1"></div>
-  <div class="row" style="align-self:end"><button type="button" data-r="0.5">0.5%</button><button type="button" data-r="1">1%</button><button type="button" data-r="2">2%</button></div>
+  <div class="chips" style="align-self:end" role="group" aria-label="Tez risk tanlash"><button type="button" data-r="0.5">0.5%</button><button type="button" data-r="1">1%</button><button type="button" data-r="2">2%</button></div>
  </div>
  <details><summary>Kontrakt sozlamalari</summary>
   <div class="g2" style="margin-top:8px">
@@ -94,7 +99,7 @@
   <div><label for="t1">TP1</label><input id="t1" type="number" inputmode="decimal" step="any"></div>
   <div><label for="t2">TP2</label><input id="t2" type="number" inputmode="decimal" step="any"></div>
  </div>
- <div class="row"><button id="jtrack" class="p">Kirdim — kuzatishga olish</button></div>
+ <div class="acts"><button id="jtrack" class="p">Savdoga kirdim</button></div>
  <p id="cm" class="mute"></p>
  <h3>Konfluens</h3>
  <ul id="ck" class="ck"></ul>
@@ -106,7 +111,7 @@
 
 <section class="band alt" aria-labelledby="hf">
 <div class="w">
- <div class="fh"><h2 id="hf">Fundamental va yangiliklar</h2><button id="fgo">Yangilash</button></div>
+ <div class="fh"><h2 id="hf">Fundamental va yangiliklar</h2><button id="fgo" class="sm">Yangilash</button></div>
  <p id="fst" class="mute" aria-live="polite" style="margin-top:8px"></p>
  <div class="fg">
   <div class="card"><p class="mute">Fundamental yoʻnalish</p><b id="fb" class="n">—</b><p id="fp" style="margin:0"></p><ul id="fd" class="ls"></ul><p id="fs" style="margin:0"></p><p id="fr" class="mute"></p></div>
@@ -130,7 +135,7 @@
    <p class="mute">Brauzer yopiq boʻlsa ham xabar keladi: shu darajalarni TradingView yoki MT5 alertiga kiriting.</p>
    <ul id="tva" class="lv"></ul>
    <ol class="steps"><li>Grafikda soat belgisi (Alert) → <b>Price</b>.</li><li><b>Crossing</b> ni tanlang va narxni kiriting.</li><li><b>Notify in app</b> ni yoqing → <b>Create</b>.</li></ol>
-   <div class="row"><button id="cpy">Signal matnini nusxalash</button><span id="cpm" class="mute" aria-live="polite"></span></div>
+   <div class="row"><button id="cpy" class="sm">Signal matnini nusxalash</button><span id="cpm" class="mute" aria-live="polite"></span></div>
   </div>
  </div>
 </div>
@@ -145,7 +150,7 @@
   <div class="card"><div id="jb"></div></div>
  </div>
  <div class="scroll"><table class="stack" id="jt"><thead><tr><th>Sana</th><th>Savdo</th><th>Bal</th><th>Darajalar</th><th>Natija</th><th>Amal</th></tr></thead><tbody></tbody></table></div>
- <div class="row" style="margin-top:12px"><button id="jexp">Faylga yuklab olish</button><label class="btn" for="jimp" style="background:var(--zone);color:var(--ink);border:1px solid var(--line)">Fayldan tiklash<input id="jimp" type="file" accept="application/json,.json" class="sr"></label></div>
+ <div class="acts" style="margin-top:12px"><button id="jexp">Yuklab olish</button><label class="btn" for="jimp" style="margin:0">Fayldan tiklash<input id="jimp" type="file" accept="application/json,.json" class="sr"></label></div>
  <p id="jst" class="mute" aria-live="polite"></p>
 </div>
 </section>
@@ -170,7 +175,8 @@
    </div>
    <p class="big"><span id="ld2">—</span><span id="lot2">–</span><small>lot</small></p>
    <dl id="lv2" class="lvls"></dl>
-   <div class="row"><button id="ai2" class="p">Claude bilan chuqur tahlil</button><button id="stop2" hidden>Toʻxtatish</button><button id="take2" disabled>Kirdim — kuzatish</button><button id="use2" disabled>Signalga oʻtkazish</button><button id="open2" hidden>Signalni ochish</button><button data-tadd="1">+ Oʻz savdoyim</button></div>
+   <div class="acts"><button id="take2" class="p hide-off" disabled>Savdoga kirdim</button><button id="ai2">Claude tahlili</button><button id="stop2" hidden>Toʻxtatish</button><button id="use2" class="hide-off" disabled>Signalga yozish</button><button id="open2" hidden>Signalni ochish</button></div>
+   <button class="q sm" data-tadd="1" style="justify-self:start">+ Savdo qoʻshish</button>
    <p id="ais" class="mute" aria-live="polite">Claude shu shamlar maʼlumotini va grafik rasmini koʻrib, avto-tahlilni qayta tekshiradi (Claude API kaliti kerak).</p>
   </div>
   <div class="card">
@@ -193,7 +199,7 @@
  </div>
  <div id="schart"><div id="smsg"><div><p id="smt">Skalping grafigi</p><p id="smd" class="mute"></p><button id="sconn" class="p" hidden>Sozlamani ochish</button></div></div></div>
  <p id="slst" class="lst" aria-live="polite"></p>
- <div class="row" style="margin-top:8px"><button id="stog">Kuzatuvni toʻxtatish</button><span id="sstat" class="mute"></span></div>
+ <div class="srow"><button id="stog" class="sm">Kuzatuvni toʻxtatish</button><span id="sstat" class="mute"></span></div>
  <div id="trades3" class="trades" style="margin-top:16px"></div>
  <div class="ap">
   <div class="card">
@@ -204,7 +210,8 @@
    <p class="big"><span id="ld3">—</span><span id="lot3">–</span><small>lot</small></p>
    <dl id="lv3" class="lvls c5"></dl>
    <p id="cm3" class="mute"></p>
-   <div class="row"><button id="stake" class="p" disabled>Kirdim — kuzatishga olish</button><button data-tadd="1">+ Oʻz savdoyim</button></div>
+   <div class="acts"><button id="stake" class="p hide-off" disabled>Savdoga kirdim</button></div>
+   <button class="q sm" data-tadd="1" style="justify-self:start">+ Savdo qoʻshish</button>
    <details><summary>Skalp sozlamalari</summary>
     <div class="g2" style="margin-top:8px">
      <div><label for="srisk">Skalpda risk, %</label><input id="srisk" type="number" inputmode="decimal" min="0" step="0.1" value="1"></div>
@@ -247,19 +254,21 @@
  <p class="mute" style="margin-top:8px">Kalitlar faqat shu brauzerda saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Begona qurilmada kiritmang.</p>
  <div class="sg">
   <div class="card">
-   <h3>Twelve Data — jonli narxlar</h3>
+   <h3>Twelve Data kaliti</h3>
+   <p class="mute">Jonli narxlar, avto-tahlil, skalping va savdo kuzatuvi uchun kerak. Bepul.</p>
    <ol class="steps"><li><a href="https://twelvedata.com/register" target="_blank" rel="noopener">twelvedata.com</a> da bepul hisob oching.</li><li>Kabinetdagi <b>API Keys</b> boʻlimidan kalitni nusxalang.</li><li>Shu yerga joylang va saqlang.</li></ol>
-   <div><label for="ktd">Twelve Data API kaliti</label><div class="key"><input id="ktd" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="ktdv" type="button">Koʻrsatish</button></div></div>
-   <div class="row"><button id="ktdc" class="p">Saqlash va tekshirish</button><button id="ktdx">Oʻchirish</button></div>
+   <div><label for="ktd">Twelve Data API kaliti</label><div class="key"><input id="ktd" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="ktdv" type="button" class="q">Koʻrsatish</button></div></div>
+   <div class="acts"><button id="ktdc" class="p">Saqlash va tekshirish</button><button id="ktdx" class="q dg">Kalitni oʻchirish</button></div>
    <p id="ktds" class="mute" aria-live="polite"></p>
    <p class="mute">Bepul tarif: daqiqasiga 8, kuniga 800 soʻrov. «Har 2 daqiqa» rejimida taxminan 21 soat kuzatishga yetadi. Skalping yoqilsa, soatiga yana 60–70 soʻrov ketadi (jami taxminan 8 soat).</p>
   </div>
   <div class="card">
-   <h3>Claude API — AI tahlil (ixtiyoriy)</h3>
+   <h3>Claude API kaliti</h3>
+   <p class="mute">Ixtiyoriy: skrinshot tahlili va yangiliklar uchun.</p>
    <ol class="steps"><li><a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a> da hisob oching va balansni toʻldiring.</li><li><b>API Keys</b> boʻlimida kalit yarating.</li><li>Shu yerga joylang va saqlang.</li></ol>
-   <div><label for="kan">Claude API kaliti</label><div class="key"><input id="kan" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="kanv" type="button">Koʻrsatish</button></div></div>
+   <div><label for="kan">Claude API kaliti</label><div class="key"><input id="kan" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="kanv" type="button" class="q">Koʻrsatish</button></div></div>
    <div><label for="model">Model</label><select id="model"><option value="claude-sonnet-5-5">Claude Sonnet 5.5 — tez va arzon</option><option value="claude-opus-5-5">Claude Opus 5.5 — eng chuqur</option><option value="claude-haiku-5-5">Claude Haiku 5.5 — eng arzon</option></select></div>
-   <div class="row"><button id="kanc" class="p">Saqlash va tekshirish</button><button id="kanx">Oʻchirish</button></div>
+   <div class="acts"><button id="kanc" class="p">Saqlash va tekshirish</button><button id="kanx" class="q dg">Kalitni oʻchirish</button></div>
    <p id="kans" class="mute" aria-live="polite"></p>
    <p class="mute">Claude API Claude obunasidan alohida, ishlatilganiga qarab toʻlanadi. Internet qidiruvi har 1000 ta qidiruvga 10 $ turadi. Kalitsiz ham avto-tahlil, grafiklar va lot hisobi ishlaydi.</p>
   </div>
@@ -292,18 +301,18 @@
    <div><label for="tdt3">TP3 (ixtiyoriy)</label><input id="tdt3" type="number" inputmode="decimal" step="any"></div>
    <div><label for="tdl">Lot</label><input id="tdl" type="number" inputmode="decimal" min="0" step="0.01"></div>
   </div>
-  <label class="chk"><input id="tdm" type="checkbox"> Skalp — M1 da tez kuzatish</label>
-  <label class="chk"><input id="tdlim" type="checkbox"> Limit order — narx kirishga qaytganda ochiladi</label>
+  <label class="chk"><input id="tdm" type="checkbox"> Skalp: M1 da tez kuzatish</label>
+  <label class="chk"><input id="tdlim" type="checkbox"> Limit order: narx kirishga qaytganda ochiladi</label>
   <p id="tddir" class="mute"></p>
   <p id="tdmsg" class="mute" aria-live="polite"></p>
-  <div class="row"><button id="tdok" class="p" type="submit">Kuzatishni boshlash</button><button id="tdno" type="button">Bekor qilish</button><button id="tddel" type="button" hidden>Savdoni oʻchirish</button></div>
+  <div class="acts"><button id="tdok" class="p" type="submit">Kuzatishni boshlash</button><button id="tdno" type="button">Bekor qilish</button><button id="tddel" type="button" class="dg" hidden>Savdoni oʻchirish</button></div>
  </form>
 </dialog>
-<div id="toast" role="alert" hidden><span id="tt"></span><button id="tx">Yopish</button></div>
+<div id="toast" role="alert" hidden><span id="tt"></span><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=5"></script>
-<script defer src="assets/engine.js?v=5"></script>
-<script defer src="assets/scalp.js?v=5"></script>
-<script defer src="assets/app.js?v=5"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=6"></script>
+<script defer src="assets/engine.js?v=6"></script>
+<script defer src="assets/scalp.js?v=6"></script>
+<script defer src="assets/app.js?v=6"></script>
 </body>
 </html>

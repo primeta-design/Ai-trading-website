@@ -168,7 +168,7 @@ function renderSig(){
  if(R&&R.old)g.push('Tahlil 4 soatdan eski. Qayta tahlil qiling.');
  if(A&&A.sym!==sym())g.push(`Oxirgi tahlil ${A.sym} uchun. ${sym()} uchun yangi tahlil qiling.`);
  $('gate').hidden=!g.length;$('gate').textContent=g.join(' ');
- $('ld').textContent=c0.ok?D(c0.dir):'—';$('ld').className=c0.ok?c0.dir:'';
+ $('ld').textContent=c0.ok?D(c0.dir):'Kirish va SL ni kiriting';$('ld').className=c0.ok?c0.dir:'';$('ld').parentElement.classList.toggle('empty',!c0.ok);
  $('lot').textContent=c0.ok?c0.lot.toFixed(2):'–';
  const kv=[['Risk',c0.ok?`${money(c0.real)} · ${(c0.real/c0.bal*100).toFixed(2)}%`:'—'],
   ['Kirish narxi',c0.ok?f(c0.E):'—'],
@@ -247,7 +247,7 @@ function renderLive(){
  ring('2',sc,thr);
  $('gr2').textContent=!A?(BARS.M15?'Maʼlumot yetarli emas':'Maʼlumot kutilmoqda'):A.dir==='none'?'Savdo yoʻq — kuting':grade(sc,thr);
  $('st2').textContent=A?(A.dir==='none'?A.wait:STATE[A.state]||''):'';
- $('ld2').textContent=c1.ok?D(c1.dir):'—';$('ld2').className=c1.ok?c1.dir:'';$('lot2').textContent=c1.ok?c1.lot.toFixed(2):'–';
+ $('ld2').textContent=c1.ok?D(c1.dir):'Setap kutilmoqda';$('ld2').className=c1.ok?c1.dir:'';$('ld2').parentElement.classList.toggle('empty',!c1.ok);$('lot2').textContent=c1.ok?c1.lot.toFixed(2):'–';
  $('lv2').innerHTML=(A&&A.dir!=='none'?[['Kirish zonasi',`${f(A.el)}–${f(A.eh)}`],['Stop-loss',f(A.sl)],['TP1',f(A.t1)+(c1.rr1!=null?' · 1:'+c1.rr1.toFixed(1):'')],['TP2',f(A.t2)+(c1.rr2!=null?' · 1:'+c1.rr2.toFixed(1):'')]]:[]).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
  $('ck2').innerHTML=ckHTML(R);
  const P=[];if(A){if(A.dir!=='none'&&A.summary)P.push(['',A.summary]);if(R&&R.gate)P.push(['Diqqat: ',`${R.gate.cur} ${R.gate.title} — ${R.gate.m>=0?R.gate.m+' daqiqadan keyin':(-R.gate.m)+' daqiqa oldin chiqdi'}. Bal 50 bilan cheklandi.`]);for(const x of A.warnings||[])P.push(['Diqqat: ',x])
@@ -276,7 +276,19 @@ function checkLive(){
  S.lastAuto=sc;
  const s1=A&&A.dir!=='none'?A.state:null;if(s1==='in'&&S.lastState!=='in')alertMe(`${A.sym}: narx ${D(A.dir)} kirish zonasiga keldi (${f(A.el)}–${f(A.eh)}).`);S.lastState=s1;
 }
-function tick(){const d=new Date(),s=sess(d);$('now').textContent=hm(d);$('kz').textContent=s.label;$('kz').className='kz'+(s.kz?' on':'');$('kzn').textContent=s.closed||!s.next?'':`Keyingi: ${s.next.n} — ${hm(s.next.at)} · New York ${s.ny}`;renderSig();renderFund();renderMon();renderLive();checkAlerts();checkLive();runTrades();SC.kzPrev=s.kz;renderScalp();renderTrades()}
+const RIB={k:'',segs:[]},RIBL={as:'Osiyo',lo:'London KZ',ny:'New York KZ'},RIBS={as:'Osiyo',lo:'London',ny:'NY'};
+function nyMin(d){try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(d),g=k=>+(p.find(x=>x.type===k)||{}).value;return(g('hour')%24)*60+g('minute')}catch{return-1}}
+function ribbon(d){
+ const el=$('rib');if(!el)return;const d0=new Date(d);d0.setHours(0,0,0,0);const wide=el.clientWidth>=640,key=d0.toDateString()+wide;
+ if(RIB.k!==key){RIB.k=key;RIB.segs=[];let cur=null;
+  for(let i=0;i<96;i++){const m=nyMin(new Date(d0.getTime()+i*9e5)),k=m>=120&&m<300?'lo':m>=420&&m<600?'ny':m>=1200?'as':'';
+   if(cur&&cur.k===k)cur.b=i+1;else{if(cur)RIB.segs.push(cur);cur=k?{k,a:i,b:i+1}:null}}
+  if(cur)RIB.segs.push(cur);
+  el.innerHTML=RIB.segs.map(g=>`<i class="${g.k}" style="left:${g.a/.96}%;width:${(g.b-g.a)/.96}%">${(wide?RIBL:RIBS)[g.k]}</i>`).join('')+'<s></s>'}
+ const fr=(d-d0)/864e5;el.lastElementChild.style.left=(fr*100).toFixed(2)+'%';
+ el.setAttribute('aria-label','Bugungi savdo sessiyalari (mahalliy vaqt): '+RIB.segs.map(g=>`${RIBL[g.k]} ${hm(d0.getTime()+g.a*9e5)}–${hm(d0.getTime()+g.b*9e5)}`).join(', '));
+}
+function tick(){const d=new Date(),s=sess(d);ribbon(d);$('now').textContent=hm(d);$('kz').textContent=s.label;$('kz').className='kz'+(s.kz?' on':'');$('kzn').textContent=s.closed||!s.next?'':`Keyingi: ${s.next.n} — ${hm(s.next.at)} · New York ${s.ny}`;renderSig();renderFund();renderMon();renderLive();checkAlerts();checkLive();runTrades();SC.kzPrev=s.kz;renderScalp();renderTrades()}
 
 /* ---------- Claude uchun promptlar ---------- */
 const INTRO='You are a strict institutional price-action analyst. Methods: Smart Money Concepts (market structure, BOS, CHoCH, order blocks, breaker blocks, fair value gaps, liquidity: equal highs/lows, BSL/SSL, inducement, sweeps), ICT (premium/discount, OTE 62-79%, displacement, market structure shift, kill zones, silver bullet), classic support/resistance (SNR, S/R flips) and CRT (candle range theory: a higher-timeframe candle\'s range, a sweep of its high or low that closes back inside, targeting the opposite end).';
@@ -405,12 +417,12 @@ function aiErr(e){
  if(e instanceof TypeError)return'Claude bilan aloqa yoʻq — internetni tekshiring.';return'Claude: '+str(m,160);
 }
 
-function ui(){$('go').disabled=S.busy;$('go').textContent=S.busy?'Tahlil qilinmoqda…':'Tahlil qilish';$('stop').hidden=!S.busy;$('stop2').hidden=!S.busy;$('ai2').disabled=S.busy||!live3();$('ai2').textContent=S.busy?'Claude tahlil qilmoqda…':'Claude bilan chuqur tahlil'}
+function ui(){$('go').disabled=S.busy;$('go').textContent=S.busy?'Tahlil qilinmoqda…':'Tahlil qilish';$('stop').hidden=!S.busy;$('stop2').hidden=!S.busy;$('ai2').disabled=S.busy||!live3();$('ai2').textContent=S.busy?'Claude tahlil qilmoqda…':'Claude tahlili'}
 async function fund(sig){const s=sym(),r=await claude(pFund(),{web:true,signal:sig});const j=pj(r.text);if(!j||typeof j!=='object'||Array.isArray(j))throw{code:'json'};S.F=normF(j,r.sources,s);LS.set('F',S.F);renderFund()}
 async function runAI(kind){
  if(S.busy)return;
  const say=m=>{(kind==='data'?$('ais'):$('st')).textContent=m};
- if(!KEY.get('an')){say('AI tahlil uchun Sozlama tabida Claude API kalitini kiriting. Kalitsiz avto-tahlil «Jonli grafik» tabida ishlaydi.');return}
+ if(!KEY.get('an')){say('AI tahlil uchun Sozlama tabida Claude API kalitini kiriting. Kalitsiz avto-tahlil «Grafik» tabida ishlaydi.');return}
  let images=[];
  if(kind==='shot'){
   if($('sym').value==='CUSTOM'&&!$('csym').value.trim()){say('Instrument belgisini kiriting.');return}
@@ -464,8 +476,11 @@ function drawPrim(target,[chart,series],d){
  target.useMediaCoordinateSpace(({context:x,mediaSize:m})=>{
   const X=t=>t==null?null:ts.timeToCoordinate(t),Y=p=>series.priceToCoordinate(p);
   x.font='600 12px Inter, system-ui, sans-serif';x.textBaseline='middle';
-  for(const z of d.z){const y1=Y(z.top),y2=Y(z.bottom);if(y1==null||y2==null)continue;let xa=X(z.t);xa=xa==null?0:Math.max(0,xa);const xb=m.width;if(xb-xa<2)continue;const top=Math.min(y1,y2),hh=Math.max(1.5,Math.abs(y2-y1));x.fillStyle=z.fill;x.fillRect(xa,top,xb-xa,hh);if(z.lab&&xa<xb-30){x.fillStyle=z.ink;x.fillText(z.lab,xa+4,top+Math.min(9,hh/2+1))}}
-  for(const l of d.l){const y=Y(l.p);if(y==null)continue;let xa=l.t1==null?0:X(l.t1),xb=l.t2==null?m.width:X(l.t2);if(xa==null)xa=0;if(xb==null)xb=m.width;if(xb-xa<2)continue;x.strokeStyle=l.c;x.lineWidth=l.w||1;x.setLineDash(l.dash||[]);x.beginPath();x.moveTo(xa,y);x.lineTo(xb,y);x.stroke();x.setLineDash([]);if(l.lab){const tw=x.measureText(l.lab).width,tx=l.la?xa+4:l.t2==null?Math.max(xa+4,xb-tw-8):Math.max(xa,(xa+xb)/2-tw/2);x.fillStyle=l.c;x.fillText(l.lab,tx,y-8)}}
+  const put=[],free=(a,b,w,h)=>{if(b<4||b>m.height-4||a<0||a+w>m.width)return false;for(const r of put)if(a<r[0]+r[2]&&a+w>r[0]&&b-h/2<r[1]+r[3]/2&&b+h/2>r[1]-r[3]/2)return false;put.push([a,b,w,h]);return true};
+  const txt=[];
+  for(const z of d.z){const y1=Y(z.top),y2=Y(z.bottom);if(y1==null||y2==null)continue;let xa=X(z.t);xa=xa==null?0:Math.max(0,xa);const xb=m.width;if(xb-xa<2)continue;const top=Math.min(y1,y2),hh=Math.max(1.5,Math.abs(y2-y1));x.fillStyle=z.fill;x.fillRect(xa,top,xb-xa,hh);if(z.lab&&xa<xb-30)txt.push([z.lab,xa+4,top+Math.min(9,hh/2+1),z.ink])}
+  for(const l of d.l){const y=Y(l.p);if(y==null)continue;let xa=l.t1==null?0:X(l.t1),xb=l.t2==null?m.width:X(l.t2);if(xa==null)xa=0;if(xb==null)xb=m.width;if(xb-xa<2)continue;x.strokeStyle=l.c;x.lineWidth=l.w||1;x.setLineDash(l.dash||[]);x.beginPath();x.moveTo(xa,y);x.lineTo(xb,y);x.stroke();x.setLineDash([]);if(l.lab){const tw=x.measureText(l.lab).width,tx=l.la?xa+4:l.t2==null?Math.max(xa+4,xb-tw-8):Math.max(xa,(xa+xb)/2-tw/2);txt.push([l.lab,tx,y-8,l.c])}}
+  const bg=col('--bg');for(const[t,a,b,c]of txt){const w=x.measureText(t).width+6;if(!free(a-3,b,w,15))continue;x.fillStyle=rgba(bg,.78);x.fillRect(a-3,b-7.5,w,15);x.fillStyle=c;x.fillText(t,a,b)}
  });
 }
 function tick2(t,type){const d=new Date(t*1000);return type===0?String(d.getFullYear()):type===1?MON[d.getMonth()]:type===2?`${d.getDate()}-${MON[d.getMonth()]}`:hm(d)}
@@ -492,7 +507,7 @@ async function td(path,params){
 }
 function tdErr(e,j){
  const tf=j.tf,k=j.s+'|'+tf,msg=str(e&&e.message,200),stt=e&&e.status,mj=j.s===tdSym()&&MAIN.includes(tf),sj=j.s===tdSym()&&tf==='M1';
- if(e&&e.code==='nokey'){cmsg('Twelve Data kaliti kerak','Jonli grafik uchun Sozlama tabida bepul Twelve Data API kalitini kiriting.',true,'settings');scMsg('Twelve Data kaliti kerak','Skalping uchun Sozlama tabida bepul Twelve Data API kalitini kiriting.',true);return}
+ if(e&&e.code==='nokey'){cmsg('Twelve Data kaliti kerak','Grafik uchun Sozlama tabida bepul Twelve Data API kalitini kiriting.',true,'settings');scMsg('Twelve Data kaliti kerak','Skalping uchun Sozlama tabida bepul Twelve Data API kalitini kiriting.',true);return}
  if(stt===401||stt===403||/api ?key|apikey/i.test(msg)){POLL.stop=true;cmsg('Twelve Data kaliti ishlamadi',msg||'Kalitni tekshiring.',true,'settings');scMsg('Twelve Data kaliti ishlamadi',msg||'Kalitni tekshiring.',true);return}
  if(stt===429||/credits|limit/i.test(msg)){const day=/day|daily/i.test(msg);POLL.until=Date.now()+(day?9e5:6e4);const t=day?'Twelve Data kunlik limiti (800 soʻrov) tugadi — limit yangilanganda davom etadi.':'Twelve Data daqiqalik limiti tugadi — 1 daqiqadan keyin davom etadi.';if(BARS[S.ctf])lst(t);else if(mj)cmsg('Biroz kuting',t,false);if(CACHE[tdSym()+'|M1'])slst(t);else if(sj)scMsg('Biroz kuting',t,false);return}
  POLL.err[k]=Date.now()+(stt===404||stt===400?6e5:3e4);
@@ -536,7 +551,7 @@ async function pump(){
 function clearChart(){if(cs){cs.setData([]);for(const p of pls)cs.removePriceLine(p);pls=[];prim.set({z:[],l:[]})}drawn=null}
 function startLive(){
  S.liveOn=true;POLL.stop=false;
- if(!KEY.get('td')){cmsg('Twelve Data kaliti kerak','Jonli grafik uchun Sozlama tabida bepul Twelve Data API kalitini kiriting.',true,'settings');renderLive();return}
+ if(!KEY.get('td')){cmsg('Twelve Data kaliti kerak','Grafik uchun Sozlama tabida bepul Twelve Data API kalitini kiriting.',true,'settings');renderLive();return}
  const s=tdSym();
  if(!s){BARS={};S.auto=null;clearChart();renderLive();cmsg('Bu instrument jonli grafikda yoʻq',$('sym').value==='CUSTOM'?'Signal tabida instrument belgisini kiriting (masalan GBPAUD).':'Twelve Data indekslarni bermaydi. Bu instrumentni TradingView tabida koʻring.',false);return}
  if(LV.sym!==s){BARS={};S.auto=null;S.lastAuto=null;S.lastState=null;POLL.err={};clearChart();renderLive();LV.sym=s}
@@ -603,7 +618,7 @@ function renderScalp(){
  $('gr3').className='gr'+(r&&(r.state==='go'||r.state==='pending')?' '+r.dir:'');
  $('st3').textContent=r?(r.dir==='none'?r.wait:r.trigger):!s?'Bu instrument skalpingda yoʻq: Twelve Data indekslarni bermaydi.':'';
  const spr=num($('sspr').value)||0,c1=r&&r.dir!=='none'&&r.e!=null?calcL(r.e,r.sl,r.t1,r.t2,{rp:num($('srisk').value),add:spr}):{ok:false};SC.c1=c1;
- $('ld3').textContent=c1.ok?D(c1.dir):'—';$('ld3').className=c1.ok?c1.dir:'';$('lot3').textContent=c1.ok?c1.lot.toFixed(2):'–';
+ $('ld3').textContent=c1.ok?D(c1.dir):'Setap kutilmoqda';$('ld3').className=c1.ok?c1.dir:'';$('ld3').parentElement.classList.toggle('empty',!c1.ok);$('lot3').textContent=c1.ok?c1.lot.toFixed(2):'–';
  const rr=p=>c1.ok&&p!=null?' · 1:'+(Math.abs(p-c1.E)/c1.dist).toFixed(1):'';
  $('lv3').innerHTML=(r&&r.dir!=='none'&&r.e!=null?[['Kirish',f(r.e),r.plan==='limit'?'limit · Fib 0.705':'M1 tasdiq'],['Stop-loss',f(r.sl),''],['TP1'+rr(r.t1),f(r.t1),r.tl[0]],['TP2'+rr(r.t2),f(r.t2),r.tl[1]],['TP3'+rr(r.t3),f(r.t3),r.tl[2]]]:[]).map(([a,b,c])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd>${c?`<dd class="sub">${esc(c)}</dd>`:''}</div>`).join('');
  const m=[];
@@ -615,7 +630,7 @@ function renderScalp(){
  $('cm3').textContent=m.join(' ');
  $('sck').innerHTML=ckHTML(r&&r.dir!=='none'?{c:r.checks}:null,SCALP.W);
  const P=[];
- if(r&&r.dir!=='none'){if(r.model)P.push(['Model: ',r.model]);if(r.inval)P.push(['Bekor boʻladi: ',r.inval]);P.push(['Chiqish rejasi: ','TP1 da yarmini yoping va SL ni kirishga suring, TP2 da yana 30%, qolgani TP3 gacha. «Kirdim» ni bossangiz, buni robot kuzatib boradi.'])}
+ if(r&&r.dir!=='none'){if(r.model)P.push(['Model: ',r.model]);if(r.inval)P.push(['Bekor boʻladi: ',r.inval]);P.push(['Chiqish rejasi: ','TP1 da yarmini yoping va SL ni kirishga suring, TP2 da yana 30%, qolgani TP3 gacha. «Savdoga kirdim» ni bossangiz, buni robot kuzatib boradi.'])}
  for(const x of(r&&r.warn)||[])P.push(['Diqqat: ',x]);
  const dd=scalpDay();P.push(['Bugun: ',dd.n?`${dd.n} ta skalp · ${dd.net>=0?'+':''}${dd.net.toFixed(2)}R${dd.st?` · ketma-ket ${dd.st} ta zarar`:''}`:'hali skalp yopilmagan.']);
  if(dd.stop)P.push(['Toʻxtang: ',`kunlik limitga yetdingiz (−${dd.lim}R yoki 3 ta ketma-ket stop). Bugun yangi skalp ochmang.`]);
@@ -736,12 +751,12 @@ ${t.log&&t.log[0]?`<p><b>Oxirgi xabar (${esc(hm(t.log[0].t))}):</b> ${esc(t.log[
 ${op&&t.next?`<p><b>Keyingi qadam:</b> ${esc(t.next)}</p>`:''}
 ${nx?`<details data-k="nx${esc(t.id)}"${dk('nx')?' open':''}><summary>Keyin nima boʻladi</summary><p><b>${esc(nx.verdict)}</b></p><ul class="ls">${nx.lines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
 ${t.log&&t.log.length>1?`<details data-k="lg${esc(t.id)}"${dk('lg')?' open':''}><summary>Xabarlar tarixi</summary><ul class="tlog">${t.log.slice(1).map(x=>`<li>${esc(hm(x.t))} — ${esc(x.m)}</li>`).join('')}</ul></details>`:''}
-<div class="row">${op?`<button data-tedit="${esc(t.id)}">Tahrirlash</button><button data-tclose="${esc(t.id)}"${conf?' class="p"':''}>${conf?(pd?'Tasdiqlash: bekor qilish':'Tasdiqlash: yopish'):pd?'Orderni bekor qildim':'Yopdim'}</button>`:`${Date.now()-(t.xt||0)<30*6e4&&t.res!=='skip'?`<button data-treopen="${esc(t.id)}">Qayta ochish</button>`:''}<button data-thide="${esc(t.id)}">Roʻyxatdan olish</button>`}</div>
+<div class="acts">${op?`<button data-tedit="${esc(t.id)}">Tahrirlash</button><button data-tclose="${esc(t.id)}"${conf?' class="p"':''}>${conf?(pd?'Tasdiqlash: bekor qilish':'Tasdiqlash: yopish'):pd?'Orderni bekor qildim':'Yopdim'}</button>`:`${Date.now()-(t.xt||0)<30*6e4&&t.res!=='skip'?`<button data-treopen="${esc(t.id)}">Qayta ochish</button>`:''}<button data-thide="${esc(t.id)}">Roʻyxatdan olish</button>`}</div>
 </article>`;
 }
 function renderTrades(){
  const L=S.trades,n=openTrades().length,body=L.map(tradeHTML).join('');
- const head=`<div class="fh"><h2 class="h3">${n?`Ochiq savdolar (${n})`:'Soʻnggi savdolar'}</h2><button data-tadd="1">+ Savdo qoʻshish</button></div>`,h=L.length?head+body:'';
+ const head=`<div class="fh"><h2 class="h3">${n?`Ochiq savdolar (${n})`:'Soʻnggi savdolar'}</h2><button class="sm" data-tadd="1">+ Savdo qoʻshish</button></div>`,h=L.length?head+body:'';
  for(const el of document.querySelectorAll('.trades'))if(el.innerHTML!==h)el.innerHTML=h;
 }
 const DLG={id:null,lotTouched:false,sc:null,model:'',sym:''};
@@ -827,7 +842,7 @@ async function checkAN(){
 }
 
 /* ---------- hodisalar ---------- */
-document.addEventListener('input',e=>{const id=e.target.id;if(!FIELDS.includes(id))return;if(['e','sl','t1','t2'].includes(id))S.manual=true;if(id==='csym')onSym(false);save();renderSig();renderMon();renderLive();if(id==='thr')renderJ();if(id==='sspr')scalpRecompute();else if(['srisk','sthr','sdl','bal','risk','cs','kurs'].includes(id))renderScalp()});
+document.addEventListener('input',e=>{const id=e.target.id;if(!FIELDS.includes(id))return;if(['e','sl','t1','t2'].includes(id))S.manual=true;if(id==='csym')onSym(false);save();renderSig();renderMon();renderLive();if(id==='risk')riskChips();if(id==='thr')renderJ();if(id==='sspr')scalpRecompute();else if(['srisk','sthr','sdl','bal','risk','cs','kurs'].includes(id))renderScalp()});
 document.addEventListener('change',e=>{const id=e.target.id;
  if(id==='sym'||id==='gsym'||id==='ssym'){if(id==='gsym')$('sym').value=$('gsym').value;if(id==='ssym')$('sym').value=$('ssym').value;onSym(true);save();renderAll();S.tvKey='';if(S.tab==='tradingview')renderTV();if(S.liveOn)startLive();scSym()}
  if(id==='srf'||id==='slev'){save();renderScalp();if(id==='srf')pump()}
@@ -836,7 +851,8 @@ document.addEventListener('change',e=>{const id=e.target.id;
  if(id==='csym'&&S.liveOn)startLive();
  if(id==='model'||id==='snd')save();
 });
-document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{$('risk').value=b.dataset.r;save();renderSig();renderMon();renderLive()}));
+function riskChips(){const v=num($('risk').value);document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===v)))}
+document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{$('risk').value=b.dataset.r;riskChips();save();renderSig();renderMon();renderLive();renderScalp()}));
 $('tfs').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(!b||b.dataset.tf===S.ctf)return;S.ctf=b.dataset.tf;LS.set('ctf',S.ctf);tfBtns();drawn=null;if(BARS[S.ctf]&&BARS[S.ctf].s===tdSym())plot();else{if(cs){cs.setData([]);prim.set({z:[],l:[]})}cmsg('Grafik yuklanmoqda…',`${tdSym()||''} · ${S.ctf}`,false)}S.tvKey='';pump()});
 $('conn').addEventListener('click',()=>{if(S.connMode==='retry'){POLL.err={};POLL.stop=false;cmsg('Grafik yuklanmoqda…',tdSym()||'',false);pump()}else location.hash='sozlama'});
 $('ai2').addEventListener('click',()=>runAI('data'));
@@ -923,7 +939,7 @@ const SAMPLE={sample:1,sym:'XAUUSD',tfs:['H4','H1','M15'],price:3684.4,htf:'bear
 
 function start(){
  $('gsym').innerHTML=$('sym').innerHTML;$('ssym').innerHTML=$('sym').innerHTML;
- setVals(LS.get('v'));jLoad();
+ setVals(LS.get('v'));jLoad();riskChips();
  const tr=LS.get('trades');S.trades=Array.isArray(tr)?tr.filter(t=>t&&t.id&&t.e>0&&t.sl0>0):[];
  SC.tf=LS.get('stf')==='M5'?'M5':'M1';stfBtns();SC.on=!!LS.get('scon');
  S.F=LS.get('F')||null;S.A=LS.get('A')||null;
