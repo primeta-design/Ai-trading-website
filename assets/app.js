@@ -33,12 +33,12 @@ const RES=[['open','Kutilmoqda'],['tp1','TP1 ✓'],['tp2','TP2 ✓'],['sl','SL �
 const SRC={shot:'Claude · skrinshot',data:'Claude · jonli maʼlumot',auto:'Avto-tahlil · jonli'};
 const STATE={wait:'Narx zonadan uzoqda — zonaga qaytishini kuting (limit order).',in:'Narx kirish zonasida — kichik TF da tasdiq kuting.',deep:'Narx zonadan oʻtib ketdi, SL hali buzilmagan — ehtiyot boʻling.'};
 const FIELDS=['sym','csym','note','wfund','bal','acct','risk','cs','kurs','e','sl','t1','t2','thr','rf','model','snd','srisk','sspr','slev','sthr','sdl','srf'];
-const TABS=['signal','grafik','skalping','tradingview','sozlama'];
+const TABS=['asosiy','grafik','skalping','ai','jurnal','sozlama'];
 const AV='2026-10-21';
 
 const LS={get:k=>{try{return JSON.parse(localStorage.getItem('aitt.'+k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem('aitt.'+k,JSON.stringify(v))}catch{}}};
 const KEY={get:k=>{try{return localStorage.getItem('aitt.key.'+k)||''}catch{return''}},set:(k,v)=>{try{v?localStorage.setItem('aitt.key.'+k,v):localStorage.removeItem('aitt.key.'+k)}catch{}}};
-const S={trades:[],tconf:null,dopen:{},A:null,F:null,auto:null,files:[],urls:[],busy:false,fbusy:false,manual:false,last:null,lastAuto:null,lastState:null,kzWas:null,fired:{},jdirty:false,tab:'signal',ctf:'M15',journal:[],liveOn:false,connMode:'settings',tvKey:''};
+const S={view:{g:'robot',s:'robot'},trades:[],tconf:null,dopen:{},A:null,F:null,auto:null,files:[],urls:[],busy:false,fbusy:false,manual:false,last:null,lastAuto:null,lastState:null,kzWas:null,fired:{},jdirty:false,tab:'signal',ctf:'M15',journal:[],liveOn:false,connMode:'settings',tvKey:''};
 const POLL={t:null,busy:false,stamps:[],until:0,err:{},stop:false};
 const SC={on:false,res:null,tf:'M1',fired:{},kzPrev:null,c1:null},CACHE={},MAIN=['M15','H1','H4','D1'];
 let ac=null,ctl=null,fctl=null,BARS={},LV={sym:''},ch=null,cs=null,pls=[],drawn=null,dip=null,sch=null,scs=null,se9=null,se21=null,sdrawn=null,spls=[];
@@ -204,7 +204,7 @@ function renderSig(){
 
 function renderFund(){
  const F=S.F,tb=$('ev').tBodies[0];
- if(!F){$('fb').textContent='—';$('fb').className='n';$('fp').textContent='';$('fd').innerHTML='';$('fs').textContent='Hali yangilanmagan. «Yangilash» ni bosing: Claude internetdan iqtisodiy taqvim va yangiliklarni qidiradi (Claude API kaliti kerak). Kalitsiz ham TradingView tabida jonli taqvim va yangiliklar bor.';$('fr').textContent='';tb.innerHTML='';$('evn').textContent='';$('hl').innerHTML='';$('src').innerHTML='';return}
+ if(!F){$('fb').textContent='—';$('fb').className='n';$('fp').textContent='';$('fd').innerHTML='';$('fs').textContent='Hali yangilanmagan. «Yangilash» ni bosing: Claude internetdan iqtisodiy taqvim va yangiliklarni qidiradi (Claude API kaliti kerak). Kalitsiz ham Asosiy tabida jonli taqvim va yangiliklar bor.';$('fr').textContent='';tb.innerHTML='';$('evn').textContent='';$('hl').innerHTML='';$('src').innerHTML='';return}
  $('fb').textContent=BIAS[F.bias];$('fb').className='n '+(F.bias==='bullish'?'buy':F.bias==='bearish'?'sell':'');
  $('fp').textContent=[F.sym,F.price!=null?'narx '+f(F.price,F.dp)+(F.pn?` (${F.pn})`:''):'',`kuchi ${F.str}/3`,'yangilangan '+dt(F.t)].filter(Boolean).join(' · ');
  $('fd').innerHTML=F.drivers.map(d=>`<li>${esc(d)}</li>`).join('');
@@ -255,14 +255,14 @@ function renderLive(){
  $('sum2').innerHTML=P.map(([a,b])=>`<p>${a?`<b>${esc(a)}</b>`:''}${esc(b)}</p>`).join('');
  $('use2').disabled=!(A&&A.dir!=='none');$('take2').disabled=!(A&&A.dir!=='none');
  $('open2').hidden=!(S.A&&S.A.src==='data'&&S.A.sym===sym());
- ui();
+ ui();renderHome();
 }
-function renderAll(){renderSig();renderFund();renderMon();renderJ();renderLive();renderScalp();renderTrades()}
+function renderAll(){renderSig();renderFund();renderMon();renderJ();renderLive();renderScalp();renderTrades();renderSetup();renderHome()}
 
 /* ---------- ogohlantirishlar ---------- */
 function beep(){if(!$('snd').checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();const t=ac.currentTime;for(let i=0;i<3;i++){const o=ac.createOscillator(),g=ac.createGain(),s=t+i*.28;o.frequency.value=i===2?1175:880;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.25,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.2);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+.22)}}catch{}}
 function sysNotify(m){try{if(!('Notification' in window)||Notification.permission!=='granted'||!LS.get('notify'))return;const o={body:m,icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'aitt-'+Date.now(),vibrate:[200,100,200]};if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(r=>r.showNotification('AI treyding',o)).catch(()=>{});else new Notification('AI treyding',o)}catch{}}
-function alertMe(m){$('tt').textContent=m;$('toast').hidden=false;clearTimeout(S.tt);S.tt=setTimeout(()=>{$('toast').hidden=true},20000);const li=document.createElement('li');li.textContent=hm(Date.now())+' — '+m;$('log').prepend(li);while($('log').children.length>6)$('log').lastChild.remove();beep();sysNotify(m);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch{}}
+function alertMe(m){$('tt').textContent=m;$('toast').hidden=false;clearTimeout(S.tt);S.tt=setTimeout(()=>{$('toast').hidden=true},20000);const li=document.createElement('li');li.textContent=hm(Date.now())+' — '+m;const ph=$('log').querySelector('.mute');if(ph)ph.remove();$('log').prepend(li);while($('log').children.length>6)$('log').lastChild.remove();beep();sysNotify(m);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch{}}
 function checkAlerts(){
  const A=S.A,R=score(),thr=+$('thr').value,sc=R?R.sc:null;
  if(A&&!A.sample&&A.src!=='auto'&&sc!=null&&sc>=thr&&!R.old&&(S.last==null||S.last<thr))alertMe(`${A.sym} ${D(A.dir)}: bal ${sc}/100 — chegaradan (${thr}) oshdi. Darajalarni tekshiring.`);
@@ -271,6 +271,7 @@ function checkAlerts(){
  const e=nextEv(15);if(e&&e.m>=0){const k=e.t+e.title;if(!S.fired[k]){S.fired[k]=1;alertMe(`${e.m} daqiqadan keyin: ${e.cur} ${e.title} (yuqori taʼsir).`)}}
 }
 function checkLive(){
+ if(!S.liveOn){S.lastAuto=null;S.lastState=null;return}
  const A=S.auto,thr=+$('thr').value,R=A&&A.dir!=='none'?score(calcA(A),A):null,sc=R?R.sc:null;
  if(sc!=null&&sc>=thr&&(S.lastAuto==null||S.lastAuto<thr))alertMe(`Jonli: ${A.sym} ${D(A.dir)} — bal ${sc}/100. Kirish zonasi ${f(A.el)}–${f(A.eh)}.`);
  S.lastAuto=sc;
@@ -288,7 +289,7 @@ function ribbon(d){
  const fr=(d-d0)/864e5;el.lastElementChild.style.left=(fr*100).toFixed(2)+'%';
  el.setAttribute('aria-label','Bugungi savdo sessiyalari (mahalliy vaqt): '+RIB.segs.map(g=>`${RIBL[g.k]} ${hm(d0.getTime()+g.a*9e5)}–${hm(d0.getTime()+g.b*9e5)}`).join(', '));
 }
-function tick(){const d=new Date(),s=sess(d);ribbon(d);$('now').textContent=hm(d);$('kz').textContent=s.label;$('kz').className='kz'+(s.kz?' on':'');$('kzn').textContent=s.closed||!s.next?'':`Keyingi: ${s.next.n} — ${hm(s.next.at)} · New York ${s.ny}`;renderSig();renderFund();renderMon();renderLive();checkAlerts();checkLive();runTrades();SC.kzPrev=s.kz;renderScalp();renderTrades()}
+function tick(){const d=new Date(),s=sess(d);ribbon(d);$('now').textContent=hm(d);$('kz').textContent=s.label;$('kz').className='kz'+(s.kz?' on':'');$('kzn').textContent=s.closed||!s.next?'':`Keyingi: ${s.next.n} — ${hm(s.next.at)} · New York ${s.ny}`;renderSig();renderFund();renderMon();renderLive();checkAlerts();checkLive();runTrades();SC.kzPrev=s.kz;renderScalp();renderTrades();renderHome()}
 
 /* ---------- Claude uchun promptlar ---------- */
 const INTRO='You are a strict institutional price-action analyst. Methods: Smart Money Concepts (market structure, BOS, CHoCH, order blocks, breaker blocks, fair value gaps, liquidity: equal highs/lows, BSL/SSL, inducement, sweeps), ICT (premium/discount, OTE 62-79%, displacement, market structure shift, kill zones, silver bullet), classic support/resistance (SNR, S/R flips) and CRT (candle range theory: a higher-timeframe candle\'s range, a sweep of its high or low that closes back inside, targeting the opposite end).';
@@ -438,7 +439,7 @@ async function runAI(kind){
  const jf=doF?fund(ctl.signal).catch(e=>{msgs.push('Fundamental: '+aiErr(e))}):null;
  await Promise.all([jc,jf]);
  clearInterval(tm);S.busy=false;ctl=null;ui();
- say(msgs.length?msgs.join(' '):kind==='data'?`Claude tahlili tayyor (${hm(Date.now())}): ${S.A.dir==='none'?'hozir savdo yoʻq':D(S.A.dir)} — grafikda va Signal tabida.`:'Tahlil tayyor · '+hm(Date.now()));
+ say(msgs.length?msgs.join(' '):kind==='data'?`Claude tahlili tayyor (${hm(Date.now())}): ${S.A.dir==='none'?'hozir savdo yoʻq':D(S.A.dir)} — grafikda va «AI tahlil» tabida.`:'Tahlil tayyor · '+hm(Date.now()));
  renderAll();marks();checkAlerts();
  if(ok&&kind==='shot'&&innerWidth<900)$('sig').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
@@ -454,7 +455,7 @@ function thumbs(){S.urls.forEach(u=>URL.revokeObjectURL(u));S.urls=S.files.map(x
 function onSym(user){
  const I=ins(),cu=$('sym').value==='CUSTOM';$('csw').hidden=!cu;
  const nk=I.q!=='USD'&&!I.base;$('kw').hidden=!nk;$('kl').textContent=`USD/${I.q} kursi`;if(nk)$('kw').closest('details').open=true;
- $('gsym').value=$('sym').value;$('ssym').value=$('sym').value;
+ $('gsym').value=$('sym').value;$('ssym').value=$('sym').value;$('asym').value=$('sym').value;
  if(user){$('cs').value=I.cs;if(S.A&&S.A.sym===sym())applyA();else{for(const i of['e','sl','t1','t2'])$(i).value='';S.manual=false}}
 }
 function vals(){const o={};for(const i of FIELDS){const e=$(i);if(e)o[i]=e.type==='checkbox'?e.checked:e.value}return o}
@@ -493,7 +494,7 @@ function initChart(){
  if(cs.attachPrimitive)cs.attachPrimitive(prim);
  return true;
 }
-function themeChart(){S.tvKey='';if(S.tab==='tradingview')renderTV();themeS();if(!ch)return;const C=cc();ch.applyOptions({layout:{background:{type:'solid',color:C.bg},textColor:C.ink},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},rightPriceScale:{borderColor:C.line},timeScale:{borderColor:C.line}});cs.applyOptions({upColor:C.buy,downColor:C.sell,wickUpColor:C.buy,wickDownColor:C.sell});marks()}
+function themeChart(){renderTV();themeS();if(!ch)return;const C=cc();ch.applyOptions({layout:{background:{type:'solid',color:C.bg},textColor:C.ink},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},rightPriceScale:{borderColor:C.line},timeScale:{borderColor:C.line}});cs.applyOptions({upColor:C.buy,downColor:C.sell,wickUpColor:C.buy,wickDownColor:C.sell});marks()}
 
 function toSec(v){if(v==null)return null;if(typeof v==='number')return v>1e12?Math.floor(v/1000):v;const s=String(v).trim();const m=s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/);if(!m)return null;return Date.UTC(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0))/1000}
 function objBars(arr){const out=[];for(const v of arr){if(!v||typeof v!=='object')continue;const t=toSec(v.datetime),o=num(v.open),h=num(v.high),l=num(v.low),c=num(v.close);if([t,o,h,l,c].some(x=>x==null||!Number.isFinite(x)))continue;out.push({t,o,h:Math.max(h,o,c),l:Math.min(l,o,c),c})}out.sort((a,b)=>a.t-b.t);const r=[];for(const b of out){if(r.length&&r[r.length-1].t===b.t)r[r.length-1]=b;else r.push(b)}return r}
@@ -541,7 +542,7 @@ async function pump(){
   const bars=objBars(Array.isArray(r.values)?r.values:[]);if(!bars.length)throw{code:'td',message:'Maʼlumot boʻsh keldi'};
   const k=j.s+'|'+j.tf;CACHE[k]={bars,at:Date.now(),s:j.s};delete POLL.err[k];
   if(j.s===tdSym()){
-   if(MAIN.includes(j.tf)){BARS[j.tf]=CACHE[k];LS.set('live',1);if(j.tf===S.ctf&&S.tab==='grafik')plot();recompute()}
+   if(MAIN.includes(j.tf)){BARS[j.tf]=CACHE[k];if(S.liveOn)LS.set('live',1);if(j.tf===S.ctf&&S.tab==='grafik')plot();recompute()}
    if(j.tf==='M1'||j.tf==='M15')scalpRecompute();
   }
   runTrades();
@@ -553,7 +554,7 @@ function startLive(){
  S.liveOn=true;POLL.stop=false;
  if(!KEY.get('td')){cmsg('Twelve Data kaliti kerak','Grafik uchun Sozlama tabida bepul Twelve Data API kalitini kiriting.',true,'settings');renderLive();return}
  const s=tdSym();
- if(!s){BARS={};S.auto=null;clearChart();renderLive();cmsg('Bu instrument jonli grafikda yoʻq',$('sym').value==='CUSTOM'?'Signal tabida instrument belgisini kiriting (masalan GBPAUD).':'Twelve Data indekslarni bermaydi. Bu instrumentni TradingView tabida koʻring.',false);return}
+ if(!s){BARS={};S.auto=null;clearChart();renderLive();cmsg('Bu instrument jonli grafikda yoʻq',$('sym').value==='CUSTOM'?'Asosiy tabida instrument belgisini kiriting (masalan GBPAUD).':'Twelve Data indekslarni bermaydi. Yuqoridagi «TradingView» koʻrinishida koʻring.',false);return}
  if(LV.sym!==s){BARS={};S.auto=null;S.lastAuto=null;S.lastState=null;POLL.err={};clearChart();renderLive();LV.sym=s}
  if(!BARS[S.ctf])cmsg('Grafik yuklanmoqda…',s+' · Twelve Data',false);
  ensurePoll();
@@ -638,6 +639,7 @@ function renderScalp(){
  $('stake').disabled=!(r&&r.dir!=='none'&&r.e!=null&&c1.ok);
  $('stog').textContent=SC.on?'Kuzatuvni toʻxtatish':'Kuzatuvni yoqish';
  $('sstat').textContent=`${SC.on?'Kuzatuv yoqilgan':'Kuzatuv oʻchiq'} · har ${Math.round((+$('srf').value||6e4)/1000)} s · bugun ~${tdToday()} ta Twelve Data soʻrovi (shu qurilmadan)`;
+ renderHome();
 }
 function checkScalp(){
  const r=SC.res;if(!r||r.dir==='none'||!r.fib||r.sym!==sym())return;
@@ -797,42 +799,77 @@ function dlgSave(){
 /* ---------- TradingView vidjetlari (boshqa domenda ochiladi — kalitlarga kira olmaydi) ---------- */
 function ccode(){const m={USD:'us',EUR:'eu',GBP:'gb',JPY:'jp',AUD:'au',CAD:'ca',CHF:'ch',NZD:'nz',CNY:'cn'},set=new Set(['us']);for(const c of String(ins().cur||'').split(/[ ,]+/))if(m[c])set.add(m[c]);return[...set].join(',')}
 const tzName=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Etc/UTC'}catch{return'Etc/UTC'}};
-function tvChartURL(){return 'https://s.tradingview.com/widgetembed/?'+new URLSearchParams({symbol:tvSym(),interval:{M15:'15',H1:'60',H4:'240',D1:'D'}[S.ctf]||'15',theme:theme(),style:'1',locale:'en',timezone:tzName(),withdateranges:'1',hidesidetoolbar:'0',symboledit:'1',saveimage:'1',studies:'[]',hideideas:'1'}).toString()}
+function tvChartURL(iv){return 'https://s.tradingview.com/widgetembed/?'+new URLSearchParams({symbol:tvSym(),interval:iv||'15',theme:theme(),style:'1',locale:'en',timezone:tzName(),withdateranges:'1',hidesidetoolbar:'0',symboledit:'1',saveimage:'1',studies:'[]',hideideas:'1'}).toString()}
 const TVW='https://www.tradingview-widget.com';
 function tvWidgetURL(name,cfg,qs){const u=new URL(`${TVW}/embed-widget/${name}/`);for(const[k,v]of Object.entries(qs))u.searchParams.set(k,v);u.hash=encodeURIComponent(JSON.stringify(Object.assign({width:'100%',height:'100%',colorTheme:theme(),isTransparent:false,utm_source:location.hostname,utm_medium:'widget',utm_campaign:name},cfg)));return u.toString()}
+function setSrc(el,u){if(el&&el.dataset.u!==u){el.dataset.u=u;el.src=u}}
 function renderTV(){
- if(S.tab!=='tradingview')return;const key=[tvSym(),theme(),S.ctf].join('|');if(S.tvKey===key)return;S.tvKey=key;
- const ts=tvSym(),cc=ccode(),bare=ts.split(':').pop();
- $('tvc').src=tvChartURL();
- $('tvcal').src=tvWidgetURL('events',{importanceFilter:'0,1',countryFilter:cc},{locale:'en',v:theme()+'|'+cc});
- $('tvnews').src=ts?tvWidgetURL('timeline',{symbol:ts,displayMode:'regular'},{symbol:ts,v:theme()}):tvWidgetURL('timeline',{feedMode:'all_symbols',displayMode:'regular'},{v:theme()});
- const na=$('tvnewsa');na.href=bare?`https://www.tradingview.com/symbols/${encodeURIComponent(bare)}/news/`:'https://www.tradingview.com/news/';na.textContent=(bare?bare+' boʻyicha barcha':'Barcha')+' yangiliklar TradingViewʼda ↗';
+ if(S.tab==='grafik'&&S.view.g==='tv')setSrc($('tvc'),tvChartURL({M15:'15',H1:'60',H4:'240',D1:'D'}[S.ctf]||'15'));
+ if(S.tab==='skalping'&&S.view.s==='tv')setSrc($('stv'),tvChartURL(SC.tf==='M5'?'5':'1'));
+ if(S.tab==='asosiy'&&$('newsd').open){
+  const ts=tvSym(),cc=ccode(),bare=ts.split(':').pop();
+  setSrc($('tvcal'),tvWidgetURL('events',{importanceFilter:'0,1',countryFilter:cc},{locale:'en',v:theme()+'|'+cc}));
+  setSrc($('tvnews'),ts?tvWidgetURL('timeline',{symbol:ts,displayMode:'regular'},{symbol:ts,v:theme()}):tvWidgetURL('timeline',{feedMode:'all_symbols',displayMode:'regular'},{v:theme()}));
+  const na=$('tvnewsa');na.href=bare?`https://www.tradingview.com/symbols/${encodeURIComponent(bare)}/news/`:'https://www.tradingview.com/news/';na.textContent=(bare?bare+' boʻyicha barcha':'Barcha')+' yangiliklar TradingViewʼda ↗';
+ }
 }
+function viewBtns(){for(const[seg,k]of[['gview','g'],['sview','s']])for(const b of $(seg).children)b.setAttribute('aria-pressed',String(b.dataset.v===S.view[k]))}
+function applyView(){const g=S.view.g==='tv',v=S.view.s==='tv';$('chart').hidden=g;$('tvc').hidden=!g;$('schart').hidden=v;$('stv').hidden=!v;viewBtns();renderTV()}
 
 /* ---------- tablar ---------- */
 function showTab(t){
- if(t==='tahlil')t='signal';if(!TABS.includes(t))t='signal';S.tab=t;
- for(const x of TABS){$('v-'+x).hidden=x!==t;$('t-'+x).setAttribute('aria-selected',String(x===t))}
- const nav=document.querySelector('nav.tabs');if(nav&&scrollY>nav.offsetTop)scrollTo(0,nav.offsetTop);
- if(t==='grafik'){if(initChart()){drawn=null;plot()}startLive();renderLive()}
- if(t==='skalping'){startScalp();if(initSChart()){sdrawn=null;plotScalp()}renderScalp()}
- if(t==='tradingview')renderTV();
+ if(t==='tradingview'){S.view.g='tv';LS.set('vg','tv')}
+ t={signal:'ai',tahlil:'ai',tradingview:'grafik'}[t]||t;if(!TABS.includes(t))t='asosiy';S.tab=t;
+ for(const x of TABS){$('v-'+x).hidden=x!==t;const tb=$('t-'+x);if(tb)tb.setAttribute('aria-selected',String(x===t))}
+ $('gear').classList.toggle('on',t==='sozlama');if(t==='sozlama')$('gear').setAttribute('aria-current','page');else $('gear').removeAttribute('aria-current');
+ scrollTo(0,0);
+ if(t==='asosiy'){renderSetup();renderHome()}
+ if(t==='grafik'){applyView();if(initChart()){drawn=null;plot()}startLive();renderLive()}
+ if(t==='skalping'){applyView();startScalp();if(initSChart()){sdrawn=null;plotScalp()}renderScalp()}
+ if(t==='jurnal')renderJ();
  if(t==='sozlama')renderKeys();
+ renderTV();
 }
 
 /* ---------- sozlamalar ---------- */
-function renderStart(){$('start').hidden=!!KEY.get('td')}
+function renderStart(){renderSetup();renderHome()}
+function renderSetup(){
+ const el=$('setup');if(!el)return;
+ const nt='Notification' in window,k=!!KEY.get('td'),b=!!LS.get('sbal'),n=!nt||(Notification.permission==='granted'&&!!LS.get('notify'))||!!LS.get('nskip'),st=[k,b,n],cur=st.indexOf(false);
+ el.hidden=cur<0;$('sup').textContent=st.filter(Boolean).length+'/3';
+ ['su1','su2','su3'].forEach((id,i)=>{const li=$(id);li.classList.toggle('done',st[i]);li.classList.toggle('cur',i===cur)});
+ $('su1d').textContent=k?'Ulangan.':'Jonli narxlar uchun. Bepul.';
+ $('su2d').textContent=b?`Balans ${money(num($('bal').value)||0)}, risk ${$('risk').value}%.`:'Lot shu boʻyicha hisoblanadi.';
+ $('su3d').textContent=n&&nt&&Notification.permission==='granted'?'Yoqilgan.':n?'Keyinroq — Sozlamada yoqish mumkin.':'Setap chiqqanda telefonga xabar keladi.';
+ if(document.activeElement!==$('hbal'))$('hbal').value=$('bal').value;$('hacct').value=$('acct').value;
+}
+function miniRing(sc,dash,stroke){return`<svg class="rring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="50" cy="50" r="42" fill="none" stroke="${esc(stroke||'var(--line)')}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${esc(dash||'0 264')}" transform="rotate(-90 50 50)"/><text x="50" y="61" text-anchor="middle" font-size="32" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" fill="var(--ink)">${esc(sc)}</text></svg>`}
+function robotHTML(k){
+ const id=k===1?'2':'3',on=k===1?S.liveOn:SC.on,key=!!KEY.get('td'),tab=k===1?'grafik':'skalping',s=tdSym();
+ const head=`<div class="rh"><div><h3>${k===1?'Intraday robot':'Skalp robot'}${key&&s?`<span class="pill${on?' on':''}">${on?'Yoniq':'Oʻchiq'}</span>`:''}</h3><p class="mute">${k===1?'M15 · SMC va ICT setaplari':'M1/M5 · Fibonacci OTE, sweep, CHoCH'}</p></div>${key&&s?`<button class="sm${on?'':' p'}" data-rob="${k}">${on?'Oʻchirish':'Yoqish'}</button>`:''}</div>`;
+ let body;
+ if(!key)body='<p class="mute">Ishlashi uchun Twelve Data kaliti kerak — yuqoridagi sozlashni tugating.</p>';
+ else if(!s)body='<p class="mute">Bu instrumentni Twelve Data bermaydi. Oltin, forex yoki kriptoni tanlang.</p>';
+ else if(!on)body=`<p class="mute">Oʻchiq. Yoqsangiz, robot ${k===1?'M15':'M1'} grafikni kuzatadi va setap chiqqanda xabar beradi.</p>`;
+ else{const big=$('ld'+id).parentElement,has=!big.classList.contains('empty'),g=$('gr'+id);
+  body=`<div class="sh rsh">${miniRing($('sc'+id).textContent,$('arc'+id).getAttribute('stroke-dasharray'),$('arc'+id).getAttribute('stroke'))}<div><p class="${esc(g.className)}">${esc(g.textContent)}</p><p class="mute">${esc($('st'+id).textContent)}</p></div></div>`
+   +(has?`<p class="big rbig"><span class="${esc($('ld'+id).className)}">${esc($('ld'+id).textContent)}</span><span>${esc($('lot'+id).textContent)}</span><small>lot</small></p><dl class="lvls${k===2?' c5':''}">${$('lv'+id).innerHTML}</dl>`:'')}
+ return head+body+`<a class="btn" href="#${tab}">${k===1?'Grafikni ochish':'Skalpingni ochish'}</a>`;
+}
+const HOME={};
+function renderHome(){for(const k of[1,2]){const el=$('r'+k);if(!el)continue;const h=robotHTML(k);if(HOME[k]!==h){HOME[k]=h;el.innerHTML=h}}}
+function stopLive(){S.liveOn=false;LS.set('live',0);renderLive();renderHome()}
 function renderKeys(){
  $('ktd').value=KEY.get('td');$('kan').value=KEY.get('an');
  if(!$('ktds').textContent)$('ktds').textContent=KEY.get('td')?'Kalit saqlangan.':'Kalit kiritilmagan.';
  if(!$('kans').textContent)$('kans').textContent=KEY.get('an')?'Kalit saqlangan.':'Kalit kiritilmagan — AI tahlil oʻchiq.';
  $('ntfs').textContent='Notification' in window?(Notification.permission==='granted'&&LS.get('notify')?'Yoqilgan.':Notification.permission==='denied'?'Brauzer sozlamasida bloklangan.':''):'Bu brauzer qoʻllamaydi.';
 }
-async function checkTD(){
- const v=$('ktd').value.trim();if(!v){$('ktds').textContent='Kalitni kiriting.';return}
- KEY.set('td',v);$('ktds').textContent='Tekshirilmoqda…';
- try{const j=await td('api_usage',{});$('ktds').innerHTML=`<span class="ok2">Kalit ishlayapti.</span> Tarif: ${esc(j.plan_category||'—')}, bugun ${esc(j.daily_usage??'—')}/${esc(j.plan_daily_limit??'—')} soʻrov.`;POLL.stop=false;POLL.err={};POLL.until=0;renderStart();if(S.liveOn)startLive()}
- catch(e){$('ktds').innerHTML=`<span class="bad2">Ishlamadi:</span> ${esc(e instanceof TypeError?'Twelve Data bilan aloqa yoʻq.':(e&&e.message)||'xato')}`}
+async function checkTD(inp,out){
+ inp=inp||$('ktd');out=out||$('ktds');const v=inp.value.trim();if(!v){out.textContent='Kalitni kiriting.';return}
+ KEY.set('td',v);$('ktd').value=v;out.textContent='Tekshirilmoqda…';
+ try{const j=await td('api_usage',{});out.innerHTML=`<span class="ok2">Kalit ishlayapti.</span> Tarif: ${esc(j.plan_category||'—')}, bugun ${esc(j.daily_usage??'—')}/${esc(j.plan_daily_limit??'—')} soʻrov.`;POLL.stop=false;POLL.err={};POLL.until=0;startLive();renderStart()}
+ catch(e){out.innerHTML=`<span class="bad2">Ishlamadi:</span> ${esc(e instanceof TypeError?'Twelve Data bilan aloqa yoʻq.':(e&&e.message)||'xato')}`}
 }
 async function checkAN(){
  const v=$('kan').value.trim();if(!v){$('kans').textContent='Kalitni kiriting.';return}
@@ -842,23 +879,23 @@ async function checkAN(){
 }
 
 /* ---------- hodisalar ---------- */
-document.addEventListener('input',e=>{const id=e.target.id;if(!FIELDS.includes(id))return;if(['e','sl','t1','t2'].includes(id))S.manual=true;if(id==='csym')onSym(false);save();renderSig();renderMon();renderLive();if(id==='risk')riskChips();if(id==='thr')renderJ();if(id==='sspr')scalpRecompute();else if(['srisk','sthr','sdl','bal','risk','cs','kurs'].includes(id))renderScalp()});
+document.addEventListener('input',e=>{const id=e.target.id;if(!FIELDS.includes(id))return;if(['e','sl','t1','t2'].includes(id))S.manual=true;if(id==='csym')onSym(false);save();renderSig();renderMon();renderLive();if(id==='risk')riskChips();if(id==='bal'||id==='risk')renderSetup();if(id==='thr')renderJ();if(id==='sspr')scalpRecompute();else if(['srisk','sthr','sdl','bal','risk','cs','kurs'].includes(id))renderScalp()});
 document.addEventListener('change',e=>{const id=e.target.id;
- if(id==='sym'||id==='gsym'||id==='ssym'){if(id==='gsym')$('sym').value=$('gsym').value;if(id==='ssym')$('sym').value=$('ssym').value;onSym(true);save();renderAll();S.tvKey='';if(S.tab==='tradingview')renderTV();if(S.liveOn)startLive();scSym()}
+ if(id==='sym'||id==='gsym'||id==='ssym'||id==='asym'){if(id!=='sym')$('sym').value=$(id).value;onSym(true);save();renderAll();renderTV();if(S.liveOn)startLive();scSym()}
  if(id==='srf'||id==='slev'){save();renderScalp();if(id==='srf')pump()}
- if(id==='acct'){save();renderSig();renderLive()}
+ if(id==='acct'){save();renderSig();renderLive();renderScalp();renderSetup()}
  if(id==='rf'){save();if(S.liveOn)pump()}
  if(id==='csym'&&S.liveOn)startLive();
  if(id==='model'||id==='snd')save();
 });
 function riskChips(){const v=num($('risk').value);document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===v)))}
-document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{$('risk').value=b.dataset.r;riskChips();save();renderSig();renderMon();renderLive();renderScalp()}));
-$('tfs').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(!b||b.dataset.tf===S.ctf)return;S.ctf=b.dataset.tf;LS.set('ctf',S.ctf);tfBtns();drawn=null;if(BARS[S.ctf]&&BARS[S.ctf].s===tdSym())plot();else{if(cs){cs.setData([]);prim.set({z:[],l:[]})}cmsg('Grafik yuklanmoqda…',`${tdSym()||''} · ${S.ctf}`,false)}S.tvKey='';pump()});
+document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{$('risk').value=b.dataset.r;riskChips();save();renderSig();renderMon();renderLive();renderScalp();renderSetup()}));
+$('tfs').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(!b||b.dataset.tf===S.ctf)return;S.ctf=b.dataset.tf;LS.set('ctf',S.ctf);tfBtns();drawn=null;if(BARS[S.ctf]&&BARS[S.ctf].s===tdSym())plot();else{if(cs){cs.setData([]);prim.set({z:[],l:[]})}cmsg('Grafik yuklanmoqda…',`${tdSym()||''} · ${S.ctf}`,false)}renderTV();pump()});
 $('conn').addEventListener('click',()=>{if(S.connMode==='retry'){POLL.err={};POLL.stop=false;cmsg('Grafik yuklanmoqda…',tdSym()||'',false);pump()}else location.hash='sozlama'});
 $('ai2').addEventListener('click',()=>runAI('data'));
 $('stop2').addEventListener('click',()=>{if(ctl)ctl.abort()});
-$('use2').addEventListener('click',()=>{const A=S.auto;if(!A||A.dir==='none')return;S.A=JSON.parse(JSON.stringify(Object.assign({},A,{t:Date.now(),src:'auto'})));S.last=null;applyA();LS.set('A',S.A);save();renderAll();location.hash='signal';setTimeout(()=>$('sig').scrollIntoView(),60)});
-$('open2').addEventListener('click',()=>{location.hash='signal';setTimeout(()=>$('sig').scrollIntoView(),60)});
+$('use2').addEventListener('click',()=>{const A=S.auto;if(!A||A.dir==='none')return;S.A=JSON.parse(JSON.stringify(Object.assign({},A,{t:Date.now(),src:'auto'})));S.last=null;applyA();LS.set('A',S.A);save();renderAll();location.hash='ai';setTimeout(()=>$('sig').scrollIntoView(),60)});
+$('open2').addEventListener('click',()=>{location.hash='ai';setTimeout(()=>$('sig').scrollIntoView(),60)});
 $('files').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
 $('th').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b){S.files.splice(+b.dataset.x,1);thumbs()}});
 document.addEventListener('paste',e=>{const fs=[...((e.clipboardData&&e.clipboardData.files)||[])];if(fs.length)addFiles(fs)});
@@ -866,7 +903,7 @@ $('go').addEventListener('click',()=>runAI('shot'));
 $('stop').addEventListener('click',()=>{if(ctl)ctl.abort()});
 $('fgo').addEventListener('click',async()=>{
  if(S.fbusy){if(fctl)fctl.abort();return}
- if(!KEY.get('an')){fst('Fundamental tahlil uchun Sozlama tabida Claude API kalitini kiriting. Jonli taqvim va yangiliklar TradingView tabida bor.');return}
+ if(!KEY.get('an')){fst('Fundamental tahlil uchun Sozlama tabida Claude API kalitini kiriting. Jonli taqvim va yangiliklar Asosiy tabida bor.');return}
  S.fbusy=true;fctl=new AbortController();$('fgo').textContent='Toʻxtatish';const t0=Date.now(),tm=setInterval(()=>fst(`Internetdan qidirilmoqda… ${Math.round((Date.now()-t0)/1000)} s`),1000);
  try{await fund(fctl.signal);fst('Yangilandi · '+hm(Date.now()))}catch(e){fst(aiErr(e))}
  clearInterval(tm);S.fbusy=false;fctl=null;$('fgo').textContent='Yangilash';renderAll();checkAlerts();checkLive();
@@ -887,16 +924,17 @@ $('jt').addEventListener('focusout',()=>{if(S.jdirty)setTimeout(renderJ,0)});
 $('jt').addEventListener('click',e=>{const b=e.target.closest('button[data-del]');if(!b)return;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tasdiqlash';setTimeout(()=>{b.dataset.ok='';b.textContent='Oʻchirish'},4000);return}S.journal=S.journal.filter(x=>x.id!==b.dataset.del);jSave();renderJ()});
 $('jexp').addEventListener('click',()=>{const b=new Blob([JSON.stringify(S.journal,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='savdo-jurnali-'+new Date().toLocaleDateString('sv')+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)});
 $('jimp').addEventListener('change',async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;try{const arr=JSON.parse(await fl.text());if(!Array.isArray(arr))throw 0;const ids=new Set(S.journal.map(x=>x.id));let n=0;for(const x of arr)if(x&&typeof x.id==='string'&&!ids.has(x.id)&&Number.isFinite(x.t)){S.journal.push(x);n++}S.journal.sort((a,b)=>b.t-a.t);jSave();renderJ();$('jst').textContent=n+' ta yozuv tiklandi.'}catch{$('jst').textContent='Fayl notoʻgʻri.'}});
-$('ktdc').addEventListener('click',checkTD);
+$('ktdc').addEventListener('click',()=>checkTD());
 $('kanc').addEventListener('click',checkAN);
 $('ktdx').addEventListener('click',()=>{KEY.set('td','');$('ktd').value='';$('ktds').textContent='Kalit oʻchirildi.';POLL.stop=true;renderStart()});
 $('kanx').addEventListener('click',()=>{KEY.set('an','');$('kan').value='';$('kans').textContent='Kalit oʻchirildi.'});
 for(const[b,i]of[['ktdv','ktd'],['kanv','kan']])$(b).addEventListener('click',()=>{const el=$(i);el.type=el.type==='password'?'text':'password';$(b).textContent=el.type==='password'?'Koʻrsatish':'Yashirish'});
-$('ntf').addEventListener('click',async()=>{
- if(!('Notification' in window)){$('ntfs').textContent='Bu brauzer bildirishnomani qoʻllamaydi. iPhone’da avval saytni bosh ekranga qoʻshing.';return}
+async function enableNotify(out){
+ if(!('Notification' in window)){out.textContent='Bu brauzer bildirishnomani qoʻllamaydi. iPhoneʼda avval saytni bosh ekranga qoʻshing.';return}
  let p='default';try{p=await Notification.requestPermission()}catch{}
- LS.set('notify',p==='granted');$('ntfs').textContent=p==='granted'?'Yoqildi.':'Ruxsat berilmadi.';if(p==='granted')sysNotify('Bildirishnomalar ishlayapti.');
-});
+ LS.set('notify',p==='granted');out.textContent=p==='granted'?'Yoqildi.':'Ruxsat berilmadi — brauzer sozlamasidan ruxsat bering.';if(p==='granted')sysNotify('Bildirishnomalar ishlayapti.');renderSetup();
+}
+$('ntf').addEventListener('click',()=>enableNotify($('ntfs')));
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('inst').hidden=false});
 $('inst').addEventListener('click',async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch{}dip=null;$('inst').hidden=true});
 document.addEventListener('pointerdown',()=>{if($('snd').checked&&!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch{}},{once:true});
@@ -908,7 +946,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 $('take2').addEventListener('click',()=>{const A=S.auto;if(!A||A.dir==='none')return;const B=BARS.M15,px=B&&B.bars?B.bars[B.bars.length-1].c:null,R=score(calcA(A),A);dlgOpen({mode:'swing',e:A.state==='in'&&px!=null?px:(A.el+A.eh)/2,sl:A.sl,t1:A.t1,t2:A.t2,sc:R?R.sc:null,model:A.model})});
 $('jtrack').addEventListener('click',()=>{const c0=calc(),R=score(c0);if(!c0.ok){$('cm').textContent='Avval kirish va SL ni kiriting.';return}dlgOpen({mode:'swing',e:c0.E,sl:c0.SL,t1:c0.T1,t2:c0.T2,lot:+c0.lot.toFixed(2),sc:R?R.sc:null,model:S.A&&S.A.model||''})});
 $('stake').addEventListener('click',()=>{const r=SC.res;if(!r||r.dir==='none'||r.e==null)return;const m=CACHE[tdSym()+'|M1'],px=m?m.bars[m.bars.length-1].c:r.e;dlgOpen({mode:'scalp',e:r.state==='go'?px:r.e,sl:r.sl,t1:r.t1,t2:r.t2,t3:r.t3,sc:r.score,model:r.model})});
-$('stfs').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(!b||b.dataset.tf===SC.tf)return;SC.tf=b.dataset.tf;LS.set('stf',SC.tf);stfBtns();sdrawn=null;plotScalp()});
+$('stfs').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(!b||b.dataset.tf===SC.tf)return;SC.tf=b.dataset.tf;LS.set('stf',SC.tf);stfBtns();sdrawn=null;plotScalp();renderTV()});
 $('stog').addEventListener('click',()=>{if(SC.on)stopScalp();else startScalp()});
 $('sconn').addEventListener('click',()=>{location.hash='sozlama'});
 for(const i of['tde','tdsl','tdt1','tdt2','tdt3'])$(i).addEventListener('input',dlgCalc);
@@ -928,6 +966,17 @@ document.addEventListener('click',e=>{
  else if(b.dataset.thide){S.trades=S.trades.filter(x=>x!==t);tSave();renderTrades()}
 });
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.k)S.dopen[d.dataset.k]=d.open},true);
+$('newsd').addEventListener('toggle',renderTV);
+for(const[seg,k,lk]of[['gview','g','vg'],['sview','s','vs']])$(seg).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||b.dataset.v===S.view[k])return;S.view[k]=b.dataset.v;LS.set(lk,S.view[k]);applyView();if(b.dataset.v==='robot'){if(k==='g'){drawn=null;plot()}else{sdrawn=null;plotScalp()}}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rob]');if(!b)return;if(b.dataset.rob==='1'){if(S.liveOn)stopLive();else startLive()}else{if(SC.on)stopScalp();else startScalp()}renderHome()});
+$('hkc').addEventListener('click',()=>checkTD($('hk'),$('hks')));
+$('hk').addEventListener('keydown',e=>{if(e.key==='Enter')checkTD($('hk'),$('hks'))});
+$('hkp').addEventListener('click',async()=>{try{const t=(await navigator.clipboard.readText()).trim();if(t){$('hk').value=t;$('hks').textContent='Joylandi. Endi «Saqlash va tekshirish» ni bosing.'}else $('hks').textContent='Buferda matn yoʻq — kalitni nusxalab keling.'}catch{$('hks').textContent='Maydonni bosib turing va «Joylash» ni tanlang.'}});
+$('hbal').addEventListener('input',()=>{$('bal').value=$('hbal').value;$('bal').dispatchEvent(new Event('input',{bubbles:true}))});
+$('hacct').addEventListener('change',()=>{$('acct').value=$('hacct').value;$('acct').dispatchEvent(new Event('change',{bubbles:true}))});
+$('hbok').addEventListener('click',()=>{if(!(num($('hbal').value)>0)){$('hbal').focus();return}LS.set('sbal',1);renderSetup();renderHome()});
+$('hntf').addEventListener('click',()=>enableNotify($('hns')));
+$('hnsk').addEventListener('click',()=>{LS.set('nskip',1);renderSetup()});
 
 /* ---------- ishga tushirish ---------- */
 const SAMPLE={sample:1,sym:'XAUUSD',tfs:['H4','H1','M15'],price:3684.4,htf:'bearish',ltf:'bearish',dir:'sell',el:3688,eh:3693.5,sl:3700,t1:3667.5,t2:3654.5,model:'BSL sweep + M15 CHoCH + bearish OB/FVG',trigger:'M5 da pastga CHoCH boʻlsa',inval:'M15 shami 3,700 dan yuqorida yopilsa',
@@ -938,7 +987,8 @@ const SAMPLE={sample:1,sym:'XAUUSD',tfs:['H4','H1','M15'],price:3684.4,htf:'bear
  levels:[{kind:'support',price:3662,strength:'strong'}],wait:'',summary:'H4 da trend pastga. Narx Osiyo sessiyasidagi teng choʻqqilar ustidagi likvidlikni olib, M15 da pastga CHoCH berdi. Kirish — M15 bearish OB va uning ichidagi FVG. Maqsad — pastdagi SSL likvidligi.',warnings:[]};
 
 function start(){
- $('gsym').innerHTML=$('sym').innerHTML;$('ssym').innerHTML=$('sym').innerHTML;
+ $('gsym').innerHTML=$('sym').innerHTML;$('ssym').innerHTML=$('sym').innerHTML;$('asym').innerHTML=$('sym').innerHTML;
+ S.view={g:LS.get('vg')==='tv'?'tv':'robot',s:LS.get('vs')==='tv'?'tv':'robot'};
  setVals(LS.get('v'));jLoad();riskChips();
  const tr=LS.get('trades');S.trades=Array.isArray(tr)?tr.filter(t=>t&&t.id&&t.e>0&&t.sl0>0):[];
  SC.tf=LS.get('stf')==='M5'?'M5':'M1';stfBtns();SC.on=!!LS.get('scon');
@@ -950,7 +1000,7 @@ function start(){
  renderStart();renderAll();tick();setInterval(tick,3e4);
  const ro=new ResizeObserver(()=>draw());ro.observe($('map'));
  showTab(location.hash.slice(1));
- if(S.tab!=='grafik'&&KEY.get('td')&&LS.get('live'))startLive();
+ if(S.tab!=='grafik'&&KEY.get('td')&&(LS.get('live')||LS.get('live')===null))startLive();
  if(SC.on&&S.tab!=='skalping'&&KEY.get('td'))startScalp();
  if(openTrades().length&&KEY.get('td')){ensurePoll();pump()}
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});

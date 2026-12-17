@@ -100,6 +100,12 @@ details[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 .hdr .sub{margin-top:2px;font-size:14px;opacity:.85}
 @media(max-width:599px){.hdr .sub{display:none}}
 #clk{display:grid;justify-items:end;gap:6px;text-align:right}
+.hr{display:flex;align-items:center;gap:12px;flex:none}
+.gear{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;-webkit-tap-highlight-color:transparent}
+.gear svg{width:22px;height:22px}
+.gear:hover{background:rgba(255,255,255,.26)}
+.gear.on{background:#fff;color:var(--cob)}
+.gear:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #now{font-size:28px}
 @media(min-width:900px){#now{font-size:34px}}
 .kz{display:inline-block;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font-weight:600;font-size:13px;white-space:nowrap}
@@ -152,10 +158,43 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);verti
 th{font-size:13px;color:var(--mute);font-weight:500}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 
-/* ---------- Signal tabi ---------- */
-#v-signal main .w{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){#v-signal main .w{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
-#v-signal main{padding-top:16px}
+/* ---------- Asosiy tab ---------- */
+.home{display:grid;gap:16px}
+.home .trades{margin:0}
+.hsym{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);background:transparent;border:0;padding:0}
+@media(min-width:600px){.hsym{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.robots{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.robots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.robot{display:flex;flex-direction:column}
+.robot>.btn{align-self:stretch;margin-top:auto}
+.rh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.rh h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:99px;background:var(--zone);color:var(--mute);font:600 12.5px/1.6 Inter,sans-serif;letter-spacing:0}
+.pill.on{color:var(--buy);background:color-mix(in srgb,var(--buy) 13%,transparent)}
+.pill.on::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.rsh svg.rring{width:68px;height:68px}
+.rsh .gr{font-size:19px;margin-top:0}
+.rbig{font-size:clamp(32px,8vw,40px)}
+.setup{list-style:none;margin:0;padding:0;display:grid;counter-reset:su}
+.setup>li{counter-increment:su;display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 12px;padding:12px 0;border-top:1px solid var(--line)}
+.setup>li:first-child{border-top:0;padding-top:4px}
+.setup>li::before{content:counter(su);grid-row:1/span 2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--zone);color:var(--link);font:700 15px/1 "Space Grotesk",Inter,sans-serif}
+.setup>li.cur::before{background:var(--cob);color:#fff}
+.setup>li.done::before{content:"✓";background:var(--buy);color:#fff}
+@media(prefers-color-scheme:dark){.setup>li.done::before{color:#05301e}}
+.sut{display:grid;gap:2px;align-self:center;min-height:32px;align-content:center}
+.sut .mute{font-size:14px}
+.setup>li.done .sut b{color:var(--mute)}
+.sb{display:grid;gap:12px;margin-top:12px;grid-column:2;max-width:560px}
+.setup>li:not(.cur) .sb{display:none}
+details.card{display:block}
+details.card>summary{margin:-6px 0}
+details.card .tvg{margin-top:12px}
+
+/* ---------- AI tahlil tabi ---------- */
+.aig{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:16px}
+@media(min-width:900px){.aig{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+.aif{margin-top:28px}
 .drop{position:relative;display:grid;place-items:center;min-height:104px;margin:0;border:2px dashed color-mix(in srgb,var(--cob) 55%,var(--line));border-radius:14px;color:var(--link);font-weight:600;font-size:16px;cursor:pointer;text-align:center;padding:12px;background:var(--zone)}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer;height:auto}
 .th{display:flex;gap:12px;flex-wrap:wrap}.th:empty{display:none}
@@ -231,7 +270,6 @@ tr.past{opacity:.55}tr.nx td{background:var(--warn);color:var(--wink)}
 
 /* ---------- savdo kartalari ---------- */
 .trades{display:grid;gap:12px;margin:16px 0 0}.trades:empty{display:none}
-#v-signal .trades{margin:0;grid-column:1/-1}
 .trade{border-left:4px solid var(--line)}.trade.t-buy{border-left-color:var(--buy)}.trade.t-sell{border-left-color:var(--sell)}
 .thd{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:baseline}
 .thd .mute{display:block;margin-top:2px}
@@ -240,7 +278,10 @@ tr.past{opacity:.55}tr.nx td{background:var(--warn);color:var(--wink)}
 
 /* ---------- TradingView ---------- */
 .tvf{width:100%;border:1px solid var(--line);border-radius:var(--rc);display:block;background:var(--bg)}
-#tvc{height:clamp(420px,68vh,760px)}
+#tvc,#stv{height:clamp(420px,68vh,760px)}
+.vseg{margin:0 0 12px}
+.vseg>button{flex:1 1 0}
+@media(min-width:900px){.vseg{max-width:380px}}
 .tvg{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:16px}
 @media(min-width:900px){.tvg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #tvcal,#tvnews{height:520px}
