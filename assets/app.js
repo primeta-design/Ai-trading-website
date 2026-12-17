@@ -1147,7 +1147,7 @@ async function auCall(a,o){
  return r.json();
 }
 const AUE={not_invited:'Bu email taklif qilinmagan. Sayt egasidan taklif soʻrang.',rate:'Juda koʻp urinish — bir soatdan keyin qayta urinib koʻring.',wrong:'Kod notoʻgʻri.',expired:'Kod eskirgan — yangisini soʻrang.',tries:'Urinishlar tugadi — yangi kod soʻrang.',email:'Email notoʻgʻri.',auth:'Sessiya tugagan — qayta kiring.',forbidden:'Bu amal faqat sayt egasi uchun.',owner:'Egasini olib tashlab boʻlmaydi.',big:'Maʼlumot juda katta.',conflict:'Boshqa qurilma bilan toʻqnashuv — qayta urinilmoqda.',server:'Server xatosi.',http:'Server javob bermadi.'};
-const auErr=e=>e instanceof TypeError?'Internet yoki server bilan aloqa yoʻq.':(e&&AUE[e.err])||(e&&e.msg)||'Xato yuz berdi.';
+const auErr=e=>e instanceof TypeError?'Internet yoki server bilan aloqa yoʻq.':e&&e.err==='server'&&e.msg?'Server xatosi: '+e.msg:(e&&AUE[e.err])||(e&&e.msg)||'Xato yuz berdi.';
 const devName=()=>{const u=navigator.userAgent||'';return(/iPhone|iPad/.test(u)?'iPhone/iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'Qurilma')+' · '+(/Edg\//.test(u)?'Edge':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':/Firefox\//.test(u)?'Firefox':'brauzer')};
 
 /* kirish oynasi */
