@@ -1,0 +1,17 @@
+{
+  "name": "AI treyding tahlilchisi",
+  "short_name": "AI Treyding",
+  "description": "Forex, oltin va kripto uchun jonli grafik, SMC/ICT/SNR/CRT avto-tahlil, Claude AI tahlili, lot va risk kalkulyatori.",
+  "lang": "uz",
+  "start_url": "./#grafik",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#1240e0",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
