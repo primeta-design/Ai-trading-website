@@ -1137,6 +1137,7 @@ function colSig(k){
 function syncSoon(ms){if(AU.dT&&AU.dTat<=Date.now()+ms)return;clearTimeout(AU.dT);AU.dTat=Date.now()+ms;AU.dT=setTimeout(()=>{AU.dT=null;syncNow()},ms)}
 function auApi(){
  let q=null;try{q=new URLSearchParams(location.search).get('api')}catch(e){}
+ if(q==='off'){try{localStorage.removeItem('aitt.api');localStorage.removeItem('aitt.auth')}catch(e){}}
  if(q&&API_RE.test(q))_lsSet('api',q);
  const cfg=typeof window.AITT_API==='string'&&API_RE.test(window.AITT_API)?window.AITT_API:'';
  return cfg||LS.get('api')||'';
@@ -1158,7 +1159,7 @@ function auStep(n,msg,bad){
  $('aum').textContent=msg||'';$('aum').className='aum'+(bad?' bad2':'');
  setTimeout(()=>{const f=n===1?$('aue'):n===2?$('auc'):$('aut');try{f.focus()}catch(e){}},50);
 }
-function auShow(on){document.body.classList.toggle('locked',on);$('auth').hidden=!on;if(on){drPause();const p=new URLSearchParams(location.search).get('e');if(p&&!$('aue').value)$('aue').value=p;auStep(1)}}
+function auShow(on){document.body.classList.toggle('locked',on);$('auth').hidden=!on;$('auoff').hidden=!(on&&!(typeof window.AITT_API==='string'&&API_RE.test(window.AITT_API)));if(on){drPause();const p=new URLSearchParams(location.search).get('e');if(p&&!$('aue').value)$('aue').value=p;auStep(1)}}
 function auSave(r){AU.tok=r.tok;AU.email=r.email;AU.role=r.role;AU.totp=!!r.totp;_lsSet('auth',{tok:AU.tok,email:AU.email,role:AU.role,totp:AU.totp})}
 function auLost(m){AU.tok='';_lsSet('auth',null);auShow(true);if(m)$('aum').textContent=m}
 async function auSend(e){
@@ -1439,6 +1440,7 @@ $('auf3').addEventListener('submit',async e=>{e.preventDefault();const c=String(
  try{const r=await auCall('verify2',{ticket:AU.ticket,code:c});if(!r.ok)throw r;await auDone(r)}
  catch(x){$('aum').textContent=auErr(x)+(x&&x.left!=null?` Yana ${x.left} ta urinish.`:'');$('aum').className='aum bad2';if(x&&x.err==='expired')auStep(1,AUE.expired,true)}});
 $('auback').addEventListener('click',()=>auStep(1));
+$('auoff').addEventListener('click',()=>{try{localStorage.removeItem('aitt.api');localStorage.removeItem('aitt.auth')}catch(e){}location.replace(location.pathname+'#sozlama')});
 $('aures').addEventListener('click',()=>{if(AU.email0)auSend(AU.email0)});
 $('aout').addEventListener('click',auLogout);
 $('asn').addEventListener('click',()=>syncNow(true));
