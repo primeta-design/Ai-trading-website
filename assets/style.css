@@ -408,3 +408,4 @@ h4.sub{margin:6px 0 -4px;font-size:15px}
 .tgc .n{font:700 22px/1 "Space Grotesk",Inter,sans-serif;letter-spacing:.14em}
 #jsm{margin:0}
 #plbody{display:grid;gap:14px}
+.scroll:has(#jt tbody:empty){display:none}
