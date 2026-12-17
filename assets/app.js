@@ -9,38 +9,39 @@ const SMC=window.SMC;
 
 /* ---------- maʼlumotnomalar ---------- */
 const INS={
- XAUUSD:{n:'oltin',tv:'OANDA:XAUUSD',cs:100,pip:.1,q:'USD',cur:'USD',dp:2},
- XAGUSD:{n:'kumush',tv:'OANDA:XAGUSD',cs:5000,pip:.01,q:'USD',cur:'USD',dp:3},
- EURUSD:{tv:'OANDA:EURUSD',cs:1e5,pip:1e-4,q:'USD',cur:'EUR, USD',dp:5},
- GBPUSD:{tv:'OANDA:GBPUSD',cs:1e5,pip:1e-4,q:'USD',cur:'GBP, USD',dp:5},
- AUDUSD:{tv:'OANDA:AUDUSD',cs:1e5,pip:1e-4,q:'USD',cur:'AUD, USD',dp:5},
- USDJPY:{tv:'OANDA:USDJPY',cs:1e5,pip:.01,q:'JPY',base:1,cur:'USD, JPY',dp:3},
- USDCAD:{tv:'OANDA:USDCAD',cs:1e5,pip:1e-4,q:'CAD',base:1,cur:'USD, CAD',dp:5},
- USDCHF:{tv:'OANDA:USDCHF',cs:1e5,pip:1e-4,q:'CHF',base:1,cur:'USD, CHF',dp:5},
- GBPJPY:{tv:'OANDA:GBPJPY',cs:1e5,pip:.01,q:'JPY',cur:'GBP, JPY',dp:3},
- EURJPY:{tv:'OANDA:EURJPY',cs:1e5,pip:.01,q:'JPY',cur:'EUR, JPY',dp:3},
- BTCUSD:{n:'Bitcoin',tv:'BITSTAMP:BTCUSD',cs:1,pip:1,q:'USD',cur:'USD',dp:2,c:1,pt:1},
- ETHUSD:{n:'Ethereum',tv:'BITSTAMP:ETHUSD',cs:1,pip:1,q:'USD',cur:'USD',dp:2,c:1,pt:1},
- US30:{n:'Dow Jones index',tv:'OANDA:US30USD',cs:1,pip:1,q:'USD',cur:'USD',dp:1,pt:1},
- NAS100:{n:'Nasdaq 100 index',tv:'OANDA:NAS100USD',cs:1,pip:1,q:'USD',cur:'USD',dp:1,pt:1},
+ XAUUSD:{n:'oltin',tv:'OANDA:XAUUSD',cs:100,pip:.1,q:'USD',cur:'USD',dp:2,rn:5},
+ XAGUSD:{n:'kumush',tv:'OANDA:XAGUSD',cs:5000,pip:.01,q:'USD',cur:'USD',dp:3,rn:.25},
+ EURUSD:{tv:'OANDA:EURUSD',cs:1e5,pip:1e-4,q:'USD',cur:'EUR, USD',dp:5,rn:.005},
+ GBPUSD:{tv:'OANDA:GBPUSD',cs:1e5,pip:1e-4,q:'USD',cur:'GBP, USD',dp:5,rn:.005},
+ AUDUSD:{tv:'OANDA:AUDUSD',cs:1e5,pip:1e-4,q:'USD',cur:'AUD, USD',dp:5,rn:.005},
+ USDJPY:{tv:'OANDA:USDJPY',cs:1e5,pip:.01,q:'JPY',base:1,cur:'USD, JPY',dp:3,rn:.5},
+ USDCAD:{tv:'OANDA:USDCAD',cs:1e5,pip:1e-4,q:'CAD',base:1,cur:'USD, CAD',dp:5,rn:.005},
+ USDCHF:{tv:'OANDA:USDCHF',cs:1e5,pip:1e-4,q:'CHF',base:1,cur:'USD, CHF',dp:5,rn:.005},
+ GBPJPY:{tv:'OANDA:GBPJPY',cs:1e5,pip:.01,q:'JPY',cur:'GBP, JPY',dp:3,rn:.5},
+ EURJPY:{tv:'OANDA:EURJPY',cs:1e5,pip:.01,q:'JPY',cur:'EUR, JPY',dp:3,rn:.5},
+ BTCUSD:{n:'Bitcoin',tv:'BITSTAMP:BTCUSD',cs:1,pip:1,q:'USD',cur:'USD',dp:2,c:1,pt:1,rn:500},
+ ETHUSD:{n:'Ethereum',tv:'BITSTAMP:ETHUSD',cs:1,pip:1,q:'USD',cur:'USD',dp:2,c:1,pt:1,rn:25},
+ US30:{n:'Dow Jones index',tv:'OANDA:US30USD',cs:1,pip:1,q:'USD',cur:'USD',dp:1,pt:1,rn:100},
+ NAS100:{n:'Nasdaq 100 index',tv:'OANDA:NAS100USD',cs:1,pip:1,q:'USD',cur:'USD',dp:1,pt:1,rn:50},
  CUSTOM:{tv:'',cs:1,pip:1e-4,q:'USD',cur:'',dp:5}
 };
 const TD={XAUUSD:'XAU/USD',XAGUSD:'XAG/USD',EURUSD:'EUR/USD',GBPUSD:'GBP/USD',AUDUSD:'AUD/USD',USDJPY:'USD/JPY',USDCAD:'USD/CAD',USDCHF:'USD/CHF',GBPJPY:'GBP/JPY',EURJPY:'EUR/JPY',BTCUSD:'BTC/USD',ETHUSD:'ETH/USD'};
-const IV={M15:'15min',H1:'1h',H4:'4h',D1:'1day'},OUT={M15:300,H1:300,H4:200,D1:150},RFX={M15:12e4,H1:6e5,H4:18e5,D1:36e5};
+const IV={M1:'1min',M15:'15min',H1:'1h',H4:'4h',D1:'1day'},OUT={M1:600,M15:300,H1:300,H4:200,D1:150},RFX={M15:12e4,H1:6e5,H4:18e5,D1:36e5};
 const W=[['htf','Katta taymfreym trendi mos',14],['shift','Kichik TF da CHoCH / BOS',12],['sweep','Likvidlik olingan (sweep)',12],['ob','Order block zonasi',10],['fvg','FVG (imbalans)',9],['pd','Premium / discount, OTE',9],['snr','Kuchli S/R darajasi',8],['crt','CRT modeli',4],['kz','Kill zone vaqti',6],['fund','Fundamental yoʻnalish mos',10],['rr','R:R kamida 1:2',6]];
 const BIAS={bullish:'Bullish — oʻsish',bearish:'Bearish — tushish',neutral:'Neytral'};
 const RES=[['open','Kutilmoqda'],['tp1','TP1 ✓'],['tp2','TP2 ✓'],['sl','SL ✗'],['be','Breakeven'],['skip','Kirilmadi']];
 const SRC={shot:'Claude · skrinshot',data:'Claude · jonli maʼlumot',auto:'Avto-tahlil · jonli'};
 const STATE={wait:'Narx zonadan uzoqda — zonaga qaytishini kuting (limit order).',in:'Narx kirish zonasida — kichik TF da tasdiq kuting.',deep:'Narx zonadan oʻtib ketdi, SL hali buzilmagan — ehtiyot boʻling.'};
-const FIELDS=['sym','csym','note','wfund','bal','acct','risk','cs','kurs','e','sl','t1','t2','thr','rf','model','snd'];
-const TABS=['signal','grafik','tradingview','sozlama'];
+const FIELDS=['sym','csym','note','wfund','bal','acct','risk','cs','kurs','e','sl','t1','t2','thr','rf','model','snd','srisk','sspr','slev','sthr','sdl','srf'];
+const TABS=['signal','grafik','skalping','tradingview','sozlama'];
 const AV='2026-10-21';
 
 const LS={get:k=>{try{return JSON.parse(localStorage.getItem('aitt.'+k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem('aitt.'+k,JSON.stringify(v))}catch{}}};
 const KEY={get:k=>{try{return localStorage.getItem('aitt.key.'+k)||''}catch{return''}},set:(k,v)=>{try{v?localStorage.setItem('aitt.key.'+k,v):localStorage.removeItem('aitt.key.'+k)}catch{}}};
-const S={A:null,F:null,auto:null,files:[],urls:[],busy:false,fbusy:false,manual:false,last:null,lastAuto:null,lastState:null,kzWas:null,fired:{},jdirty:false,tab:'signal',ctf:'M15',journal:[],liveOn:false,connMode:'settings',tvKey:''};
+const S={trades:[],tconf:null,dopen:{},A:null,F:null,auto:null,files:[],urls:[],busy:false,fbusy:false,manual:false,last:null,lastAuto:null,lastState:null,kzWas:null,fired:{},jdirty:false,tab:'signal',ctf:'M15',journal:[],liveOn:false,connMode:'settings',tvKey:''};
 const POLL={t:null,busy:false,stamps:[],until:0,err:{},stop:false};
-let ac=null,ctl=null,fctl=null,BARS={},LV={sym:''},ch=null,cs=null,pls=[],drawn=null,dip=null;
+const SC={on:false,res:null,tf:'M1',fired:{},kzPrev:null,c1:null},CACHE={},MAIN=['M15','H1','H4','D1'];
+let ac=null,ctl=null,fctl=null,BARS={},LV={sym:''},ch=null,cs=null,pls=[],drawn=null,dip=null,sch=null,scs=null,se9=null,se21=null,sdrawn=null,spls=[];
 
 /* ---------- yordamchilar ---------- */
 const ins=()=>INS[$('sym').value]||INS.CUSTOM;
@@ -53,7 +54,8 @@ const f=(n,dp=dpOf())=>n==null||!Number.isFinite(+n)?'—':(+n).toLocaleString('
 const usc=()=>$('acct').value==='USC';
 const money=n=>(n<0?'−':'')+(usc()?'':'$')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+(usc()?' USC':'');
 const hm=d=>new Date(d).toLocaleTimeString('uz',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-const dt=d=>new Date(d).toLocaleString('uz',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const MON=['yan','fev','mar','apr','may','iyn','iyl','avg','sen','okt','noy','dek'];
+const dt=d=>{const x=new Date(d);return `${x.getDate()}-${MON[x.getMonth()]} ${hm(x)}`};
 const D=d=>d==='buy'?'BUY':d==='sell'?'SELL':'—';
 const st=m=>{$('st').textContent=m};
 const fst=m=>{$('fst').textContent=m};
@@ -76,8 +78,8 @@ function sess(d=new Date()){
 }
 
 /* ---------- lot va risk ---------- */
-function calcL(E,SL,T1,T2){
- const I=ins(),bal=num($('bal').value),rp=num($('risk').value),cs0=num($('cs').value);
+function calcL(E,SL,T1,T2,opt){
+ const I=ins(),bal=num($('bal').value),rp=opt&&opt.rp!=null?opt.rp:num($('risk').value),cs0=num($('cs').value),add=Math.max(0,(opt&&opt.add)||0);
  const o={E,SL,T1,T2,ok:false};
  if(!(E>0&&SL>0)||E===SL){o.msg='Kirish va stop-loss narxini kiriting.';return o}
  o.dir=SL<E?'buy':'sell';o.dist=Math.abs(E-SL);
@@ -85,9 +87,9 @@ function calcL(E,SL,T1,T2){
  if(I.q!=='USD'){if(I.base)q=1/E;else{const k=num($('kurs').value);if(!(k>0)){o.msg=`Kontrakt sozlamalarida USD/${I.q} kursini kiriting.`;return o}q=1/k}}
  if(!(cs0>0)){o.msg='1 lot hajmini kiriting.';return o}
  if(!(bal>0&&rp>0)){o.msg='Balans va risk foizini kiriting.';return o}
- const vpl=cs0*q,risk=bal*rp/100,raw=risk/(o.dist*vpl);
+ const vpl=cs0*q,risk=bal*rp/100,raw=risk/((o.dist+add)*vpl);
  let lot=Math.floor(raw/0.01+1e-9)*0.01;o.min=lot<0.01;if(o.min)lot=0.01;
- Object.assign(o,{lot,raw,risk,vpl,bal,real:lot*o.dist*vpl,ok:true});
+ Object.assign(o,{lot,raw,risk,vpl,bal,real:lot*(o.dist+add)*vpl,ok:true});
  const s=o.dir==='buy'?1:-1;
  if(T1!=null){o.rr1=(T1-E)*s/o.dist;o.p1=(T1-E)*s*lot*vpl}
  if(T2!=null){o.rr2=(T2-E)*s/o.dist;o.p2=(T2-E)*s*lot*vpl}
@@ -107,13 +109,14 @@ function score(c0=calc(),A=S.A){
  const s=sess();c.kz={ok:s.kz,note:s.label};
  const F=S.F;
  if(F&&F.sym===A.sym&&Date.now()-F.t<6*36e5){const ok=(F.bias==='bullish'&&dir==='buy')||(F.bias==='bearish'&&dir==='sell');c.fund={ok,note:'Fundamental: '+BIAS[F.bias]}}
- else c.fund={ok:false,note:F&&F.sym===A.sym?'Fundamental tahlil eskirgan — yangilang':'Fundamental tahlil qilinmagan'};
+ else c.fund={ok:false,na:true,note:!KEY.get('an')?'Claude kaliti yoʻq — fundamental hisobga olinmadi, bal texnik shartlardan hisoblandi.':F&&F.sym===A.sym?'Fundamental tahlil eskirgan — «Yangilash» ni bosing. Hozircha bal texnik shartlardan.':'Fundamental tahlil qilinmagan — bal texnik shartlardan hisoblandi.'};
  const rr=c0.ok&&c0.dir===dir&&c0.rr1!=null?c0.rr1:null;c.rr={ok:rr!=null&&rr>=2,note:rr!=null?`TP1 gacha 1:${rr.toFixed(2)}`:'Hisoblanmadi'};
- let sc=W.reduce((a,[k,,w])=>a+(c[k].ok?w:0),0);
+ const tot=W.reduce((a,[k,,w])=>a+(c[k].na?0:w),0);
+ let sc=Math.round(W.reduce((a,[k,,w])=>a+(c[k].ok?w:0),0)/tot*100);
  const gate=nextEv(60);if(gate)sc=Math.min(sc,50);
  return{sc,c,gate,old:!A.sample&&A.src!=='auto'&&Date.now()-A.t>4*36e5};
 }
-const ckHTML=R=>W.map(([k,l,w])=>{const x=R&&R.c[k],s=x?(x.ok?'ok':'no'):'na';return `<li class="${s}"><span class="mk" aria-label="${s==='ok'?'bajarilgan':s==='no'?'yoʻq':'nomaʼlum'}">${s==='ok'?'✓':s==='no'?'✗':'·'}</span><span><b>${esc(l)}</b>${x&&x.note?`<br><span class="mute">${esc(x.note)}</span>`:''}</span><span class="wt">${x&&x.ok?'+':''}${w}</span></li>`}).join('');
+const ckHTML=(R,WL=W)=>WL.map(([k,l,w])=>{const x=R&&R.c[k],s=x&&!x.na?(x.ok?'ok':'no'):'na';return `<li class="${s}"><span class="mk" aria-label="${s==='ok'?'bajarilgan':s==='no'?'yoʻq':'hisobga olinmadi'}">${s==='ok'?'✓':s==='no'?'✗':'·'}</span><span><b>${esc(l)}</b>${x&&x.note?`<br><span class="mute">${esc(x.note)}</span>`:''}</span><span class="wt">${x&&x.na?'—':(x&&x.ok?'+':'')+w}</span></li>`}).join('');
 function ring(id,sc,thr){$('sc'+id).textContent=sc==null?'–':sc;$('arc'+id).setAttribute('stroke-dasharray',`${((sc||0)*2.639).toFixed(1)} 264`);$('arc'+id).setAttribute('stroke',sc==null?'var(--line)':sc>=thr?'var(--buy)':sc>=60?'var(--cob)':'var(--sell)')}
 
 /* ---------- daraja xaritasi (Signal kartasi) ---------- */
@@ -234,7 +237,7 @@ function renderJ(){
  const hi=cl.filter(r=>r.sc!=null&&r.sc>=thr),lo=cl.filter(r=>r.sc!=null&&r.sc<thr);
  $('jb').innerHTML=[[`Bal ${thr}+`,hi],[`Bal ${thr} dan past`,lo],['Hammasi',cl]].map(([l,a])=>{const v=wr(a);return `<div class="bar"><span>${esc(l)}</span><s><i style="width:${v==null?0:Math.round(v*100)}%"></i></s><b>${v==null?'—':Math.round(v*100)+'%'} <span class="mute">(${a.length})</span></b></div>`}).join('');
  if(S.jdirty&&$('jt').contains(document.activeElement))return;S.jdirty=false;
- $('jt').tBodies[0].innerHTML=rows.map(r=>{const dp=Number.isInteger(r.dp)?r.dp:2;return `<tr><td>${esc(dt(r.t))}</td><td><b class="${r.dir==='buy'?'buy':'sell'}">${esc(r.sym)} ${D(r.dir)}</b> ${esc((+r.lot||0).toFixed(2))} lot</td><td>${r.sc==null?'—':esc(r.sc)}</td><td>${esc(f(r.e,dp))} · SL ${esc(f(r.sl,dp))} · TP ${esc(f(r.t1,dp))}</td><td><select data-id="${esc(r.id)}" aria-label="Natija">${RES.map(([v,l])=>`<option value="${v}"${r.res===v?' selected':''}>${l}</option>`).join('')}</select></td><td><button data-del="${esc(r.id)}">Oʻchirish</button></td></tr>`}).join('');
+ $('jt').tBodies[0].innerHTML=rows.map(r=>{const dp=Number.isInteger(r.dp)?r.dp:2;return `<tr><td>${esc(dt(r.t))}</td><td><b class="${r.dir==='buy'?'buy':'sell'}">${esc(r.sym)} ${D(r.dir)}</b> ${esc((+r.lot||0).toFixed(2))} lot${r.mode==='scalp'?' · skalp':''}${Number.isFinite(r.R)&&r.res!=='open'?` · ${r.R>=0?'+':''}${(+r.R).toFixed(2)}R`:''}</td><td>${r.sc==null?'—':esc(r.sc)}</td><td>${esc(f(r.e,dp))} · SL ${esc(f(r.sl,dp))} · TP ${esc(f(r.t1,dp))}</td><td><select data-id="${esc(r.id)}" aria-label="Natija">${RES.map(([v,l])=>`<option value="${v}"${r.res===v?' selected':''}>${l}</option>`).join('')}</select></td><td><button data-del="${esc(r.id)}">Oʻchirish</button></td></tr>`}).join('');
 }
 
 /* ---------- jonli panel ---------- */
@@ -247,13 +250,14 @@ function renderLive(){
  $('ld2').textContent=c1.ok?D(c1.dir):'—';$('ld2').className=c1.ok?c1.dir:'';$('lot2').textContent=c1.ok?c1.lot.toFixed(2):'–';
  $('lv2').innerHTML=(A&&A.dir!=='none'?[['Kirish zonasi',`${f(A.el)}–${f(A.eh)}`],['Stop-loss',f(A.sl)],['TP1',f(A.t1)+(c1.rr1!=null?' · 1:'+c1.rr1.toFixed(1):'')],['TP2',f(A.t2)+(c1.rr2!=null?' · 1:'+c1.rr2.toFixed(1):'')]]:[]).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
  $('ck2').innerHTML=ckHTML(R);
- const P=[];if(A){if(A.dir!=='none'&&A.summary)P.push(['',A.summary]);if(R&&R.gate)P.push(['Diqqat: ',`${R.gate.cur} ${R.gate.title} — ${R.gate.m>=0?R.gate.m+' daqiqadan keyin':(-R.gate.m)+' daqiqa oldin chiqdi'}. Bal 50 bilan cheklandi.`]);for(const x of A.warnings||[])P.push(['Diqqat: ',x])}
+ const P=[];if(A){if(A.dir!=='none'&&A.summary)P.push(['',A.summary]);if(R&&R.gate)P.push(['Diqqat: ',`${R.gate.cur} ${R.gate.title} — ${R.gate.m>=0?R.gate.m+' daqiqadan keyin':(-R.gate.m)+' daqiqa oldin chiqdi'}. Bal 50 bilan cheklandi.`]);for(const x of A.warnings||[])P.push(['Diqqat: ',x])
+  if(A.dir==='none'&&A.done&&BARS.M15&&BARS.M15.bars&&BARS.M15.s===tdSym()){const B=BARS.M15.bars;let nx=null;try{nx=SCALP.next(A.done.dir,B,B[B.length-1].c,{stf:'M15',liq:A.liq,fmt:v=>f(v)})}catch{}if(nx){P.push([`Oxirgi ${D(A.done.dir)} setap TP1 ga yetdi. Keyin nima boʻladi: `,nx.verdict]);for(const x of nx.lines)P.push(['',x])}}}
  $('sum2').innerHTML=P.map(([a,b])=>`<p>${a?`<b>${esc(a)}</b>`:''}${esc(b)}</p>`).join('');
- $('use2').disabled=!(A&&A.dir!=='none');
+ $('use2').disabled=!(A&&A.dir!=='none');$('take2').disabled=!(A&&A.dir!=='none');
  $('open2').hidden=!(S.A&&S.A.src==='data'&&S.A.sym===sym());
  ui();
 }
-function renderAll(){renderSig();renderFund();renderMon();renderJ();renderLive()}
+function renderAll(){renderSig();renderFund();renderMon();renderJ();renderLive();renderScalp();renderTrades()}
 
 /* ---------- ogohlantirishlar ---------- */
 function beep(){if(!$('snd').checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();const t=ac.currentTime;for(let i=0;i<3;i++){const o=ac.createOscillator(),g=ac.createGain(),s=t+i*.28;o.frequency.value=i===2?1175:880;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.25,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.2);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+.22)}}catch{}}
@@ -272,7 +276,7 @@ function checkLive(){
  S.lastAuto=sc;
  const s1=A&&A.dir!=='none'?A.state:null;if(s1==='in'&&S.lastState!=='in')alertMe(`${A.sym}: narx ${D(A.dir)} kirish zonasiga keldi (${f(A.el)}–${f(A.eh)}).`);S.lastState=s1;
 }
-function tick(){const d=new Date(),s=sess(d);$('now').textContent=hm(d);$('kz').textContent=s.label;$('kz').className='kz'+(s.kz?' on':'');$('kzn').textContent=s.closed||!s.next?'':`Keyingi: ${s.next.n} — ${hm(s.next.at)} · New York ${s.ny}`;renderSig();renderFund();renderMon();renderLive();checkAlerts();checkLive()}
+function tick(){const d=new Date(),s=sess(d);$('now').textContent=hm(d);$('kz').textContent=s.label;$('kz').className='kz'+(s.kz?' on':'');$('kzn').textContent=s.closed||!s.next?'':`Keyingi: ${s.next.n} — ${hm(s.next.at)} · New York ${s.ny}`;renderSig();renderFund();renderMon();renderLive();checkAlerts();checkLive();runTrades();SC.kzPrev=s.kz;renderScalp();renderTrades()}
 
 /* ---------- Claude uchun promptlar ---------- */
 const INTRO='You are a strict institutional price-action analyst. Methods: Smart Money Concepts (market structure, BOS, CHoCH, order blocks, breaker blocks, fair value gaps, liquidity: equal highs/lows, BSL/SSL, inducement, sweeps), ICT (premium/discount, OTE 62-79%, displacement, market structure shift, kill zones, silver bullet), classic support/resistance (SNR, S/R flips) and CRT (candle range theory: a higher-timeframe candle\'s range, a sweep of its high or low that closes back inside, targeting the opposite end).';
@@ -438,7 +442,7 @@ function thumbs(){S.urls.forEach(u=>URL.revokeObjectURL(u));S.urls=S.files.map(x
 function onSym(user){
  const I=ins(),cu=$('sym').value==='CUSTOM';$('csw').hidden=!cu;
  const nk=I.q!=='USD'&&!I.base;$('kw').hidden=!nk;$('kl').textContent=`USD/${I.q} kursi`;if(nk)$('kw').closest('details').open=true;
- $('gsym').value=$('sym').value;
+ $('gsym').value=$('sym').value;$('ssym').value=$('sym').value;
  if(user){$('cs').value=I.cs;if(S.A&&S.A.sym===sym())applyA();else{for(const i of['e','sl','t1','t2'])$(i).value='';S.manual=false}}
 }
 function vals(){const o={};for(const i of FIELDS){const e=$(i);if(e)o[i]=e.type==='checkbox'?e.checked:e.value}return o}
@@ -453,17 +457,18 @@ const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color
 const rgba=(c,a)=>{const m=String(c).match(/[\d.]+/g);return m&&m.length>=3?`rgba(${m[0]},${m[1]},${m[2]},${a})`:c};
 function cc(){return{bg:col('--bg'),ink:col('--ink'),line:col('--line'),grid:rgba(col('--line'),.55),buy:col('--buy'),sell:col('--sell'),cob:col('--cob'),mute:col('--mute')}}
 function cmsg(t,d,btn,mode){$('cmt').textContent=t;$('cmd').textContent=d||'';$('conn').hidden=!btn;if(mode)S.connMode=mode;$('conn').textContent=S.connMode==='retry'?'Qayta urinish':'Sozlamani ochish';$('cmsg').hidden=false}
-const prim={_p:null,d:{z:[],l:[]},attached(p){this._p=p},detached(){this._p=null},updateAllViews(){},_v:null,paneViews(){return this._v||(this._v=[{zOrder:()=>'bottom',renderer:()=>({draw:t=>drawPrim(t)})}])},set(d){this.d=d;if(this._p)this._p.requestUpdate()}};
-function drawPrim(target){
- if(!ch||!cs)return;const d=prim.d,ts=ch.timeScale();
+function mkPrim(get){return{_p:null,d:{z:[],l:[]},attached(p){this._p=p},detached(){this._p=null},updateAllViews(){},_v:null,paneViews(){const me=this;return this._v||(this._v=[{zOrder:()=>'bottom',renderer:()=>({draw:t=>drawPrim(t,get(),me.d)})}])},set(d){this.d=d;if(this._p)this._p.requestUpdate()}}}
+const prim=mkPrim(()=>[ch,cs]),prim2=mkPrim(()=>[sch,scs]);
+function drawPrim(target,[chart,series],d){
+ if(!chart||!series)return;const ts=chart.timeScale();
  target.useMediaCoordinateSpace(({context:x,mediaSize:m})=>{
-  const X=t=>t==null?null:ts.timeToCoordinate(t),Y=p=>cs.priceToCoordinate(p);
+  const X=t=>t==null?null:ts.timeToCoordinate(t),Y=p=>series.priceToCoordinate(p);
   x.font='600 12px Inter, system-ui, sans-serif';x.textBaseline='middle';
   for(const z of d.z){const y1=Y(z.top),y2=Y(z.bottom);if(y1==null||y2==null)continue;let xa=X(z.t);xa=xa==null?0:Math.max(0,xa);const xb=m.width;if(xb-xa<2)continue;const top=Math.min(y1,y2),hh=Math.max(1.5,Math.abs(y2-y1));x.fillStyle=z.fill;x.fillRect(xa,top,xb-xa,hh);if(z.lab&&xa<xb-30){x.fillStyle=z.ink;x.fillText(z.lab,xa+4,top+Math.min(9,hh/2+1))}}
   for(const l of d.l){const y=Y(l.p);if(y==null)continue;let xa=l.t1==null?0:X(l.t1),xb=l.t2==null?m.width:X(l.t2);if(xa==null)xa=0;if(xb==null)xb=m.width;if(xb-xa<2)continue;x.strokeStyle=l.c;x.lineWidth=l.w||1;x.setLineDash(l.dash||[]);x.beginPath();x.moveTo(xa,y);x.lineTo(xb,y);x.stroke();x.setLineDash([]);if(l.lab){const tw=x.measureText(l.lab).width,tx=l.la?xa+4:l.t2==null?Math.max(xa+4,xb-tw-8):Math.max(xa,(xa+xb)/2-tw/2);x.fillStyle=l.c;x.fillText(l.lab,tx,y-8)}}
  });
 }
-function tick2(t,type){const d=new Date(t*1000);return type===0?String(d.getFullYear()):type===1?d.toLocaleDateString('uz',{month:'short'}):type===2?d.toLocaleDateString('uz',{day:'numeric',month:'short'}):hm(d)}
+function tick2(t,type){const d=new Date(t*1000);return type===0?String(d.getFullYear()):type===1?MON[d.getMonth()]:type===2?`${d.getDate()}-${MON[d.getMonth()]}`:hm(d)}
 function initChart(){
  if(ch)return true;
  if(!window.LightweightCharts){cmsg('Grafik kutubxonasi yuklanmadi','Sahifani yangilang.',false);return false}
@@ -473,7 +478,7 @@ function initChart(){
  if(cs.attachPrimitive)cs.attachPrimitive(prim);
  return true;
 }
-function themeChart(){S.tvKey='';if(S.tab==='tradingview')renderTV();if(!ch)return;const C=cc();ch.applyOptions({layout:{background:{type:'solid',color:C.bg},textColor:C.ink},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},rightPriceScale:{borderColor:C.line},timeScale:{borderColor:C.line}});cs.applyOptions({upColor:C.buy,downColor:C.sell,wickUpColor:C.buy,wickDownColor:C.sell});marks()}
+function themeChart(){S.tvKey='';if(S.tab==='tradingview')renderTV();themeS();if(!ch)return;const C=cc();ch.applyOptions({layout:{background:{type:'solid',color:C.bg},textColor:C.ink},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},rightPriceScale:{borderColor:C.line},timeScale:{borderColor:C.line}});cs.applyOptions({upColor:C.buy,downColor:C.sell,wickUpColor:C.buy,wickDownColor:C.sell});marks()}
 
 function toSec(v){if(v==null)return null;if(typeof v==='number')return v>1e12?Math.floor(v/1000):v;const s=String(v).trim();const m=s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/);if(!m)return null;return Date.UTC(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0))/1000}
 function objBars(arr){const out=[];for(const v of arr){if(!v||typeof v!=='object')continue;const t=toSec(v.datetime),o=num(v.open),h=num(v.high),l=num(v.low),c=num(v.close);if([t,o,h,l,c].some(x=>x==null||!Number.isFinite(x)))continue;out.push({t,o,h:Math.max(h,o,c),l:Math.min(l,o,c),c})}out.sort((a,b)=>a.t-b.t);const r=[];for(const b of out){if(r.length&&r[r.length-1].t===b.t)r[r.length-1]=b;else r.push(b)}return r}
@@ -485,29 +490,47 @@ async function td(path,params){
  if(!r.ok||!j||j.status==='error'||(j.code&&+j.code>=400))throw{code:'td',status:(j&&+j.code)||r.status,message:(j&&j.message)||('HTTP '+r.status)};
  return j;
 }
-function tdErr(e,tf){
- const msg=str(e&&e.message,200),stt=e&&e.status;
- if(e&&e.code==='nokey'){cmsg('Twelve Data kaliti kerak','Jonli grafik uchun Sozlama tabida bepul Twelve Data API kalitini kiriting.',true,'settings');return}
- if(stt===401||stt===403||/api ?key|apikey/i.test(msg)){POLL.stop=true;cmsg('Twelve Data kaliti ishlamadi',msg||'Kalitni tekshiring.',true,'settings');return}
- if(stt===429||/credits|limit/i.test(msg)){POLL.until=Date.now()+6e4;const t='Twelve Data daqiqalik limiti tugadi — 1 daqiqadan keyin davom etadi.';if(BARS[S.ctf])lst(t);else cmsg('Biroz kuting',t,false);return}
- POLL.err[tf]=Date.now()+(stt===404||stt===400?6e5:3e4);
+function tdErr(e,j){
+ const tf=j.tf,k=j.s+'|'+tf,msg=str(e&&e.message,200),stt=e&&e.status,mj=j.s===tdSym()&&MAIN.includes(tf),sj=j.s===tdSym()&&tf==='M1';
+ if(e&&e.code==='nokey'){cmsg('Twelve Data kaliti kerak','Jonli grafik uchun Sozlama tabida bepul Twelve Data API kalitini kiriting.',true,'settings');scMsg('Twelve Data kaliti kerak','Skalping uchun Sozlama tabida bepul Twelve Data API kalitini kiriting.',true);return}
+ if(stt===401||stt===403||/api ?key|apikey/i.test(msg)){POLL.stop=true;cmsg('Twelve Data kaliti ishlamadi',msg||'Kalitni tekshiring.',true,'settings');scMsg('Twelve Data kaliti ishlamadi',msg||'Kalitni tekshiring.',true);return}
+ if(stt===429||/credits|limit/i.test(msg)){const day=/day|daily/i.test(msg);POLL.until=Date.now()+(day?9e5:6e4);const t=day?'Twelve Data kunlik limiti (800 soʻrov) tugadi — limit yangilanganda davom etadi.':'Twelve Data daqiqalik limiti tugadi — 1 daqiqadan keyin davom etadi.';if(BARS[S.ctf])lst(t);else if(mj)cmsg('Biroz kuting',t,false);if(CACHE[tdSym()+'|M1'])slst(t);else if(sj)scMsg('Biroz kuting',t,false);return}
+ POLL.err[k]=Date.now()+(stt===404||stt===400?6e5:3e4);
  const t=e instanceof TypeError?'Twelve Data bilan aloqa yoʻq — internetni tekshiring.':'Twelve Data: '+(msg||'xato');
- if(BARS[S.ctf]&&BARS[S.ctf].bars)lst(t+' Oxirgi maʼlumot koʻrsatilmoqda.');else if(tf===S.ctf)cmsg('Maʼlumot kelmadi',t,true,'retry');
+ if(mj){if(BARS[S.ctf]&&BARS[S.ctf].bars)lst(t+' Oxirgi maʼlumot koʻrsatilmoqda.');else if(tf===S.ctf)cmsg('Maʼlumot kelmadi',t,true,'retry')}
+ if(sj){if(CACHE[k])slst(t+' Oxirgi maʼlumot koʻrsatilmoqda.');else scMsg('Maʼlumot kelmadi',t,false)}
 }
 const ivOf=tf=>{const R=+$('rf').value||12e4;return tf==='M15'?R:tf===S.ctf?Math.min(R,RFX[tf]):RFX[tf]};
-const due=(tf,s)=>{if((POLL.err[tf]||0)>Date.now())return false;const B=BARS[tf];return!B||B.s!==s||Date.now()-B.at>=ivOf(tf)};
+function tdCount(){const d=new Date().toLocaleDateString('sv'),o=LS.get('tdn'),v=o&&o.d===d?o:{d,n:0};v.n++;LS.set('tdn',v)}
+const tdToday=()=>{const o=LS.get('tdn');return o&&o.d===new Date().toLocaleDateString('sv')?o.n:0};
+function jobs(){
+ const J=new Map(),add=(s,tf,ms,pri)=>{if(!s)return;const k=s+'|'+tf,o=J.get(k);if(!o)J.set(k,{s,tf,ms,pri});else{o.ms=Math.min(o.ms,ms);o.pri=Math.min(o.pri,pri)}};
+ const s=tdSym();
+ if(S.liveOn&&s)for(const tf of new Set([S.ctf,'M15','H1','H4']))add(s,tf,ivOf(tf),tf===S.ctf?0:2);
+ if(SC.on&&s){add(s,'M1',+$('srf').value||6e4,0);add(s,'M15',3e5,1)}
+ for(const t of openTrades())if(t.tds)add(t.tds,t.mode==='scalp'?'M1':'M15',t.mode==='scalp'?6e4:12e4,1);
+ return[...J.values()];
+}
+function ensurePoll(){if(!POLL.t)POLL.t=setInterval(pump,4000)}
 async function pump(){
- if(POLL.busy||POLL.stop||!S.liveOn||document.hidden)return;
- const s=tdSym();if(!s||!KEY.get('td'))return;
+ if(POLL.busy||POLL.stop||!KEY.get('td'))return;
+ if(document.hidden&&!(SC.on||openTrades().length))return;
  const now=Date.now();if(now<POLL.until)return;
  POLL.stamps=POLL.stamps.filter(t=>now-t<6e4);if(POLL.stamps.length>=7)return;
- const tf=[...new Set([S.ctf,'M15','H1','H4'])].find(x=>due(x,s));if(!tf)return;
- POLL.busy=true;POLL.stamps.push(now);
+ const age=j=>{const c=CACHE[j.s+'|'+j.tf];return c?now-c.at:Infinity};
+ const j=jobs().filter(j=>(POLL.err[j.s+'|'+j.tf]||0)<=now&&age(j)>=j.ms).sort((a,b)=>a.pri-b.pri||age(b)-age(a))[0];
+ if(!j)return;
+ POLL.busy=true;POLL.stamps.push(now);tdCount();
  try{
-  const j=await td('time_series',{symbol:s,interval:IV[tf],outputsize:OUT[tf],timezone:'UTC'});
-  const bars=objBars(Array.isArray(j.values)?j.values:[]);if(!bars.length)throw{code:'td',message:'Maʼlumot boʻsh keldi'};
-  if(s===tdSym()){BARS[tf]={bars,at:Date.now(),s};delete POLL.err[tf];LS.set('live',1);if(tf===S.ctf&&S.tab==='grafik')plot();recompute()}
- }catch(e){if(s===tdSym())tdErr(e,tf)}
+  const r=await td('time_series',{symbol:j.s,interval:IV[j.tf],outputsize:OUT[j.tf],timezone:'UTC'});
+  const bars=objBars(Array.isArray(r.values)?r.values:[]);if(!bars.length)throw{code:'td',message:'Maʼlumot boʻsh keldi'};
+  const k=j.s+'|'+j.tf;CACHE[k]={bars,at:Date.now(),s:j.s};delete POLL.err[k];
+  if(j.s===tdSym()){
+   if(MAIN.includes(j.tf)){BARS[j.tf]=CACHE[k];LS.set('live',1);if(j.tf===S.ctf&&S.tab==='grafik')plot();recompute()}
+   if(j.tf==='M1'||j.tf==='M15')scalpRecompute();
+  }
+  runTrades();
+ }catch(e){tdErr(e,j)}
  finally{POLL.busy=false}
 }
 function clearChart(){if(cs){cs.setData([]);for(const p of pls)cs.removePriceLine(p);pls=[];prim.set({z:[],l:[]})}drawn=null}
@@ -518,7 +541,7 @@ function startLive(){
  if(!s){BARS={};S.auto=null;clearChart();renderLive();cmsg('Bu instrument jonli grafikda yoʻq',$('sym').value==='CUSTOM'?'Signal tabida instrument belgisini kiriting (masalan GBPAUD).':'Twelve Data indekslarni bermaydi. Bu instrumentni TradingView tabida koʻring.',false);return}
  if(LV.sym!==s){BARS={};S.auto=null;S.lastAuto=null;S.lastState=null;POLL.err={};clearChart();renderLive();LV.sym=s}
  if(!BARS[S.ctf])cmsg('Grafik yuklanmoqda…',s+' · Twelve Data',false);
- if(!POLL.t)POLL.t=setInterval(pump,4000);
+ ensurePoll();
  pump();
 }
 function plot(){
@@ -546,6 +569,7 @@ function marks(){
   const pl=(price,color,title,ls)=>pls.push(cs.createPriceLine({price,color,lineWidth:2,lineStyle:ls||0,axisLabelVisible:true,title}));
   pl((A.el+A.eh)/2,C.cob,'Kirish');pl(A.sl,C.sell,'SL');if(A.t1!=null)pl(A.t1,C.buy,'TP1');if(A.t2!=null)pl(A.t2,C.buy,'TP2',2);
  }
+ for(const t of openTrades().filter(t=>t.tds===tdSym())){pls.push(cs.createPriceLine({price:t.e,color:C.ink,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'Savdo'}));pls.push(cs.createPriceLine({price:t.sl,color:C.sell,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'Savdo SL'}))}
  prim.set({z,l});
 }
 function recompute(){
@@ -556,6 +580,204 @@ function recompute(){
  renderLive();marks();checkLive();
 }
 function tfBtns(){for(const b of $('tfs').children)b.setAttribute('aria-pressed',String(b.dataset.tf===S.ctf))}
+
+/* ---------- skalping: M1/M5, Fibonacci OTE, likvidlik, M1 CHoCH ---------- */
+function rnOf(p){const I=ins();if(I.rn)return I.rn;return p<5?.005:p<500?.5:p<5000?5:p<50000?50:500}
+function slst(m){$('slst').textContent=m}
+function scMsg(t,d,btn){$('smt').textContent=t;$('smd').textContent=d||'';$('sconn').hidden=!btn;$('smsg').hidden=false}
+function scalpDay(){const d0=new Date();d0.setHours(0,0,0,0);const a=S.journal.filter(r=>r.mode==='scalp'&&(r.ct||r.t)>=d0.getTime()&&Number.isFinite(r.R)&&['tp1','tp2','sl','be'].includes(r.res));const net=a.reduce((s,r)=>s+r.R,0);let st=0;for(const r of a){if(r.R<0)st++;else break}const lim=num($('sdl').value)||3;return{n:a.length,net,st,lim,stop:net<=-lim||st>=3}}
+function scalpRecompute(){
+ const s=tdSym(),m1=s&&CACHE[s+'|M1'],m15=s&&CACHE[s+'|M15'];
+ if(!m1||!m15){SC.res=null;renderScalp();return}
+ const se=sess(),b=m1.bars;let r=null;
+ try{r=SCALP.build(b,m15.bars,{fmt:v=>f(v),rn:rnOf(b[b.length-1].c),spread:num($('sspr').value)||0,kz:se.kz,kzLabel:se.label,news:nextEv(15)})}catch(e){r=null;slst('Skalp tahlili xatosi: '+str(e&&e.message,120))}
+ if(r){r.sym=sym();r.t=Date.now()}
+ SC.res=r;if(S.tab==='skalping')plotScalp();renderScalp();checkScalp();
+}
+const SST={wait:'Kutish — narx OTE ga qaytsin',zone:'Narx zonada — tasdiq kutilmoqda',go:'KIRISH — tasdiq bor',pending:'Tasdiq bor — limit qoʻying',late:'Kech qoldi — quvmang'};
+function renderScalp(){
+ const r=SC.res&&SC.res.sym===sym()?SC.res:null,thr=+$('sthr').value,I=ins(),s=tdSym(),m1=s?CACHE[s+'|M1']:null;
+ $('sthv').textContent=thr;
+ ring('3',r&&r.score!=null?r.score:null,thr);
+ $('gr3').textContent=!r?(m1?'Maʼlumot yetarli emas':SC.on?'Maʼlumot kutilmoqda':'Kuzatuv oʻchiq'):r.dir==='none'?(r.state==='invalid'?'Setap bekor boʻldi':'Setap yoʻq — kuting'):SST[r.state];
+ $('gr3').className='gr'+(r&&(r.state==='go'||r.state==='pending')?' '+r.dir:'');
+ $('st3').textContent=r?(r.dir==='none'?r.wait:r.trigger):!s?'Bu instrument skalpingda yoʻq: Twelve Data indekslarni bermaydi.':'';
+ const spr=num($('sspr').value)||0,c1=r&&r.dir!=='none'&&r.e!=null?calcL(r.e,r.sl,r.t1,r.t2,{rp:num($('srisk').value),add:spr}):{ok:false};SC.c1=c1;
+ $('ld3').textContent=c1.ok?D(c1.dir):'—';$('ld3').className=c1.ok?c1.dir:'';$('lot3').textContent=c1.ok?c1.lot.toFixed(2):'–';
+ const rr=p=>c1.ok&&p!=null?' · 1:'+(Math.abs(p-c1.E)/c1.dist).toFixed(1):'';
+ $('lv3').innerHTML=(r&&r.dir!=='none'&&r.e!=null?[['Kirish',f(r.e),r.plan==='limit'?'limit · Fib 0.705':'M1 tasdiq'],['Stop-loss',f(r.sl),''],['TP1'+rr(r.t1),f(r.t1),r.tl[0]],['TP2'+rr(r.t2),f(r.t2),r.tl[1]],['TP3'+rr(r.t3),f(r.t3),r.tl[2]]]:[]).map(([a,b,c])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd>${c?`<dd class="sub">${esc(c)}</dd>`:''}</div>`).join('');
+ const m=[];
+ if(c1.ok){const pp=I.pt?`${f(c1.dist)} punkt`:`${(c1.dist/I.pip).toFixed(1)} pips`;
+  m.push(`Stop ${pp}${spr?' + spred':''} — shuning uchun lot ${c1.lot.toFixed(2)}. Xavf: ${money(c1.real)} (${(c1.real/c1.bal*100).toFixed(2)}%)${c1.p1!=null?`, TP1 da yarmini yopsangiz +${money(c1.p1/2)}`:''}.`);
+  const lev=+$('slev').value;if(lev>0){const mg=c1.lot*c1.vpl*c1.E/lev;m.push(`Marja ≈ ${money(mg)} (1:${lev})${mg>.5*c1.bal?' — balansning yarmidan koʻp, lotni kamaytiring.':'.'}`)}
+  if(c1.min)m.push('Hisoblangan lot 0.01 dan kichik — 0.01 bilan xavf belgilangandan katta boʻladi.')}
+ else if(r&&r.dir!=='none'&&c1.msg)m.push(c1.msg);
+ $('cm3').textContent=m.join(' ');
+ $('sck').innerHTML=ckHTML(r&&r.dir!=='none'?{c:r.checks}:null,SCALP.W);
+ const P=[];
+ if(r&&r.dir!=='none'){if(r.model)P.push(['Model: ',r.model]);if(r.inval)P.push(['Bekor boʻladi: ',r.inval]);P.push(['Chiqish rejasi: ','TP1 da yarmini yoping va SL ni kirishga suring, TP2 da yana 30%, qolgani TP3 gacha. «Kirdim» ni bossangiz, buni robot kuzatib boradi.'])}
+ for(const x of(r&&r.warn)||[])P.push(['Diqqat: ',x]);
+ const dd=scalpDay();P.push(['Bugun: ',dd.n?`${dd.n} ta skalp · ${dd.net>=0?'+':''}${dd.net.toFixed(2)}R${dd.st?` · ketma-ket ${dd.st} ta zarar`:''}`:'hali skalp yopilmagan.']);
+ if(dd.stop)P.push(['Toʻxtang: ',`kunlik limitga yetdingiz (−${dd.lim}R yoki 3 ta ketma-ket stop). Bugun yangi skalp ochmang.`]);
+ $('ssum').innerHTML=P.map(([a,b])=>`<p>${a?`<b>${esc(a)}</b>`:''}${esc(b)}</p>`).join('');
+ $('stake').disabled=!(r&&r.dir!=='none'&&r.e!=null&&c1.ok);
+ $('stog').textContent=SC.on?'Kuzatuvni toʻxtatish':'Kuzatuvni yoqish';
+ $('sstat').textContent=`${SC.on?'Kuzatuv yoqilgan':'Kuzatuv oʻchiq'} · har ${Math.round((+$('srf').value||6e4)/1000)} s · bugun ~${tdToday()} ta Twelve Data soʻrovi (shu qurilmadan)`;
+}
+function checkScalp(){
+ const r=SC.res;if(!r||r.dir==='none'||!r.fib||r.sym!==sym())return;
+ const thr=+$('sthr').value,k=r.fib.t0+'|'+r.fib.t1,w=r.dir==='buy'?'yuqoriga':'pastga';
+ if(r.state==='zone'&&r.score>=thr-20&&!SC.fired['z'+k]){SC.fired['z'+k]=1;alertMe(`⚡ ${r.sym} skalp ${D(r.dir)}: narx OTE zonasida (${f(r.zone.lo)}–${f(r.zone.hi)}). M1 da ${w} CHoCH kuting.`)}
+ const busy=openTrades().some(t=>t.tds===tdSym()&&t.mode==='scalp'&&t.dir===r.dir);
+ if(!busy&&(r.state==='go'||r.state==='pending')&&r.score>=thr&&r.choch){const g=r.state[0]+k+'|'+r.choch.t2;if(!SC.fired[g]){SC.fired[g]=1;const c1=SC.c1||{},dd=scalpDay();alertMe(`⚡ ${r.state==='go'?'KIRISH':'LIMIT'} ${r.sym} ${D(r.dir)}: ${f(r.e)}${r.state==='go'?'':' (limit order)'} · SL ${f(r.sl)} · TP1 ${f(r.t1)}${c1.ok?` · ${c1.lot.toFixed(2)} lot`:''} · bal ${r.score}${dd.stop?' · bugungi limitga yetgansiz!':''}`)}}
+}
+function initSChart(){
+ if(sch)return true;if(!window.LightweightCharts)return false;
+ const C=cc();
+ sch=LightweightCharts.createChart($('schart'),{autoSize:true,layout:{background:{type:'solid',color:C.bg},textColor:C.ink,fontFamily:'Inter, system-ui, sans-serif'},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},rightPriceScale:{borderColor:C.line},timeScale:{borderColor:C.line,timeVisible:true,secondsVisible:false,rightOffset:6,tickMarkFormatter:tick2},localization:{timeFormatter:t=>dt(t*1000),priceFormatter:p=>f(p)},crosshair:{mode:0}});
+ scs=sch.addCandlestickSeries({upColor:C.buy,downColor:C.sell,borderVisible:false,wickUpColor:C.buy,wickDownColor:C.sell});
+ const lo={lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false};
+ se9=sch.addLineSeries(Object.assign({color:C.cob},lo));se21=sch.addLineSeries(Object.assign({color:C.mute},lo));
+ if(scs.attachPrimitive)scs.attachPrimitive(prim2);
+ return true;
+}
+function themeS(){if(!sch)return;const C=cc();sch.applyOptions({layout:{background:{type:'solid',color:C.bg},textColor:C.ink},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},rightPriceScale:{borderColor:C.line},timeScale:{borderColor:C.line}});scs.applyOptions({upColor:C.buy,downColor:C.sell,wickUpColor:C.buy,wickDownColor:C.sell});se9.applyOptions({color:C.cob});se21.applyOptions({color:C.mute});smarks()}
+function plotScalp(){
+ const s=tdSym(),m=s&&CACHE[s+'|M1'];if(!m||!initSChart())return;
+ const bars=SC.tf==='M5'?SCALP.agg(m.bars,5):m.bars,n=bars.length;if(!n)return;
+ const key=s+'|'+SC.tf,data=bars.map(b=>({time:b.t,open:b.o,high:b.h,low:b.l,close:b.c}));
+ if(!sdrawn||sdrawn.key!==key){const dp=dpOf();scs.applyOptions({priceFormat:{type:'price',precision:dp,minMove:1/10**dp}});scs.setData(data);sch.timeScale().setVisibleLogicalRange({from:Math.max(0,n-(SC.tf==='M1'?150:100)),to:n+6});sdrawn={key,last:data[n-1].time}}
+ else{for(const d of data)if(d.time>=sdrawn.last)scs.update(d);sdrawn.last=Math.max(sdrawn.last,data[n-1].time)}
+ const e9=SCALP.ema(bars,9),e21=SCALP.ema(bars,21);se9.setData(bars.map((b,i)=>({time:b.t,value:e9[i]})));se21.setData(bars.map((b,i)=>({time:b.t,value:e21[i]})));
+ $('smsg').hidden=true;
+ slst(`${s} · ${SC.tf} · narx ${f(data[n-1].close)} · yangilandi ${hm(m.at)} · koʻk chiziq EMA 9, kulrang EMA 21`);
+ smarks();
+}
+function smarks(){
+ if(!scs)return;const C=cc(),r=SC.res,z=[],l=[];
+ for(const p of spls)scs.removePriceLine(p);spls=[];
+ if(r&&r.sym===sym()&&r.fib&&r.dir!=='none'){
+  const F=r.fib,g=r.dir==='buy'?C.buy:C.sell;
+  z.push({t:F.t1,top:r.zone.hi,bottom:r.zone.lo,fill:rgba(C.cob,.13),ink:C.cob,lab:'OTE'});
+  l.push({t1:F.t0,t2:null,p:F.x0,c:C.sell,w:1,dash:[4,4],lab:'Fib 1.0',la:1});
+  if(Math.abs(F.x1-r.t1)>1e-9)l.push({t1:F.t0,t2:null,p:F.x1,c:C.mute,w:1,dash:[4,4],lab:'Fib 0',la:1});
+  if(r.rz)z.push({t:r.rz.t,top:r.rz.hi,bottom:r.rz.lo,fill:rgba(g,.2),ink:g,lab:r.rz.k});
+  if(r.choch)l.push({t1:r.choch.t1,t2:r.choch.t2,p:r.choch.p,c:g,w:1.3,dash:[5,4],lab:r.choch.type,la:1});
+  if(r.sweep)l.push({t1:r.sweep.t||F.t1,t2:null,p:r.sweep.p,c:C.mute,w:1,dash:[2,3],lab:'sweep ✓',la:1});
+  if(r.e!=null){const pl=(price,color,title,ls)=>spls.push(scs.createPriceLine({price,color,lineWidth:2,lineStyle:ls||0,axisLabelVisible:true,title}));pl(r.e,C.cob,'Kirish');pl(r.sl,C.sell,'SL');pl(r.t1,C.buy,'TP1');pl(r.t2,C.buy,'TP2',2);pl(r.t3,C.buy,'TP3',2)}
+ }
+ for(const t of openTrades().filter(t=>t.tds===tdSym())){spls.push(scs.createPriceLine({price:t.e,color:C.ink,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'Savdo'}));spls.push(scs.createPriceLine({price:t.sl,color:C.sell,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'Savdo SL'}))}
+ prim2.set({z,l});
+}
+function stfBtns(){for(const b of $('stfs').children)b.setAttribute('aria-pressed',String(b.dataset.tf===SC.tf))}
+function startScalp(){
+ SC.on=true;LS.set('scon',1);POLL.stop=false;
+ if(!KEY.get('td')){scMsg('Twelve Data kaliti kerak','Skalping uchun Sozlama tabida bepul Twelve Data API kalitini kiriting.',true);renderScalp();return}
+ const s=tdSym();if(!s){scMsg('Bu instrument skalpingda yoʻq','Twelve Data indekslarni bermaydi. Oltin, forex yoki kriptoni tanlang.',false);renderScalp();return}
+ if(!CACHE[s+'|M1'])scMsg('Grafik yuklanmoqda…',s+' · M1 · Twelve Data',false);
+ ensurePoll();pump();renderScalp();
+}
+function stopScalp(){SC.on=false;LS.set('scon',0);renderScalp()}
+function scSym(){SC.res=null;sdrawn=null;if(scs){scs.setData([]);for(const p of spls)scs.removePriceLine(p);spls=[];prim2.set({z:[],l:[]});se9.setData([]);se21.setData([])}if(SC.on&&(S.tab==='skalping'||KEY.get('td')))startScalp();scalpRecompute()}
+
+/* ---------- ochiq savdolar: kuzatish, boshqarish, «keyin nima boʻladi» ---------- */
+const openTrades=()=>S.trades.filter(t=>t.st==='open'||t.st==='pending');
+function tSave(){S.trades=S.trades.filter(t=>t.st==='open'||t.st==='pending'||Date.now()-(t.xt||0)<6*36e5).slice(0,30);LS.set('trades',S.trades)}
+function vplNow(E){const I=ins(),cs0=num($('cs').value);if(!(cs0>0))return null;if(I.q==='USD')return cs0;if(I.base)return E>0?cs0/E:null;const k=num($('kurs').value);return k>0?cs0/k:null}
+function friLate(){try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()),g=k=>(p.find(x=>x.type===k)||{}).value;return g('weekday')==='Fri'&&(+g('hour')%24)*60+(+g('minute'))>=930}catch{return false}}
+const tData=t=>t.tds?CACHE[t.tds+'|'+(t.mode==='scalp'?'M1':'M15')]:null;
+function runTrades(){
+ const now=Date.now(),se=sess(),kzEnd=SC.kzPrev===true&&!se.kz,news=nextEv(15),fri=friLate();let chg=false;
+ for(const t of S.trades){
+  if(t.st!=='open'&&t.st!=='pending')continue;const m=tData(t);if(!m||!m.bars||m.bars.length<5)continue;
+  const sc=t.mode==='scalp',sb=sc?SCALP.agg(m.bars,5):m.bars;let r=null;
+  try{r=SCALP.manage(t,{bars:m.bars,tf:sc?60:900,sb,stf:sc?'M5':'M15',now,kzEnd,news:t.sym===sym()?news:null,fri:fri&&!t.c,fmt:v=>f(v,t.dp)})}catch(e){r=null}
+  if(!r)continue;
+  const log=t.log||[];Object.assign(t,r.T);t.log=log;t.price=r.price;
+  for(const e of r.ev){t.log.unshift({t:now,m:e.m});alertMe(`${t.sym} ${D(t.dir)}: ${e.m}`)}
+  t.log=t.log.slice(0,10);
+  if(t.st==='closed'&&!t.jid){if(t.res==='skip')t.jid='skip';else toJournal(t)}
+  chg=true;
+ }
+ if(chg){tSave();renderTrades();marks();smarks()}
+}
+function toJournal(t){
+ const s=t.dir==='buy'?1:-1,R0=Math.abs(t.e-t.sl0),rr=v=>v!=null&&R0>0?+((v-t.e)*s/R0).toFixed(2):null,id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ S.journal.unshift({id,t:t.opened,ct:t.xt||Date.now(),sym:t.sym,dir:t.dir,sc:t.sc??null,src:t.mode==='scalp'?'scalp':'track',mode:t.mode,e:t.e,sl:t.sl0,t1:t.t1,t2:t.t2,lot:+(+t.lot||0).toFixed(2),rr1:rr(t.t1),rr2:rr(t.t2),res:t.res,R:t.R,dp:t.dp});
+ t.jid=id;jSave();renderJ();renderScalp();
+}
+function closeNow(t){
+ const p=t.price!=null?t.price:t.e,s=t.dir==='buy'?1:-1,R0=Math.abs(t.e-t.sl0)||1,r=(t.real||0)+(1-(t.part||0))*(p-t.e)*s/R0;
+ Object.assign(t,{st:'closed',exit:p,xt:Date.now(),R:Math.round(r*100)/100});t.res=t.R>.05?'tp1':t.R<-.05?'sl':'be';
+ (t.log=t.log||[]).unshift({t:Date.now(),m:`Qoʻlda yopildi: ${f(p,t.dp)} · ${t.R>=0?'+':''}${t.R.toFixed(2)}R.`});
+ toJournal(t);tSave();renderTrades();marks();smarks();
+}
+function reopen(t){
+ if(t.jid){S.journal=S.journal.filter(x=>x.id!==t.jid);jSave();renderJ()}
+ const m=tData(t);Object.assign(t,{st:'open',jid:null,exit:null,xt:null,R:null,res:null,slAt:Date.now(),lt:m&&m.bars.length?m.bars[m.bars.length-1].t:t.lt});
+ (t.log=t.log||[]).unshift({t:Date.now(),m:'Savdo qayta ochildi, kuzatuv davom etadi. Kerak boʻlsa SL ni tahrirlang.'});
+ tSave();ensurePoll();renderTrades();marks();smarks();renderScalp();
+}
+function nextFor(t){const m=tData(t);if(!m||!m.bars||m.bars.length<30)return null;const sc=t.mode==='scalp',sb=sc?SCALP.agg(m.bars,5):m.bars,liq=sc?(SC.res&&SC.res.sym===t.sym?SC.res.liq:[]):(S.auto&&S.auto.sym===t.sym?S.auto.liq:[]);try{return SCALP.next(t.dir,sb,sb[sb.length-1].c,{stf:sc?'M5':'M15',liq,fmt:v=>f(v,t.dp)},t.st!=='open')}catch{return null}}
+const MODE={scalp:'skalp · M1',swing:'intraday · M15'},RESL={tp2:'oxirgi maqsad',tp1:'foyda bilan',be:'zararsiz (BE)',sl:'stop-loss'};
+function tradeHTML(t){
+ const F=v=>v==null?'—':f(v,t.dp),s=t.dir==='buy'?1:-1,R0=Math.abs(t.e-t.sl0)||0,pd=t.st==='pending',op=t.st==='open'||pd,fl=t.fl||{};
+ const pr=pd?null:op?t.price:t.exit,R=pr==null||!R0?null:op?(t.real||0)+(1-(t.part||0))*(pr-t.e)*s/R0:t.R,usd=R!=null&&t.vpl?R*R0*t.lot*t.vpl:null;
+ const lv=[['Kirish',F(t.e)],[`SL${fl.be||fl.tp1?' (surilgan)':''}`,F(t.sl)],[`TP1${fl.tp1?' ✓':''}`,F(t.t1)],[`TP2${fl.tp2?' ✓':''}`,F(t.t2)]];if(t.t3!=null)lv.push(['TP3',F(t.t3)]);
+ const st=!KEY.get('td')?'Kuzatish uchun Twelve Data kaliti kerak (Sozlama tabi).':!t.tds?'Bu instrument narxi Twelve Data da yoʻq — avtomatik kuzatib boʻlmaydi.':op&&t.price==null?'Narx kutilmoqda…':'';
+ const nx=t.tds&&t.price!=null&&!pd&&t.res!=='skip'?nextFor(t):null,dk=k=>{const v=S.dopen[k+t.id];return v==null?k==='nx'&&op:v};
+ const conf=S.tconf&&S.tconf.id===t.id&&S.tconf.until>Date.now();
+ return `<article class="card trade t-${t.dir}" aria-label="${esc(t.sym+' '+D(t.dir))} savdosi">
+<div class="thd"><div><b class="${t.dir}">${esc(t.sym)} ${D(t.dir)}</b> <span class="mute">${esc(MODE[t.mode]||'')} · ${(+t.lot||0).toFixed(2)} lot · ${esc(hm(t.opened))} dan</span></div><b class="pl${R==null?'':R>=0?' buy':' sell'}">${R==null?'—':(R>=0?'+':'')+R.toFixed(2)+'R'}${usd!=null?' · '+(usd>=0?'+':'')+esc(money(usd)):''}</b></div>
+<dl class="lvls c5">${lv.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+${pd?`<p class="tag">Limit order kutilmoqda: narx ${esc(F(t.e))} ga qaytsa savdo ochiladi.</p>`:op?'':t.res==='skip'?'<p class="tag">Savdo ochilmadi (limit ishlamadi yoki bekor qilindi).</p>':`<p class="tag">Yopildi: ${esc(RESL[t.res]||'')} · ${esc(F(t.exit))} · ${(+t.R||0)>=0?'+':''}${(+t.R||0).toFixed(2)}R. Jurnalga yozildi.</p>`}
+${st?`<p class="mute">${esc(st)}</p>`:''}
+${t.log&&t.log[0]?`<p><b>Oxirgi xabar (${esc(hm(t.log[0].t))}):</b> ${esc(t.log[0].m)}</p>`:''}
+${op&&t.next?`<p><b>Keyingi qadam:</b> ${esc(t.next)}</p>`:''}
+${nx?`<details data-k="nx${esc(t.id)}"${dk('nx')?' open':''}><summary>Keyin nima boʻladi</summary><p><b>${esc(nx.verdict)}</b></p><ul class="ls">${nx.lines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
+${t.log&&t.log.length>1?`<details data-k="lg${esc(t.id)}"${dk('lg')?' open':''}><summary>Xabarlar tarixi</summary><ul class="tlog">${t.log.slice(1).map(x=>`<li>${esc(hm(x.t))} — ${esc(x.m)}</li>`).join('')}</ul></details>`:''}
+<div class="row">${op?`<button data-tedit="${esc(t.id)}">Tahrirlash</button><button data-tclose="${esc(t.id)}"${conf?' class="p"':''}>${conf?(pd?'Tasdiqlash: bekor qilish':'Tasdiqlash: yopish'):pd?'Orderni bekor qildim':'Yopdim'}</button>`:`${Date.now()-(t.xt||0)<30*6e4&&t.res!=='skip'?`<button data-treopen="${esc(t.id)}">Qayta ochish</button>`:''}<button data-thide="${esc(t.id)}">Roʻyxatdan olish</button>`}</div>
+</article>`;
+}
+function renderTrades(){
+ const L=S.trades,n=openTrades().length,body=L.map(tradeHTML).join('');
+ const head=`<div class="fh"><h2 class="h3">${n?`Ochiq savdolar (${n})`:'Soʻnggi savdolar'}</h2><button data-tadd="1">+ Savdo qoʻshish</button></div>`,h=L.length?head+body:'';
+ for(const el of document.querySelectorAll('.trades'))if(el.innerHTML!==h)el.innerHTML=h;
+}
+const DLG={id:null,lotTouched:false,sc:null,model:'',sym:''};
+function dlgClose(){const d=$('tdlg');if(d.close)d.close();else d.removeAttribute('open')}
+function dlgOpen(pre){
+ pre=pre||{};Object.assign(DLG,{id:pre.id||null,lotTouched:!!pre.id||pre.lot!=null,sc:pre.sc??null,model:pre.model||'',sym:pre.sym||sym()});
+ const dp=pre.dp??dpOf(),r=v=>v==null||v===''||!Number.isFinite(+v)?'':(+v).toFixed(dp);
+ $('tdh').textContent=pre.id?'Savdoni tahrirlash':'Savdoni kuzatishga olish';
+ $('tdsym').textContent=`Instrument: ${DLG.sym}${pre.id?'':' · narxlarni brokeringizdagi haqiqiy kirishga moslang'}`;
+ $('tde').value=r(pre.e);$('tdsl').value=r(pre.sl);$('tdt1').value=r(pre.t1);$('tdt2').value=r(pre.t2);$('tdt3').value=r(pre.t3);$('tdl').value=pre.lot!=null?(+pre.lot).toFixed(2):'';
+ $('tdm').checked=pre.mode==='scalp';
+ const px=(()=>{const m=CACHE[tdSym()+'|M1']||CACHE[tdSym()+'|M15'];return m&&m.bars.length?m.bars[m.bars.length-1].c:null})();
+ $('tdlim').checked=pre.id?pre.st==='pending':px!=null&&pre.e!=null&&pre.sl!=null&&(px-pre.e)*(pre.e>pre.sl?1:-1)>.1*Math.abs(pre.e-pre.sl);$('tddel').hidden=!pre.id;$('tddel').textContent='Savdoni oʻchirish';$('tddel').dataset.ok='';$('tdmsg').textContent='';
+ dlgCalc();const d=$('tdlg');if(d.showModal)d.showModal();else d.setAttribute('open','');
+}
+function dlgCalc(){
+ const E=num($('tde').value),SL=num($('tdsl').value),sc=$('tdm').checked,spr=sc?num($('sspr').value)||0:0,msg=[];
+ $('tddir').textContent=E>0&&SL>0&&E!==SL?`Yoʻnalish: ${SL<E?'BUY — SL kirishdan past':'SELL — SL kirishdan yuqori'}`:'Yoʻnalish SL qayerdaligiga qarab aniqlanadi.';
+ if(E>0&&SL>0&&E!==SL&&DLG.sym===sym()){const c=calcL(E,SL,num($('tdt1').value),num($('tdt2').value),{rp:num($(sc?'srisk':'risk').value),add:spr});
+  if(c.ok){if(!DLG.lotTouched)$('tdl').value=c.lot.toFixed(2);const lot=num($('tdl').value)||c.lot,risk=lot*(c.dist+spr)*c.vpl;msg.push(`Xavf: ${money(risk)} (${(risk/c.bal*100).toFixed(2)}%)`);if(c.rr1!=null)msg.push(`TP1 gacha 1:${c.rr1.toFixed(2)}`)}}
+ $('tdmsg').textContent=msg.join(' · ');
+}
+function dlgSave(){
+ const E=num($('tde').value),SL=num($('tdsl').value),T=[num($('tdt1').value),num($('tdt2').value),num($('tdt3').value)],lot=num($('tdl').value),sc=$('tdm').checked,err=m=>{$('tdmsg').textContent=m};
+ if(!(E>0&&SL>0))return err('Kirish narxi va stop-loss ni kiriting.');
+ if(E===SL)return err('Stop-loss kirish narxiga teng boʻlmasligi kerak.');
+ const dir=SL<E?'buy':'sell',s=dir==='buy'?1:-1;
+ if(T[0]==null)return err('Kamida TP1 ni kiriting.');
+ for(const[i,v]of T.entries())if(v!=null&&(v-E)*s<=0)return err(`TP${i+1} foyda tomonida boʻlishi kerak.`);
+ if(!(lot>0))return err('Lotni kiriting.');
+ const tg=T.filter(v=>v!=null).sort((a,b)=>(a-b)*s);
+ const lim=$('tdlim').checked;
+ if(DLG.id){const t=S.trades.find(x=>x.id===DLG.id);if(t){const moved=t.fl&&(t.fl.be||t.fl.tp1);if(t.st==='pending'&&!lim)Object.assign(t,{st:'open',opened:Date.now()});else if(t.st==='open'&&lim&&!moved)Object.assign(t,{st:'pending',created:Date.now(),opened:Date.now()});Object.assign(t,{dir,e:E,sl:SL,t1:tg[0],t2:tg[1]??null,t3:tg[2]??null,lot,mode:sc?'scalp':'swing',slAt:Date.now()});if(!moved)t.sl0=SL;(t.log=t.log||[]).unshift({t:Date.now(),m:`Tahrirlandi: kirish ${f(E,t.dp)}, SL ${f(SL,t.dp)}.`})}}
+ else{const I=ins();S.trades.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),sym:sym(),tds:tdSym(),c:!!I.c,mode:sc?'scalp':'swing',dir,e:E,sl0:SL,sl:SL,t1:tg[0],t2:tg[1]??null,t3:tg[2]??null,lot,vpl:vplNow(E),dp:dpOf(),created:Date.now(),opened:Date.now(),st:lim?'pending':'open',fl:{},part:0,real:0,sc:DLG.sc,model:DLG.model,log:[{t:Date.now(),m:lim?`Limit order kuzatilmoqda: narx ${f(E)} ga qaytsa savdo ochildi deb hisoblayman. SL va TP ni MT5 ning oʻzida ham qoʻying.`:'Kuzatuv boshlandi. Har bir muhim oʻzgarishda xabar beraman. SL va TP ni MT5 ning oʻzida ham qoʻying.'}]})}
+ tSave();ensurePoll();dlgClose();renderTrades();marks();smarks();pump();
+}
 
 /* ---------- TradingView vidjetlari (boshqa domenda ochiladi — kalitlarga kira olmaydi) ---------- */
 function ccode(){const m={USD:'us',EUR:'eu',GBP:'gb',JPY:'jp',AUD:'au',CAD:'ca',CHF:'ch',NZD:'nz',CNY:'cn'},set=new Set(['us']);for(const c of String(ins().cur||'').split(/[ ,]+/))if(m[c])set.add(m[c]);return[...set].join(',')}
@@ -578,6 +800,7 @@ function showTab(t){
  for(const x of TABS){$('v-'+x).hidden=x!==t;$('t-'+x).setAttribute('aria-selected',String(x===t))}
  const nav=document.querySelector('nav.tabs');if(nav&&scrollY>nav.offsetTop)scrollTo(0,nav.offsetTop);
  if(t==='grafik'){if(initChart()){drawn=null;plot()}startLive();renderLive()}
+ if(t==='skalping'){startScalp();if(initSChart()){sdrawn=null;plotScalp()}renderScalp()}
  if(t==='tradingview')renderTV();
  if(t==='sozlama')renderKeys();
 }
@@ -604,9 +827,10 @@ async function checkAN(){
 }
 
 /* ---------- hodisalar ---------- */
-document.addEventListener('input',e=>{const id=e.target.id;if(!FIELDS.includes(id))return;if(['e','sl','t1','t2'].includes(id))S.manual=true;if(id==='csym')onSym(false);save();renderSig();renderMon();renderLive();if(id==='thr')renderJ()});
+document.addEventListener('input',e=>{const id=e.target.id;if(!FIELDS.includes(id))return;if(['e','sl','t1','t2'].includes(id))S.manual=true;if(id==='csym')onSym(false);save();renderSig();renderMon();renderLive();if(id==='thr')renderJ();if(id==='sspr')scalpRecompute();else if(['srisk','sthr','sdl','bal','risk','cs','kurs'].includes(id))renderScalp()});
 document.addEventListener('change',e=>{const id=e.target.id;
- if(id==='sym'||id==='gsym'){if(id==='gsym')$('sym').value=$('gsym').value;onSym(true);save();renderAll();S.tvKey='';if(S.tab==='tradingview')renderTV();if(S.liveOn)startLive()}
+ if(id==='sym'||id==='gsym'||id==='ssym'){if(id==='gsym')$('sym').value=$('gsym').value;if(id==='ssym')$('sym').value=$('ssym').value;onSym(true);save();renderAll();S.tvKey='';if(S.tab==='tradingview')renderTV();if(S.liveOn)startLive();scSym()}
+ if(id==='srf'||id==='slev'){save();renderScalp();if(id==='srf')pump()}
  if(id==='acct'){save();renderSig();renderLive()}
  if(id==='rf'){save();if(S.liveOn)pump()}
  if(id==='csym'&&S.liveOn)startLive();
@@ -660,10 +884,34 @@ $('ntf').addEventListener('click',async()=>{
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('inst').hidden=false});
 $('inst').addEventListener('click',async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch{}dip=null;$('inst').hidden=true});
 document.addEventListener('pointerdown',()=>{if($('snd').checked&&!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch{}},{once:true});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.liveOn)pump()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pump()});
 addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themeChart)}catch{}
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=(c.closest('table').rows[0].cells[i]||{}).textContent||''}}).observe(document.body,{childList:true,subtree:true});
+
+$('take2').addEventListener('click',()=>{const A=S.auto;if(!A||A.dir==='none')return;const B=BARS.M15,px=B&&B.bars?B.bars[B.bars.length-1].c:null,R=score(calcA(A),A);dlgOpen({mode:'swing',e:A.state==='in'&&px!=null?px:(A.el+A.eh)/2,sl:A.sl,t1:A.t1,t2:A.t2,sc:R?R.sc:null,model:A.model})});
+$('jtrack').addEventListener('click',()=>{const c0=calc(),R=score(c0);if(!c0.ok){$('cm').textContent='Avval kirish va SL ni kiriting.';return}dlgOpen({mode:'swing',e:c0.E,sl:c0.SL,t1:c0.T1,t2:c0.T2,lot:+c0.lot.toFixed(2),sc:R?R.sc:null,model:S.A&&S.A.model||''})});
+$('stake').addEventListener('click',()=>{const r=SC.res;if(!r||r.dir==='none'||r.e==null)return;const m=CACHE[tdSym()+'|M1'],px=m?m.bars[m.bars.length-1].c:r.e;dlgOpen({mode:'scalp',e:r.state==='go'?px:r.e,sl:r.sl,t1:r.t1,t2:r.t2,t3:r.t3,sc:r.score,model:r.model})});
+$('stfs').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(!b||b.dataset.tf===SC.tf)return;SC.tf=b.dataset.tf;LS.set('stf',SC.tf);stfBtns();sdrawn=null;plotScalp()});
+$('stog').addEventListener('click',()=>{if(SC.on)stopScalp();else startScalp()});
+$('sconn').addEventListener('click',()=>{location.hash='sozlama'});
+for(const i of['tde','tdsl','tdt1','tdt2','tdt3'])$(i).addEventListener('input',dlgCalc);
+$('tdm').addEventListener('change',dlgCalc);
+$('tdl').addEventListener('input',()=>{DLG.lotTouched=true;dlgCalc()});
+$('tdf').addEventListener('submit',e=>{e.preventDefault();dlgSave()});
+$('tdno').addEventListener('click',dlgClose);
+$('tddel').addEventListener('click',()=>{const b=$('tddel');if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tasdiqlash: oʻchirish';return}S.trades=S.trades.filter(x=>x.id!==DLG.id);tSave();dlgClose();renderTrades();marks();smarks()});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tadd){dlgOpen({mode:S.tab==='skalping'?'scalp':'swing'});return}
+ const id=b.dataset.tedit||b.dataset.tclose||b.dataset.treopen||b.dataset.thide;if(!id)return;
+ const t=S.trades.find(x=>x.id===id);if(!t)return;
+ if(b.dataset.tedit)dlgOpen({id:t.id,st:t.st,sym:t.sym,mode:t.mode,e:t.e,sl:t.sl,t1:t.t1,t2:t.t2,t3:t.t3,lot:t.lot,dp:t.dp});
+ else if(b.dataset.tclose){if(!(S.tconf&&S.tconf.id===id&&S.tconf.until>Date.now())){S.tconf={id,until:Date.now()+5e3};renderTrades();setTimeout(()=>{if(S.tconf&&S.tconf.id===id){S.tconf=null;renderTrades()}},5200);return}S.tconf=null;if(t.st==='pending'){Object.assign(t,{st:'closed',res:'skip',jid:'skip',xt:Date.now()});tSave();renderTrades();marks();smarks()}else closeNow(t)}
+ else if(b.dataset.treopen)reopen(t);
+ else if(b.dataset.thide){S.trades=S.trades.filter(x=>x!==t);tSave();renderTrades()}
+});
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.k)S.dopen[d.dataset.k]=d.open},true);
 
 /* ---------- ishga tushirish ---------- */
 const SAMPLE={sample:1,sym:'XAUUSD',tfs:['H4','H1','M15'],price:3684.4,htf:'bearish',ltf:'bearish',dir:'sell',el:3688,eh:3693.5,sl:3700,t1:3667.5,t2:3654.5,model:'BSL sweep + M15 CHoCH + bearish OB/FVG',trigger:'M5 da pastga CHoCH boʻlsa',inval:'M15 shami 3,700 dan yuqorida yopilsa',
@@ -674,8 +922,10 @@ const SAMPLE={sample:1,sym:'XAUUSD',tfs:['H4','H1','M15'],price:3684.4,htf:'bear
  levels:[{kind:'support',price:3662,strength:'strong'}],wait:'',summary:'H4 da trend pastga. Narx Osiyo sessiyasidagi teng choʻqqilar ustidagi likvidlikni olib, M15 da pastga CHoCH berdi. Kirish — M15 bearish OB va uning ichidagi FVG. Maqsad — pastdagi SSL likvidligi.',warnings:[]};
 
 function start(){
- $('gsym').innerHTML=$('sym').innerHTML;
+ $('gsym').innerHTML=$('sym').innerHTML;$('ssym').innerHTML=$('sym').innerHTML;
  setVals(LS.get('v'));jLoad();
+ const tr=LS.get('trades');S.trades=Array.isArray(tr)?tr.filter(t=>t&&t.id&&t.e>0&&t.sl0>0):[];
+ SC.tf=LS.get('stf')==='M5'?'M5':'M1';stfBtns();SC.on=!!LS.get('scon');
  S.F=LS.get('F')||null;S.A=LS.get('A')||null;
  if(!S.A&&sym()==='XAUUSD'){S.A=Object.assign({},SAMPLE,{t:Date.now()-12*6e4});if(num($('e').value)==null)applyA()}
  const c=LS.get('ctf');S.ctf=['M15','H1','H4','D1'].includes(c)?c:'M15';tfBtns();
@@ -685,6 +935,8 @@ function start(){
  const ro=new ResizeObserver(()=>draw());ro.observe($('map'));
  showTab(location.hash.slice(1));
  if(S.tab!=='grafik'&&KEY.get('td')&&LS.get('live'))startLive();
+ if(SC.on&&S.tab!=='skalping'&&KEY.get('td'))startScalp();
+ if(openTrades().length&&KEY.get('td')){ensurePoll();pump()}
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }
 start();

@@ -69,7 +69,7 @@ function build(M,H1,H4,fmt){
  else if(price>=el&&price<=eh)state='in';
  else if(up?price<el:price>eh)state='deep';
  if(state==='invalid'){out.checks.ob=ck(false,'OB buzildi');out.wait='Oxirgi setap bekor boʻldi (OB yoki SL buzildi) — yangi CHoCH kutilmoqda.';return out}
- if(state==='done'){out.wait='Oxirgi setap TP1 ga yetdi — yangi setap kutilmoqda.';return out}
+ if(state==='done'){out.wait='Oxirgi setap TP1 ga yetdi — yangi setap kutilmoqda.';out.done={dir:up?'buy':'sell',el,eh,sl,t1,t2};return out}
  Object.assign(out,{dir:up?'buy':'sell',el,eh,sl,t1,t2,state,st:M[ob.i].t});
  out.checks.sweep=ck(!!sw,sw?`${up?'SSL':'BSL'} ${f(sw.lvl)} olindi`:'Shiftdan oldin likvidlik olinmagan');
  out.checks.ob=ck(true,`M15 ${up?'bullish':'bearish'} OB ${f(ob.bottom)}–${f(ob.top)}${os.touched>=0?' · tegilgan':' · yangi'}`);

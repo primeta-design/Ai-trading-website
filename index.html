@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 
@@ -26,6 +26,7 @@
 <nav class="tabs band" style="padding-block:0" aria-label="Boʻlimlar"><div class="w" role="tablist">
  <a id="t-signal" role="tab" href="#signal" aria-selected="true">Signal</a>
  <a id="t-grafik" role="tab" href="#grafik" aria-selected="false">Grafik</a>
+ <a id="t-skalping" role="tab" href="#skalping" aria-selected="false">Skalping</a>
  <a id="t-tradingview" role="tab" href="#tradingview" aria-selected="false">TradingView</a>
  <a id="t-sozlama" role="tab" href="#sozlama" aria-selected="false">Sozlama</a>
 </div></nav>
@@ -33,6 +34,7 @@
 <div id="v-signal">
 <main class="band" style="padding-top:20px">
 <div class="w">
+<div id="trades1" class="trades"></div>
 <section id="start" class="card start" hidden aria-labelledby="hst">
  <h2 id="hst" style="font-size:24px">Boshlash: 2 daqiqa</h2>
  <ol class="steps">
@@ -92,6 +94,7 @@
   <div><label for="t1">TP1</label><input id="t1" type="number" inputmode="decimal" step="any"></div>
   <div><label for="t2">TP2</label><input id="t2" type="number" inputmode="decimal" step="any"></div>
  </div>
+ <div class="row"><button id="jtrack" class="p">Kirdim — kuzatishga olish</button></div>
  <p id="cm" class="mute"></p>
  <h3>Konfluens</h3>
  <ul id="ck" class="ck"></ul>
@@ -158,6 +161,7 @@
  </div>
  <div id="chart"><div id="cmsg"><div><p id="cmt">Grafik yuklanmoqda…</p><p id="cmd" class="mute"></p><button id="conn" class="p" hidden>Sozlamani ochish</button></div></div></div>
  <p id="lst" class="lst" aria-live="polite"></p>
+ <div id="trades2" class="trades" style="margin-top:16px"></div>
  <div class="ap">
   <div class="card">
    <div class="sh">
@@ -166,7 +170,7 @@
    </div>
    <p class="big"><span id="ld2">—</span><span id="lot2">–</span><small>lot</small></p>
    <dl id="lv2" class="lvls"></dl>
-   <div class="row"><button id="ai2" class="p">Claude bilan chuqur tahlil</button><button id="stop2" hidden>Toʻxtatish</button><button id="use2" disabled>Signalga oʻtkazish</button><button id="open2" hidden>Signalni ochish</button></div>
+   <div class="row"><button id="ai2" class="p">Claude bilan chuqur tahlil</button><button id="stop2" hidden>Toʻxtatish</button><button id="take2" disabled>Kirdim — kuzatish</button><button id="use2" disabled>Signalga oʻtkazish</button><button id="open2" hidden>Signalni ochish</button><button data-tadd="1">+ Oʻz savdoyim</button></div>
    <p id="ais" class="mute" aria-live="polite">Claude shu shamlar maʼlumotini va grafik rasmini koʻrib, avto-tahlilni qayta tekshiradi (Claude API kaliti kerak).</p>
   </div>
   <div class="card">
@@ -174,6 +178,52 @@
    <ul id="ck2" class="ck"></ul>
    <div id="sum2"></div>
    <p class="mute">Narxlar Twelve Data dan olinadi va brokeringiz (MT5) narxidan bir necha punkt farq qilishi mumkin — kirishdan oldin brokerdagi narxni tekshiring.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section id="v-skalping" class="band" hidden aria-labelledby="hsk">
+<div class="w">
+ <div class="gbar">
+  <h2 id="hsk" class="sr">Skalping</h2>
+  <div class="a-s"><label for="ssym">Instrument</label><select id="ssym"></select></div>
+  <div class="a-t"><span class="lab">Grafik</span><div class="seg" id="stfs" role="group" aria-label="Skalping grafigi taymfreymi"><button data-tf="M1" aria-pressed="true">M1</button><button data-tf="M5" aria-pressed="false">M5</button></div></div>
+  <div class="a-r"><label for="srf">Yangilash</label><select id="srf"><option value="30000">har 30 s</option><option value="60000" selected>har 1 daqiqa</option><option value="120000">har 2 daqiqa</option></select></div>
+ </div>
+ <div id="schart"><div id="smsg"><div><p id="smt">Skalping grafigi</p><p id="smd" class="mute"></p><button id="sconn" class="p" hidden>Sozlamani ochish</button></div></div></div>
+ <p id="slst" class="lst" aria-live="polite"></p>
+ <div class="row" style="margin-top:8px"><button id="stog">Kuzatuvni toʻxtatish</button><span id="sstat" class="mute"></span></div>
+ <div id="trades3" class="trades" style="margin-top:16px"></div>
+ <div class="ap">
+  <div class="card">
+   <div class="sh">
+    <svg viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="arc3" cx="50" cy="50" r="42" fill="none" stroke="var(--cob)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><text id="sc3" x="50" y="60" text-anchor="middle" font-size="30" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" fill="var(--ink)">–</text></svg>
+    <div><p class="mute">Skalp signali · M1/M5</p><p id="gr3" class="gr">Maʼlumot kutilmoqda</p><p id="st3" class="mute"></p></div>
+   </div>
+   <p class="big"><span id="ld3">—</span><span id="lot3">–</span><small>lot</small></p>
+   <dl id="lv3" class="lvls c5"></dl>
+   <p id="cm3" class="mute"></p>
+   <div class="row"><button id="stake" class="p" disabled>Kirdim — kuzatishga olish</button><button data-tadd="1">+ Oʻz savdoyim</button></div>
+   <details><summary>Skalp sozlamalari</summary>
+    <div class="g2" style="margin-top:8px">
+     <div><label for="srisk">Skalpda risk, %</label><input id="srisk" type="number" inputmode="decimal" min="0" step="0.1" value="1"></div>
+     <div><label for="sspr">Spred (narxda)</label><input id="sspr" type="number" inputmode="decimal" min="0" step="any" placeholder="masalan 0.20"></div>
+     <div><label for="slev">Leverage (marja uchun)</label><select id="slev"><option value="100">1:100</option><option value="200">1:200</option><option value="500" selected>1:500</option><option value="1000">1:1000</option><option value="2000">1:2000</option></select></div>
+     <div><label for="sdl">Kunlik zarar limiti, R</label><input id="sdl" type="number" inputmode="decimal" min="1" step="0.5" value="3"></div>
+    </div>
+    <div style="margin-top:8px"><label for="sthr">«KIRISH» xabari chegarasi: <b id="sthv">75</b> ball</label><input id="sthr" type="range" min="50" max="100" step="1" value="75"></div>
+    <p class="mute">Balans, hisob turi va 1 lot hajmi Signal tabidagi «Hisob va risk» dan olinadi. Spred — MT5 dagi Ask va Bid farqi: u stopga qoʻshiladi va lot shunga qarab kichrayadi.</p>
+   </details>
+  </div>
+  <div class="card">
+   <h3>Konfluens (skalp)</h3>
+   <ul id="sck" class="ck"></ul>
+   <div id="ssum"></div>
+   <details><summary>Qanday ishlaydi</summary>
+    <ol class="steps"><li>M15 va M5 da trend yoʻnalishi aniqlanadi.</li><li>M5 da oxirgi impuls (BOS yoki CHoCH) topiladi va unga Fibonacci tortiladi.</li><li>Narx 0.618–0.79 (OTE) zonasiga qaytishi kutiladi, eng yaxshi narx — 0.705.</li><li>Zonada M1 da CHoCH chiqsa — tasdiq: kirish M1 FVG yoki OB dan, SL qaytishning eng past (yuqori) nuqtasi ortida.</li><li>Maqsadlar: Fib 0 (impuls choʻqqisi), −0.27 va −0.618 kengaytmalari yoki olinmagan likvidlik.</li></ol>
+    <p class="mute">Stop kichik boʻlgani uchun lot kattaroq chiqadi, lekin xavf baribir balansning siz belgilagan foizi. Kill zone tashqarisida va yangilik oldidan bal pasayadi.</p>
+   </details>
   </div>
  </div>
 </div>
@@ -202,7 +252,7 @@
    <div><label for="ktd">Twelve Data API kaliti</label><div class="key"><input id="ktd" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="ktdv" type="button">Koʻrsatish</button></div></div>
    <div class="row"><button id="ktdc" class="p">Saqlash va tekshirish</button><button id="ktdx">Oʻchirish</button></div>
    <p id="ktds" class="mute" aria-live="polite"></p>
-   <p class="mute">Bepul tarif: daqiqasiga 8, kuniga 800 soʻrov. «Har 2 daqiqa» rejimida taxminan 21 soat kuzatishga yetadi.</p>
+   <p class="mute">Bepul tarif: daqiqasiga 8, kuniga 800 soʻrov. «Har 2 daqiqa» rejimida taxminan 21 soat kuzatishga yetadi. Skalping yoqilsa, soatiga yana 60–70 soʻrov ketadi (jami taxminan 8 soat).</p>
   </div>
   <div class="card">
    <h3>Claude API — AI tahlil (ixtiyoriy)</h3>
@@ -217,7 +267,7 @@
    <h3>Bildirishnoma va ovoz</h3>
    <label class="chk"><input id="snd" type="checkbox"> Ovozli ogohlantirish</label>
    <div class="row"><button id="ntf">Telefon bildirishnomalarini yoqish</button><span id="ntfs" class="mute" aria-live="polite"></span></div>
-   <p class="mute">Sayt ochiq turganda signal chiqsa, telefonga xabar keladi. Brauzer yopilsa, tekshiruv toʻxtaydi — 24/7 kuzatish uchun darajalarni TradingView yoki MT5 alertiga qoʻying. iPhone’da avval saytni bosh ekranga qoʻshing.</p>
+   <p class="mute">Sayt ochiq turganda signal chiqsa yoki ochiq savdoda biror narsa oʻzgarsa, telefonga xabar keladi. Brauzer yopilsa yoki telefon uni fonda toʻxtatsa, tekshiruv ham toʻxtaydi — shuning uchun SL va TP ni MT5 ning oʻzida qoʻying, darajalarni TradingView yoki MT5 alertiga ham kiriting. iPhoneʼda avval saytni bosh ekranga qoʻshing.</p>
   </div>
   <div class="card">
    <h3>Ilova sifatida oʻrnatish</h3>
@@ -230,10 +280,30 @@
 </section>
 
 <footer class="band" style="padding-block:24px"><p class="w mute">Bu vosita qaror qabul qilishga yordam beradi, moliyaviy maslahat emas. Avto-tahlil va AI grafikni notoʻgʻri talqin qilishi mumkin: darajalarni tekshiring va har savdoda stop-loss qoʻying. Grafik: TradingView Lightweight Charts™ va TradingView vidjetlari. Narxlar: Twelve Data.</p></footer>
+<dialog id="tdlg" aria-labelledby="tdh">
+ <form id="tdf" novalidate>
+  <h3 id="tdh">Savdoni kuzatishga olish</h3>
+  <p id="tdsym" class="mute"></p>
+  <div class="g2">
+   <div><label for="tde">Kirish narxi</label><input id="tde" type="number" inputmode="decimal" step="any"></div>
+   <div><label for="tdsl">Stop-loss</label><input id="tdsl" type="number" inputmode="decimal" step="any"></div>
+   <div><label for="tdt1">TP1</label><input id="tdt1" type="number" inputmode="decimal" step="any"></div>
+   <div><label for="tdt2">TP2 (ixtiyoriy)</label><input id="tdt2" type="number" inputmode="decimal" step="any"></div>
+   <div><label for="tdt3">TP3 (ixtiyoriy)</label><input id="tdt3" type="number" inputmode="decimal" step="any"></div>
+   <div><label for="tdl">Lot</label><input id="tdl" type="number" inputmode="decimal" min="0" step="0.01"></div>
+  </div>
+  <label class="chk"><input id="tdm" type="checkbox"> Skalp — M1 da tez kuzatish</label>
+  <label class="chk"><input id="tdlim" type="checkbox"> Limit order — narx kirishga qaytganda ochiladi</label>
+  <p id="tddir" class="mute"></p>
+  <p id="tdmsg" class="mute" aria-live="polite"></p>
+  <div class="row"><button id="tdok" class="p" type="submit">Kuzatishni boshlash</button><button id="tdno" type="button">Bekor qilish</button><button id="tddel" type="button" hidden>Savdoni oʻchirish</button></div>
+ </form>
+</dialog>
 <div id="toast" role="alert" hidden><span id="tt"></span><button id="tx">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=4"></script>
-<script defer src="assets/engine.js?v=4"></script>
-<script defer src="assets/app.js?v=4"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=5"></script>
+<script defer src="assets/engine.js?v=5"></script>
+<script defer src="assets/scalp.js?v=5"></script>
+<script defer src="assets/app.js?v=5"></script>
 </body>
 </html>
