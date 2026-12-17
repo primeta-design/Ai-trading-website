@@ -785,9 +785,9 @@ function doGet(e){
 
 /* ===== bot/auth.js ===== */
 /* ---------- Kirish va qurilmalararo sinxronlash (Google Apps Script Web app) ----------
-   • Faqat taklif qilingan emailga 6 xonali kod yuboriladi (egasining Gmail’idan); boshqa email kira olmaydi.
+   • Faqat taklif qilingan emailga 6 xonali kod yuboriladi (egasining Gmailʼidan); boshqa email kira olmaydi.
    • Ixtiyoriy 2-bosqich: Authenticator ilovasi (TOTP, RFC 6238).
-   • Har foydalanuvchining maʼlumoti egasining Google Drive’ida alohida faylda; sessiya 30 kun.
+   • Har foydalanuvchining maʼlumoti egasining Google Driveʼida alohida faylda; sessiya 30 kun.
    • Egasi — skript egasi (yoki OWNER_EMAIL xususiyati). Faqat egasi taklif qiladi va olib tashlaydi. */
 var AUTH=(function(){
 'use strict';

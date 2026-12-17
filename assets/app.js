@@ -1250,7 +1250,7 @@ function renderAcct(){
  $('ast').className=AU.err?'bad2':'mute';
  $('syk').checked=LS.get('syk')!==false;
  $('a2s').textContent=AU.totp?'Yoqilgan: kirishda email kodidan keyin Authenticator kodi ham soʻraladi.':'Oʻchiq. Yoqsangiz, emailingizni kimdir egallasa ham Authenticator kodisiz kira olmaydi.';
- if(!S.a2)$('a2b').textContent=AU.totp?'Authenticator’ni oʻchirish':'Authenticator’ni yoqish';
+ if(!S.a2)$('a2b').textContent=AU.totp?'Authenticatorʼni oʻchirish':'Authenticatorʼni yoqish';
 }
 async function renderUsers(){
  const c=$('ucard');if(!c)return;if(AU.role!=='owner'||!AU.tok){c.hidden=true;return}c.hidden=false;
