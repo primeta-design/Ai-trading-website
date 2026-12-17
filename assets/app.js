@@ -561,10 +561,15 @@ function tfBtns(){for(const b of $('tfs').children)b.setAttribute('aria-pressed'
 function ccode(){const m={USD:'us',EUR:'eu',GBP:'gb',JPY:'jp',AUD:'au',CAD:'ca',CHF:'ch',NZD:'nz',CNY:'cn'},set=new Set(['us']);for(const c of String(ins().cur||'').split(/[ ,]+/))if(m[c])set.add(m[c]);return[...set].join(',')}
 const tzName=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Etc/UTC'}catch{return'Etc/UTC'}};
 function tvChartURL(){return 'https://s.tradingview.com/widgetembed/?'+new URLSearchParams({symbol:tvSym(),interval:{M15:'15',H1:'60',H4:'240',D1:'D'}[S.ctf]||'15',theme:theme(),style:'1',locale:'en',timezone:tzName(),withdateranges:'1',hidesidetoolbar:'0',symboledit:'1',saveimage:'1',studies:'[]',hideideas:'1'}).toString()}
-function tvWidgetURL(name,cfg){const c=Object.assign({width:'100%',height:'100%',colorTheme:theme(),isTransparent:false,locale:'en',support_host:'https://www.tradingview.com'},cfg);return `https://s.tradingview.com/embed-widget/${name}/?locale=en&v=${encodeURIComponent(tvSym()+'|'+theme())}#`+encodeURIComponent(JSON.stringify(c))}
+const TVW='https://www.tradingview-widget.com';
+function tvWidgetURL(name,cfg,qs){const u=new URL(`${TVW}/embed-widget/${name}/`);for(const[k,v]of Object.entries(qs))u.searchParams.set(k,v);u.hash=encodeURIComponent(JSON.stringify(Object.assign({width:'100%',height:'100%',colorTheme:theme(),isTransparent:false,utm_source:location.hostname,utm_medium:'widget',utm_campaign:name},cfg)));return u.toString()}
 function renderTV(){
  if(S.tab!=='tradingview')return;const key=[tvSym(),theme(),S.ctf].join('|');if(S.tvKey===key)return;S.tvKey=key;
- $('tvc').src=tvChartURL();$('tvcal').src=tvWidgetURL('events',{importanceFilter:'0,1',countryFilter:ccode()});$('tvnews').src=tvWidgetURL('timeline',{feedMode:'symbol',symbol:tvSym(),displayMode:'regular'});
+ const ts=tvSym(),cc=ccode(),bare=ts.split(':').pop();
+ $('tvc').src=tvChartURL();
+ $('tvcal').src=tvWidgetURL('events',{importanceFilter:'0,1',countryFilter:cc},{locale:'en',v:theme()+'|'+cc});
+ $('tvnews').src=ts?tvWidgetURL('timeline',{symbol:ts,displayMode:'regular'},{symbol:ts,v:theme()}):tvWidgetURL('timeline',{feedMode:'all_symbols',displayMode:'regular'},{v:theme()});
+ const na=$('tvnewsa');na.href=bare?`https://www.tradingview.com/symbols/${encodeURIComponent(bare)}/news/`:'https://www.tradingview.com/news/';na.textContent=(bare?bare+' boʻyicha barcha':'Barcha')+' yangiliklar TradingViewʼda ↗';
 }
 
 /* ---------- tablar ---------- */
