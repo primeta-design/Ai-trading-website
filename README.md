@@ -49,6 +49,16 @@ Eski havolalar ishlayveradi: `#signal` → AI tahlil, `#tradingview` → Grafik 
 
 Telefonda ilova sifatida oʻrnatish: Android (Chrome) — menyu ⋮ → «Ilovani oʻrnatish»; iPhone (Safari) — Ulashish → «Bosh ekranga».
 
+## Kirish va qurilmalararo sinxron
+
+Sayt faqat **taklif qilingan emailga kelgan 6 xonali kod** bilan ochiladi; xohlasangiz, ikkinchi bosqich — Authenticator ilovasi kodi. Kirish serveri ham Google Apps Script’da (`bot/auth.js`, `bot/Code.gs` ichida): kodlar egasining Gmail’idan yuboriladi, har foydalanuvchining maʼlumoti egasining Google Drive’ida alohida faylda saqlanadi.
+
+- **Egasi** — Apps Script egasining Google emaili (yoki `OWNER_EMAIL` xususiyati). Faqat egasi ⚙ Sozlama → «Foydalanuvchilar»da taklif qiladi va olib tashlaydi.
+- Taklif qilinmagan email kod ololmaydi; kod faqat oʻsha pochtaga boradi, 10 daqiqa amal qiladi, 5 ta notoʻgʻri urinishdan keyin bekor boʻladi.
+- Bir emaildagi hamma qurilmada jurnal, sozlamalar, savdolar, robot statistikasi va (xohlasangiz) API kalitlari bir xil boʻladi. Har foydalanuvchining maʼlumoti alohida.
+
+Ulash: `bot/Code.gs` ni Apps Script’ga joylang → **Deploy → New deployment → Web app** (Execute as: Me, Who has access: Anyone) → manzilni ⚙ Sozlama → «Hisob va sinxronlash» ga joylang. Manzil `assets/config.js` ga yozilsa, sayt har qanday qurilmada kirishni talab qiladi.
+
 ## Telegram bot (24/7)
 
 Bot foydalanuvchining oʻz Google hisobida, **Google Apps Script**ʼda har daqiqada bepul ishlaydi. Robotlar sayt bilan bir xil kodda (`assets/engine.js`, `assets/scalp.js`, `assets/lab.js`); `bot/build.js` ularni bot yadrosi bilan bitta `bot/Code.gs` fayliga yigʻadi.
@@ -96,6 +106,8 @@ Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorag
 | `assets/lab.js` | Umumiy modul: instrumentlar, sessiyalar, bal, lot, robot statistikasi, backtest |
 | `assets/bt.js` | Backtest fon oqimi (Web Worker) |
 | `bot/core.js`, `bot/gas.js` | Telegram bot yadrosi va Google Apps Script ulanishi |
+| `bot/auth.js` | Kirish serveri: email kodi, Authenticator, taklif, sinxron (Apps Script Web app) |
+| `assets/config.js` | Kirish serveri manzili |
 | `bot/Code.gs` | Apps Scriptʼga joylanadigan tayyor fayl (`node bot/build.js` yigʻadi) |
 | `mt5/AITT_Signals.mq5` | MT5 signal koʻrsatkichi (savdo qilmaydi) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Ilova sifatida oʻrnatish va oflayn ochilish |

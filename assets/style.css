@@ -409,3 +409,26 @@ h4.sub{margin:6px 0 -4px;font-size:15px}
 #jsm{margin:0}
 #plbody{display:grid;gap:14px}
 .scroll:has(#jt tbody:empty){display:none}
+
+/* ---------- kirish oynasi ---------- */
+.auth{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:var(--paper);overflow:auto}
+body.locked{padding-bottom:0}
+body.locked>:not(#auth){display:none!important}
+.authc{width:min(420px,100%);background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:28px 24px;display:grid;gap:14px}
+.aub{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.aub .logo{width:36px;height:36px}
+.auf{display:grid;gap:12px}
+.auf .row{justify-content:space-between}
+input.otp{font:700 26px/1 "Space Grotesk",Inter,sans-serif;letter-spacing:.35em;text-align:center;height:56px}
+.key input.otp{font-size:20px;height:var(--h)}
+.aum{margin:0;min-height:1.4em;font-size:14px;color:var(--mute)}
+.aum.bad2{color:var(--sell);font-weight:600}
+
+/* ---------- hisob va foydalanuvchilar ---------- */
+#aon,#aoff{display:grid;gap:12px}
+.who{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;overflow-wrap:anywhere}
+.ulist{list-style:none;margin:0;padding:0}
+.ulist li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ulist li>div{display:grid;gap:2px;min-width:0}
+.ulist b{overflow-wrap:anywhere}
+.ulist .mute{font-size:13px}

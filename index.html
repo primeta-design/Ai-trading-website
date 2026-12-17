@@ -13,9 +13,30 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=10">
 </head>
 <body>
+<div id="auth" class="auth" hidden>
+ <div class="authc">
+  <div class="aub"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1240e0"/><path d="M14 8v24M26 6v22" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="11" y="13" width="6" height="12" rx="1.5" fill="#fff"/><rect x="23" y="10" width="6" height="11" rx="1.5" fill="#5fe0a6"/></svg><b>AI treyding tahlilchisi</b></div>
+  <h2 id="auh">Kirish</h2>
+  <p id="aun" class="mute">Emailingizni kiriting — unga 6 xonali kod yuboramiz. Faqat taklif qilingan emaillar kira oladi.</p>
+  <form id="auf1" class="auf">
+   <div><label for="aue">Email</label><input id="aue" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></div>
+   <button id="aus" class="p" type="submit">Kod yuborish</button>
+  </form>
+  <form id="auf2" class="auf" hidden>
+   <div><label for="auc">Pochtangizga kelgan kod</label><input id="auc" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></div>
+   <button class="p" type="submit">Kirish</button>
+   <div class="row"><button type="button" class="q" id="auback">Boshqa email</button><button type="button" class="q" id="aures">Kodni qayta yuborish</button></div>
+  </form>
+  <form id="auf3" class="auf" hidden>
+   <div><label for="aut">Authenticator ilovasidagi kod</label><input id="aut" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></div>
+   <button class="p" type="submit">Tasdiqlash</button>
+  </form>
+  <p id="aum" class="aum" aria-live="polite"></p>
+ </div>
+</div>
 <header class="hdr">
 <div class="w">
  <div class="hw">
@@ -294,6 +315,36 @@
  <h2 id="hz">Sozlama</h2>
  <p class="mute" style="margin-top:8px">Hamma sozlama shu qurilmada saqlanadi. Kalitlar faqat Twelve Data va Anthropic serverlariga yuboriladi — begona qurilmada kiritmang.</p>
  <div class="sg">
+  <div class="card" id="acard">
+   <h3>Hisob va sinxronlash</h3>
+   <div id="aon" hidden>
+    <p class="who"><b id="awho">—</b> <span id="arole" class="pill on">egasi</span></p>
+    <p id="ast" class="mute" aria-live="polite"></p>
+    <label class="chk"><input id="syk" type="checkbox" checked> API kalitlarini ham sinxronlash</label>
+    <div class="acts"><button id="asn" type="button">Hozir sinxronlash</button><button id="alink" type="button" class="q">Boshqa qurilma havolasi</button><button id="aout" type="button" class="q dg">Chiqish</button></div>
+    <h4 class="sub">Ikki bosqichli himoya</h4>
+    <p id="a2s" class="mute"></p>
+    <div id="a2set" hidden>
+     <p class="mute">Google Authenticator (yoki shunga oʻxshash ilova)da <b>yangi kalit</b> qoʻshing: telefonda «Ilovada ochish» ni bosing yoki kalitni qoʻlda kiriting.</p>
+     <p class="tgc"><span class="mute">Kalit</span><b id="a2k" class="n">—</b><a id="a2u" class="btn sm" href="#">Ilovada ochish</a></p>
+    </div>
+    <div id="a2f" class="key" hidden><input id="a2c" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 xonali kod" aria-label="Authenticator kodi"><button id="a2ok" type="button" class="p">Tasdiqlash</button></div>
+    <div class="acts"><button id="a2b" type="button">Authenticator’ni yoqish</button></div>
+   </div>
+   <div id="aoff">
+    <p class="mute">Kirish tizimi hali ulanmagan: hozir maʼlumot faqat shu qurilmada. Ulasangiz, sayt faqat taklif qilingan emailga kelgan kod bilan ochiladi va hamma qurilmada bir xil boʻladi.</p>
+    <ol class="steps"><li>Telegram bot kartasidagi «Bot kodini nusxalash» bilan Apps Script’ga yangi kodni joylang (kirish tizimi shu kodda).</li><li>Apps Script’da <b>Deploy → New deployment → Web app</b>: <b>Execute as: Me</b>, <b>Who has access: Anyone</b> → <b>Deploy</b>, ruxsat bering.</li><li>Berilgan …/exec manzilini shu yerga joylang. Kirish — Google hisobingiz emaili bilan.</li></ol>
+    <div><label for="aapi">Web app manzili</label><div class="key"><input id="aapi" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"><button id="aapis" type="button" class="p">Ulash</button></div></div>
+    <p id="aapim" class="mute" aria-live="polite"></p>
+   </div>
+  </div>
+  <div class="card" id="ucard" hidden>
+   <h3>Foydalanuvchilar</h3>
+   <p class="mute">Taklif qilingan odam faqat shu emaili bilan kiradi: kod oʻsha pochtaga keladi. Har kimning jurnali va sozlamasi alohida.</p>
+   <div><label for="uinv">Email</label><div class="key"><input id="uinv" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="dostim@gmail.com"><button id="uinb" type="button" class="p">Taklif qilish</button></div></div>
+   <p id="ums" class="mute" aria-live="polite"></p>
+   <ul id="ulist" class="ulist"></ul>
+  </div>
   <div class="card">
    <h3>Twelve Data kaliti</h3>
    <p class="mute">Jonli narxlar, robotlar va savdo kuzatuvi uchun kerak. Bepul.</p>
@@ -348,7 +399,7 @@
   </div>
   <div class="card" id="tgcard">
    <h3>Telegram bot — 24/7 xabar</h3>
-   <p class="mute">Sayt yopiq, telefon qulflangan boʻlsa ham setap, ertalabki reja va kuzatilayotgan savdo xabarlari Telegramga keladi. Bot sizning Google hisobingizda (Apps Script) har daqiqada bepul ishlaydi. Oʻrnatish kompyuterda qulayroq — taxminan 5 daqiqa.</p>
+   <p class="mute">Sayt yopiq, telefon qulflangan boʻlsa ham setap, ertalabki reja va kuzatilayotgan savdo xabarlari Telegramga keladi. Bot sizning Google hisobingizda (Apps Script) har daqiqada bepul ishlaydi. Shu kodning oʻzida kirish tizimi ham bor. Oʻrnatish kompyuterda qulayroq — taxminan 5 daqiqa.</p>
    <ol class="steps">
     <li>Telegramda <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> ni oching, <b>/newbot</b> yuboring va botga nom bering. U bergan <b>token</b>ni pastga joylang.</li>
     <li>«Bot kodini nusxalash» ni bosing. <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> da yangi loyiha oching, ichidagi hamma narsani oʻchirib, kodni joylang va saqlang (💾).</li>
@@ -423,10 +474,11 @@
 </dialog>
 <div id="toast" role="alert" hidden><span id="tt"></span><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=9"></script>
-<script defer src="assets/engine.js?v=9"></script>
-<script defer src="assets/scalp.js?v=9"></script>
-<script defer src="assets/lab.js?v=9"></script>
-<script defer src="assets/app.js?v=9"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=10"></script>
+<script defer src="assets/engine.js?v=10"></script>
+<script defer src="assets/scalp.js?v=10"></script>
+<script defer src="assets/config.js?v=10"></script>
+<script defer src="assets/lab.js?v=10"></script>
+<script defer src="assets/app.js?v=10"></script>
 </body>
 </html>

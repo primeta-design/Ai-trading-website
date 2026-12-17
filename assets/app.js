@@ -656,7 +656,9 @@ function scSym(){SC.res=null;sdrawn=null;if(scs){scs.setData([]);for(const p of 
 
 /* ---------- ochiq savdolar: kuzatish, boshqarish, «keyin nima boʻladi» ---------- */
 const openTrades=()=>S.trades.filter(t=>t.st==='open'||t.st==='pending');
-function tSave(){S.trades=S.trades.filter(t=>t.st==='open'||t.st==='pending'||Date.now()-(t.xt||0)<6*36e5).slice(0,30);LS.set('trades',S.trades)}
+function tomb(k,id){if(!id)return;const o=LS.get(k)||{};o[id]=Date.now();LS.set(k,o)}
+const tfp=t=>[t.st,t.sl,t.part,t.res,t.e,t.lot,t.t1,t.t2,t.t3,JSON.stringify(t.fl||{})].join('|');
+function tSave(){for(const t of S.trades){const f=tfp(t);if(t._fp!==f){if(t._fp!==undefined||!t.mt)t.mt=Date.now();t._fp=f}}S.trades=S.trades.filter(t=>t.st==='open'||t.st==='pending'||Date.now()-(t.xt||0)<6*36e5).slice(0,30);LS.set('trades',S.trades)}
 function vplNow(E){const I=ins(),cs0=num($('cs').value);if(!(cs0>0))return null;if(I.q==='USD')return cs0;if(I.base)return E>0?cs0/E:null;const k=num($('kurs').value);return k>0?cs0/k:null}
 function friLate(){try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()),g=k=>(p.find(x=>x.type===k)||{}).value;return g('weekday')==='Fri'&&(+g('hour')%24)*60+(+g('minute'))>=930}catch{return false}}
 const tData=t=>t.tds?CACHE[t.tds+'|'+(t.mode==='scalp'?'M1':'M15')]:null;
@@ -678,7 +680,7 @@ function runTrades(){
 }
 function toJournal(t){
  const s=t.dir==='buy'?1:-1,R0=Math.abs(t.e-t.sl0),rr=v=>v!=null&&R0>0?+((v-t.e)*s/R0).toFixed(2):null,id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
- S.journal.unshift({id,t:t.opened,ct:t.xt||Date.now(),sym:t.sym,dir:t.dir,sc:t.sc??null,src:t.mode==='scalp'?'scalp':'track',mode:t.mode,e:t.e,sl:t.sl0,t1:t.t1,t2:t.t2,lot:+(+t.lot||0).toFixed(2),rr1:rr(t.t1),rr2:rr(t.t2),res:t.res,R:t.R,dp:t.dp,vpl:t.vpl||null,pl:Number.isFinite(t.R)&&t.vpl>0&&t.lot>0&&R0>0?+(t.R*R0*t.lot*t.vpl).toFixed(2):null});
+ S.journal.unshift({id,mt:Date.now(),t:t.opened,ct:t.xt||Date.now(),sym:t.sym,dir:t.dir,sc:t.sc??null,src:t.mode==='scalp'?'scalp':'track',mode:t.mode,e:t.e,sl:t.sl0,t1:t.t1,t2:t.t2,lot:+(+t.lot||0).toFixed(2),rr1:rr(t.t1),rr2:rr(t.t2),res:t.res,R:t.R,dp:t.dp,vpl:t.vpl||null,pl:Number.isFinite(t.R)&&t.vpl>0&&t.lot>0&&R0>0?+(t.R*R0*t.lot*t.vpl).toFixed(2):null});
  t.jid=id;jSave();renderJ();renderScalp();
 }
 function closeNow(t){
@@ -905,7 +907,7 @@ async function btRun(){
   const main=kind==='intra'?d.M15:d.M1;if(!BT.busy)return;
   if(!main||main.length<400){btStop('Maʼlumot yetarli emas (kamida 400 ta sham kerak).');return}
   $('bts').textContent='Robot oʻtgan shamlarda qadam-baqadam yurmoqda…';
-  BT.w=new Worker('assets/bt.js?v=9');
+  BT.w=new Worker('assets/bt.js?v=10');
   BT.w.onmessage=e=>{const m=e.data||{};
    if(m.p!=null){$('btp').value=m.p;$('bts').textContent=`Hisoblanmoqda… ${Math.round(m.p*100)}%`;return}
    if(m.err){btStop('Backtest xatosi: '+str(m.err,160));return}
@@ -1025,7 +1027,7 @@ async function mt5Import(file){
   const id='mt5-'+(p.pos||p.t+'-'+p.sym+'-'+p.e);if(ids.has(id))continue;
   const k=mt5Key(p.sym),s=p.dir==='buy'?1:-1,R=p.sl>0&&Math.abs(p.e-p.sl)>0&&(p.e-p.sl)*s>0?+((p.x-p.e)*s/Math.abs(p.e-p.sl)).toFixed(2):null;
   const res=R!=null?(R>.05?'tp1':R<-.05?'sl':'be'):(p.pl>0?'tp1':p.pl<0?'sl':'be');
-  S.journal.push({id,t:p.t,ct:p.ct,sym:k||String(p.sym).slice(0,20),dir:p.dir,sc:null,src:'mt5',mode:'mt5',e:p.e,sl:p.sl||null,t1:p.tp||null,t2:null,lot:+p.lot.toFixed(2),rr1:null,rr2:null,res,R,pl:+p.pl.toFixed(2),dp:k?INS[k].dp:2,x:p.x});ids.add(id);n++;
+  S.journal.push({id,mt:Date.now(),t:p.t,ct:p.ct,sym:k||String(p.sym).slice(0,20),dir:p.dir,sc:null,src:'mt5',mode:'mt5',e:p.e,sl:p.sl||null,t1:p.tp||null,t2:null,lot:+p.lot.toFixed(2),rr1:null,rr2:null,res,R,pl:+p.pl.toFixed(2),dp:k?INS[k].dp:2,x:p.x});ids.add(id);n++;
  }
  S.journal.sort((a,b)=>b.t-a.t);jSave();renderJ();
  return n?`${n} ta MT5 savdosi qoʻshildi${P.length>n?` (${P.length-n} tasi avval qoʻshilgan)`:''}.`:'Hammasi avval qoʻshilgan.';
@@ -1111,6 +1113,158 @@ function renderTG(){
  $('tgbr').value=br||(()=>{const o=-new Date().getTimezoneOffset();return o<=-180&&o>=-600?'ny':'lo'})();
 }
 
+/* ---------- kirish (email kodi + Authenticator) va qurilmalararo sinxronlash ---------- */
+const AU={cs:{},api:'',tok:'',email:'',role:'',totp:false,ver:0,busy:false,dirty:false,merging:false,last:0,err:'',ticket:'',email0:'',dT:null,booted:false};
+const SYNC_SET=['v','scan','tgwin','tgsc','tgbr','tgcode','sbal','nskip','ctf','stf','vg','vs','rsper','rssrc','btk','syk'];
+const SYNC_COL=['journal','trades','rstat','drill','A','F','jdel','tdel'];
+const API_RE=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/;
+const _lsSet=LS.set,_keySet=KEY.set;
+LS.set=(k,v)=>{_lsSet(k,v);if(!AU.merging)syncTouch(k)};
+KEY.set=(k,v)=>{_keySet(k,v);if(!AU.merging&&(k==='td'||k==='an'||k==='tg'))syncTouch('key')};
+function syncTouch(k){
+ if(!AU.tok)return;
+ const sec=SYNC_SET.includes(k)?'set':k==='key'?'k':SYNC_COL.includes(k)?'c':null;if(!sec)return;
+ if(sec!=='c'){const st=LS.get('sts')||{};st[sec]=Date.now();_lsSet('sts',st)}
+ else{const g=colSig(k);if(AU.cs[k]===g)return;AU.cs[k]=g}
+ AU.dirty=true;syncSoon(k==='rstat'?12e4:k==='trades'?3e4:4e3);
+}
+function colSig(k){
+ const a=k==='journal'?S.journal:k==='trades'?S.trades:k==='rstat'?RS.recs:k==='drill'?DR.res:null;
+ if(k==='A')return String(S.A&&S.A.t);if(k==='F')return String(S.F&&S.F.t);if(k==='jdel'||k==='tdel')return JSON.stringify(LS.get(k)||{}).length+'';
+ if(!a)return'';if(k==='rstat')return[a.length,a.filter(r=>r.st==='closed').length,a.filter(r=>r.st==='open').length].join('|');
+ return[a.length,a.reduce((m,x)=>Math.max(m,x.mt||0),0),a.filter(x=>x.res&&x.res!=='open').length].join('|');
+}
+function syncSoon(ms){if(AU.dT&&AU.dTat<=Date.now()+ms)return;clearTimeout(AU.dT);AU.dTat=Date.now()+ms;AU.dT=setTimeout(()=>{AU.dT=null;syncNow()},ms)}
+function auApi(){
+ let q=null;try{q=new URLSearchParams(location.search).get('api')}catch(e){}
+ if(q&&API_RE.test(q))_lsSet('api',q);
+ const cfg=typeof window.AITT_API==='string'&&API_RE.test(window.AITT_API)?window.AITT_API:'';
+ return cfg||LS.get('api')||'';
+}
+async function auCall(a,o){
+ const r=await fetch(AU.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({a},AU.tok?{tok:AU.tok}:{},o||{})),redirect:'follow',cache:'no-store'});
+ if(!r.ok)throw{err:'http',status:r.status};
+ return r.json();
+}
+const AUE={not_invited:'Bu email taklif qilinmagan. Sayt egasidan taklif soʻrang.',rate:'Juda koʻp urinish — bir soatdan keyin qayta urinib koʻring.',wrong:'Kod notoʻgʻri.',expired:'Kod eskirgan — yangisini soʻrang.',tries:'Urinishlar tugadi — yangi kod soʻrang.',email:'Email notoʻgʻri.',auth:'Sessiya tugagan — qayta kiring.',forbidden:'Bu amal faqat sayt egasi uchun.',owner:'Egasini olib tashlab boʻlmaydi.',big:'Maʼlumot juda katta.',conflict:'Boshqa qurilma bilan toʻqnashuv — qayta urinilmoqda.',server:'Server xatosi.',http:'Server javob bermadi.'};
+const auErr=e=>e instanceof TypeError?'Internet yoki server bilan aloqa yoʻq.':(e&&AUE[e.err])||(e&&e.msg)||'Xato yuz berdi.';
+const devName=()=>{const u=navigator.userAgent||'';return(/iPhone|iPad/.test(u)?'iPhone/iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'Qurilma')+' · '+(/Edg\//.test(u)?'Edge':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':/Firefox\//.test(u)?'Firefox':'brauzer')};
+
+/* kirish oynasi */
+function auStep(n,msg,bad){
+ $('auf1').hidden=n!==1;$('auf2').hidden=n!==2;$('auf3').hidden=n!==3;
+ $('auh').textContent=n===1?'Kirish':n===2?'Kodni kiriting':'Ikki bosqichli himoya';
+ $('aun').textContent=n===1?'Emailingizni kiriting — unga 6 xonali kod yuboramiz. Faqat taklif qilingan emaillar kira oladi.':n===2?`${AU.email0} manziliga kod yuborildi. Xat kelmasa, «Spam» papkasini ham tekshiring.`:'Authenticator ilovasidagi 6 xonali kodni kiriting.';
+ $('aum').textContent=msg||'';$('aum').className='aum'+(bad?' bad2':'');
+ setTimeout(()=>{const f=n===1?$('aue'):n===2?$('auc'):$('aut');try{f.focus()}catch(e){}},50);
+}
+function auShow(on){document.body.classList.toggle('locked',on);$('auth').hidden=!on;if(on){drPause();const p=new URLSearchParams(location.search).get('e');if(p&&!$('aue').value)$('aue').value=p;auStep(1)}}
+function auSave(r){AU.tok=r.tok;AU.email=r.email;AU.role=r.role;AU.totp=!!r.totp;_lsSet('auth',{tok:AU.tok,email:AU.email,role:AU.role,totp:AU.totp})}
+function auLost(m){AU.tok='';_lsSet('auth',null);auShow(true);if(m)$('aum').textContent=m}
+async function auSend(e){
+ const btn=$('aus');btn.disabled=true;$('aum').textContent='Yuborilmoqda…';$('aum').className='aum';
+ try{const r=await auCall('code',{email:e});if(!r.ok)throw r;AU.email0=e;$('auc').value='';auStep(2,'Kod yuborildi. 10 daqiqa amal qiladi.')}
+ catch(x){$('aum').textContent=auErr(x);$('aum').className='aum bad2'}
+ finally{btn.disabled=false}
+}
+async function auDone(r){
+ auSave(r);auShow(false);$('aue').value='';$('auc').value='';$('aut').value='';
+ try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+ await syncNow(true);bootRobots();renderAcct();renderUsers();
+}
+
+/* sinxronlash: har bo‘limni birlashtirish */
+const mtOf=r=>r?(r.mt||r.xt||r.ct||(r.lt?r.lt*1000:0)||r.t||r.created||0):0;
+const newer=(x,y)=>mtOf(y)>mtOf(x)?y:x;
+const rsPick=(x,y)=>x.st==='closed'&&y.st!=='closed'?x:y.st==='closed'&&x.st!=='closed'?y:newer(x,y);
+function mergeArr(a,b,key,del,pick){
+ const m=new Map();for(const x of a||[])if(x&&x[key]!=null)m.set(x[key],x);
+ for(const y of b||[]){if(!y||y[key]==null)continue;const x=m.get(y[key]);m.set(y[key],x?pick(x,y):y)}
+ if(del)for(const id in del){const x=m.get(id);if(x&&del[id]>=mtOf(x))m.delete(id)}
+ return[...m.values()];
+}
+function delMerge(a,b){const o=Object.assign({},a||{});for(const k in b||{})o[k]=Math.max(o[k]||0,+b[k]||0);const cut=Date.now()-90*864e5;for(const k in o)if(o[k]<cut)delete o[k];return o}
+function syncPayload(){
+ const set={};for(const k of SYNC_SET){const v=LS.get(k);if(v!==null&&v!==undefined)set[k]=v}
+ const st=LS.get('sts')||{};
+ return{v:1,set:{ts:st.set||0,v:set},keys:LS.get('syk')!==false?{ts:st.k||0,v:{td:KEY.get('td'),an:KEY.get('an'),tg:KEY.get('tg')}}:null,
+  journal:S.journal,jdel:LS.get('jdel')||{},trades:S.trades,tdel:LS.get('tdel')||{},rstat:RS.recs,drill:DR.res||[],A:S.A&&!S.A.sample?S.A:null,F:S.F||null};
+}
+function sig(d){if(!d)return'';const mx=a=>(a||[]).reduce((m,x)=>Math.max(m,mtOf(x)),0);return JSON.stringify([d.set&&d.set.ts,d.keys&&d.keys.ts,(d.journal||[]).length,mx(d.journal),Object.keys(d.jdel||{}).length,(d.trades||[]).length,mx(d.trades),Object.keys(d.tdel||{}).length,(d.rstat||[]).length,mx(d.rstat),(d.rstat||[]).filter(r=>r.st==='closed').length,(d.drill||[]).length,d.A&&d.A.t,d.F&&d.F.t])}
+function syncApply(R){
+ if(!R||R.v!==1)return;
+ const sym0=$('sym').value;let reSet=false,aNew=false;
+ AU.merging=true;
+ try{
+  const st=LS.get('sts')||{};
+  if(R.set&&R.set.ts>(st.set||0)){for(const k in R.set.v)if(SYNC_SET.includes(k))_lsSet(k,R.set.v[k]);st.set=R.set.ts;reSet=true}
+  if(R.keys&&LS.get('syk')!==false&&R.keys.ts>(st.k||0)){const v=R.keys.v||{};for(const k of['td','an','tg'])_keySet(k,v[k]||'');st.k=R.keys.ts}
+  _lsSet('sts',st);
+  const jdel=delMerge(LS.get('jdel'),R.jdel),tdel=delMerge(LS.get('tdel'),R.tdel);_lsSet('jdel',jdel);_lsSet('tdel',tdel);
+  S.journal=mergeArr(S.journal,R.journal,'id',jdel,newer).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,1000);_lsSet('journal',S.journal);
+  S.trades=mergeArr(S.trades,R.trades,'id',tdel,newer).filter(t=>t.st==='open'||t.st==='pending'||Date.now()-(t.xt||0)<6*36e5).slice(0,30);_lsSet('trades',S.trades);
+  RS.recs=mergeArr(RS.recs,R.rstat,'key',null,rsPick).sort((a,b)=>a.t-b.t).slice(-1000);_lsSet('rstat',RS.recs);
+  DR.res=mergeArr(DR.res||[],R.drill,'t',null,x=>x).sort((a,b)=>a.t-b.t).slice(-200);_lsSet('drill',DR.res);
+  if(R.A&&(!S.A||S.A.sample||(R.A.t||0)>(S.A.t||0))){S.A=R.A;_lsSet('A',S.A);aNew=true}
+  if(R.F&&(!S.F||(R.F.t||0)>(S.F.t||0))){S.F=R.F;_lsSet('F',S.F)}
+ }finally{AU.merging=false}
+ if(reSet){setVals(LS.get('v'));scanLoad();riskChips();S.view={g:LS.get('vg')==='tv'?'tv':'robot',s:LS.get('vs')==='tv'?'tv':'robot'};$('syk').checked=LS.get('syk')!==false}
+ onSym(false);if($('sym').value!==sym0){renderTV();if(S.liveOn)startLive();scSym()}
+ if(aNew&&S.A&&S.A.sym===sym())applyA();
+ renderAll();renderTG();renderScanCfg();renderKeys();if(S.tab==='jurnal')showJV(S.jv);
+}
+async function syncNow(force){
+ if(!AU.tok||!AU.api)return;
+ if(AU.busy){AU.again=true;return}
+ AU.busy=true;AU.err='';renderAcct();
+ try{
+  const r=await auCall('pull');if(!r.ok)throw r;
+  syncApply(r.data);AU.ver=r.ver;let remote=r.data;
+  for(let i=0;i<4;i++){
+   const p=syncPayload();if(!force&&!AU.dirty&&sig(p)===sig(remote))break;if(force&&!AU.dirty&&remote&&sig(p)===sig(remote))break;
+   const w=await auCall('push',{base:AU.ver,data:p});
+   if(w.ok){AU.ver=w.ver;AU.dirty=false;break}
+   if(w.err==='conflict'){syncApply(w.data);AU.ver=w.ver;remote=w.data;continue}
+   throw w;
+  }
+  AU.last=Date.now();
+ }catch(e){AU.err=auErr(e);if(e&&e.err==='auth')auLost(AUE.auth)}
+ finally{AU.busy=false;renderAcct();if(S.tab==='sozlama'&&AU.role==='owner')renderUsers();if(AU.again){AU.again=false;syncSoon(1500)}}
+}
+async function auLogout(){
+ const b=$('aout');if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Rostdan chiqasizmi? Yana bosing';setTimeout(()=>{b.dataset.ok='';b.textContent='Chiqish'},5000);return}
+ b.disabled=true;try{await syncNow();await auCall('logout')}catch(e){}
+ for(const k of['td','an','tg'])_keySet(k,'');
+ for(const k of['auth','journal','trades','rstat','drill','A','F','sts','jdel','tdel','v','scan','bt','tgcode'])try{localStorage.removeItem('aitt.'+k)}catch(e){}
+ location.replace(location.pathname);
+}
+
+/* Sozlama: hisob va foydalanuvchilar */
+function renderAcct(){
+ if(!$('acard'))return;const on=!!AU.api&&!!AU.tok;
+ $('aon').hidden=!on;$('aoff').hidden=!!AU.api;
+ if(!AU.api){$('aapi').value=$('aapi').value||'';return}
+ if(!on)return;
+ $('awho').textContent=AU.email;$('arole').textContent=AU.role==='owner'?'egasi':'foydalanuvchi';
+ $('ast').textContent=AU.busy?'Sinxronlanmoqda…':AU.err?AU.err:AU.last?`Sinxronlandi: ${hm(AU.last)} · har oʻzgarishda va har 5 daqiqada.`:'Hali sinxronlanmagan.';
+ $('ast').className=AU.err?'bad2':'mute';
+ $('syk').checked=LS.get('syk')!==false;
+ $('a2s').textContent=AU.totp?'Yoqilgan: kirishda email kodidan keyin Authenticator kodi ham soʻraladi.':'Oʻchiq. Yoqsangiz, emailingizni kimdir egallasa ham Authenticator kodisiz kira olmaydi.';
+ if(!S.a2)$('a2b').textContent=AU.totp?'Authenticator’ni oʻchirish':'Authenticator’ni yoqish';
+}
+async function renderUsers(){
+ const c=$('ucard');if(!c)return;if(AU.role!=='owner'||!AU.tok){c.hidden=true;return}c.hidden=false;
+ try{const r=await auCall('users');if(!r.ok)throw r;
+  $('ulist').innerHTML=r.users.map(u=>`<li><div><b>${esc(u.email)}</b><span class="mute">${u.role==='owner'?'egasi':'foydalanuvchi'} · ${u.seen?'oxirgi kirish '+esc(dt(u.seen)):'hali kirmagan'}${u.dev?` · ${u.dev} ta qurilma`:''}${u.totp?' · 2FA':''}</span></div>${u.role==='owner'?'':`<button type="button" class="sm q dg" data-urm="${esc(u.email)}">Olib tashlash</button>`}</li>`).join('');
+ }catch(e){$('ums').textContent=auErr(e)}
+}
+function bootRobots(){
+ if(AU.booted)return;AU.booted=true;
+ if(S.tab!=='grafik'&&KEY.get('td')&&(LS.get('live')||LS.get('live')===null))startLive();
+ if(SC.on&&S.tab!=='skalping'&&KEY.get('td'))startScalp();
+ if((openTrades().length||SCAN.on)&&KEY.get('td')){ensurePoll();pump()}
+}
+
 /* ---------- tablar ---------- */
 const JV=['savdo','robot','bt','mashq'];
 function showJV(v){
@@ -1131,7 +1285,7 @@ function showTab(t){
  if(t==='grafik'){applyView();if(initChart()){drawn=null;plot()}startLive();renderLive()}
  if(t==='skalping'){applyView();startScalp();if(initSChart()){sdrawn=null;plotScalp()}renderScalp()}
  if(t==='jurnal')showJV(S.jv);else drPause();
- if(t==='sozlama'){renderKeys();renderScanCfg();renderTG()}
+ if(t==='sozlama'){renderKeys();renderScanCfg();renderTG();renderAcct();renderUsers()}
  if(t==='asosiy'){renderDay();renderScan();renderPlan()}
  renderTV();
 }
@@ -1222,12 +1376,12 @@ $('jsave').addEventListener('click',()=>{
  const c0=calc(),R=score(c0),A=S.A;
  if(!c0.ok){jsm('Avval kirish va SL ni kiriting.');return}
  if(A&&A.sample&&!S.manual){jsm('Namuna tahlil saqlanmaydi — oʻz tahlilingizni qiling yoki darajalarni kiriting.');return}
- S.journal.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:Date.now(),sym:sym(),dir:c0.dir,sc:R?R.sc:null,src:A&&!A.sample?A.src||'shot':'manual',e:c0.E,sl:c0.SL,t1:c0.T1,t2:c0.T2,lot:+c0.lot.toFixed(2),rr1:c0.rr1!=null?+c0.rr1.toFixed(2):null,rr2:c0.rr2!=null?+c0.rr2.toFixed(2):null,res:'open',R:null,dp:dpOf(),vpl:c0.vpl||null});
+ S.journal.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),mt:Date.now(),t:Date.now(),sym:sym(),dir:c0.dir,sc:R?R.sc:null,src:A&&!A.sample?A.src||'shot':'manual',e:c0.E,sl:c0.SL,t1:c0.T1,t2:c0.T2,lot:+c0.lot.toFixed(2),rr1:c0.rr1!=null?+c0.rr1.toFixed(2):null,rr2:c0.rr2!=null?+c0.rr2.toFixed(2):null,res:'open',R:null,dp:dpOf(),vpl:c0.vpl||null});
  jSave();renderJ();jsm('Jurnalga saqlandi. Natijasini «Jurnal» tabida belgilang.');
 });
-$('jt').addEventListener('change',e=>{const s=e.target.closest('select[data-id]');if(!s)return;const r=S.journal.find(x=>x.id===s.dataset.id);if(!r)return;const v=s.value;r.res=v;r.R=v==='tp1'?r.rr1:v==='tp2'?(r.rr2!=null?r.rr2:r.rr1):v==='sl'?-1:v==='be'?0:null;jSave();s.blur();S.jdirty=false;renderJ()});
+$('jt').addEventListener('change',e=>{const s=e.target.closest('select[data-id]');if(!s)return;const r=S.journal.find(x=>x.id===s.dataset.id);if(!r)return;const v=s.value;r.mt=Date.now();r.res=v;r.R=v==='tp1'?r.rr1:v==='tp2'?(r.rr2!=null?r.rr2:r.rr1):v==='sl'?-1:v==='be'?0:null;jSave();s.blur();S.jdirty=false;renderJ()});
 $('jt').addEventListener('focusout',()=>{if(S.jdirty)setTimeout(renderJ,0)});
-$('jt').addEventListener('click',e=>{const b=e.target.closest('button[data-del]');if(!b)return;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tasdiqlash';setTimeout(()=>{b.dataset.ok='';b.textContent='Oʻchirish'},4000);return}S.journal=S.journal.filter(x=>x.id!==b.dataset.del);jSave();renderJ()});
+$('jt').addEventListener('click',e=>{const b=e.target.closest('button[data-del]');if(!b)return;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tasdiqlash';setTimeout(()=>{b.dataset.ok='';b.textContent='Oʻchirish'},4000);return}S.journal=S.journal.filter(x=>x.id!==b.dataset.del);tomb('jdel',b.dataset.del);jSave();renderJ()});
 $('jexp').addEventListener('click',()=>{const b=new Blob([JSON.stringify(S.journal,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='savdo-jurnali-'+new Date().toLocaleDateString('sv')+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)});
 $('jimp').addEventListener('change',async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;try{const arr=JSON.parse(await fl.text());if(!Array.isArray(arr))throw 0;const ids=new Set(S.journal.map(x=>x.id));let n=0;for(const x of arr)if(x&&typeof x.id==='string'&&!ids.has(x.id)&&Number.isFinite(x.t)){S.journal.push(x);n++}S.journal.sort((a,b)=>b.t-a.t);jSave();renderJ();$('jst').textContent=n+' ta yozuv tiklandi.'}catch{$('jst').textContent='Fayl notoʻgʻri.'}});
 $('ktdc').addEventListener('click',()=>checkTD());
@@ -1260,7 +1414,7 @@ $('tdm').addEventListener('change',dlgCalc);
 $('tdl').addEventListener('input',()=>{DLG.lotTouched=true;dlgCalc()});
 $('tdf').addEventListener('submit',e=>{e.preventDefault();dlgSave()});
 $('tdno').addEventListener('click',dlgClose);
-$('tddel').addEventListener('click',()=>{const b=$('tddel');if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tasdiqlash: oʻchirish';return}S.trades=S.trades.filter(x=>x.id!==DLG.id);tSave();dlgClose();renderTrades();marks();smarks()});
+$('tddel').addEventListener('click',()=>{const b=$('tddel');if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tasdiqlash: oʻchirish';return}tomb('tdel',DLG.id);S.trades=S.trades.filter(x=>x.id!==DLG.id);tSave();dlgClose();renderTrades();marks();smarks()});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.tadd){dlgOpen({mode:S.tab==='skalping'?'scalp':'swing'});return}
@@ -1269,13 +1423,46 @@ document.addEventListener('click',e=>{
  if(b.dataset.tedit)dlgOpen({id:t.id,st:t.st,sym:t.sym,mode:t.mode,e:t.e,sl:t.sl,t1:t.t1,t2:t.t2,t3:t.t3,lot:t.lot,dp:t.dp});
  else if(b.dataset.tclose){if(!(S.tconf&&S.tconf.id===id&&S.tconf.until>Date.now())){S.tconf={id,until:Date.now()+5e3};renderTrades();setTimeout(()=>{if(S.tconf&&S.tconf.id===id){S.tconf=null;renderTrades()}},5200);return}S.tconf=null;if(t.st==='pending'){Object.assign(t,{st:'closed',res:'skip',jid:'skip',xt:Date.now()});tSave();renderTrades();marks();smarks()}else closeNow(t)}
  else if(b.dataset.treopen)reopen(t);
- else if(b.dataset.thide){S.trades=S.trades.filter(x=>x!==t);tSave();renderTrades()}
+ else if(b.dataset.thide){tomb('tdel',t.id);S.trades=S.trades.filter(x=>x!==t);tSave();renderTrades()}
 });
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.k)S.dopen[d.dataset.k]=d.open},true);
 $('newsd').addEventListener('toggle',renderTV);
 for(const[seg,k,lk]of[['gview','g','vg'],['sview','s','vs']])$(seg).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||b.dataset.v===S.view[k])return;S.view[k]=b.dataset.v;LS.set(lk,S.view[k]);applyView();if(b.dataset.v==='robot'){if(k==='g'){drawn=null;plot()}else{sdrawn=null;plotScalp()}}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rob]');if(!b)return;if(b.dataset.rob==='1'){if(S.liveOn)stopLive();else startLive()}else{if(SC.on)stopScalp();else startScalp()}renderHome()});
 $('hkc').addEventListener('click',()=>checkTD($('hk'),$('hks')));
+$('auf1').addEventListener('submit',e=>{e.preventDefault();const v=String($('aue').value||'').trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){auStep(1,AUE.email,true);return}auSend(v)});
+$('auf2').addEventListener('submit',async e=>{e.preventDefault();const c=String($('auc').value||'').replace(/\D/g,'');if(c.length!==6){$('aum').textContent='6 xonali kodni kiriting.';$('aum').className='aum bad2';return}
+ $('aum').textContent='Tekshirilmoqda…';$('aum').className='aum';
+ try{const r=await auCall('verify',{email:AU.email0,code:c,dev:devName()});if(!r.ok)throw r;if(r.need==='totp'){AU.ticket=r.ticket;$('aut').value='';auStep(3);return}await auDone(r)}
+ catch(x){$('aum').textContent=auErr(x)+(x&&x.left!=null?` Yana ${x.left} ta urinish.`:'');$('aum').className='aum bad2'}});
+$('auf3').addEventListener('submit',async e=>{e.preventDefault();const c=String($('aut').value||'').replace(/\D/g,'');if(c.length!==6)return;
+ try{const r=await auCall('verify2',{ticket:AU.ticket,code:c});if(!r.ok)throw r;await auDone(r)}
+ catch(x){$('aum').textContent=auErr(x)+(x&&x.left!=null?` Yana ${x.left} ta urinish.`:'');$('aum').className='aum bad2';if(x&&x.err==='expired')auStep(1,AUE.expired,true)}});
+$('auback').addEventListener('click',()=>auStep(1));
+$('aures').addEventListener('click',()=>{if(AU.email0)auSend(AU.email0)});
+$('aout').addEventListener('click',auLogout);
+$('asn').addEventListener('click',()=>syncNow(true));
+$('syk').addEventListener('change',()=>{LS.set('syk',$('syk').checked);renderAcct()});
+$('alink').addEventListener('click',async()=>{const u=location.origin+location.pathname+'?api='+encodeURIComponent(AU.api)+'&e='+encodeURIComponent(AU.email);try{await navigator.clipboard.writeText(u);$('ast').textContent='Havola nusxalandi — boshqa qurilmada oching va shu email bilan kiring.'}catch{$('ast').textContent=u}});
+$('aapis').addEventListener('click',async()=>{const v=String($('aapi').value||'').trim();if(!API_RE.test(v)){$('aapim').textContent='Manzil https://script.google.com/macros/s/…/exec koʻrinishida boʻlishi kerak.';return}
+ $('aapim').textContent='Tekshirilmoqda…';const old=AU.api;AU.api=v;
+ try{const r=await auCall('hello');if(!r.ok)throw r;_lsSet('api',v);$('aapim').textContent='Ulandi. Endi Google hisobingiz emaili bilan kiring.';renderAcct();auShow(true)}
+ catch(x){AU.api=old;$('aapim').textContent='Ulanib boʻlmadi: '+auErr(x)+' Web app «Anyone» uchun joylanganini tekshiring.'}});
+$('a2b').addEventListener('click',async()=>{
+ if(S.a2){S.a2=null;$('a2f').hidden=true;$('a2set').hidden=true;renderAcct();return}
+ if(AU.totp){S.a2='off';$('a2f').hidden=false;$('a2set').hidden=true;$('a2b').textContent='Bekor qilish';$('a2s').textContent='Oʻchirish uchun Authenticator kodini kiriting.';$('a2c').value='';$('a2c').focus();return}
+ try{const r=await auCall('totp_init');if(!r.ok)throw r;S.a2='on';$('a2k').textContent=r.secret.replace(/(.{4})/g,'$1 ').trim();$('a2u').href=r.uri;$('a2set').hidden=false;$('a2f').hidden=false;$('a2b').textContent='Bekor qilish';$('a2s').textContent='Kalitni ilovaga qoʻshing va ilova koʻrsatgan 6 xonali kodni kiriting.';$('a2c').value=''}
+ catch(x){$('a2s').textContent=auErr(x)}});
+$('a2ok').addEventListener('click',async()=>{const c=String($('a2c').value||'').replace(/\D/g,'');if(c.length!==6){$('a2s').textContent='6 xonali kodni kiriting.';return}
+ try{const r=await auCall(S.a2==='off'?'totp_off':'totp_on',{code:c});if(!r.ok)throw r;AU.totp=!!r.totp;_lsSet('auth',{tok:AU.tok,email:AU.email,role:AU.role,totp:AU.totp});S.a2=null;$('a2f').hidden=true;$('a2set').hidden=true;renderAcct()}
+ catch(x){$('a2s').textContent=auErr(x)}});
+$('uinb').addEventListener('click',async()=>{const v=String($('uinv').value||'').trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){$('ums').textContent=AUE.email;return}
+ $('uinb').disabled=true;$('ums').textContent='Taklif yuborilmoqda…';
+ try{const r=await auCall('invite',{email:v,site:location.origin+location.pathname});if(!r.ok)throw r;$('ums').textContent=`${v} ga taklif xati yuborildi. U faqat shu email bilan kira oladi.`;$('uinv').value='';renderUsers()}
+ catch(x){$('ums').textContent=auErr(x)}finally{$('uinb').disabled=false}});
+$('ulist').addEventListener('click',async e=>{const b=e.target.closest('[data-urm]');if(!b)return;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tasdiqlash';setTimeout(()=>{b.dataset.ok='';b.textContent='Olib tashlash'},4000);return}
+ try{const r=await auCall('remove',{email:b.dataset.urm});if(!r.ok)throw r;$('ums').textContent=`${b.dataset.urm} olib tashlandi — u endi kira olmaydi.`;renderUsers()}catch(x){$('ums').textContent=auErr(x)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AU.tok&&Date.now()-AU.last>6e4)syncNow()});
 $('jvseg').addEventListener('click',e=>{const b=e.target.closest('[data-jv]');if(b)showJV(b.dataset.jv)});
 $('rsper').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){S.rsper=b.dataset.v;LS.set('rsper',S.rsper);renderRS()}});
 $('rssrc').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){S.rssrc=b.dataset.v;LS.set('rssrc',S.rssrc);renderRS()}});
@@ -1299,7 +1486,7 @@ $('tgkv').addEventListener('click',()=>{const i=$('tgk'),sh=i.type==='password';
 $('tgwin').addEventListener('change',()=>LS.set('tgwin',$('tgwin').value));
 $('tgsc').addEventListener('change',()=>LS.set('tgsc',$('tgsc').value==='1'));
 $('tgbr').addEventListener('change',()=>LS.set('tgbr',$('tgbr').value));
-$('tgcode2').addEventListener('click',async()=>{$('tgs').textContent='Kod yuklanmoqda…';try{const r=await fetch('bot/Code.gs?v=9',{cache:'no-store'});if(!r.ok)throw 0;const t=await r.text();await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Endi script.google.com da yangi loyihaga joylang va saqlang.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
+$('tgcode2').addEventListener('click',async()=>{$('tgs').textContent='Kod yuklanmoqda…';try{const r=await fetch('bot/Code.gs?v=10',{cache:'no-store'});if(!r.ok)throw 0;const t=await r.text();await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Endi script.google.com da yangi loyihaga joylang va saqlang.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
 $('tgcp').addEventListener('click',async()=>{
  const tg=$('tgk').value.trim();KEY.set('tg',tg);
  if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}
@@ -1331,6 +1518,7 @@ const SAMPLE={sample:1,sym:'XAUUSD',tfs:['H4','H1','M15'],price:3684.4,htf:'bear
 function start(){
  $('gsym').innerHTML=$('sym').innerHTML;$('ssym').innerHTML=$('sym').innerHTML;$('asym').innerHTML=$('sym').innerHTML;
  S.view={g:LS.get('vg')==='tv'?'tv':'robot',s:LS.get('vs')==='tv'?'tv':'robot'};
+ AU.api=auApi();{const a=LS.get('auth');if(a&&a.tok&&AU.api){AU.tok=a.tok;AU.email=a.email||'';AU.role=a.role||'';AU.totp=!!a.totp}}
  setVals(LS.get('v'));jLoad();riskChips();rsLoad();scanLoad();drLoad();
  S.jv=LS.get('jv')||'savdo';S.rsper=LS.get('rsper')||'30';S.rssrc=LS.get('rssrc')||'all';S.btk=LS.get('btk')==='scalp'?'scalp':'intra';
  const tr=LS.get('trades');S.trades=Array.isArray(tr)?tr.filter(t=>t&&t.id&&t.e>0&&t.sl0>0):[];
@@ -1343,9 +1531,10 @@ function start(){
  renderStart();renderAll();tick();setInterval(tick,3e4);
  const ro=new ResizeObserver(()=>draw());ro.observe($('map'));
  showTab(location.hash.slice(1));
- if(S.tab!=='grafik'&&KEY.get('td')&&(LS.get('live')||LS.get('live')===null))startLive();
- if(SC.on&&S.tab!=='skalping'&&KEY.get('td'))startScalp();
- if((openTrades().length||SCAN.on)&&KEY.get('td')){ensurePoll();pump()}
+ if(AU.api&&!AU.tok)auShow(true);else bootRobots();
+ if(AU.tok){syncNow();auCall('me').then(r=>{if(r&&r.ok){AU.role=r.role;AU.totp=!!r.totp;_lsSet('auth',{tok:AU.tok,email:r.email,role:r.role,totp:AU.totp});renderAcct();renderUsers()}else if(r&&r.err==='auth')auLost(AUE.auth)}).catch(()=>{})}
+ setInterval(()=>{if(AU.tok&&!document.hidden)syncNow()},5*6e4);
+ renderAcct();
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }
 start();
