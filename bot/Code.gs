@@ -734,6 +734,7 @@ return{run,cfgOf};
    2) tick() — jadval chaqiradi: Telegram buyruqlari, setaplar, savdo kuzatuvi.
    3) doGet() — MT5 koʻrsatkichi uchun signal (Web app sifatida joylansa).
    4) sinov() — botga sinov xabari. toxtatish() — jadvalni oʻchirish. */
+function aittRaw_(){var p=aittRaw_();if(p)return p;return typeof AITT_BOT_CFG!=='undefined'?AITT_BOT_CFG:''}
 function aittEnv_(){
   var P=PropertiesService.getScriptProperties(),CA=CacheService.getScriptCache();
   function fetch_(u,o){var r=UrlFetchApp.fetch(u,Object.assign({muteHttpExceptions:true,followRedirects:true},o||{}));return{code:r.getResponseCode(),text:r.getContentText()}}
@@ -752,12 +753,12 @@ function aittEnv_(){
 }
 function tick(){
   var lock=LockService.getScriptLock();if(!lock.tryLock(2000))return;
-  try{var r=AITT.run(aittEnv_(),PropertiesService.getScriptProperties().getProperty('AITT_BOT'));if(r&&r.sent&&r.sent.length)console.log('Yuborildi: '+r.sent.length+' ta xabar')}
+  try{var r=AITT.run(aittEnv_(),aittRaw_());if(r&&r.sent&&r.sent.length)console.log('Yuborildi: '+r.sent.length+' ta xabar')}
   finally{lock.releaseLock()}
 }
 function ornatish(){
-  var raw=PropertiesService.getScriptProperties().getProperty('AITT_BOT');
-  if(!raw)throw new Error('Avval: Loyiha sozlamalari (⚙) → Script properties → AITT_BOT nomli xususiyat qoʻshing (saytdagi «Kalit matnini nusxalash»).');
+  var raw=aittRaw_();
+  if(!raw)throw new Error('Kodda bot sozlamasi yoʻq. Saytda bot tokenini kiritib, «Bot kodini nusxalash» bilan kodni qayta oling.');
   if(!AITT.cfgOf(aittEnv_(),raw))throw new Error('AITT_BOT matni notoʻgʻri. Saytdan qayta nusxalang va toʻliq joylang.');
   ScriptApp.getProjectTriggers().forEach(function(t){if(t.getHandlerFunction()==='tick')ScriptApp.deleteTrigger(t)});
   ScriptApp.newTrigger('tick').timeBased().everyMinutes(1).create();
@@ -769,14 +770,14 @@ function toxtatish(){
   console.log('Bot toʻxtatildi. Qayta yoqish: ornatish');
 }
 function sinov(){
-  var E=aittEnv_(),S=E.load(),C=AITT.cfgOf(E,PropertiesService.getScriptProperties().getProperty('AITT_BOT'));
+  var E=aittEnv_(),S=E.load(),C=AITT.cfgOf(E,aittRaw_());
   if(!C)throw new Error('AITT_BOT topilmadi yoki notoʻgʻri.');
   if(!S.chat){console.log('Bot hali ulanmagan: Telegramʼda botingizga kodni yuboring ('+C.code+'), bir daqiqadan keyin qayta urinib koʻring.');return}
   var r=E.post('https://api.telegram.org/bot'+C.tg+'/sendMessage',{chat_id:S.chat,text:'Sinov xabari ✅ Bot ishlayapti.'});
   console.log(r.code===200?'Yuborildi.':'Telegram javobi: '+r.code);
 }
 function doGet(e){
-  var p=(e&&e.parameter)||{},E=aittEnv_(),C=AITT.cfgOf(E,PropertiesService.getScriptProperties().getProperty('AITT_BOT'));
+  var p=(e&&e.parameter)||{},E=aittEnv_(),C=AITT.cfgOf(E,aittRaw_());
   var ok=C&&String(p.k||'').toUpperCase()===String(C.code).toUpperCase();
   var txt=ok?(E.sig(String(p.s||'XAUUSD').toUpperCase().replace(/[^A-Z0-9]/g,''))||'v=1\nerr=nodata'):'v=1\nerr=key';
   return ContentService.createTextOutput(txt).setMimeType(ContentService.MimeType.TEXT);

@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=10">
+<link rel="stylesheet" href="assets/style.css?v=11">
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -401,11 +401,11 @@
    <h3>Telegram bot — 24/7 xabar</h3>
    <p class="mute">Sayt yopiq, telefon qulflangan boʻlsa ham setap, ertalabki reja va kuzatilayotgan savdo xabarlari Telegramga keladi. Bot sizning Google hisobingizda (Apps Script) har daqiqada bepul ishlaydi. Shu kodning oʻzida kirish tizimi ham bor. Oʻrnatish kompyuterda qulayroq — taxminan 5 daqiqa.</p>
    <ol class="steps">
-    <li>Telegramda <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> ni oching, <b>/newbot</b> yuboring va botga nom bering. U bergan <b>token</b>ni pastga joylang.</li>
-    <li>«Bot kodini nusxalash» ni bosing. <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> da yangi loyiha oching, ichidagi hamma narsani oʻchirib, kodni joylang va saqlang (💾).</li>
-    <li>«Kalit matnini nusxalash» ni bosing. Apps Scriptʼda ⚙ <b>Loyiha sozlamalari</b> → pastda <b>Script properties</b> → <b>Add script property</b>: nomi <b>AITT_BOT</b>, qiymatiga joylang → <b>Save</b>.</li>
-    <li>Kod oynasida yuqoridagi roʻyxatdan <b>ornatish</b> ni tanlab, <b>Run</b> ni bosing. Google ruxsat soʻraydi: <b>Advanced</b> → <b>Go to … (unsafe)</b> → <b>Allow</b>. Bu sizning oʻz skriptingiz, boshqa hech kim unga kira olmaydi.</li>
-    <li>Telegramda botingizga pastdagi kodni yuboring — bir daqiqada «Ulandi ✅» javobi keladi.</li>
+    <li>Telegramda <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> → <b>/newbot</b> → botga nom bering. U bergan <b>token</b>ni pastga joylang.</li>
+    <li>«Bot kodini nusxalash» ni bosing — kod ichiga tokeningiz va sozlamangiz oʻzi qoʻshiladi.</li>
+    <li><a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> da yangi loyiha: ichidagi hamma narsani oʻchiring, joylang, 💾 saqlang.</li>
+    <li>Yuqoridagi roʻyxatdan <b>ornatish</b> ni tanlab <b>Run</b> bosing → <b>Advanced → Go to … (unsafe) → Allow</b> (bu oʻz skriptingiz).</li>
+    <li>Telegramda botingizga pastdagi kodni yuboring — bir daqiqada «Ulandi ✅» keladi.</li>
    </ol>
    <div><label for="tgk">Bot tokeni</label><div class="key"><input id="tgk" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="tgkv" type="button" class="q">Koʻrsatish</button></div></div>
    <div class="g3">
@@ -413,7 +413,7 @@
     <div><label for="tgsc">Skalp xabarlari</label><select id="tgsc"><option value="1">Ha</option><option value="0">Yoʻq</option></select></div>
     <div><label for="tgbr">Ertalabki reja</label><select id="tgbr"><option value="lo">London oldidan</option><option value="ny">New York oldidan</option><option value="off">Yubormasin</option></select></div>
    </div>
-   <div class="acts"><button id="tgcode2" type="button">Bot kodini nusxalash</button><button id="tgcp" type="button" class="p">Kalit matnini nusxalash</button></div>
+   <div class="acts"><button id="tgcode2" type="button" class="p">Bot kodini nusxalash</button></div>
    <textarea id="tgblob" class="blob" readonly hidden aria-label="Kalit matni"></textarea>
    <p id="tgs" class="mute" aria-live="polite"></p>
    <div class="tgc"><span class="mute">Botga yuboriladigan kod</span><b id="tgcode" class="n">—</b><button id="tgcc" type="button" class="sm">Nusxalash</button></div>
@@ -474,11 +474,11 @@
 </dialog>
 <div id="toast" role="alert" hidden><span id="tt"></span><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=10"></script>
-<script defer src="assets/engine.js?v=10"></script>
-<script defer src="assets/scalp.js?v=10"></script>
-<script defer src="assets/config.js?v=10"></script>
-<script defer src="assets/lab.js?v=10"></script>
-<script defer src="assets/app.js?v=10"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=11"></script>
+<script defer src="assets/engine.js?v=11"></script>
+<script defer src="assets/scalp.js?v=11"></script>
+<script defer src="assets/config.js?v=11"></script>
+<script defer src="assets/lab.js?v=11"></script>
+<script defer src="assets/app.js?v=11"></script>
 </body>
 </html>
