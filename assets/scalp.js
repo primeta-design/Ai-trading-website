@@ -130,7 +130,7 @@ function manage(tr,c){
  const up=tr.dir==='buy',sg=up?1:-1,R0=Math.abs(tr.e-tr.sl0);if(!(R0>0))return null;
  const f=c.fmt||(v=>String(+(+v).toFixed(5))),tf=c.tf||60,now=c.now||Date.now(),n=b.length,price=b[n-1].c;
  const T=JSON.parse(JSON.stringify(tr));T.fl=T.fl||{};if(T.sl==null)T.sl=T.sl0;T.part=T.part||0;T.real=T.real||0;
- const ev=[],Rof=p=>(p-T.e)*sg/R0,last=[T.t3,T.t2,T.t1].find(v=>v!=null),beR=T.mode==='scalp'?1.5:1;
+ const ev=[],Rof=p=>(p-T.e)*sg/R0,last=[T.t3,T.t2,T.t1].find(v=>v!=null),beR=T.be!=null?+T.be:(T.mode==='scalp'?1.5:1);
  if(T.st==='pending'){
   const cT=Math.floor((T.created||T.opened)/1000/tf)*tf+tf;let fill=null;
   for(let i=0;i<n;i++){const x=b[i];if(x.t<cT)continue;
@@ -163,7 +163,7 @@ function manage(tr,c){
    ev.push({k:'tp1',m:`TP1 ✓ ${f(T.t1)}: pozitsiyaning yarmini yoping va SL ni kirish narxiga (${f(T.e)}) suring.`})}
   if(!T.fl.tp2&&T.t2!=null&&T.t2!==last&&reach(T.t2)){T.fl.tp2=1;T.real+=.3*Rof(T.t2);T.part=Math.min(.8,T.part+.3);if(T.t1!=null&&(up?T.t1>T.sl:T.t1<T.sl)){T.sl=T.t1;T.slAt=x.t*1000}
    ev.push({k:'tp2',m:`TP2 ✓ ${f(T.t2)}: yana 30% yoping va SL ni TP1 (${f(T.t1)}) ga suring. Qolgani ${f(last)} gacha.`})}
-  if(!T.fl.be&&!T.fl.tp1&&Rof(fx)>=beR&&Rof(T.sl)<0){T.fl.be=1;T.sl=T.e;T.slAt=x.t*1000;
+  if(!T.fl.be&&!T.fl.tp1&&beR>0&&Rof(fx)>=beR&&Rof(T.sl)<0){T.fl.be=1;T.sl=T.e;T.slAt=x.t*1000;
    ev.push({k:'be',m:`+${beR}R foydada: SL ni kirish narxiga (${f(T.e)}) suring — endi zarar yoʻq.`})}
  };
  for(let i=0;i<n-1&&T.st!=='closed';i++){const x=b[i];if(x.t<startT||x.t<=(T.lt||0))continue;step(x);if(T.st!=='closed')T.lt=x.t}

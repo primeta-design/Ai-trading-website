@@ -47,6 +47,26 @@ function sessAt(d,crypto){
  const nx=[[120,'London kill zone'],[420,'New York kill zone']].map(([a,n])=>({n,m:(((a-t)%1440)+1440)%1440||1440})).sort((a,b)=>a.m-b.m)[0];
  return{kz,label,closed,next:{n:nx.n,at:d.getTime()+nx.m*6e4},ny:String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),key:sesKeyT(t),t,wd};
 }
+/* Bozor yopiq payti (NY vaqti): dam olish kunlari, metallarda esa har kungi 17:15–18:00 tanaffusi ham.
+   Twelve Data bu paytda ham deyarli harakatsiz "tekis" shamlar beradi — ular tuzilma va zonalarni buzadi, shuning uchun olib tashlanadi. */
+function shut(sec,sym){const p=nyAt(new Date(sec*1000));if(!p)return false;const t=p.t,w=p.wd,met=/^XA[UG]/i.test(sym||'');
+ if(w==='Sat')return true;if(w==='Fri')return t>=1035;if(w==='Sun')return t<(met?1080:1020);return met&&t>=1035&&t<1080}
+function clean(bars,tf,sym,crypto){if(crypto||!Array.isArray(bars)||!bars.length)return bars;const out=bars.filter(b=>!(shut(b.t,sym)&&shut(b.t+tf-60,sym)));return out.length?out:bars}
+/* Himoyalangan darajalar (intraday M15). 23 haftalik real XAU/USD sinovi koʻrsatdi: SL zonaga juda yaqin boʻlsa
+   (1.5×ATR dan kam) koʻpincha shovqindan uriladi, struktura TP1 esa oʻrtacha 2.4R uzoqda edi va kam yetardi.
+   Shuning uchun: SL kamida 1.5×ATR(14, M15), TP1 koʻpi bilan 2R; struktura nishoni TP2 boʻlib qoladi.
+   Asl (struktura) darajalar A.g da saqlanadi — bal (RR sharti) aynan shular boʻyicha hisoblanadi. */
+function guard(A,M,off){
+ if(off||!A||A.dir==='none'||A.g||A.sl==null||A.t1==null||A.el==null||A.eh==null||!Array.isArray(M)||M.length<16)return A;
+ const sg=A.dir==='buy'?1:-1,e=(A.el+A.eh)/2,n=M.length;let atr=0;
+ for(let j=n-14;j<n;j++){const b=M[j],p=M[j-1];atr+=Math.max(b.h-b.l,Math.abs(b.h-p.c),Math.abs(b.l-p.c))}atr/=14;
+ A.g={sl:A.sl,t1:A.t1,t2:A.t2};
+ if(atr>0&&(e-A.sl)*sg<1.5*atr)A.sl=e-sg*1.5*atr;
+ const R=Math.abs(e-A.sl),cap=e+sg*2*R;
+ if((A.t1-cap)*sg>0){A.t2=A.t1;A.t1=cap}
+ if(A.t2!=null&&(A.t2-A.t1)*sg<=0)A.t2=null;
+ return A;
+}
 /* NY vaqtidagi daqiqani (0–1439) shu kunning haqiqiy vaqtiga aylantirish */
 function nyToday(min,ref){
  ref=ref||new Date();const p=nyAt(ref);if(!p)return null;
@@ -65,7 +85,7 @@ function scoreCore(A,o){
  c.kz={ok:!!(o.kz&&o.kz.kz),note:o.kz?o.kz.label:''};
  c.fund=o.fund||{ok:false,na:true,note:'Fundamental hisobga olinmadi — bal texnik shartlardan hisoblandi.'};
  let rr=o.rr1;
- if(rr===undefined){const R=A.sl!=null?Math.abs(E-A.sl):0;rr=R>0&&A.t1!=null?(A.t1-E)*(dir==='buy'?1:-1)/R:null}
+ if(rr===undefined){const g=A.g||A,R=g.sl!=null?Math.abs(E-g.sl):0;rr=R>0&&g.t1!=null?(g.t1-E)*(dir==='buy'?1:-1)/R:null}
  c.rr={ok:rr!=null&&rr>=2,note:rr!=null?`TP1 gacha 1:${rr.toFixed(2)}`:'Hisoblanmadi'};
  const tot=W.reduce((a,[k,,w])=>a+(c[k].na?0:w),0);
  let sc=Math.round(W.reduce((a,[k,,w])=>a+(c[k].ok?w:0),0)/tot*100);
@@ -109,7 +129,7 @@ function advance(rec,bars,o){
  if(!r)return false;
  const T=r.T;
  for(const k of['st','sl','slAt','opened','lt','fl','part','real','best','worst','R','res','exit','xt'])if(T[k]!==undefined)rec[k]=T[k];
- const[pm,om]=EXPM[rec.mode]||EXPM.swing;
+ const[pm0,om0]=EXPM[rec.mode]||EXPM.swing,pm=rec.pm||pm0,om=rec.om||om0;
  if(rec.st==='pending'&&o.now-rec.created>pm*6e4){rec.st='closed';rec.res='exp';rec.R=null;rec.xt=o.now}
  else if(rec.st==='open'&&rec.opened&&o.now-rec.opened>om*6e4){
   const s=rec.dir==='buy'?1:-1,R0=Math.abs(rec.e-rec.sl0),R=rec.real+(1-rec.part)*(r.price-rec.e)*s/R0;
@@ -119,7 +139,7 @@ function advance(rec,bars,o){
 }
 const bucket=r=>r.scm==null?'—':r.scm>=90?'90+':r.scm>=75?'75–89':r.scm>=60?'60–74':'60 dan past';
 function aggr(a){
- const d=a.filter(r=>r.st==='closed'&&r.R!=null),w=d.filter(r=>r.fl&&r.fl.tp1).length,sum=d.reduce((s,r)=>s+r.R,0);
+ const d=a.filter(r=>r.st==='closed'&&r.R!=null),w=d.filter(r=>(r.fl&&r.fl.tp1)||r.res==='tp2').length,sum=d.reduce((s,r)=>s+r.R,0);
  return{n:a.length,done:d.length,miss:a.filter(r=>r.res==='skip'||r.res==='exp').length,open:a.filter(r=>r.st!=='closed').length,
   win:d.length?w/d.length:null,avg:d.length?sum/d.length:null,sum,plus:d.filter(r=>r.R>.05).length,minus:d.filter(r=>r.R<-.05).length};
 }
@@ -133,7 +153,7 @@ function summary(recs){
 /* ---------- backtest: oʻtgan shamlarda qadam-baqadam yurish ---------- */
 function tail(a,k){return a.length>k?a.slice(a.length-k):a}
 function walkIntra(o){
- const S=G.SMC,X=G.SCALP,M=o.M15,H1=o.H1,H4=o.H4,fmt=o.fmt||(v=>String(v)),recs=[],byKey=new Map();
+ const S=G.SMC,X=G.SCALP,M=clean(o.M15,900,o.sym,o.crypto),H1=clean(o.H1,3600,o.sym,o.crypto),H4=clean(o.H4,14400,o.sym,o.crypto),fmt=o.fmt||(v=>String(v)),recs=[],byKey=new Map();
  const n=M.length,from=Math.max(120,o.from||0);let j1=-1,j4=-1,lastP=0;
  for(let i=from;i<n;i++){
   const Tc=M[i].t+900,now=Tc*1000;
@@ -143,7 +163,7 @@ function walkIntra(o){
   const e1=j1>=0?H1[j1].t+3600:0,e4=j4>=0?H4[j4].t+14400:0;
   const h1=H1.slice(Math.max(0,j1+1-300),j1+1).concat(X.agg(m.filter(b=>b.t>=e1),60));
   const h4=H4.slice(Math.max(0,j4+1-200),j4+1).concat(X.agg(m.filter(b=>b.t>=e4),240));
-  let A=null;try{A=S.build(m,h1,h4,fmt)}catch(e){A=null}
+  let A=null;try{A=guard(S.build(m,h1,h4,fmt),m,o.lv==='s')}catch(e){A=null}
   if(A&&A.dir!=='none'&&A.st!=null&&(A.state==='wait'||A.state==='in')){
    const kz=sessAt(new Date(now-1),o.crypto),key=A.dir+'|'+A.st;let rec=byKey.get(key);
    const R=scoreCore(A,{kz});
@@ -158,7 +178,7 @@ function walkIntra(o){
  return recs;
 }
 function walkScalp(o){
- const X=G.SCALP,M1=o.M1,M15=o.M15,fmt=o.fmt||(v=>String(v)),recs=[],byKey=new Map();
+ const X=G.SCALP,M1=clean(o.M1,60,o.sym,o.crypto),M15=clean(o.M15,900,o.sym,o.crypto),fmt=o.fmt||(v=>String(v)),recs=[],byKey=new Map();
  const n=M1.length,from=Math.max(200,o.from||0);let j=-1,lastP=0;
  for(let i=from;i<=n;i++){
   const m1=M1.slice(Math.max(0,i-600),i),T=m1[m1.length-1].t,Tc=T+60,now=Tc*1000;
@@ -179,5 +199,5 @@ function walkScalp(o){
  return recs;
 }
 
-G.LAB={INS,TD,W,SES,fmtN,nyAt,sesKey,sessAt,nyToday,scoreCore,lotCore,vplOf,mkRec,advance,summary,bucket,walkIntra,walkScalp};
+G.LAB={INS,TD,W,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,vplOf,mkRec,advance,summary,bucket,walkIntra,walkScalp};
 })(typeof window!=='undefined'?window:typeof self!=='undefined'?self:globalThis);

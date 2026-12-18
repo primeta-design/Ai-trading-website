@@ -9,7 +9,7 @@ const SMC=window.SMC;
 
 /* ---------- maʼlumotnomalar ---------- */
 const {INS,TD,W}=LAB;
-const IV={M1:'1min',M15:'15min',H1:'1h',H4:'4h',D1:'1day'},OUT={M1:600,M15:300,H1:300,H4:200,D1:150},RFX={M15:12e4,H1:6e5,H4:18e5,D1:36e5};
+const IV={M1:'1min',M15:'15min',H1:'1h',H4:'4h',D1:'1day'},OUT={M1:600,M15:500,H1:400,H4:260,D1:200},TFS={M1:60,M15:900,H1:3600,H4:14400,D1:86400},IVS={'1min':60,'5min':300,'15min':900,'1h':3600,'4h':14400,'1day':86400},RFX={M15:12e4,H1:6e5,H4:18e5,D1:36e5};
 const BIAS={bullish:'Bullish — oʻsish',bearish:'Bearish — tushish',neutral:'Neytral'};
 const RES=[['open','Kutilmoqda'],['tp1','TP1 ✓'],['tp2','TP2 ✓'],['sl','SL ✗'],['be','Breakeven'],['skip','Kirilmadi']];
 const SRC={shot:'Claude · skrinshot',data:'Claude · jonli maʼlumot',auto:'Avto-tahlil · jonli'};
@@ -496,7 +496,7 @@ async function pump(){
  POLL.busy=true;POLL.stamps.push(now);tdCount();
  try{
   const r=await td('time_series',{symbol:j.s,interval:IV[j.tf],outputsize:OUT[j.tf],timezone:'UTC'});
-  const bars=objBars(Array.isArray(r.values)?r.values:[]);if(!bars.length)throw{code:'td',message:'Maʼlumot boʻsh keldi'};
+  const bars=LAB.clean(objBars(Array.isArray(r.values)?r.values:[]),TFS[j.tf]||900,j.s);if(!bars.length)throw{code:'td',message:'Maʼlumot boʻsh keldi'};
   const k=j.s+'|'+j.tf;CACHE[k]={bars,at:Date.now(),s:j.s};delete POLL.err[k];
   if(j.s===tdSym()){
    if(MAIN.includes(j.tf)){BARS[j.tf]=CACHE[k];if(S.liveOn)LS.set('live',1);if(j.tf===S.ctf&&S.tab==='grafik')plot();recompute()}
@@ -548,7 +548,7 @@ function marks(){
 function recompute(){
  const s=tdSym(),M=BARS.M15,H1=BARS.H1,H4=BARS.H4;
  if(!M||!H1||!H4||!M.bars||!H1.bars||!H4.bars||M.s!==s||H1.s!==s||H4.s!==s){renderLive();return}
- let r=null;try{r=SMC.build(M.bars,H1.bars,H4.bars,v=>f(v))}catch(e){r=null;lst('Avto-tahlil xatosi: '+str(e&&e.message,120))}
+ let r=null;try{r=LAB.guard(SMC.build(M.bars,H1.bars,H4.bars,v=>f(v)),M.bars)}catch(e){r=null;lst('Avto-tahlil xatosi: '+str(e&&e.message,120))}
  if(r){r.sym=sym();r.t=Date.now()}S.auto=r;
  renderLive();marks();checkLive();
  if(r&&r.dir!=='none'){const R=score(calcA(r),r);rsIntra(sym(),s,r,R?R.sc:null)}renderScan();renderPlan();
@@ -563,7 +563,8 @@ function scalpRecompute(){
  const s=tdSym(),m1=s&&CACHE[s+'|M1'],m15=s&&CACHE[s+'|M15'];
  if(!m1||!m15){SC.res=null;renderScalp();return}
  const se=sess(),b=m1.bars;let r=null;
- try{r=SCALP.build(b,m15.bars,{fmt:v=>f(v),rn:rnOf(b[b.length-1].c),spread:num($('sspr').value)||0,kz:se.kz,kzLabel:se.label,news:nextEv(15)})}catch(e){r=null;slst('Skalp tahlili xatosi: '+str(e&&e.message,120))}
+ if(se.closed)slst('Bozor yopiq (dam olish) — skalp tahlili bozor ochilganda davom etadi.');
+ else try{r=SCALP.build(b,m15.bars,{fmt:v=>f(v),rn:rnOf(b[b.length-1].c),spread:num($('sspr').value)||0,kz:se.kz,kzLabel:se.label,news:nextEv(15)})}catch(e){r=null;slst('Skalp tahlili xatosi: '+str(e&&e.message,120))}
  if(r){r.sym=sym();r.t=Date.now()}
  SC.res=r;if(S.tab==='skalping')plotScalp();renderScalp();checkScalp();if(r)rsScalp(sym(),s,r);
 }
@@ -784,7 +785,7 @@ const dayStart=(d=new Date())=>{const x=new Date(d);x.setHours(0,0,0,0);return x
 const WD=['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'];
 const GH=(()=>{const h=location.hostname.match(/^([^.]+)\.github\.io$/i),p=location.pathname.split('/').filter(Boolean)[0];return h&&p?h[1]+'/'+p:'primeta-design/Ai-trading-website'})();
 async function tdSlot(){for(let k=0;k<120;k++){const now=Date.now();POLL.stamps=POLL.stamps.filter(t=>now-t<6e4);if(!POLL.busy&&POLL.stamps.length<7)return;await new Promise(r=>setTimeout(r,1000))}throw{code:'td',message:'Soʻrovlar navbati band — bir daqiqadan keyin qayta urinib koʻring.'}}
-async function tdBars(s,iv,n){await tdSlot();POLL.busy=true;POLL.stamps.push(Date.now());tdCount();try{const r=await td('time_series',{symbol:s,interval:iv,outputsize:Math.max(30,Math.min(5000,Math.round(n))),timezone:'UTC'});return objBars(Array.isArray(r.values)?r.values:[])}finally{POLL.busy=false}}
+async function tdBars(s,iv,n){await tdSlot();POLL.busy=true;POLL.stamps.push(Date.now());tdCount();try{const r=await td('time_series',{symbol:s,interval:iv,outputsize:Math.max(30,Math.min(5000,Math.round(n))),timezone:'UTC'});return LAB.clean(objBars(Array.isArray(r.values)?r.values:[]),IVS[iv]||900,s)}finally{POLL.busy=false}}
 const errText=e=>e&&e.code==='nokey'?'Twelve Data kaliti kerak.':e instanceof TypeError?'Twelve Data bilan aloqa yoʻq.':str(e&&e.message,160)||'Xato';
 
 /* ---------- kunlik risk nazorati ---------- */
@@ -821,6 +822,7 @@ function rsAdd(o){
  r=LAB.mkRec(Object.assign({},o,{key}));RS.recs.push(r);RS.dirty=true;return r;
 }
 function rsIntra(k,tds,A,sc){
+ if(sess().closed)return;
  if(!A||A.dir==='none'||A.st==null||!(A.state==='wait'||A.state==='in')||!tds)return;
  const m=CACHE[tds+'|M15'],px=m&&m.bars.length?m.bars[m.bars.length-1].c:null,mk=A.state==='in'&&px!=null,e=mk?px:(A.el+A.eh)/2;
  if((e-A.sl)*(A.dir==='buy'?1:-1)<=0)return;
@@ -828,6 +830,7 @@ function rsIntra(k,tds,A,sc){
  rsSave();
 }
 function rsScalp(k,tds,r){
+ if(sess().closed)return;
  if(!r||r.dir==='none'||r.e==null||!(r.state==='go'||r.state==='pending')||!r.choch||!r.fib||!tds)return;
  const mk=r.state==='go',e=mk?r.price:r.e;if((e-r.sl)*(r.dir==='buy'?1:-1)<=0)return;
  rsAdd({src:'scalp',key:r.dir+'|'+r.fib.t0+'|'+r.choch.t2,sym:k,tds,dir:r.dir,e,market:mk,sl:r.sl,t1:r.t1,t2:r.t2,t3:r.t3,sc:r.score,t:Date.now(),model:r.model,dp:INS[k]?INS[k].dp:dpOf(),kz:sess().kz});
@@ -889,7 +892,7 @@ function renderRS(){
 
 /* ---------- backtest (Web Workerʼda) ---------- */
 const BT={w:null,busy:false,res:null};
-const BTN={intra:[[1000,'≈ 2 hafta (1000 sham)'],[2500,'≈ 5 hafta (2500 sham)'],[5000,'≈ 10 hafta (5000 sham)']],scalp:[[1500,'≈ 1 kun (1500 sham)'],[3000,'≈ 2 kun (3000 sham)'],[5000,'≈ 3,5 kun (5000 sham)']]};
+const BTN={intra:[[1000,'≈ 1,5 hafta (1000 sham)'],[2500,'≈ 4 hafta (2500 sham)'],[5000,'≈ 7 hafta (5000 sham)']],scalp:[[1500,'≈ 1 kun (1500 sham)'],[3000,'≈ 2 kun (3000 sham)'],[5000,'≈ 3,5 kun (5000 sham)']]};
 function btOpts(){const k=S.btk||'intra',sel=$('btn'),cur=+sel.value;sel.innerHTML=BTN[k].map(([v,l])=>`<option value="${v}"${v===cur?' selected':''}>${l}</option>`).join('');if(!BTN[k].some(([v])=>v===cur))sel.value=String(BTN[k][1][0]);for(const b of $('btk').children)b.setAttribute('aria-pressed',String(b.dataset.v===k))}
 function btUi(){$('btgo').hidden=BT.busy;$('btx').hidden=!BT.busy;$('btp').hidden=!BT.busy}
 function btStop(m){if(BT.w){BT.w.terminate();BT.w=null}BT.busy=false;btUi();if(m)$('bts').textContent=m}
@@ -907,11 +910,11 @@ async function btRun(){
   const main=kind==='intra'?d.M15:d.M1;if(!BT.busy)return;
   if(!main||main.length<400){btStop('Maʼlumot yetarli emas (kamida 400 ta sham kerak).');return}
   $('bts').textContent='Robot oʻtgan shamlarda qadam-baqadam yurmoqda…';
-  BT.w=new Worker('assets/bt.js?v=11');
+  BT.w=new Worker('assets/bt.js?v=12');
   BT.w.onmessage=e=>{const m=e.data||{};
    if(m.p!=null){$('btp').value=m.p;$('bts').textContent=`Hisoblanmoqda… ${Math.round(m.p*100)}%`;return}
    if(m.err){btStop('Backtest xatosi: '+str(m.err,160));return}
-   if(m.done){BT.res={kind,sym:k,bars:main.length,from:main[0].t*1000,to:main[main.length-1].t*1000,t:Date.now(),spr:kind==='scalp'?num($('sspr').value)||0:0,recs:m.recs};LS.set('bt',BT.res);btStop('');$('bts').textContent=`Tayyor · ${hm(Date.now())}`;renderBT()}};
+   if(m.done){BT.res={kind,sym:k,bars:m.bars||main.length,cmp:m.cmp||null,from:main[0].t*1000,to:main[main.length-1].t*1000,t:Date.now(),spr:kind==='scalp'?num($('sspr').value)||0:0,recs:m.recs};LS.set('bt',BT.res);btStop('');$('bts').textContent=`Tayyor · ${hm(Date.now())}`;renderBT()}};
   BT.w.onerror=()=>btStop('Backtest ishga tushmadi — sahifani yangilang.');
   BT.w.postMessage({kind,data:d,o:{dp:I.dp!=null&&$('sym').value!=='CUSTOM'?I.dp:dpOf(),rn:rnOf(main[main.length-1].c),spread:kind==='scalp'?num($('sspr').value)||0:0,sym:k,crypto:!!I.c}});
  }catch(e){btStop('Maʼlumot olinmadi: '+errText(e))}
@@ -919,7 +922,7 @@ async function btRun(){
 function renderBT(){
  const el=$('btout');if(!el)return;const R=BT.res||(BT.res=LS.get('bt'));
  if(!R||!Array.isArray(R.recs)){el.innerHTML='';return}
- el.innerHTML=`<p class="mute">${esc(R.sym)} · ${R.kind==='scalp'?'Skalp robot (M1)':'Intraday robot (M15)'} · ${esc(dt(R.from))} — ${esc(dt(R.to))} · ${R.bars} ta sham${R.kind==='scalp'?` · spred ${R.spr}`:''}</p>`+statsHTML(LAB.summary(R.recs),R.recs,{empty:'Bu davrda robot birorta ham setap topmadi. Uzunroq davrni tanlang.',list:20,src:false});
+ el.innerHTML=`<p class="mute">${esc(R.sym)} · ${R.kind==='scalp'?'Skalp robot (M1)':'Intraday robot (M15)'} · ${esc(dt(R.from))} — ${esc(dt(R.to))} · ${R.bars} ta sham${R.kind==='scalp'?` · spred ${R.spr}`:''}</p>`+(R.cmp&&R.cmp.all?(()=>{const N=LAB.summary(R.recs),sR=x=>(x>=0?'+':'−')+Math.abs(+x||0).toFixed(2)+'R';return `<p class="tag bcmp">Taqqoslash, xuddi shu shamlarda: <b>yangi himoyalangan darajalar</b> — ${N.all.done} savdo, ${sR(N.all.sum)}, eng katta pasayish −${N.dd}R · <b>eski struktura darajalari</b> — ${R.cmp.all.done} savdo, ${sR(R.cmp.all.sum)}, eng katta pasayish −${R.cmp.dd}R. Dam olish kunlaridagi “tekis” shamlar hisobga olinmaydi.</p>`})():'')+statsHTML(LAB.summary(R.recs),R.recs,{empty:'Bu davrda robot birorta ham setap topmadi. Uzunroq davrni tanlang.',list:20,src:false});
 }
 
 /* ---------- skaner: bir nechta juftlik M15 da ---------- */
@@ -931,7 +934,7 @@ const tdKey=s=>Object.keys(TD).find(k=>TD[k]===s)||null;
 function scanRecompute(k){
  const s2=TD[k],M=CACHE[s2+'|M15'],H1=CACHE[s2+'|H1'],H4=CACHE[s2+'|H4'];if(!M||!H1||!H4)return;
  const I=INS[k],fm=v=>f(v,I.dp);let A=null;
- try{A=SMC.build(M.bars,H1.bars,H4.bars,fm)}catch(e){A=null}
+ try{A=LAB.guard(SMC.build(M.bars,H1.bars,H4.bars,fm),M.bars)}catch(e){A=null}
  if(!A){SCAN.res[k]={t:Date.now(),A:null,sc:null};renderScan();return}
  A.sym=k;const R=A.dir!=='none'?LAB.scoreCore(A,{kz:LAB.sessAt(new Date(),!!I.c),fund:fundOf(A)}):null;
  SCAN.res[k]={t:Date.now(),A,sc:R?R.sc:null};
@@ -1488,7 +1491,7 @@ $('tgkv').addEventListener('click',()=>{const i=$('tgk'),sh=i.type==='password';
 $('tgwin').addEventListener('change',()=>LS.set('tgwin',$('tgwin').value));
 $('tgsc').addEventListener('change',()=>LS.set('tgsc',$('tgsc').value==='1'));
 $('tgbr').addEventListener('change',()=>LS.set('tgbr',$('tgbr').value));
-$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=11',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
+$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=12',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
 if($('tgcp'))$('tgcp').addEventListener('click',async()=>{
  const tg=$('tgk').value.trim();KEY.set('tg',tg);
  if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}

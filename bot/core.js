@@ -5,7 +5,7 @@
 var AITT=(function(){
 'use strict';
 const W=typeof window!=='undefined'?window:globalThis;
-const IV={M1:'1min',M15:'15min',H1:'1h',H4:'4h'},OUT={M1:600,M15:300,H1:300,H4:200},PER={M1:60,M15:900,H1:3600,H4:14400};
+const IV={M1:'1min',M15:'15min',H1:'1h',H4:'4h'},OUT={M1:600,M15:500,H1:400,H4:260},PER={M1:60,M15:900,H1:3600,H4:14400};
 const MON=['yan','fev','mar','apr','may','iyn','iyl','avg','sen','okt','noy','dek'],WDN={Mon:'Dushanba',Tue:'Seshanba',Wed:'Chorshanba',Thu:'Payshanba',Fri:'Juma',Sat:'Shanba',Sun:'Yakshanba'};
 const D=d=>d==='buy'?'BUY':d==='sell'?'SELL':'—';
 const SST={wait:'OTE ga qaytishi kutilmoqda',zone:'narx OTE zonasida',go:'kirish',pending:'limit order',late:'kech qoldi',invalid:'bekor boʻldi'};
@@ -37,7 +37,8 @@ function run(E,raw){
 
  /* ---------- Twelve Data (kesh bilan: har sham yopilganda bir marta) ---------- */
  const stale=(tf,at,gap)=>Math.floor((now/1000-20)/PER[tf])>Math.floor((at/1000-20)/PER[tf])&&now-at>=(gap||0);
- function bars(k,tf,gap){
+ function bars(k,tf,gap){const b=bars0(k,tf,gap);return b&&L.clean?L.clean(b,PER[tf],k):b}
+ function bars0(k,tf,gap){
   const s=L.TD[k];if(!s)return null;const ck='b|'+s+'|'+tf,c=E.cget(ck);
   const have=c&&Array.isArray(c.b)?c.b.map(x=>({t:x[0],o:x[1],h:x[2],l:x[3],c:x[4]})):null;
   if(have&&!stale(tf,c.at,gap))return have;
@@ -68,7 +69,7 @@ function run(E,raw){
  /* ---------- intraday (M15) ---------- */
  function intra(k,alerts){
   const M=bars(k,'M15'),H1=bars(k,'H1'),H4=bars(k,'H4');if(!M||!H1||!H4)return null;
-  const I=L.INS[k],f=v=>fm(v,k);let A=null;try{A=SMC.build(M,H1,H4,f)}catch(e){A=null}
+  const I=L.INS[k],f=v=>fm(v,k);let A=null;try{A=L.guard?L.guard(SMC.build(M,H1,H4,f),M):SMC.build(M,H1,H4,f)}catch(e){A=null}
   if(!A)return null;A.sym=k;
   const se=L.sessAt(new Date(now),!!I.c),R=A.dir!=='none'?L.scoreCore(A,{kz:se}):null;
   const pc=M[M.length-2];

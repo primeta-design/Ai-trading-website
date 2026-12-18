@@ -82,6 +82,12 @@ Bot kill zone atrofida (yoki tanlansa, ish kuni davomida) ishlaydi va kuniga 400
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## Robot qoidalari (v12)
+
+- **Bozor yopiq paytdagi shamlar olib tashlanadi.** Twelve Data dam olish kunlari (juma 17:15 — yakshanba 18:00, NY vaqti) va oltinning har kungi 17:15–18:00 tanaffusida ham deyarli harakatsiz shamlar beradi. Ular tuzilmani buzib, soxta setaplar chiqarardi. Endi sayt, backtest va Telegram bot ularni tahlil qilmaydi.
+- **Himoyalangan darajalar (intraday).** SL kamida 1.5×ATR(14, M15), TP1 koʻpi bilan 2R; struktura nishoni TP2 boʻlib qoladi. 23 haftalik real XAU/USD sinovida (iyul–dekabr 2026): eski darajalar −15.6R (79 savdo, eng katta pasayish −19.7R), yangilari +4.6R (68 savdo, −7.2R). Bu foyda kafolati emas — natija nolga yaqin, namuna hali kichik.
+- **TP1 hisobi tuzatildi:** bitta shamda TP1 va oxirgi nishondan oʻtib ketgan savdolar ham “TP1 ga yetdi” deb sanaladi.
+
 ## Cheklovlar
 
 - Twelve Data bepul tarifi: daqiqasiga 8, kuniga 800 soʻrov. «Har 2 daqiqa» rejimida taxminan 21 soat kuzatishga yetadi; skalping yoqilsa soatiga yana 60–70 soʻrov ketadi.

@@ -1,13 +1,15 @@
 /* Backtest: fon oqimida (Web Worker) robotni oʻtgan shamlarda yurgizadi — sahifa qotmaydi. */
 self.window=self;
-importScripts('engine.js?v=11','scalp.js?v=11','lab.js?v=11');
+importScripts('engine.js?v=12','scalp.js?v=12','lab.js?v=12');
 self.onmessage=e=>{
  const m=e.data||{},o=m.o||{},d=m.data||{};
  try{
   const dp=Number.isInteger(o.dp)?o.dp:2,fmt=v=>(+v).toFixed(dp),onProg=p=>self.postMessage({p:Math.max(0,Math.min(1,p))});
   const recs=m.kind==='scalp'
    ?self.LAB.walkScalp({M1:d.M1,M15:d.M15,fmt,dp,rn:o.rn,spread:o.spread||0,sym:o.sym,crypto:!!o.crypto,onProg})
-   :self.LAB.walkIntra({M15:d.M15,H1:d.H1,H4:d.H4,fmt,dp,sym:o.sym,crypto:!!o.crypto,onProg});
-  self.postMessage({done:true,recs});
+   :self.LAB.walkIntra({M15:d.M15,H1:d.H1,H4:d.H4,fmt,dp,sym:o.sym,crypto:!!o.crypto,onProg:p=>onProg(p*.7)});
+  let cmp=null;
+  if(m.kind!=='scalp'){const old=self.LAB.walkIntra({M15:d.M15,H1:d.H1,H4:d.H4,fmt,dp,sym:o.sym,crypto:!!o.crypto,lv:'s',onProg:p=>onProg(.7+p*.3)}),S=self.LAB.summary(old);cmp={all:S.all,dd:S.dd}}
+  self.postMessage({done:true,recs,cmp,bars:(self.LAB.clean(m.kind==='scalp'?d.M1:d.M15,m.kind==='scalp'?60:900,o.sym,!!o.crypto)||[]).length});
  }catch(err){self.postMessage({err:String(err&&err.message||err)})}
 };
