@@ -1,7 +1,7 @@
 'use strict';
 // AI treyding tahlilchisi — 24/7 server (Railway). Sayt + kirish tizimi + Twelve Data keshi + robot + Telegram bot.
 const express = require('express'), path = require('path'), crypto = require('crypto');
-const db = require('./lib/db'), S = require('./lib/sec'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), FEED = require('./lib/feed');
+const db = require('./lib/db'), S = require('./lib/sec'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), FEED = require('./lib/feed'), BITSTAMP = require('./lib/bitstamp');
 const ROOT = __dirname, PORT = +process.env.PORT || 8080;
 const log = (...a) => console.log(new Date().toISOString().slice(5, 19).replace('T', ' '), ...a);
 const watch = String(process.env.WATCH || 'XAUUSD').toUpperCase().split(/[,\s]+/).filter(Boolean);
@@ -31,7 +31,7 @@ async function main() {
     return rows.map(x => { const r = x.rec || {}, ft = x.feat || {}; return [x.id, x.src, x.dir, x.st, x.sc == null ? -1 : x.sc, f(r.e), f(r.sl), f(r.t1), f(r.t2), f(r.t3), f(ft.el), f(ft.eh)].join(' '); });
   }
   const feed = FEED.make({ log, syms: () => brain ? brain.LAB.TD : {}, seed: feedSeed, sigs: feedSigs });
-  const mk = MKT.make({ key: process.env.TD_KEY, daily: +process.env.TD_DAILY || 800, perMin: +process.env.TD_PER_MIN || 8, log, init: tdInit, oanda, feed,
+  const mk = MKT.make({ key: process.env.TD_KEY, daily: +process.env.TD_DAILY || 800, perMin: +process.env.TD_PER_MIN || 8, log, init: tdInit, oanda, crypto: process.env.CRYPTO === 'td' ? null : BITSTAMP.make(), feed,
     onCount: v => { if (Date.now() - tdSave > 3e4 || v.n % 10 === 0) { tdSave = Date.now(); db.kvSet('td_budget', v).catch(() => {}); } } });
 
   // ---------- signal matnlari ----------
@@ -98,7 +98,7 @@ async function main() {
     Object.assign(tg.H.cmd, {
       '/yordam': async ({ link }) => { const p = Object.assign({ thr: 90, sthr: 75 }, ((await db.q('SELECT prefs FROM users WHERE id=$1', [link.user_id])).rows[0] || {}).prefs || {}); return `/holat — bozor va robot holati\n/signallar — oxirgi 5 signal\n/stat — bal boʻyicha natija\n\nXabar chegarasi saytdagi ⚙ Sozlama → Ogohlantirishlar boʻyicha: intraday <b>${p.thr}+</b>, skalp <b>${p.sthr}+</b>. Hamma setaplar baribir saqlanadi va Signallar tabida koʻrinadi.\n\nBu moliyaviy maslahat emas: signallarni avval kuzating.`; },
       '/start': () => 'Bot ulangan. /yordam — buyruqlar.',
-      '/holat': () => { const s = brain.status(), b = s.budget; return [`🕒 ${esc(s.ses.label)} · NY ${s.ses.ny}`, ...watch.map(w => s.last[w] ? `${w}: <b>${fm(s.last[w].price, w)}</b>` : `${w}: maʼlumot kutilmoqda`), (s.provider && s.provider.name === 'MT5' ? `Maʼlumot: MT5 — ${esc(s.provider.acct || 'broker')} (limit yoʻq) · Twelve Data zaxirada: bugun ${b.used}/${b.daily}` : s.provider && s.provider.name === 'OANDA' ? `Maʼlumot: OANDA (cheksiz)${s.provider.err ? ' ⚠️ ' + esc(s.provider.err) : ''} · Twelve Data (kripto): ${b.used}/${b.daily}` : `Maʼlumot: Twelve Data — bugun ${b.used}/${b.daily}${feedHash ? ' · MT5 ulanmagan (kompyuter oʻchiqmi?)' : ''}`), s.err ? '⚠️ ' + esc(s.err) : ''].filter(Boolean).join('\n'); },
+      '/holat': () => { const s = brain.status(), b = s.budget; return [`🕒 ${esc(s.ses.label)} · NY ${s.ses.ny}`, ...watch.map(w => s.last[w] ? `${w}: <b>${fm(s.last[w].price, w)}</b>` : `${w}: maʼlumot kutilmoqda`), (s.provider && s.provider.name === 'MT5' ? `Maʼlumot: MT5 — ${esc(s.provider.acct || 'broker')} (limit yoʻq) · Twelve Data zaxirada: bugun ${b.used}/${b.daily}` : s.provider && s.provider.name === 'OANDA' ? `Maʼlumot: OANDA (cheksiz)${s.provider.err ? ' ⚠️ ' + esc(s.provider.err) : ''}${s.provider.crypto ? ' · kripto: Bitstamp (cheksiz)' + (s.provider.cerr ? ' ⚠️ ' + esc(s.provider.cerr) : '') : ' · Twelve Data (kripto): ' + b.used + '/' + b.daily}` : `Maʼlumot: Twelve Data — bugun ${b.used}/${b.daily}${feedHash ? ' · MT5 ulanmagan (kompyuter oʻchiqmi?)' : ''}`), s.err ? '⚠️ ' + esc(s.err) : ''].filter(Boolean).join('\n'); },
       '/signallar': async ({ link }) => { const r = (await db.q('SELECT * FROM signals ORDER BY created_at DESC LIMIT 5')).rows; if (!r.length) return 'Hali signal yoʻq.'; return r.map(x => { const o = sigOut(x, link.user_id); return `#${o.id} ${o.dir === 'buy' ? '🟢' : '🔴'} ${o.sym} bal ${o.sc == null ? '—' : o.sc} · ${o.st === 'closed' ? (o.R == null ? (o.res === 'skip' ? 'kirilmadi' : o.res === 'exp' ? 'eskirdi' : o.res) : (RES[o.res] || o.res) + ' ' + rfm(o.R)) : o.st === 'open' ? 'ochiq' : 'kirish kutilmoqda'}`; }).join('\n'); },
       '/stat': statTxt,
       '/bal': () => 'Xabar chegarasini saytda oʻzgartiring: ⚙ Sozlama → Ogohlantirishlar (intraday va skalp alohida). Telegram shu sozlamaga amal qiladi.',
@@ -120,7 +120,7 @@ async function main() {
     watch: { need: 'owner', fn: async ({ b }) => {   // qaysi juftliklar 24/7 kuzatiladi. OANDA/MT5 beradiganlari limitsiz; Twelve Data hisobidagilar (har biri ~130 soʻrov/kun) koʻpi bilan 4 ta
       const a = [...new Set((Array.isArray(b.watch) ? b.watch : []).map(x => String(x).toUpperCase()))].filter(x => brain.LAB.TD[x]);
       if (!a.length) return { ok: false, err: 'bad' };
-      if (a.filter(x => !mk.free(brain.LAB.TD[x])).length > 4) return { ok: false, err: 'td4', msg: 'Twelve Data hisobidan (masalan kripto) koʻpi bilan 4 ta juftlik. OANDA beradiganlari limitsiz.' }; brain.setWatch(a); await db.kvSet('watch', a); return { ok: true, watch: a };
+      if (a.filter(x => !mk.free(brain.LAB.TD[x])).length > 4) return { ok: false, err: 'td4', msg: 'Twelve Data hisobidan koʻpi bilan 4 ta juftlik. OANDA va Bitstamp beradiganlari limitsiz.' }; brain.setWatch(a); await db.kvSet('watch', a); return { ok: true, watch: a };
     } },
     news: { need: 'full', fn: async () => ({ ok: true, events: news.upcoming(), err: news.st.err, at: news.st.at }) },
     tg_unlink: { need: 'full', fn: async ({ u }) => { await db.q('DELETE FROM tg WHERE user_id=$1', [u.id]); return { ok: true }; } },
@@ -184,7 +184,7 @@ async function main() {
   }
   setInterval(() => fw().catch(() => {}), 30e3).unref();
 
-  const srv = app.listen(PORT, () => log(`Server ${PORT}-portda ishga tushdi · kuzatuv: ${watch.join(', ')} · maʼlumot: MT5 koʻprigi (${feedHash ? 'kalit bor, EA kutilmoqda' : 'kalit yoʻq — saytda yarating'}) → ${oanda ? 'OANDA (' + (process.env.OANDA_ENV || 'practice') + ')' : 'Twelve Data'} · Twelve Data: ${process.env.TD_KEY ? 'bor' : "yoʻq"} · Telegram: ${tg ? 'bor' : "yoʻq (TG_TOKEN qoʻshing)"}`));
+  const srv = app.listen(PORT, () => log(`Server ${PORT}-portda ishga tushdi · kuzatuv: ${watch.join(', ')} · maʼlumot: MT5 koʻprigi (${feedHash ? 'kalit bor, EA kutilmoqda' : 'kalit yoʻq — saytda yarating'}) → ${oanda ? 'OANDA (' + (process.env.OANDA_ENV || 'practice') + ')' : 'Twelve Data'} · kripto: ${process.env.CRYPTO === 'td' ? 'Twelve Data' : 'Bitstamp'} · Twelve Data: ${process.env.TD_KEY ? 'bor' : "yoʻq"} · Telegram: ${tg ? 'bor' : "yoʻq (TG_TOKEN qoʻshing)"}`));
   if (tg) tg.start().catch(e => log('tg:', e.message));
   if (process.env.ROBOT !== '0') brain.start();
   setInterval(() => db.q("DELETE FROM sessions WHERE expires_at < now(); DELETE FROM invites WHERE expires_at < now() - interval '30 days'; DELETE FROM kv WHERE k LIKE 'tgc:%' AND updated_at < now() - interval '1 day'").catch(() => {}), 36e5).unref();

@@ -82,6 +82,10 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## Kripto: Bitstamp (v25)
+
+BTC/USD va ETH/USD shamlari Bitstamp’ning ochiq API’sidan olinadi: kalit kerak emas, limit amalda yoʻq, narx TradingView’dagi `BITSTAMP:BTCUSD` bilan bir xil. OANDA (forex, metall) + Bitstamp (kripto) bilan Twelve Data kerak emas — `TD_KEY` endi ixtiyoriy zaxira. Kriptoni yana Twelve Data’dan olish kerak boʻlsa: `CRYPTO=td`.
+
 ## Kuzatuv limiti (v24)
 
 OANDA (yoki ulangan MT5) beradigan juftliklar — oltin, kumush, EURUSD, GBPUSD, AUDUSD, USDJPY, USDCAD, USDCHF, GBPJPY, EURJPY — robot 24/7 limitsiz kuzatadi. Twelve Data hisobidan ketadiganlari (kripto) koʻpi bilan 4 ta. Saytdagi «Twelve Data» yozuvlari haqiqiy manba nomini koʻrsatadi.
