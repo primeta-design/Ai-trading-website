@@ -31,6 +31,13 @@ function dealing(b,P){let H=null,L=null;for(let k=P.length-1;k>=0&&(!H||!L);k--)
 function dayKey(t){const q=ny(t+7*3600);return q.y*1e4+q.mo*100+q.d}
 function prevDay(b){const g=new Map();for(const x of b){const k=dayKey(x.t),v=g.get(k);if(v){if(x.h>v.h)v.h=x.h;if(x.l<v.l)v.l=x.l}else g.set(k,{h:x.h,l:x.l})}const ks=[...g.keys()].sort((a,c)=>a-c);if(ks.length<2)return null;const v=g.get(ks[ks.length-2]);return{pdh:v.h,pdl:v.l}}
 function asia(b){let hi=-Infinity,lo=Infinity,key=null,ia=-1;for(let i=b.length-1;i>=0&&i>=b.length-160;i--){const q=ny(b[i].t),k=q.y*1e4+q.mo*100+q.d;if(q.h>=20&&(key==null||k===key)){if(key==null){key=k;ia=i}if(b[i].h>hi)hi=b[i].h;if(b[i].l<lo)lo=b[i].l}else if(key!=null)break}return key==null?null:{hi,lo,ia}}
+/* Ishonch omillari uchun: H1 da EMA20/EMA50, M15 da RSI(14). Real maʼlumotda (3 ta alohida davr) natijaga taʼsiri tekshirilgan. */
+function xOf(M,H1){
+ const ema=(a,n)=>{const k=2/(n+1);let v=null;for(const x of a)v=v==null?x:x*k+v*(1-k);return v};
+ const c=(M||[]).map(b=>b.c),h=(H1||[]).map(b=>b.c);let g=0,l=0,r=null;
+ for(let i=1;i<c.length;i++){const d=c[i]-c[i-1],u=Math.max(d,0),w=Math.max(-d,0);if(i<=14){g+=u/14;l+=w/14}else{g=(g*13+u)/14;l=(l*13+w)/14}if(i>=14)r=l===0?100:100-100/(1+g/l)}
+ return{e20:h.length>=60?ema(h,20):null,e50:h.length>=60?ema(h,50):null,rsi:r};
+}
 function build(M,H1,H4,fmt){
  const f=fmt||(n=>String(n));
  const n=M.length;if(n<60||H1.length<30||H4.length<20)return null;
@@ -43,7 +50,7 @@ function build(M,H1,H4,fmt){
  if(as){const af=M.slice(as.ia+1);liq.push({kind:'Asia H',price:as.hi,swept:af.some(x=>x.h>as.hi)},{kind:'Asia L',price:as.lo,swept:af.some(x=>x.l<as.lo)})}
  const levels=[...P4.slice(-4).map(q=>({kind:q.k==='H'?'resistance':'support',price:q.p,strength:'H4'})),...P1.slice(-6).map(q=>({kind:q.k==='H'?'resistance':'support',price:q.p,strength:'H1'}))];
  const evs=(St,tf,k)=>St.ev.slice(-k).map(e=>({tf,type:e.type,dir:bname(e.dir),price:e.lvl}));
- const out={src:'auto',t:Date.now(),sym:'',tfs:['H4','H1','M15'],price,htf:bname(htf),ltf:bname(S0.tr),dir:'none',el:null,eh:null,sl:null,t1:null,t2:null,model:'',trigger:'',inval:'',checks:{},range:rng,structure:[...evs(S4,'H4',2),...evs(S1,'H1',2),...evs(S0,'M15',3)],zones:[],liq,levels,wait:'',summary:'',warnings:[],state:''};
+ const out={x:xOf(M,H1),src:'auto',t:Date.now(),sym:'',tfs:['H4','H1','M15'],price,htf:bname(htf),ltf:bname(S0.tr),dir:'none',el:null,eh:null,sl:null,t1:null,t2:null,model:'',trigger:'',inval:'',checks:{},range:rng,structure:[...evs(S4,'H4',2),...evs(S1,'H1',2),...evs(S0,'M15',3)],zones:[],liq,levels,wait:'',summary:'',warnings:[],state:''};
  const ck=(ok,note)=>({ok:!!ok,note});
  const dir=htf||(S0.ev.length?S0.ev[S0.ev.length-1].dir:0);
  out.checks.htf=ck(!!htf&&htf===dir,`H4: ${bname(S4.tr)}, H1: ${bname(S1.tr)}`);
@@ -86,5 +93,5 @@ function build(M,H1,H4,fmt){
  if(Math.abs(price-E)>4*R)out.warnings.push('Narx zonadan ancha uzoqda — qaytishi uzoq kutilishi mumkin.');
  return out;
 }
-window.SMC={build,atrA,pivots,structure,obFor,zoneState,fvgs,eqLiq,findSweep,crt,dealing,prevDay,asia,dayKey,ny,bname};
+window.SMC={xOf,build,atrA,pivots,structure,obFor,zoneState,fvgs,eqLiq,findSweep,crt,dealing,prevDay,asia,dayKey,ny,bname};
 })();

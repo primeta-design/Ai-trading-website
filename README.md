@@ -82,6 +82,12 @@ Bot kill zone atrofida (yoki tanlansa, ish kuni davomida) ishlaydi va kuniga 400
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## Ishonch bali v2 (v19)
+
+25+ usul (EMA trendlari, EMA200, RSI, MACD, ADX, Stochastic, Bollinger, sham naqshlari, kunlik high/low, yumaloq darajalar, sessiya, hafta kuni, volatillik va ICT/SMC bandlari) real XAU/USD maʼlumotida sinaldi: ikki yarmida tanlab, hech ishlatilmagan May–Iyul davrida tekshirildi.
+Barqaror chiqqan 4 omil ball beradi: H1 trendi (EMA20/50) bilan bir yoʻnalish +20, BOS (trend davomi) +15, RSI momentum (BUY ≥70 / SELL ≤30) +15, juma emas +10; asosiy 30. ICT/SMC bandlari setapni tuzadi, lekin ball bermaydi.
+Bal ≥75: zonani kutmasdan bozor narxida kirish (TP1 2R, TP2 3R); <75: zona oʻrtasiga limit. Backtest: May–Iyul +13.8R (70 savdo), Iyul–Dek +27.1R (234 savdo), eng katta pasayish −15.8R. Skalp bali oʻzgarmadi (M1 maʼlumoti hali kam).
+
 ## Railway server (v13) — 24/7 robot, Telegram, kirish
 
 Server (`server.js`, `lib/`) saytni ham beradi, shuning uchun Railway manzili asosiy sayt boʻladi. GitHub Pages versiyasi eski (Apps Script) rejimda ishlashda davom etadi.
