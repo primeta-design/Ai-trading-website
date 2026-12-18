@@ -38,18 +38,28 @@ async function main() {
       `${esc((f && f.ses) || '')} · #${id}`,
     ].filter(Boolean).join('\n');
   }
+  // Telegram xabarida holat qatori: setap faol / kirish bajarildi / oʻtib ketdi / yopildi — xabar oʻzi tahrirlanib boradi
+  const stLine = r => r.st === 'pending' ? '🟡 <b>Holat: faol</b> — kirish kutilmoqda' : r.st === 'open' ? '🟢 <b>Holat: kirish bajarildi</b> — savdo ochiq' : r.R == null ? `⚪ <b>Holat: oʻtib ketdi</b> — ${r.res === 'exp' ? 'kirish muddati tugadi' : r.res === 'nodata' ? 'maʼlumot yetmadi' : 'narx kirishga qaytmadi'}` : `🏁 <b>Holat: yopildi</b> — ${RES[r.res] || r.res} ${rfm(r.R)}`;
   const RES = { tp2: '🎯 Oxirgi nishon', tp1: '✅ TP1 olindi', be: '⚪ Zararsiz (BE)', sl: '❌ SL', time: '⏱ Vaqt tugadi', nodata: 'Maʼlumot yetmadi' };
   async function onNew({ id, rec, feat }) {
     if (!tg || !tg.me()) return;
     const rows = (await db.q('SELECT t.chat_id, u.prefs FROM tg t JOIN users u ON u.id=t.user_id')).rows, msgs = [];
     for (const c of rows) {   // saytdagi «Ogohlantirishlar» chegarasi boʻyicha: intraday — thr, skalp — sthr
       const p = Object.assign({ thr: 90, sthr: 75 }, c.prefs || {}), lim = rec.src === 'scalp' ? +p.sthr : +p.thr; if ((rec.sc || 0) < lim) continue;
-      const r = await tg.send(c.chat_id, sigText(id, rec, feat), KB(id)); if (r && r.ok) msgs.push({ c: String(c.chat_id), m: r.result.message_id });
+      const r = await tg.send(c.chat_id, sigText(id, rec, feat) + '\n' + stLine(rec), KB(id)); if (r && r.ok) msgs.push({ c: String(c.chat_id), m: r.result.message_id });
     }
     if (msgs.length) await db.q('UPDATE signals SET msgs=$2 WHERE id=$1', [id, JSON.stringify(msgs)]);
   }
-  async function onResult({ id, rec, msgs }) {
-    if (!tg || !tg.me() || !rec.opened || rec.R == null) return;   // kirilmagan setaplar xabar bilan bezovta qilmaydi (kunlik xulosada boʻladi)
+  async function editStatus(id, rec, feat, msgs, marks) {   // asl xabardagi holat qatorini yangilash (tugmalar tanlovi saqlanadi)
+    if (!tg || !tg.me() || !msgs || !msgs.length) return;
+    const u = new Map((await db.q('SELECT chat_id,user_id FROM tg')).rows.map(x => [String(x.chat_id), x.user_id]));
+    for (const m of msgs) { const uid = u.get(String(m.c)), mk2 = marks && uid != null && marks[uid] ? marks[uid].m : undefined;
+      await tg.api('editMessageText', { chat_id: m.c, message_id: m.m, text: sigText(id, rec, feat) + '\n' + stLine(rec), parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: KB(id, mk2) }); }
+  }
+  async function onFill({ id, rec, msgs, feat, marks }) { await editStatus(id, rec, feat, msgs, marks); }
+  async function onResult({ id, rec, msgs, feat, marks }) {
+    await editStatus(id, rec, feat, msgs, marks);
+    if (!tg || !tg.me() || !rec.opened || rec.R == null) return;   // kirilmagan setap uchun alohida xabar yoʻq — asl xabarda «oʻtib ketdi» deb yoziladi
     const t = `#${id} ${rec.dir === 'buy' ? 'BUY' : 'SELL'} ${rec.sym}: ${RES[rec.res] || rec.res} · <b>${rfm(rec.R)}</b>`;
     for (const m of msgs || []) await tg.send(m.c, t, undefined, m.m);
   }
@@ -61,7 +71,7 @@ async function main() {
     for (const c of (await db.q('SELECT chat_id FROM tg')).rows) await tg.send(c.chat_id, t);
   }
   { const w = await db.kvGet('watch'); if (Array.isArray(w) && w.length) watch.splice(0, watch.length, ...w); }
-  brain = BRAIN.make({ db, mk, log, watch, scalp: process.env.SCALP !== '0', onNew, onResult, onDigest });
+  brain = BRAIN.make({ db, mk, log, watch, scalp: process.env.SCALP !== '0', onNew, onResult, onFill, onDigest });
 
   async function mark(id, uid, m) {
     await db.q(`UPDATE signals SET marks = CASE WHEN $3='' THEN marks - $2 ELSE marks || jsonb_build_object($2::text, jsonb_build_object('m',$3::text,'at',$4::bigint)) END WHERE id=$1`, [id, String(uid), m, Date.now()]);

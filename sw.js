@@ -1,6 +1,6 @@
 /* Service worker: avval tarmoqdan oladi (doim yangi versiya), internet boʻlmasa keshdan ochadi va bildirishnomani bosganda saytni ochadi. API soʻrovlari keshlanmaydi. */
-const V='aitt-v19';
-const ASSETS=['./','./index.html','./assets/style.css?v=19','./assets/app.js?v=19','./assets/config.js?v=19','./assets/lab.js?v=19','./assets/bt.js?v=19','./assets/engine.js?v=19','./assets/scalp.js?v=19','./assets/vendor/lightweight-charts.standalone.production.js?v=19','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
+const V='aitt-v21';
+const ASSETS=['./','./index.html','./assets/style.css?v=21','./assets/app.js?v=21','./assets/config.js?v=21','./assets/lab.js?v=21','./assets/bt.js?v=21','./assets/engine.js?v=21','./assets/scalp.js?v=21','./assets/vendor/lightweight-charts.standalone.production.js?v=21','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
