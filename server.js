@@ -1,7 +1,7 @@
 'use strict';
 // AI treyding tahlilchisi — 24/7 server (Railway). Sayt + kirish tizimi + Twelve Data keshi + robot + Telegram bot.
-const express = require('express'), path = require('path');
-const db = require('./lib/db'), S = require('./lib/sec'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news');
+const express = require('express'), path = require('path'), crypto = require('crypto');
+const db = require('./lib/db'), S = require('./lib/sec'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), FEED = require('./lib/feed');
 const ROOT = __dirname, PORT = +process.env.PORT || 8080;
 const log = (...a) => console.log(new Date().toISOString().slice(5, 19).replace('T', ' '), ...a);
 const watch = String(process.env.WATCH || 'XAUUSD').toUpperCase().split(/[,\s]+/).filter(Boolean);
@@ -22,11 +22,19 @@ async function main() {
   let tdSave = 0; const tdInit = await db.kvGet('td_budget');
   const oanda = process.env.OANDA_TOKEN ? OANDA.make({ token: process.env.OANDA_TOKEN.trim(), env: process.env.OANDA_ENV || 'practice' }) : null;
   const news = NEWS.make({ log }); news.refresh(true).catch(() => {}); setInterval(() => news.refresh().catch(() => {}), 10 * 60e3).unref();
-  const mk = MKT.make({ key: process.env.TD_KEY, daily: +process.env.TD_DAILY || 800, perMin: +process.env.TD_PER_MIN || 8, log, init: tdInit, oanda,
+  // MT5 koʻprigi: kompyuterdagi MT5 ichidagi AITT_Feed EA shamlarni yuboradi. Kalitni sayt egasi Sozlama → MT5 dan yaratadi (bazada faqat xeshi).
+  let brain = null, feedHash = await db.kvGet('feed_key'), feedNew = 0;
+  const feedSeed = () => { const w = watch.slice(); if (w.some(x => /^XA[UG]/.test(x))) w.push('EURUSD'); return w; };   // oltin uchun dollar kuchi ham kerak
+  async function feedSigs(base) {   // EA grafikda chizadigan faol setaplar
+    const rows = (await db.q("SELECT id,src,dir,sc,st,rec,feat FROM signals WHERE sym=$1 AND st<>'closed' ORDER BY created_at DESC LIMIT 6", [base])).rows;
+    const dp = INS(base).dp, f = v => v == null || !Number.isFinite(+v) || +v <= 0 ? '0' : (+v).toFixed(dp);
+    return rows.map(x => { const r = x.rec || {}, ft = x.feat || {}; return [x.id, x.src, x.dir, x.st, x.sc == null ? -1 : x.sc, f(r.e), f(r.sl), f(r.t1), f(r.t2), f(r.t3), f(ft.el), f(ft.eh)].join(' '); });
+  }
+  const feed = FEED.make({ log, syms: () => brain ? brain.LAB.TD : {}, seed: feedSeed, sigs: feedSigs });
+  const mk = MKT.make({ key: process.env.TD_KEY, daily: +process.env.TD_DAILY || 800, perMin: +process.env.TD_PER_MIN || 8, log, init: tdInit, oanda, feed,
     onCount: v => { if (Date.now() - tdSave > 3e4 || v.n % 10 === 0) { tdSave = Date.now(); db.kvSet('td_budget', v).catch(() => {}); } } });
 
   // ---------- signal matnlari ----------
-  let brain = null;
   const INS = s => (brain && brain.LAB.INS[s]) || { dp: 2 }, fm = (v, s) => v == null ? '—' : (+v).toFixed(INS(s).dp);
   const esc = TG.esc, rfm = R => (R >= 0 ? '+' : '−') + Math.abs(R).toFixed(2) + 'R';
   const KB = (id, m) => ({ inline_keyboard: [[['in', '✅ Kirdim'], ['no', '❌ Kirmadim'], ['miss', '⏭ Oʻtkazib yubordim']].map(([k, t]) => ({ text: (m === k ? '● ' : '') + t, callback_data: `m:${id}:${k}` }))] });
@@ -90,7 +98,7 @@ async function main() {
     Object.assign(tg.H.cmd, {
       '/yordam': async ({ link }) => { const p = Object.assign({ thr: 90, sthr: 75 }, ((await db.q('SELECT prefs FROM users WHERE id=$1', [link.user_id])).rows[0] || {}).prefs || {}); return `/holat — bozor va robot holati\n/signallar — oxirgi 5 signal\n/stat — bal boʻyicha natija\n\nXabar chegarasi saytdagi ⚙ Sozlama → Ogohlantirishlar boʻyicha: intraday <b>${p.thr}+</b>, skalp <b>${p.sthr}+</b>. Hamma setaplar baribir saqlanadi va Signallar tabida koʻrinadi.\n\nBu moliyaviy maslahat emas: signallarni avval kuzating.`; },
       '/start': () => 'Bot ulangan. /yordam — buyruqlar.',
-      '/holat': () => { const s = brain.status(), b = s.budget; return [`🕒 ${esc(s.ses.label)} · NY ${s.ses.ny}`, ...watch.map(w => s.last[w] ? `${w}: <b>${fm(s.last[w].price, w)}</b>` : `${w}: maʼlumot kutilmoqda`), (s.provider && s.provider.name === 'OANDA' ? `Maʼlumot: OANDA (cheksiz)${s.provider.err ? ' ⚠️ ' + esc(s.provider.err) : ''} · Twelve Data (kripto): ${b.used}/${b.daily}` : `Twelve Data: bugun ${b.used}/${b.daily}`), s.err ? '⚠️ ' + esc(s.err) : ''].filter(Boolean).join('\n'); },
+      '/holat': () => { const s = brain.status(), b = s.budget; return [`🕒 ${esc(s.ses.label)} · NY ${s.ses.ny}`, ...watch.map(w => s.last[w] ? `${w}: <b>${fm(s.last[w].price, w)}</b>` : `${w}: maʼlumot kutilmoqda`), (s.provider && s.provider.name === 'MT5' ? `Maʼlumot: MT5 — ${esc(s.provider.acct || 'broker')} (limit yoʻq) · Twelve Data zaxirada: bugun ${b.used}/${b.daily}` : s.provider && s.provider.name === 'OANDA' ? `Maʼlumot: OANDA (cheksiz)${s.provider.err ? ' ⚠️ ' + esc(s.provider.err) : ''} · Twelve Data (kripto): ${b.used}/${b.daily}` : `Maʼlumot: Twelve Data — bugun ${b.used}/${b.daily}${feedHash ? ' · MT5 ulanmagan (kompyuter oʻchiqmi?)' : ''}`), s.err ? '⚠️ ' + esc(s.err) : ''].filter(Boolean).join('\n'); },
       '/signallar': async ({ link }) => { const r = (await db.q('SELECT * FROM signals ORDER BY created_at DESC LIMIT 5')).rows; if (!r.length) return 'Hali signal yoʻq.'; return r.map(x => { const o = sigOut(x, link.user_id); return `#${o.id} ${o.dir === 'buy' ? '🟢' : '🔴'} ${o.sym} bal ${o.sc == null ? '—' : o.sc} · ${o.st === 'closed' ? (o.R == null ? (o.res === 'skip' ? 'kirilmadi' : o.res === 'exp' ? 'eskirdi' : o.res) : (RES[o.res] || o.res) + ' ' + rfm(o.R)) : o.st === 'open' ? 'ochiq' : 'kirish kutilmoqda'}`; }).join('\n'); },
       '/stat': statTxt,
       '/bal': () => 'Xabar chegarasini saytda oʻzgartiring: ⚙ Sozlama → Ogohlantirishlar (intraday va skalp alohida). Telegram shu sozlamaga amal qiladi.',
@@ -115,6 +123,10 @@ async function main() {
     } },
     news: { need: 'full', fn: async () => ({ ok: true, events: news.upcoming(), err: news.st.err, at: news.st.at }) },
     tg_unlink: { need: 'full', fn: async ({ u }) => { await db.q('DELETE FROM tg WHERE user_id=$1', [u.id]); return { ok: true }; } },
+    // MT5 koʻprigi: kalit faqat bir marta koʻrsatiladi, bazada xeshi saqlanadi. Yangi kalit eskisini va ulangan EA ni darhol oʻchiradi.
+    feed_key: { need: 'owner', rl: ['fk', 20, 36e5], fn: async ({ u, req }) => { const key = 'aitt_' + S.token(24); feedHash = S.sha('feed:' + key); await db.kvSet('feed_key', feedHash); feed.drop(); feedNew = Date.now(); FW.seen = false; await db.audit(u.id, 'feed_key', null, req.ip); return { ok: true, key }; } },
+    feed_off: { need: 'owner', fn: async ({ u, req }) => { feedHash = null; await db.kvDel('feed_key'); feed.drop(); await db.audit(u.id, 'feed_off', null, req.ip); return { ok: true }; } },
+    feed_status: { need: 'full', fn: async () => ({ ok: true, key: !!feedHash, s: feed.status(), prov: mk.provider(), td: mk.budget() }) },
   });
 
   const app = express();
@@ -133,6 +145,14 @@ async function main() {
     if (!auth.limit('td:' + u.id, 240, 60e3)) return res.json({ status: 'error', code: 429, message: 'Juda koʻp soʻrov' });
     try { res.json(await mk.proxy(req.params.path, req.query)); } catch (e) { res.json({ status: 'error', code: (e && e.status) || 500, message: (e && e.message) || 'Xato' }); }
   }));
+  // MT5 EA → server (sessiya emas, kalit bilan). Javob ham oddiy matn — MQL5 da oʻqish oson.
+  const keyOk = k => { if (!feedHash || !k || k.length > 200) return false; const a = Buffer.from(S.sha('feed:' + k)), b = Buffer.from(String(feedHash)); return a.length === b.length && crypto.timingSafeEqual(a, b); };
+  app.post('/api/feed', express.text({ type: '*/*', limit: '4mb' }), wrap(async (req, res) => {
+    res.set('Cache-Control', 'no-store').type('text/plain');
+    if (!auth.limit('feed:' + req.ip, 400, 60e3)) return res.status(429).send("E Juda ko'p so'rov - biroz kuting\n");
+    if (!keyOk(String(req.get('x-aitt-key') || '').trim())) { if (auth.limit('feedbad:' + req.ip, 1, 36e5)) log('MT5: notoʻgʻri kalit bilan soʻrov (' + req.ip + ')'); return res.status(401).send(feedHash ? "E Kalit noto'g'ri - saytda yangi kalit yarating va EA ga qo'ying\n" : "E Saytda hali MT5 kaliti yaratilmagan\n"); }
+    const r = await feed.ingest(typeof req.body === 'string' ? req.body : '', { ip: req.ip }); res.status(r.code).send(r.text);
+  }));
   app.post('/api/rpc', express.text({ type: '*/*', limit: '4mb' }), wrap(async (req, res) => {
     res.set('Cache-Control', 'no-store');
     const o = req.get('origin'); if (o && o.replace(/^https?:\/\//, '') !== req.get('host')) return res.status(403).json({ ok: false, err: 'origin' });
@@ -146,15 +166,30 @@ async function main() {
     res.json(await H.fn({ b, req, res, u: u || null }));
   }));
   app.use((req, res) => res.status(404).type('text').send('Topilmadi'));
-  app.use((e, req, res, next) => { log('xato:', e && e.stack || e); res.status(500).json({ ok: false, err: 'server', msg: 'Server xatosi' }); });
+  app.use((e, req, res, next) => { const c = e && e.status >= 400 && e.status < 500 ? e.status : 500; if (c === 500) log('xato:', e && e.stack || e); res.status(c).json({ ok: false, err: c === 413 ? 'big' : c === 500 ? 'server' : 'bad', msg: c === 413 ? 'Soʻrov juda katta' : c === 500 ? 'Server xatosi' : 'Notoʻgʻri soʻrov' }); });
 
-  const srv = app.listen(PORT, () => log(`Server ${PORT}-portda ishga tushdi · kuzatuv: ${watch.join(', ')} · maʼlumot: ${oanda ? 'OANDA (' + (process.env.OANDA_ENV || 'practice') + ')' : 'Twelve Data'} · Twelve Data: ${process.env.TD_KEY ? 'bor' : "yoʻq"} · Telegram: ${tg ? 'bor' : "yoʻq (TG_TOKEN qoʻshing)"}`));
+  // MT5 ulandi / uzildi xabari (egasiga Telegramda). Server qayta ishga tushganda jim; 5 daqiqadan uzoq uzilishdagina yoziladi.
+  const FW = { seen: false, down: 0, told: false };
+  async function fw() {
+    const s = feed.st;
+    if (feed.alive()) {
+      if (feedNew && !FW.seen) { feedNew = 0; await notify(`🟢 MT5 ulandi: <b>${esc(s.server || 'broker')}</b>. Endi shamlar brokeringizdan keladi — limit yoʻq.`); }
+      else if (FW.told) await notify(`🟢 MT5 qayta ulandi (${esc(s.server || 'broker')}). Maʼlumot yana brokeringizdan.`);
+      FW.seen = true; FW.down = 0; FW.told = false; return;
+    }
+    if (!FW.seen || !feedHash) return;
+    if (!FW.down) FW.down = Date.now();
+    else if (!FW.told && Date.now() - FW.down > 5 * 60e3) { FW.told = true; await notify('🟠 MT5 5 daqiqadan beri jim — kompyuter oʻchgan, uxlagan yoki internet uzilgan boʻlishi mumkin. Robot Twelve Data bilan davom etyapti.'); }
+  }
+  setInterval(() => fw().catch(() => {}), 30e3).unref();
+
+  const srv = app.listen(PORT, () => log(`Server ${PORT}-portda ishga tushdi · kuzatuv: ${watch.join(', ')} · maʼlumot: MT5 koʻprigi (${feedHash ? 'kalit bor, EA kutilmoqda' : 'kalit yoʻq — saytda yarating'}) → ${oanda ? 'OANDA (' + (process.env.OANDA_ENV || 'practice') + ')' : 'Twelve Data'} · Twelve Data: ${process.env.TD_KEY ? 'bor' : "yoʻq"} · Telegram: ${tg ? 'bor' : "yoʻq (TG_TOKEN qoʻshing)"}`));
   if (tg) tg.start().catch(e => log('tg:', e.message));
   if (process.env.ROBOT !== '0') brain.start();
   setInterval(() => db.q("DELETE FROM sessions WHERE expires_at < now(); DELETE FROM invites WHERE expires_at < now() - interval '30 days'; DELETE FROM kv WHERE k LIKE 'tgc:%' AND updated_at < now() - interval '1 day'").catch(() => {}), 36e5).unref();
   const bye = () => { log('toʻxtatilmoqda…'); brain.stop(); if (tg) tg.stop(); srv.close(() => db.end().then(() => process.exit(0))); setTimeout(() => process.exit(0), 5e3).unref(); };
   process.on('SIGTERM', bye); process.on('SIGINT', bye);
-  return { app, srv, brain, mk, tg, auth };
+  return { app, srv, brain, mk, tg, auth, feed, fw };
 }
 if (require.main === module) main().catch(e => { console.error('Ishga tushmadi:', e.message || e); process.exit(1); });
 module.exports = { main };

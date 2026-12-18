@@ -76,13 +76,26 @@ Bot kill zone atrofida (yoki tanlansa, ish kuni davomida) ishlaydi va kuniga 400
 
 ## MT5 koʻrsatkichi
 
-`mt5/AITT_Signals.mq5` — Expert Advisor, lekin **savdo qilmaydi**: bot Web appʼidan (Apps Script → Deploy → Web app) signalni oʻqib, zonalar va SL/TP chiziqlarini broker narxiga moslab chizadi, MetaTrader push xabarini yuboradi. MT5 «WebRequest» roʻyxatiga `https://script.google.com` va `https://script.googleusercontent.com` qoʻshilishi kerak.
+Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi»). Eski GitHub Pages + Apps Script rejimi uchun: `mt5/AITT_Signals.mq5` — Expert Advisor, lekin **savdo qilmaydi**: bot Web appʼidan (Apps Script → Deploy → Web app) signalni oʻqib, zonalar va SL/TP chiziqlarini broker narxiga moslab chizadi, MetaTrader push xabarini yuboradi. MT5 «WebRequest» roʻyxatiga `https://script.google.com` va `https://script.googleusercontent.com` qoʻshilishi kerak.
 
 ## Maxfiylik
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## Maʼlumot manbai: MT5 koʻprigi (v23)
+
+Kompyuterdagi MetaTrader 5 ichidagi `mt5/AITT_Feed.mq5` EA serverga shamlarni yuboradi: soʻrov limiti yoʻq, narx aynan brokeringizniki (Exness, OANDA, boshqa MT5 brokerlar). EA savdo qilmaydi, server topgan faol setaplarni grafikda chizadi.
+1. Kompyuterga MT5 oʻrnating va hisobingizga kiring (demo ham boʻladi). Telefon va brauzerdagi MT5 EA yurgiza olmaydi.
+2. Saytda ⚙ Sozlama → **MT5 koʻprigi** → `AITT_Feed.mq5` ni yuklab oling → MT5: **File → Open Data Folder → MQL5 → Experts** → MetaEditor’da **Compile**.
+3. **Tools → Options → Expert Advisors** → «Allow WebRequest for listed URL» → sayt manzilini qoʻshing.
+4. Saytda **Kalit yaratish** → EA ni grafikka torting: `InpServer` = sayt manzili, `InpKey` = kalit.
+Bir daqiqada Sozlama’da «Ulangan» chiqadi, Telegram’ga «MT5 ulandi» xabari keladi. Railway’da qoʻshimcha oʻzgaruvchi kerak emas: kalit saytda yaratiladi, bazada faqat uning xeshi turadi.
+
+Qanday ishlaydi: server qaysi instrumentlar kerakligini (kuzatuvdagilar, oltin boʻlsa EUR/USD, ochiq signallar, saytda ochilganlari) EA ga aytadi; EA brokerdagi nomini oʻzi topadi (`XAUUSD.sml`, `XAUUSDm`, `GOLD`…), avval toʻliq tarixni (M1, M5, M15, H1 — har biri 2 500–5 000 sham), keyin har 5 soniyada oxirgi shamlarni yuboradi. Broker vaqti UTC ga oʻtkaziladi (GMT+2/+3 serverlarda AQSh yozgi vaqti hisobga olinadi), H4 va kunlik shamlar H1 dan 00:00 UTC chegarasida yigʻiladi. EA 45 soniya jim qolsa yoki MT5 broker bilan aloqani yoʻqotsa, robot oʻzi OANDA / Twelve Data’ga qaytadi; 5 daqiqadan uzoq uzilishda egasiga Telegram xabari boradi. Uzilishdan keyin EA yetishmagan tarixni qayta yuboradi.
+
 ## Maʼlumot manbai: OANDA demo (v22)
+
+Eslatma: OANDA v20 API OANDA Global Markets boʻlimida (Oʻzbekiston rezidentlari shu yerga tushadi) yoʻq — u holda MT5 koʻprigidan foydalaning.
 
 `OANDA_TOKEN` qoʻyilsa, oltin va forex shamlari OANDA’dan olinadi: soʻrov limiti deyarli yoʻq, kripto esa Twelve Data’dan qoladi. Token qoʻyilmasa, hammasi avvalgidek Twelve Data’dan.
 1. oanda.com → bepul **demo (practice)** hisob oching.
@@ -129,7 +142,8 @@ Server nima qiladi: TOPGFLEET kabi kirish (parol, 5 xato → 15 daqiqa blok, Aut
 - Claude API Claude obunasidan alohida, ishlatilganiga qarab toʻlanadi.
 - Robot statistikasi va backtest — oʻtgan natija; kelajakni kafolatlamaydi. Spred (skalpda — sozlamadagi qiymat), komissiya, sirpanish va yangilik filtri hisobga olinmagan. 30–50 tadan kam yopilgan savdo boʻyicha xulosa qilmang.
 - Telegram bot Google Apps Script kvotalari doirasida ishlaydi (oddiy hisob: kuniga 90 daqiqa jadval vaqti, 20 000 ta tashqi soʻrov).
-- `AITT_Signals.mq5` MetaEditorʼda kompilyatsiya qilinadi; bu repozitoriyda kompilyatsiya tekshiruvi yoʻq — xato chiqsa, xabarini yuboring.
+- `AITT_Signals.mq5` va `AITT_Feed.mq5` MetaEditorʼda kompilyatsiya qilinadi; bu repozitoriyda MQL5 kompilyatori yoʻq (server tomoni avtotestlarda soxta EA bilan tekshiriladi) — kompilyatsiyada xato chiqsa, xabarini yuboring.
+- MT5 koʻprigi uchun kompyuter va MT5 yoqiq turishi kerak; oʻchsa robot Twelve Data limiti bilan ishlaydi.
 
 ## Fayllar
 
@@ -146,7 +160,9 @@ Server nima qiladi: TOPGFLEET kabi kirish (parol, 5 xato → 15 daqiqa blok, Aut
 | `bot/auth.js` | Kirish serveri: email kodi, Authenticator, taklif, sinxron (Apps Script Web app) |
 | `assets/config.js` | Kirish serveri manzili |
 | `bot/Code.gs` | Apps Scriptʼga joylanadigan tayyor fayl (`node bot/build.js` yigʻadi) |
-| `mt5/AITT_Signals.mq5` | MT5 signal koʻrsatkichi (savdo qilmaydi) |
+| `mt5/AITT_Feed.mq5` | MT5 koʻprigi: shamlarni serverga yuboradi, setaplarni chizadi (savdo qilmaydi) |
+| `lib/feed.js` | Server tomoni: MT5 shamlari, vaqtni UTC ga oʻtkazish, toʻliq tarix va uzilishni tiklash |
+| `mt5/AITT_Signals.mq5` | Eski MT5 signal koʻrsatkichi (Apps Script rejimi) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Ilova sifatida oʻrnatish va oflayn ochilish |
 | `assets/vendor/` | TradingView Lightweight Charts™ 4.2.0 (Apache-2.0) |
 

@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=22">
+<link rel="stylesheet" href="assets/style.css?v=23">
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -440,6 +440,25 @@
   </div>
   <div class="card" id="mt5card">
    <h3>MT5 (Exness) signal koʻrsatkichi</h3>
+   <div id="mt5srv" hidden>
+    <p class="mute">Kompyuterdagi MT5 shamlarni serverga yuboradi: soʻrov limiti yoʻq, narx aynan brokeringizniki. Server topgan setaplarni MT5 grafigida ham chizadi. Savdo qilmaydi. Kompyuter oʻchsa, robot oʻzi Twelve Data’ga qaytadi.</p>
+    <p id="m5st" class="tag" aria-live="polite">Holat tekshirilmoqda…</p>
+    <div id="m5own" hidden>
+     <ol class="steps">
+      <li>Kompyuterga <b>MetaTrader 5</b> ni oʻrnating va hisobingizga kiring (Exness yoki OANDA demo ham boʻladi). Telefon va brauzerdagi MT5 bunga yaramaydi.</li>
+      <li><a href="mt5/AITT_Feed.mq5" download>AITT_Feed.mq5</a> ni yuklab oling. MT5 da <b>File → Open Data Folder → MQL5 → Experts</b> ga qoʻying, MetaEditor’da oching va <b>Compile</b> ni bosing.</li>
+      <li><b>Tools → Options → Expert Advisors</b>: «Allow WebRequest for listed URL» ni belgilang va roʻyxatga <b class="m5url">sayt manzili</b> ni qoʻshing.</li>
+      <li>Pastdagi <b>Kalit yaratish</b> ni bosing va kalitni nusxalang.</li>
+      <li>Navigator’dan <b>AITT_Feed</b> ni istalgan grafikka torting: <b>InpServer</b> — <b class="m5url">sayt manzili</b>, <b>InpKey</b> — kalit. Bir daqiqa ichida shu yerda «Ulangan» chiqadi.</li>
+     </ol>
+     <div class="row"><button type="button" id="m5key" class="p">Kalit yaratish</button><button type="button" id="m5off" class="q" hidden>MT5 ni uzish</button></div>
+     <div id="m5kw" hidden>
+      <label for="m5k">Kalit — faqat hozir koʻrinadi</label>
+      <div class="key"><input id="m5k" type="text" readonly spellcheck="false" autocomplete="off" autocapitalize="off"><button type="button" id="m5kc" class="q">Nusxalash</button></div>
+      <p class="mute">Kalitni faqat MT5 dagi EA ga qoʻying, hech kimga yubormang. Yangi kalit yaratsangiz, eskisi darhol ishlamay qoladi.</p>
+     </div>
+    </div>
+   </div>
    <p class="mute">Telegram bot topgan darajalarni MT5 grafigida brokeringiz narxida chizadi va telefoningizdagi MetaTrader ilovasiga push xabar yuboradi. Savdo qilmaydi. MT5 kompyuterda (yoki VPSʼda) ochiq turishi kerak.</p>
    <ol class="steps">
     <li>Avval Telegram botni oʻrnating.</li>
@@ -484,11 +503,11 @@
 </dialog>
 <div id="toast" role="alert" hidden><div class="tb"><p id="ttm" class="ttm"></p><p id="tt"></p><p id="tts" class="tts" hidden></p></div><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=22"></script>
-<script defer src="assets/engine.js?v=22"></script>
-<script defer src="assets/scalp.js?v=22"></script>
-<script defer src="assets/config.js?v=22"></script>
-<script defer src="assets/lab.js?v=22"></script>
-<script defer src="assets/app.js?v=22"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=23"></script>
+<script defer src="assets/engine.js?v=23"></script>
+<script defer src="assets/scalp.js?v=23"></script>
+<script defer src="assets/config.js?v=23"></script>
+<script defer src="assets/lab.js?v=23"></script>
+<script defer src="assets/app.js?v=23"></script>
 </body>
 </html>
