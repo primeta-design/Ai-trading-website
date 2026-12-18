@@ -489,3 +489,34 @@ li.inf{opacity:.75}
  #clk{order:3;flex-basis:100%;display:flex;align-items:center;justify-content:space-between;text-align:left}
  #now{font-size:24px}
 }
+
+/* ---------- «Bugun» sahifasi ---------- */
+.today{display:grid;gap:16px}
+.today h3{font-size:17px}
+.up{color:var(--buy)}.dn{color:var(--sell)}
+.tnx{font-size:15px;line-height:1.45}
+.evl,.bil,.idl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ev{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.ev.hi{border-left:4px solid var(--sell)}
+.ev.done{opacity:.86}
+.evh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.evh time{font:700 15px/1 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.cur{padding:2px 8px;border-radius:6px;background:var(--zone2);font-weight:700;font-size:12px}
+.imp{padding:2px 8px;border-radius:99px;background:var(--zone);font-size:12px;font-weight:600}
+.imp.hi{background:color-mix(in srgb,var(--sell) 18%,transparent);color:var(--sell)}
+.evt{font-weight:600}
+.evn{font-size:13px}
+.scn,.rx{display:grid;gap:4px;font-size:14px}
+.fxl{display:flex;flex-wrap:wrap;gap:6px}
+.fxi{padding:2px 8px;border-radius:8px;background:var(--zone);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.bi{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.bih{display:flex;align-items:baseline;gap:10px;min-height:44px;padding:0;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;font-size:15px}
+.bih .px{margin-left:auto;font-variant-numeric:tabular-nums}
+.bits{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mute)}
+.bv{font-size:13px;font-weight:600}
+.pill.pb{background:color-mix(in srgb,var(--buy) 16%,transparent);color:var(--buy)}
+.pill.ps{background:color-mix(in srgb,var(--sell) 16%,transparent);color:var(--sell)}
+.pill.pw{background:var(--warn);color:var(--wink)}
+.idea a{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
+.idea a:hover{background:var(--zone)}
+@media(min-width:900px){.today{grid-template-columns:1fr 1fr}.today>section:nth-child(2){grid-row:span 3}}

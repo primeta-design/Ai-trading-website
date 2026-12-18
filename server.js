@@ -1,7 +1,7 @@
 'use strict';
 // AI treyding tahlilchisi — 24/7 server (Railway). Sayt + kirish tizimi + Twelve Data keshi + robot + Telegram bot.
 const express = require('express'), path = require('path'), crypto = require('crypto');
-const db = require('./lib/db'), S = require('./lib/sec'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), FEED = require('./lib/feed'), BITSTAMP = require('./lib/bitstamp');
+const db = require('./lib/db'), S = require('./lib/sec'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), FEED = require('./lib/feed'), BITSTAMP = require('./lib/bitstamp'), TODAY = require('./lib/today');
 const ROOT = __dirname, PORT = +process.env.PORT || 8080;
 const log = (...a) => console.log(new Date().toISOString().slice(5, 19).replace('T', ' '), ...a);
 const watch = String(process.env.WATCH || 'XAUUSD').toUpperCase().split(/[,\s]+/).filter(Boolean);
@@ -84,6 +84,7 @@ async function main() {
   }
   { const w = await db.kvGet('watch'); if (Array.isArray(w) && w.length) watch.splice(0, watch.length, ...w); }
   brain = BRAIN.make({ db, mk, news, log, watch, scalp: process.env.SCALP !== '0', onNew, onResult, onFill, onDigest });
+  const today = TODAY.make({ mk, news, db, LAB: brain.LAB, log, watch: () => watch });
 
   async function mark(id, uid, m) {
     await db.q(`UPDATE signals SET marks = CASE WHEN $3='' THEN marks - $2 ELSE marks || jsonb_build_object($2::text, jsonb_build_object('m',$3::text,'at',$4::bigint)) END WHERE id=$1`, [id, String(uid), m, Date.now()]);
@@ -123,6 +124,7 @@ async function main() {
       if (a.filter(x => !mk.free(brain.LAB.TD[x])).length > 4) return { ok: false, err: 'td4', msg: 'Twelve Data hisobidan koʻpi bilan 4 ta juftlik. OANDA va Bitstamp beradiganlari limitsiz.' }; brain.setWatch(a); await db.kvSet('watch', a); return { ok: true, watch: a };
     } },
     news: { need: 'full', fn: async () => ({ ok: true, events: news.upcoming(), err: news.st.err, at: news.st.at }) },
+    today: { need: 'full', fn: async () => Object.assign({ ok: true }, await today.get()) },
     tg_unlink: { need: 'full', fn: async ({ u }) => { await db.q('DELETE FROM tg WHERE user_id=$1', [u.id]); return { ok: true }; } },
     // MT5 koʻprigi: kalit faqat bir marta koʻrsatiladi, bazada xeshi saqlanadi. Yangi kalit eskisini va ulangan EA ni darhol oʻchiradi.
     feed_key: { need: 'owner', rl: ['fk', 20, 36e5], fn: async ({ u, req }) => { const key = 'aitt_' + S.token(24); feedHash = S.sha('feed:' + key); await db.kvSet('feed_key', feedHash); feed.drop(); feedNew = Date.now(); FW.seen = false; await db.audit(u.id, 'feed_key', null, req.ip); return { ok: true, key }; } },
