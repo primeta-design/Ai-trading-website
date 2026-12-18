@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=21">
+<link rel="stylesheet" href="assets/style.css?v=22">
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -149,7 +149,7 @@
    <h3>Konfluens</h3>
    <ul id="ck2" class="ck"></ul>
    <div id="sum2"></div>
-   <p class="mute">Narxlar Twelve Data dan olinadi va brokeringiz (MT5) narxidan bir necha punkt farq qilishi mumkin — kirishdan oldin brokerdagi narxni tekshiring.</p>
+   <p class="mute">Narxlar maʼlumot manbaidan (OANDA yoki Twelve Data) olinadi — brokeringiz narxidan biroz farq qilishi mumkin.</p>
   </div>
  </div>
 </div>
@@ -188,7 +188,7 @@
    <div id="ssum"></div>
    <details><summary>Qanday ishlaydi</summary>
     <ol class="steps"><li>M15 va M5 da trend yoʻnalishi aniqlanadi.</li><li>M5 da oxirgi impuls (BOS yoki CHoCH) topiladi va unga Fibonacci tortiladi.</li><li>Narx 0.618–0.79 (OTE) zonasiga qaytishi kutiladi, eng yaxshi narx — 0.705.</li><li>Zonada M1 da CHoCH chiqsa — tasdiq: kirish M1 FVG yoki OB dan, SL qaytishning eng past (yuqori) nuqtasi ortida.</li><li>Maqsadlar: Fib 0 (impuls choʻqqisi), −0.27 va −0.618 kengaytmalari yoki olinmagan likvidlik.</li></ol>
-    <p class="mute">Stop kichik boʻlgani uchun lot kattaroq chiqadi, lekin xavf baribir balansning siz belgilagan foizi. Kill zone tashqarisida va yangilik oldidan bal pasayadi.</p>
+    <p class="mute">Stop kichik — lot katta chiqadi, lekin xavf baribir sozlamadagi % da qoladi.</p>
    </details>
   </div>
  </div>
@@ -207,11 +207,21 @@
 <section id="v-ai" class="band" hidden aria-labelledby="hai">
 <div class="w">
  <h2 id="hai">Pullik xizmat · AI tahlil</h2><p class="mute" style="margin-top:6px">Bu sahifa Claude (Anthropic) API kaliti bilan ishlaydi — har soʻrov uchun Anthropic hisobingizdan pul yechiladi. Signallar, grafik va lot hisobi bepul qoladi.</p>
+  <div class="card" id="ckey">
+   <h3>Claude API kaliti (ixtiyoriy)</h3>
+   <p class="mute">Skrinshot tahlili, «Claude tahlili» tugmasi va yangiliklar tahlili uchun.</p>
+   <ol class="steps"><li><a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a> da hisob oching va balansni toʻldiring.</li><li><b>API Keys</b> boʻlimida kalit yarating.</li><li>Shu yerga joylang va saqlang.</li></ol>
+   <div><label for="kan">Claude API kaliti</label><div class="key"><input id="kan" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="kanv" type="button" class="q">Koʻrsatish</button></div></div>
+   <div><label for="model">Model</label><select id="model"><option value="claude-sonnet-5-5">Claude Sonnet 5.5 — tez va arzon</option><option value="claude-opus-5-5">Claude Opus 5.5 — eng chuqur</option><option value="claude-haiku-5-5">Claude Haiku 5.5 — eng arzon</option></select></div>
+   <div class="acts"><button id="kanc" class="p">Saqlash va tekshirish</button><button id="kanx" class="q dg">Kalitni oʻchirish</button></div>
+   <p id="kans" class="mute" aria-live="polite"></p>
+   <p class="mute">Claude API kaliti obunadan alohida, ishlatilganiga qarab toʻlanadi. Kalit faqat shu qurilmada saqlanadi.</p>
+  </div>
  <div class="aig">
   <section class="card" aria-labelledby="hg">
    <h3 id="hg">Claude bilan skrinshot tahlili</h3>
    <div><label for="asym">Instrument</label><select id="asym"></select></div>
-   <p class="mute">TradingView yoki MT5 dagi 2–3 taymfreym (H4, H1, M15) skrinshotini yuklang — Claude SMC/ICT boʻyicha tahlil qilib, darajalarni «Signal va lot» kartasiga yozadi.</p>
+   <p class="mute">H4, H1 va M15 skrinshotlarini yuklang — Claude darajalarni topib, lotni hisoblaydi (Claude API kaliti kerak).</p>
    <label class="drop" for="files"><span>Skrinshot yuklash<br><span class="mute">yoki shu yerga tashlang, joylang</span></span><input id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
    <div id="th" class="th"></div>
    <div><label for="note">Izoh (ixtiyoriy)</label><input id="note" autocomplete="off" placeholder="masalan: H4, H1, M15 · London sessiyasi"></div>
@@ -381,7 +391,7 @@
      <div><label for="cs">1 lot hajmi</label><input id="cs" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
      <div id="kw" hidden><label for="kurs" id="kl">USD/JPY kursi</label><input id="kurs" type="number" inputmode="decimal" min="0" step="any"></div>
     </div>
-    <p class="mute" style="margin-top:8px">Oltin: 1 lot = 100 unsiya, forex: 100 000 birlik. Indeks va kriptoda brokerlar farq qiladi — MT5 da instrument “Spetsifikatsiya”sini tekshiring. Cent hisobda balansni USC da kiriting: lot cent lotda chiqadi.</p>
+    <p class="mute" style="margin-top:8px">Lot balans va riskdan hisoblanadi. Brokeringizda kontrakt hajmi boshqacha boʻlsa, «Kontrakt sozlamalari»da oʻzgartiring.</p>
    </details>
   </div>
   <div class="card">
@@ -390,7 +400,7 @@
    <div><label for="sthr">Skalp «KIRISH» xabari: <b id="sthv">75</b> ball va undan yuqori</label><input id="sthr" type="range" min="50" max="100" step="1" value="75"></div>
    <label class="chk"><input id="snd" type="checkbox"> Ovozli ogohlantirish</label>
    <div class="row"><button id="ntf">Telefon bildirishnomalarini yoqish</button><span id="ntfs" class="mute" aria-live="polite"></span></div>
-   <p class="mute">Sayt ochiq turganda signal chiqsa yoki ochiq savdoda biror narsa oʻzgarsa, telefonga xabar keladi. Brauzer yopilsa yoki telefon uni fonda toʻxtatsa, tekshiruv ham toʻxtaydi — shuning uchun SL va TP ni MT5 ning oʻzida qoʻying. iPhoneʼda avval saytni bosh ekranga qoʻshing.</p>
+   <p class="mute">Shu baldan yuqori setaplar Telegramga va telefonga xabar boʻlib keladi. Hamma setaplar baribir Signallar tabida saqlanadi.</p>
   </div>
   <div class="card">
    <h3>Skalping</h3>
@@ -399,15 +409,15 @@
     <div><label for="sspr">Spred (narxda)</label><input id="sspr" type="number" inputmode="decimal" min="0" step="any" placeholder="masalan 0.20"></div>
     <div><label for="slev">Leverage</label><select id="slev"><option value="100">1:100</option><option value="200">1:200</option><option value="500" selected>1:500</option><option value="1000">1:1000</option><option value="2000">1:2000</option></select></div>
    </div>
-   <p class="mute">Spred — MT5 dagi Ask va Bid farqi: u stopga qoʻshiladi va lot shunga qarab kichrayadi. Leverage faqat marjani hisoblash uchun. Kunlik limit — «Hisob va risk» dagi «Kunlik himoya».</p>
+   <p class="mute">Spred (Ask va Bid farqi) stopga qoʻshiladi, lot shunga qarab kamayadi.</p>
   </div>
   <div class="card">
    <h3>Skaner juftliklari</h3>
-   <p class="mute">Asosiy tabdagi skaner tanlangan juftlikni ham, shu yerda belgilanganlarni ham kuzatadi (koʻpi bilan 3 ta). Har juftlik soatiga ~5 ta Twelve Data soʻrovi oladi.</p>
+   <p class="mute">Belgilangan juftliklar Asosiy tabdagi skanerda har 15 daqiqada tekshiriladi.</p>
    <div id="scsyms" class="chkg"></div>
   </div>
   <div class="card" id="tgcard">
-   <h3>Telegram bot — 24/7 xabar</h3><div id="tgsrv" hidden><p class="mute">Bot serverda 24/7 ishlaydi: har setapni yuboradi, ostida <b>Kirdim / Kirmadim / Oʻtkazib yubordim</b> tugmalari boʻladi. Natija baribir avtomatik kuzatiladi.</p><p id="tgss" class="tag">Holat tekshirilmoqda…</p><div class="row"><button type="button" id="tglink" class="p">Botni ulash</button><button type="button" id="tgun" class="q" hidden>Uzish</button></div><p id="tgl" class="mute" hidden></p><p class="mute">Telegramda: <b>/bal 70</b> — faqat shu baldan yuqorisini yuborish, <b>/stat</b> — bal boʻyicha natija, <b>/holat</b> — bozor holati.</p></div>
+   <h3>Telegram bot — 24/7 xabar</h3><div id="tgsrv" hidden><p class="mute">Bot 24/7 ishlaydi: har setapni holati va <b>Kirdim / Kirmadim / Oʻtkazib yubordim</b> tugmalari bilan yuboradi.</p><p id="tgss" class="tag">Holat tekshirilmoqda…</p><div class="row"><button type="button" id="tglink" class="p">Botni ulash</button><button type="button" id="tgun" class="q" hidden>Uzish</button></div><p id="tgl" class="mute" hidden></p><p class="mute">Telegramda: <b>/bal 70</b> — faqat shu baldan yuqorisini yuborish, <b>/stat</b> — bal boʻyicha natija, <b>/holat</b> — bozor holati.</p></div>
    <p class="mute">Sayt yopiq, telefon qulflangan boʻlsa ham setap, ertalabki reja va kuzatilayotgan savdo xabarlari Telegramga keladi. Bot sizning Google hisobingizda (Apps Script) har daqiqada bepul ishlaydi. Shu kodning oʻzida kirish tizimi ham bor. Oʻrnatish kompyuterda qulayroq — taxminan 5 daqiqa.</p>
    <ol class="steps">
     <li>Telegramda <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> → <b>/newbot</b> → botga nom bering. U bergan <b>token</b>ni pastga joylang.</li>
@@ -428,7 +438,7 @@
    <div class="tgc"><span class="mute">Botga yuboriladigan kod</span><b id="tgcode" class="n">—</b><button id="tgcc" type="button" class="sm">Nusxalash</button><button id="tgnew" type="button" class="sm q">Yangi kod</button></div>
    <p class="mute">Kalit matnida Twelve Data va bot kalitlari bor — uni faqat Apps Scriptʼdagi AITT_BOT ga joylang, hech kimga yubormang. Keyin balans yoki instrumentni botga yozib oʻzgartirasiz: <b>/balans 1500</b>, <b>/risk 1</b>, <b>/instrument EURUSD</b>. Bot buyruqlari: <b>/holat</b>, <b>/reja</b>, <b>/kirdim</b>, <b>/yopdim</b>, <b>/pauza</b>. Kod fayli: <a href="bot/Code.gs" download>Code.gs</a>.</p>
   </div>
-  <div class="card">
+  <div class="card" id="mt5card">
    <h3>MT5 (Exness) signal koʻrsatkichi</h3>
    <p class="mute">Telegram bot topgan darajalarni MT5 grafigida brokeringiz narxida chizadi va telefoningizdagi MetaTrader ilovasiga push xabar yuboradi. Savdo qilmaydi. MT5 kompyuterda (yoki VPSʼda) ochiq turishi kerak.</p>
    <ol class="steps">
@@ -440,16 +450,7 @@
     <li>Ekspertni XAUUSD grafigiga torting: <b>InpUrl</b> — Web app manzili, <b>InpKey</b> — yuqoridagi kod.</li>
    </ol>
   </div>
-  <div class="card">
-   <h3>Claude API kaliti (ixtiyoriy)</h3>
-   <p class="mute">Skrinshot tahlili, «Claude tahlili» tugmasi va yangiliklar tahlili uchun.</p>
-   <ol class="steps"><li><a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a> da hisob oching va balansni toʻldiring.</li><li><b>API Keys</b> boʻlimida kalit yarating.</li><li>Shu yerga joylang va saqlang.</li></ol>
-   <div><label for="kan">Claude API kaliti</label><div class="key"><input id="kan" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="kanv" type="button" class="q">Koʻrsatish</button></div></div>
-   <div><label for="model">Model</label><select id="model"><option value="claude-sonnet-5-5">Claude Sonnet 5.5 — tez va arzon</option><option value="claude-opus-5-5">Claude Opus 5.5 — eng chuqur</option><option value="claude-haiku-5-5">Claude Haiku 5.5 — eng arzon</option></select></div>
-   <div class="acts"><button id="kanc" class="p">Saqlash va tekshirish</button><button id="kanx" class="q dg">Kalitni oʻchirish</button></div>
-   <p id="kans" class="mute" aria-live="polite"></p>
-   <p class="mute">Claude API Claude obunasidan alohida, ishlatilganiga qarab toʻlanadi. Internet qidiruvi har 1000 ta qidiruvga 10 $ turadi. Kalitsiz ham robotlar, grafiklar va lot hisobi ishlaydi.</p>
-  </div>
+  
   <div class="card">
    <h3>Ilova sifatida oʻrnatish</h3>
    <p style="margin:0">Saytni telefon bosh ekraniga qoʻshsangiz, oddiy ilovadek ochiladi.</p>
@@ -483,11 +484,11 @@
 </dialog>
 <div id="toast" role="alert" hidden><div class="tb"><p id="ttm" class="ttm"></p><p id="tt"></p><p id="tts" class="tts" hidden></p></div><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=21"></script>
-<script defer src="assets/engine.js?v=21"></script>
-<script defer src="assets/scalp.js?v=21"></script>
-<script defer src="assets/config.js?v=21"></script>
-<script defer src="assets/lab.js?v=21"></script>
-<script defer src="assets/app.js?v=21"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=22"></script>
+<script defer src="assets/engine.js?v=22"></script>
+<script defer src="assets/scalp.js?v=22"></script>
+<script defer src="assets/config.js?v=22"></script>
+<script defer src="assets/lab.js?v=22"></script>
+<script defer src="assets/app.js?v=22"></script>
 </body>
 </html>

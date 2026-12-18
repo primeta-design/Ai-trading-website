@@ -1,7 +1,7 @@
 'use strict';
 // AI treyding tahlilchisi — 24/7 server (Railway). Sayt + kirish tizimi + Twelve Data keshi + robot + Telegram bot.
 const express = require('express'), path = require('path');
-const db = require('./lib/db'), S = require('./lib/sec'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), TG = require('./lib/tg');
+const db = require('./lib/db'), S = require('./lib/sec'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news');
 const ROOT = __dirname, PORT = +process.env.PORT || 8080;
 const log = (...a) => console.log(new Date().toISOString().slice(5, 19).replace('T', ' '), ...a);
 const watch = String(process.env.WATCH || 'XAUUSD').toUpperCase().split(/[,\s]+/).filter(Boolean);
@@ -20,7 +20,9 @@ async function main() {
   const auth = AUTH.make({ db, notify: t => notify(t).catch(() => {}), log });
   await auth.bootstrap();
   let tdSave = 0; const tdInit = await db.kvGet('td_budget');
-  const mk = MKT.make({ key: process.env.TD_KEY, daily: +process.env.TD_DAILY || 800, perMin: +process.env.TD_PER_MIN || 8, log, init: tdInit,
+  const oanda = process.env.OANDA_TOKEN ? OANDA.make({ token: process.env.OANDA_TOKEN.trim(), env: process.env.OANDA_ENV || 'practice' }) : null;
+  const news = NEWS.make({ log }); news.refresh(true).catch(() => {}); setInterval(() => news.refresh().catch(() => {}), 10 * 60e3).unref();
+  const mk = MKT.make({ key: process.env.TD_KEY, daily: +process.env.TD_DAILY || 800, perMin: +process.env.TD_PER_MIN || 8, log, init: tdInit, oanda,
     onCount: v => { if (Date.now() - tdSave > 3e4 || v.n % 10 === 0) { tdSave = Date.now(); db.kvSet('td_budget', v).catch(() => {}); } } });
 
   // ---------- signal matnlari ----------
@@ -35,6 +37,8 @@ async function main() {
       r.st === 'open' ? `Kirish: <b>${fm(r.e, s)}</b> (hozirgi narx)` : `Kirish (limit): <b>${fm(r.e, s)}</b>${f && f.el != null ? ` · zona ${fm(f.el, s)}–${fm(f.eh, s)}` : ''}`,
       `SL <b>${fm(r.sl, s)}</b> · TP1 <b>${fm(r.t1, s)}</b>${r.t2 != null ? ` · TP2 ${fm(r.t2, s)}` : ''}${r.t3 != null ? ` · TP3 ${fm(r.t3, s)}` : ''}`,
       `${esc(r.model || '')}${f && f.ind ? ` · indikatorlar ${f.ind.n_ok}/${f.ind.n_all}` : ''}`,
+      f && f.news ? `⚠️ Yangilik xavfi: ${esc(f.news.cur)} ${esc(f.news.title)} (${f.news.m >= 0 ? f.news.m + ' daq keyin' : -f.news.m + ' daq oldin'}) — kirmaslik maʼqul` : '',
+      f && f.usd ? `Dollar: EUR/USD ${f.usd.eur === 'up' ? 'oʻsmoqda (dollar zaif)' : 'tushmoqda (dollar kuchli)'} — ${f.usd.ok ? 'mos' : 'mos emas'}` : '',
       `${esc((f && f.ses) || '')} · #${id}`,
     ].filter(Boolean).join('\n');
   }
@@ -71,7 +75,7 @@ async function main() {
     for (const c of (await db.q('SELECT chat_id FROM tg')).rows) await tg.send(c.chat_id, t);
   }
   { const w = await db.kvGet('watch'); if (Array.isArray(w) && w.length) watch.splice(0, watch.length, ...w); }
-  brain = BRAIN.make({ db, mk, log, watch, scalp: process.env.SCALP !== '0', onNew, onResult, onFill, onDigest });
+  brain = BRAIN.make({ db, mk, news, log, watch, scalp: process.env.SCALP !== '0', onNew, onResult, onFill, onDigest });
 
   async function mark(id, uid, m) {
     await db.q(`UPDATE signals SET marks = CASE WHEN $3='' THEN marks - $2 ELSE marks || jsonb_build_object($2::text, jsonb_build_object('m',$3::text,'at',$4::bigint)) END WHERE id=$1`, [id, String(uid), m, Date.now()]);
@@ -86,7 +90,7 @@ async function main() {
     Object.assign(tg.H.cmd, {
       '/yordam': async ({ link }) => { const p = Object.assign({ thr: 90, sthr: 75 }, ((await db.q('SELECT prefs FROM users WHERE id=$1', [link.user_id])).rows[0] || {}).prefs || {}); return `/holat — bozor va robot holati\n/signallar — oxirgi 5 signal\n/stat — bal boʻyicha natija\n\nXabar chegarasi saytdagi ⚙ Sozlama → Ogohlantirishlar boʻyicha: intraday <b>${p.thr}+</b>, skalp <b>${p.sthr}+</b>. Hamma setaplar baribir saqlanadi va Signallar tabida koʻrinadi.\n\nBu moliyaviy maslahat emas: signallarni avval kuzating.`; },
       '/start': () => 'Bot ulangan. /yordam — buyruqlar.',
-      '/holat': () => { const s = brain.status(), b = s.budget; return [`🕒 ${esc(s.ses.label)} · NY ${s.ses.ny}`, ...watch.map(w => s.last[w] ? `${w}: <b>${fm(s.last[w].price, w)}</b>` : `${w}: maʼlumot kutilmoqda`), `Twelve Data: bugun ${b.used}/${b.daily}`, s.err ? '⚠️ ' + esc(s.err) : ''].filter(Boolean).join('\n'); },
+      '/holat': () => { const s = brain.status(), b = s.budget; return [`🕒 ${esc(s.ses.label)} · NY ${s.ses.ny}`, ...watch.map(w => s.last[w] ? `${w}: <b>${fm(s.last[w].price, w)}</b>` : `${w}: maʼlumot kutilmoqda`), (s.provider && s.provider.name === 'OANDA' ? `Maʼlumot: OANDA (cheksiz)${s.provider.err ? ' ⚠️ ' + esc(s.provider.err) : ''} · Twelve Data (kripto): ${b.used}/${b.daily}` : `Twelve Data: bugun ${b.used}/${b.daily}`), s.err ? '⚠️ ' + esc(s.err) : ''].filter(Boolean).join('\n'); },
       '/signallar': async ({ link }) => { const r = (await db.q('SELECT * FROM signals ORDER BY created_at DESC LIMIT 5')).rows; if (!r.length) return 'Hali signal yoʻq.'; return r.map(x => { const o = sigOut(x, link.user_id); return `#${o.id} ${o.dir === 'buy' ? '🟢' : '🔴'} ${o.sym} bal ${o.sc == null ? '—' : o.sc} · ${o.st === 'closed' ? (o.R == null ? (o.res === 'skip' ? 'kirilmadi' : o.res === 'exp' ? 'eskirdi' : o.res) : (RES[o.res] || o.res) + ' ' + rfm(o.R)) : o.st === 'open' ? 'ochiq' : 'kirish kutilmoqda'}`; }).join('\n'); },
       '/stat': statTxt,
       '/bal': () => 'Xabar chegarasini saytda oʻzgartiring: ⚙ Sozlama → Ogohlantirishlar (intraday va skalp alohida). Telegram shu sozlamaga amal qiladi.',
@@ -109,6 +113,7 @@ async function main() {
       const a = [...new Set((Array.isArray(b.watch) ? b.watch : []).map(x => String(x).toUpperCase()))].filter(x => brain.LAB.TD[x]).slice(0, 4);
       if (!a.length) return { ok: false, err: 'bad' }; brain.setWatch(a); await db.kvSet('watch', a); return { ok: true, watch: a };
     } },
+    news: { need: 'full', fn: async () => ({ ok: true, events: news.upcoming(), err: news.st.err, at: news.st.at }) },
     tg_unlink: { need: 'full', fn: async ({ u }) => { await db.q('DELETE FROM tg WHERE user_id=$1', [u.id]); return { ok: true }; } },
   });
 
@@ -143,7 +148,7 @@ async function main() {
   app.use((req, res) => res.status(404).type('text').send('Topilmadi'));
   app.use((e, req, res, next) => { log('xato:', e && e.stack || e); res.status(500).json({ ok: false, err: 'server', msg: 'Server xatosi' }); });
 
-  const srv = app.listen(PORT, () => log(`Server ${PORT}-portda ishga tushdi · kuzatuv: ${watch.join(', ')} · Twelve Data: ${process.env.TD_KEY ? 'bor' : "YOʻQ (TD_KEY qoʻshing)"} · Telegram: ${tg ? 'bor' : "yoʻq (TG_TOKEN qoʻshing)"}`));
+  const srv = app.listen(PORT, () => log(`Server ${PORT}-portda ishga tushdi · kuzatuv: ${watch.join(', ')} · maʼlumot: ${oanda ? 'OANDA (' + (process.env.OANDA_ENV || 'practice') + ')' : 'Twelve Data'} · Twelve Data: ${process.env.TD_KEY ? 'bor' : "yoʻq"} · Telegram: ${tg ? 'bor' : "yoʻq (TG_TOKEN qoʻshing)"}`));
   if (tg) tg.start().catch(e => log('tg:', e.message));
   if (process.env.ROBOT !== '0') brain.start();
   setInterval(() => db.q("DELETE FROM sessions WHERE expires_at < now(); DELETE FROM invites WHERE expires_at < now() - interval '30 days'; DELETE FROM kv WHERE k LIKE 'tgc:%' AND updated_at < now() - interval '1 day'").catch(() => {}), 36e5).unref();

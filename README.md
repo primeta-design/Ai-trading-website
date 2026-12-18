@@ -82,6 +82,17 @@ Bot kill zone atrofida (yoki tanlansa, ish kuni davomida) ishlaydi va kuniga 400
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## Maʼlumot manbai: OANDA demo (v22)
+
+`OANDA_TOKEN` qoʻyilsa, oltin va forex shamlari OANDA’dan olinadi: soʻrov limiti deyarli yoʻq, kripto esa Twelve Data’dan qoladi. Token qoʻyilmasa, hammasi avvalgidek Twelve Data’dan.
+1. oanda.com → bepul **demo (practice)** hisob oching.
+2. Hisob sahifasida **Manage API Access** → **Generate** → tokenni nusxalang.
+3. Railway → Variables: `OANDA_TOKEN` = token, `OANDA_ENV` = `practice`.
+Server logida `maʼlumot: OANDA (practice)` chiqsa, ulandi. Signallar tabida ham “maʼlumot: OANDA” koʻrinadi.
+
+Yangiliklar filtri: bepul ForexFactory taqvimidan kuchli yangilikdan 60 daqiqa oldin va 30 daqiqa keyin yangi setap «yangilik xavfi» deb belgilanadi, bali 50 dan oshmaydi (Telegram xabari va bozor narxida kirish boʻlmaydi).
+Dollar kuchi (EUR/USD H1 trendi) har oltin signali bilan yoziladi; yetarli signal yigʻilgach tekshirilib, foyda bersa ballga qoʻshiladi.
+
 ## Ishonch bali v2 (v19)
 
 25+ usul (EMA trendlari, EMA200, RSI, MACD, ADX, Stochastic, Bollinger, sham naqshlari, kunlik high/low, yumaloq darajalar, sessiya, hafta kuni, volatillik va ICT/SMC bandlari) real XAU/USD maʼlumotida sinaldi: ikki yarmida tanlab, hech ishlatilmagan May–Iyul davrida tekshirildi.
