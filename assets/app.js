@@ -1497,6 +1497,7 @@ if($('tgcp'))$('tgcp').addEventListener('click',async()=>{
  const ta=$('tgblob');ta.value=b;ta.hidden=ok;if(!ok){ta.focus();ta.select()}
  $('tgs').textContent=ok?'Kalit matni nusxalandi. Apps Script → ⚙ Loyiha sozlamalari → Script properties → AITT_BOT ga joylang.':'Avtomatik nusxalab boʻlmadi — pastdagi matnni belgilab, nusxalang.';
 });
+$('tgnew').addEventListener('click',()=>{const b=$('tgnew');if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Rostdanmi? Yana bosing';setTimeout(()=>{b.dataset.ok='';b.textContent='Yangi kod'},4000);return}b.dataset.ok='';b.textContent='Yangi kod';try{localStorage.removeItem('aitt.tgcode')}catch(e){}LS.set('tgcode',null);renderTG();$('tgs').textContent='Yangi kod tayyor. Endi «Bot kodini nusxalash» ni bosib, Apps Scriptʼdagi kodni almashtiring, saqlang va Manage deployments → New version qiling. Soʻng botga yangi kodni yuboring.'});
 $('tgcc').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(tgCode());$('tgs').textContent='Kod nusxalandi — uni botingizga yuboring.'}catch{$('tgs').textContent='Kodni qoʻlda yozing: '+tgCode()}});
 $('mt5f').addEventListener('change',async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;$('mt5s').textContent='Oʻqilmoqda…';try{$('mt5s').textContent=await mt5Import(fl)}catch(err){$('mt5s').textContent='Fayl oʻqilmadi: '+str(err&&err.message,120)}});
 document.addEventListener('pointermove',e=>{if(e.target.closest&&e.target.closest('svg.eq'))eqHover(e)},{passive:true});
