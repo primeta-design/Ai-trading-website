@@ -15,7 +15,7 @@ const RES=[['open','Kutilmoqda'],['tp1','TP1 ✓'],['tp2','TP2 ✓'],['sl','SL �
 const SRC={shot:'Claude · skrinshot',data:'Claude · jonli maʼlumot',auto:'Avto-tahlil · jonli'};
 const STATE={mkt:'Ishonch yuqori (75+): zonani kutmasdan, hozirgi narxda kirish — SL va TP quyida.',wait:'Narx zonadan uzoqda — zonaga qaytishini kuting (limit order).',in:'Narx kirish zonasida — kichik TF da tasdiq kuting.',deep:'Narx zonadan oʻtib ketdi, SL hali buzilmagan — ehtiyot boʻling.'};
 const FIELDS=['sym','csym','note','wfund','bal','acct','risk','cs','kurs','e','sl','t1','t2','thr','rf','model','snd','srisk','sspr','slev','sthr','srf','dlim','dmax','dstk'];
-const TABS=['asosiy','signallar','grafik','skalping','ai','jurnal','sozlama'];
+const TABS=['bugun','asosiy','signallar','grafik','skalping','ai','jurnal','sozlama'];
 const AV='2026-10-21';
 
 const LS={get:k=>{try{return JSON.parse(localStorage.getItem('aitt.'+k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem('aitt.'+k,JSON.stringify(v))}catch{}}};
@@ -233,7 +233,7 @@ function renderAll(){renderSig();renderFund();renderMon();renderJ();renderLive()
 
 /* ---------- ogohlantirishlar ---------- */
 function beep(){if(!$('snd').checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();const t=ac.currentTime;for(let i=0;i<3;i++){const o=ac.createOscillator(),g=ac.createGain(),s=t+i*.28;o.frequency.value=i===2?1175:880;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.25,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.2);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+.22)}}catch{}}
-function sysNotify(m,tag,quiet){try{if(!('Notification' in window)||Notification.permission!=='granted'||!LS.get('notify'))return;const o={body:m,icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:tag||('aitt-'+Date.now()),renotify:!quiet,silent:!!quiet,vibrate:quiet?undefined:[200,100,200]};if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(r=>r.showNotification('AI treyding',o)).catch(()=>{});else new Notification('AI treyding',o)}catch{}}
+function sysNotify(m,tag,quiet){try{if(!('Notification' in window)||Notification.permission!=='granted'||!LS.get('notify'))return;const o={body:window.I18N?I18N.t(m):m,icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:tag||('aitt-'+Date.now()),renotify:!quiet,silent:!!quiet,vibrate:quiet?undefined:[200,100,200]};if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(r=>r.showNotification('AI treyding',o)).catch(()=>{});else new Notification('AI treyding',o)}catch{}}
 /* Har xabarda vaqt va setap holati: faol / kirish bajarildi / oʻtib ketdi / yopildi. Holat oʻzi yangilanadi,
    telefon bildirishnomasi ham (xuddi shu tag bilan) yangi holatga almashadi. Oxirgi xabarlar qayta ochilganda ham saqlanadi. */
 const ALOG=(()=>{try{const a=LS.get('alog');return Array.isArray(a)?a.slice(0,12):[]}catch{return[]}})();
@@ -971,7 +971,7 @@ async function btRun(){
   const main=kind==='intra'?d.M15:d.M1;if(!BT.busy)return;
   if(!main||main.length<400){btStop('Maʼlumot yetarli emas (kamida 400 ta sham kerak).');return}
   $('bts').textContent='Robot oʻtgan shamlarda qadam-baqadam yurmoqda…';
-  BT.w=new Worker('assets/bt.js?v=25');
+  BT.w=new Worker('assets/bt.js?v=26');
   BT.w.onmessage=e=>{const m=e.data||{};
    if(m.p!=null){$('btp').value=m.p;$('bts').textContent=`Hisoblanmoqda… ${Math.round(m.p*100)}%`;return}
    if(m.err){btStop('Backtest xatosi: '+str(m.err,160));return}
@@ -1296,7 +1296,7 @@ function srvUI(){
  td('api_usage',{}).then(j=>{if(j&&j.provider){SRCN=j.provider;renderLive&&renderLive()}}).catch(()=>{});
  if(!SRV)return;
  for(const el of $('tgcard').children)if(el.tagName!=='H3'&&el.id!=='tgsrv')el.hidden=true;$('tgsrv').hidden=false;
- const h=[...document.querySelectorAll('#v-sozlama h3')].find(x=>x.textContent.trim()==='Twelve Data kaliti');if(h)h.closest('.card').hidden=true;
+ const h=$('tdkh');if(h)h.closest('.card').hidden=true;
  $('alink').hidden=true;$('apw').hidden=false;$('syk').closest('label').hidden=true;
  const mc=$('mt5card');for(const el of mc.children)if(el.tagName!=='H3'&&el.id!=='mt5srv')el.hidden=true;$('mt5srv').hidden=false;mc.querySelector('h3').textContent='MT5 koʻprigi — limitsiz maʼlumot';
  for(const el of document.querySelectorAll('.m5url'))el.textContent=location.origin;
@@ -1445,7 +1445,7 @@ function showJV(v){
 }
 function showTab(t){
  if(t==='tradingview'){S.view.g='tv';LS.set('vg','tv')}
- t={signal:'signallar',eslatma:'signallar',pullik:'ai',paid:'ai',tahlil:'ai',tradingview:'grafik'}[t]||t;if(!TABS.includes(t))t='asosiy';S.tab=t;
+ t={signal:'signallar',eslatma:'signallar',pullik:'ai',paid:'ai',tahlil:'ai',tradingview:'grafik',today:'bugun',home:'bugun',daytrade:'asosiy',trade:'asosiy',chart:'grafik',signals:'signallar',scalping:'skalping',journal:'jurnal',settings:'sozlama'}[t]||t;if(!TABS.includes(t))t='bugun';S.tab=t;if(window.shellTab)shellTab(t);
  for(const x of TABS){$('v-'+x).hidden=x!==t;const tb=$('t-'+x);if(tb)tb.setAttribute('aria-selected',String(x===t))}
  $('gear').classList.toggle('on',t==='sozlama');$('t-ai').classList.toggle('on',t==='ai');if(t==='sozlama')$('gear').setAttribute('aria-current','page');else $('gear').removeAttribute('aria-current');
  scrollTo(0,0);
@@ -1455,7 +1455,8 @@ function showTab(t){
  if(t==='skalping'){applyView();startScalp();if(initSChart()){sdrawn=null;plotScalp()}renderScalp()}
  if(t==='jurnal')showJV(S.jv);else drPause();
  if(t==='sozlama'){renderKeys();renderScanCfg();renderTG();renderAcct();renderUsers();tgSrv();m5Srv();if(SRV)m5Poll(6e4)}
- if(t==='asosiy'){renderDay();renderScan();renderPlan()}
+ if(t==='asosiy'){renderDay();renderScan()}
+ if(t==='bugun'){renderPlan();if(window.todayRender)todayRender()}
  renderTV();
 }
 
@@ -1671,7 +1672,7 @@ $('tgkv').addEventListener('click',()=>{const i=$('tgk'),sh=i.type==='password';
 $('tgwin').addEventListener('change',()=>LS.set('tgwin',$('tgwin').value));
 $('tgsc').addEventListener('change',()=>LS.set('tgsc',$('tgsc').value==='1'));
 $('tgbr').addEventListener('change',()=>LS.set('tgbr',$('tgbr').value));
-$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=25',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
+$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=26',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
 if($('tgcp'))$('tgcp').addEventListener('click',async()=>{
  const tg=$('tgk').value.trim();KEY.set('tg',tg);
  if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}

@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=25">
+<link rel="stylesheet" href="assets/style.css?v=26">
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -41,7 +41,7 @@
 <header class="hdr">
 <div class="w">
  <div class="hw">
-  <div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff" fill-opacity=".16"/><path d="M14 8v24M26 6v22" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="11" y="13" width="6" height="12" rx="1.5" fill="#fff"/><rect x="23" y="10" width="6" height="11" rx="1.5" fill="#5fe0a6"/></svg><div><h1>AI treyding</h1><p class="sub">Oltin, forex va kripto: jonli tahlil, lot va savdo kuzatuvi</p></div></div>
+  <div class="brand"><button id="menu" class="menu" type="button" aria-label="Menyu" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></svg></button><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff" fill-opacity=".16"/><path d="M14 8v24M26 6v22" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="11" y="13" width="6" height="12" rx="1.5" fill="#fff"/><rect x="23" y="10" width="6" height="11" rx="1.5" fill="#5fe0a6"/></svg><div><h1>AI treyding</h1><p id="pgt" class="pgt">Bugun</p></div></div>
   <div class="hr"><div id="clk"><span id="now" class="n">--:--</span><span id="kz" class="kz">Sessiya…</span></div><a id="t-ai" class="gear paid" href="#ai" aria-label="Pullik xizmat: AI tahlil" title="Pullik xizmat (AI)"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.9 4.9L18 9.8l-5.1 1.9L11 16.6l-1.9-4.9L4 9.8l5.1-1.9z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></g></svg></a><a id="gear" class="gear" href="#sozlama" aria-label="Sozlama"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></g></svg></a></div>
  </div>
  <div id="rib" class="rib" role="img" aria-label="Bugungi savdo sessiyalari"></div>
@@ -49,17 +49,43 @@
  <p id="kzn"></p>
 </div>
 </header>
-<nav class="tabs" aria-label="Boʻlimlar"><div class="w" role="tablist">
- <a id="t-asosiy" role="tab" href="#asosiy" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></g></svg><span>Asosiy</span></a>
- <a id="t-grafik" role="tab" href="#grafik" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18M17 5v14"/><rect x="4.5" y="7" width="5" height="9" rx="1"/><rect x="14.5" y="9" width="5" height="6" rx="1"/></g></svg><span>Grafik</span></a>
- <a id="t-skalping" role="tab" href="#skalping" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></g></svg><span>Skalping</span></a>
- <a id="t-signallar" role="tab" href="#signallar" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></g></svg><span>Signallar</span></a>
- <a id="t-jurnal" role="tab" href="#jurnal" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h10a3 3 0 0 1 3 3v15H9a3 3 0 0 1-3-3z"/><path d="M6 18a3 3 0 0 1 3-3h10"/><path d="M10 8h5M10 11h3"/></g></svg><span>Jurnal</span></a>
-</div></nav>
+<div id="scrim" class="scrim" hidden></div>
+<nav id="drawer" class="drawer" aria-label="Boʻlimlar" hidden>
+ <div class="dh"><b>AI treyding</b><button id="dclose" class="dclose" type="button" aria-label="Menyuni yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button></div>
+ <a data-nav="bugun" href="#bugun"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><span>Bugun</span><small>Yangiliklar, ssenariylar, gʻoyalar</small></a>
+ <p class="dsec">Savdo</p>
+ <a data-nav="asosiy" href="#asosiy"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></g></svg><span>Day trade</span><small>Intraday setap, lot, skaner</small></a>
+ <a data-nav="skalping" href="#skalping"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></g></svg><span>Skalping</span><small>M1 · tez kirish</small></a>
+ <a data-nav="grafik" href="#grafik"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18M17 5v14"/><rect x="4.5" y="7" width="5" height="9" rx="1"/><rect x="14.5" y="9" width="5" height="6" rx="1"/></g></svg><span>Grafik</span><small>Jonli grafik, zonalar, TradingView</small></a>
+ <p class="dsec">Natijalar</p>
+ <a data-nav="signallar" href="#signallar"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></g></svg><span>Signallar tahlili</span><small>Zona, faol, natija yoki bekor</small></a>
+ <a data-nav="jurnal" href="#jurnal"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h10a3 3 0 0 1 3 3v15H9a3 3 0 0 1-3-3z"/><path d="M6 18a3 3 0 0 1 3-3h10"/><path d="M10 8h5M10 11h3"/></g></svg><span>Jurnal</span><small>Savdolaringiz va mashq</small></a>
+ <p class="dsec">Boshqa</p>
+ <a data-nav="sozlama" href="#sozlama"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></g></svg><span>Sozlamalar</span><small>Hisob, robot, Telegram, MT5</small></a>
+ <a data-nav="ai" href="#ai"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.9 4.9L18 9.8l-5.1 1.9L11 16.6l-1.9-4.9L4 9.8l5.1-1.9z"/></g></svg><span>Pullik AI</span><small>Claude tahlili</small></a>
+ <div class="dlang" role="group" aria-label="Til"><button type="button" data-lang="uz" aria-pressed="true">Oʻzbek</button><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="ru" aria-pressed="false">Русский</button></div>
+</nav>
 
-<section id="v-asosiy" class="band" aria-labelledby="ha">
+<section id="v-bugun" class="band" hidden aria-labelledby="hbg">
 <div class="w home">
- <h2 id="ha" class="sr">Asosiy</h2>
+ <h2 id="hbg" class="sr">Bugun</h2>
+ <div id="today" class="today"></div>
+ <section id="plan" class="card" aria-labelledby="hplan">
+  <div class="fh"><h2 id="hplan" class="h3">Bugungi reja</h2><span id="plsym" class="mute"></span></div>
+  <div id="plbody"></div>
+ </section>
+ <details id="newsd" class="card"><summary><span class="h3">Iqtisodiy taqvim va yangiliklar</span></summary>
+  <div class="tvg">
+   <div><h3 style="margin-bottom:8px">Iqtisodiy taqvim</h3><iframe id="tvcal" class="tvf" title="Iqtisodiy taqvim" loading="lazy"></iframe></div>
+   <div><h3 style="margin-bottom:8px">Jonli yangiliklar</h3><iframe id="tvnews" class="tvf" title="Yangiliklar" loading="lazy"></iframe><p class="lst" style="margin-top:8px"><a id="tvnewsa" href="https://www.tradingview.com/news/" target="_blank" rel="noopener">Barcha yangiliklar TradingViewʼda ↗</a></p></div>
+  </div>
+ </details>
+</div>
+</section>
+
+<section id="v-asosiy" class="band" hidden aria-labelledby="ha">
+<div class="w home">
+ <h2 id="ha" class="sr">Day trade</h2>
  <section id="setup" class="card start" hidden aria-labelledby="hsu">
   <div class="fh"><h2 id="hsu" class="h3">Sozlash: 3 qadam</h2><span id="sup" class="mute">0/3</span></div>
   <ol class="setup">
@@ -106,17 +132,7 @@
   <ul id="sclist" class="sclist"></ul>
   <p id="scnote" class="mute"></p>
  </section>
- <section id="plan" class="card" aria-labelledby="hplan">
-  <div class="fh"><h2 id="hplan" class="h3">Bugungi reja</h2><span id="plsym" class="mute"></span></div>
-  <div id="plbody"></div>
- </section>
  <section class="card" aria-labelledby="hlog"><h2 id="hlog" class="h3">Oxirgi xabarlar</h2><ul id="log"><li class="mute">Hali xabar yoʻq. Robot setap topsa yoki ochiq savdoda oʻzgarish boʻlsa, shu yerda koʻrinadi.</li></ul></section>
- <details id="newsd" class="card"><summary><span class="h3">Iqtisodiy taqvim va yangiliklar</span></summary>
-  <div class="tvg">
-   <div><h3 style="margin-bottom:8px">Iqtisodiy taqvim</h3><iframe id="tvcal" class="tvf" title="Iqtisodiy taqvim" loading="lazy"></iframe></div>
-   <div><h3 style="margin-bottom:8px">Jonli yangiliklar</h3><iframe id="tvnews" class="tvf" title="Yangiliklar" loading="lazy"></iframe><p class="lst" style="margin-top:8px"><a id="tvnewsa" href="https://www.tradingview.com/news/" target="_blank" rel="noopener">Barcha yangiliklar TradingViewʼda ↗</a></p></div>
-  </div>
- </details>
 </div>
 </section>
 
@@ -365,7 +381,7 @@
    <ul id="ulist" class="ulist"></ul>
   </div>
   <div class="card">
-   <h3>Twelve Data kaliti</h3>
+   <h3 id="tdkh">Twelve Data kaliti</h3>
    <p class="mute">Jonli narxlar, robotlar va savdo kuzatuvi uchun kerak. Bepul.</p>
    <ol class="steps"><li><a href="https://twelvedata.com/register" target="_blank" rel="noopener">twelvedata.com</a> da bepul hisob oching.</li><li>Kabinetdagi <b>API Keys</b> boʻlimidan kalitni nusxalang.</li><li>Shu yerga joylang va saqlang.</li></ol>
    <div><label for="ktd">Twelve Data API kaliti</label><div class="key"><input id="ktd" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="ktdv" type="button" class="q">Koʻrsatish</button></div></div>
@@ -503,11 +519,14 @@
 </dialog>
 <div id="toast" role="alert" hidden><div class="tb"><p id="ttm" class="ttm"></p><p id="tt"></p><p id="tts" class="tts" hidden></p></div><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=25"></script>
-<script defer src="assets/engine.js?v=25"></script>
-<script defer src="assets/scalp.js?v=25"></script>
-<script defer src="assets/config.js?v=25"></script>
-<script defer src="assets/lab.js?v=25"></script>
-<script defer src="assets/app.js?v=25"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=26"></script>
+<script defer src="assets/engine.js?v=26"></script>
+<script defer src="assets/scalp.js?v=26"></script>
+<script defer src="assets/config.js?v=26"></script>
+<script defer src="assets/lab.js?v=26"></script>
+<script src="assets/i18n-dict.js?v=26"></script>
+<script src="assets/i18n.js?v=26"></script>
+<script defer src="assets/app.js?v=26"></script>
+<script defer src="assets/shell.js?v=26"></script>
 </body>
 </html>
