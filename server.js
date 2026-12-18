@@ -60,6 +60,7 @@ async function main() {
     const t = [`📊 <b>Kunlik xulosa</b>: ${day.n} signal, ${day.f} tasiga kirish boʻldi, natija ${rfm(+day.s)}.`, `Umumiy (${sum.all.done} savdo): ${rfm(sum.all.sum)}, eng katta pasayish −${sum.dd}R.`, ...['90+', '75–89', '60–74', '60 dan past'].map(line).filter(Boolean)].join('\n');
     for (const c of (await db.q('SELECT chat_id FROM tg')).rows) await tg.send(c.chat_id, t);
   }
+  { const w = await db.kvGet('watch'); if (Array.isArray(w) && w.length) watch.splice(0, watch.length, ...w); }
   brain = BRAIN.make({ db, mk, log, watch, scalp: process.env.SCALP !== '0', onNew, onResult, onDigest });
 
   async function mark(id, uid, m) {
@@ -92,6 +93,10 @@ async function main() {
       return { ok: true, code, bot: tg.me().username, link: `https://t.me/${tg.me().username}?start=${code}` };
     } },
     tg_status: { need: 'full', fn: async ({ u }) => ({ ok: true, on: !!tg, bot: tg && tg.me() ? tg.me().username : null, err: tg ? tg.err() : '', chats: (await db.q('SELECT chat_id,prefs,linked_at FROM tg WHERE user_id=$1', [u.id])).rows.map(x => ({ id: String(x.chat_id), prefs: x.prefs, at: +new Date(x.linked_at) })) }) },
+    watch: { need: 'owner', fn: async ({ b }) => {   // qaysi juftliklar 24/7 kuzatiladi (har biri ~130 Twelve Data soʻrov/kun)
+      const a = [...new Set((Array.isArray(b.watch) ? b.watch : []).map(x => String(x).toUpperCase()))].filter(x => brain.LAB.TD[x]).slice(0, 4);
+      if (!a.length) return { ok: false, err: 'bad' }; brain.setWatch(a); await db.kvSet('watch', a); return { ok: true, watch: a };
+    } },
     tg_unlink: { need: 'full', fn: async ({ u }) => { await db.q('DELETE FROM tg WHERE user_id=$1', [u.id]); return { ok: true }; } },
   });
 

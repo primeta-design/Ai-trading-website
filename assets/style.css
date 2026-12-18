@@ -455,3 +455,5 @@ input.lnk{width:100%;margin-top:8px;font-size:.85rem}
 #a2rc{white-space:pre-wrap;word-break:break-word}
 #apw .key{display:grid;gap:8px;grid-template-columns:1fr}
 @media (min-width:560px){#apw .key{grid-template-columns:1fr 1fr auto}}
+
+.sgw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}.sgw button.on{background:var(--acc,#1240e0);color:#fff;border-color:transparent}.sgw small{flex-basis:100%}
