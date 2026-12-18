@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=12">
+<link rel="stylesheet" href="assets/style.css?v=13">
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -22,7 +22,7 @@
   <h2 id="auh">Kirish</h2>
   <p id="aun" class="mute">Emailingizni kiriting — unga 6 xonali kod yuboramiz. Faqat taklif qilingan emaillar kira oladi.</p>
   <form id="auf1" class="auf">
-   <div><label for="aue">Email</label><input id="aue" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></div>
+   <div><label for="aue">Email</label><input id="aue" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></div><div id="ausc" hidden><label for="ausci">Birinchi kirish kodi (Railway → Deployments → Logs)</label><input id="ausci" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div id="aupw" hidden><label for="aup">Parol</label><input id="aup" type="password" autocomplete="current-password"></div><div id="aupw2" hidden><label for="aup2">Parolni takrorlang</label><input id="aup2" type="password" autocomplete="new-password"></div>
    <button id="aus" class="p" type="submit">Kod yuborish</button>
   </form>
   <form id="auf2" class="auf" hidden>
@@ -41,8 +41,8 @@
 <header class="hdr">
 <div class="w">
  <div class="hw">
-  <div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff" fill-opacity=".16"/><path d="M14 8v24M26 6v22" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="11" y="13" width="6" height="12" rx="1.5" fill="#fff"/><rect x="23" y="10" width="6" height="11" rx="1.5" fill="#5fe0a6"/></svg><div><h1>AI treyding tahlilchisi</h1><p class="sub">Oltin, forex va kripto: jonli tahlil, lot va savdo kuzatuvi</p></div></div>
-  <div class="hr"><div id="clk"><span id="now" class="n">--:--</span><span id="kz" class="kz">Sessiya…</span></div><a id="gear" class="gear" href="#sozlama" aria-label="Sozlama"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></g></svg></a></div>
+  <div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff" fill-opacity=".16"/><path d="M14 8v24M26 6v22" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="11" y="13" width="6" height="12" rx="1.5" fill="#fff"/><rect x="23" y="10" width="6" height="11" rx="1.5" fill="#5fe0a6"/></svg><div><h1>AI treyding</h1><p class="sub">Oltin, forex va kripto: jonli tahlil, lot va savdo kuzatuvi</p></div></div>
+  <div class="hr"><div id="clk"><span id="now" class="n">--:--</span><span id="kz" class="kz">Sessiya…</span></div><a id="t-ai" class="gear paid" href="#ai" aria-label="Pullik xizmat: AI tahlil" title="Pullik xizmat (AI)"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.9 4.9L18 9.8l-5.1 1.9L11 16.6l-1.9-4.9L4 9.8l5.1-1.9z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></g></svg></a><a id="gear" class="gear" href="#sozlama" aria-label="Sozlama"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></g></svg></a></div>
  </div>
  <div id="rib" class="rib" role="img" aria-label="Bugungi savdo sessiyalari"></div>
  <div class="rlab" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
@@ -53,7 +53,7 @@
  <a id="t-asosiy" role="tab" href="#asosiy" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></g></svg><span>Asosiy</span></a>
  <a id="t-grafik" role="tab" href="#grafik" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18M17 5v14"/><rect x="4.5" y="7" width="5" height="9" rx="1"/><rect x="14.5" y="9" width="5" height="6" rx="1"/></g></svg><span>Grafik</span></a>
  <a id="t-skalping" role="tab" href="#skalping" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></g></svg><span>Skalping</span></a>
- <a id="t-ai" role="tab" href="#ai" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.9 4.9L18 9.8l-5.1 1.9L11 16.6l-1.9-4.9L4 9.8l5.1-1.9z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></g></svg><span>AI tahlil</span></a>
+ <a id="t-signallar" role="tab" href="#signallar" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></g></svg><span>Signallar</span></a>
  <a id="t-jurnal" role="tab" href="#jurnal" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h10a3 3 0 0 1 3 3v15H9a3 3 0 0 1-3-3z"/><path d="M6 18a3 3 0 0 1 3-3h10"/><path d="M10 8h5M10 11h3"/></g></svg><span>Jurnal</span></a>
 </div></nav>
 
@@ -195,10 +195,18 @@
 </div>
 </section>
 
+<section id="v-signallar" class="band" hidden aria-labelledby="hsg">
+ <div class="w">
+  <div class="sgh"><h2 id="hsg">Signallar</h2><span id="sgst" class="mute" aria-live="polite"></span></div>
+  <div id="sgoff" class="card" hidden><p style="margin:0">Signallar 24/7 serverda yigʻiladi. Sayt Railway serveridan ochilganda shu yerda har bir setap va uning natijasi koʻrinadi.</p></div>
+  <div id="sgsum" class="card"></div>
+  <div class="seg" id="sgflt" role="group" aria-label="Signallar filtri"><button type="button" data-f="all" aria-pressed="true">Hammasi</button><button type="button" data-f="live" aria-pressed="false">Faol</button><button type="button" data-f="in" aria-pressed="false">Kirilgan</button><button type="button" data-f="miss" aria-pressed="false">Kirilmagan</button></div>
+  <ol id="sglist" class="sglist"></ol>
+ </div>
+</section>
 <section id="v-ai" class="band" hidden aria-labelledby="hai">
 <div class="w">
- <h2 id="hai">AI tahlil va lot hisobi</h2>
- <p class="mute" style="margin-top:6px">Lot hisobi kalitsiz ishlaydi. Skrinshot tahlili va yangiliklar uchun Claude API kaliti kerak.</p>
+ <h2 id="hai">Pullik xizmat · AI tahlil</h2><p class="mute" style="margin-top:6px">Bu sahifa Claude (Anthropic) API kaliti bilan ishlaydi — har soʻrov uchun Anthropic hisobingizdan pul yechiladi. Signallar, grafik va lot hisobi bepul qoladi.</p>
  <div class="aig">
   <section class="card" aria-labelledby="hg">
    <h3 id="hg">Claude bilan skrinshot tahlili</h3>
@@ -330,7 +338,7 @@
      <p class="tgc"><span class="mute">Kalit</span><b id="a2k" class="n">—</b><a id="a2u" class="btn sm" href="#">Ilovada ochish</a></p>
     </div>
     <div id="a2f" class="key" hidden><input id="a2c" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 xonali kod" aria-label="Authenticator kodi"><button id="a2ok" type="button" class="p">Tasdiqlash</button></div>
-    <div class="acts"><button id="a2b" type="button">Authenticatorʼni yoqish</button></div>
+    <div class="acts"><button id="a2b" type="button">Authenticatorʼni yoqish</button></div><pre id="a2rc" class="blob" hidden></pre><div id="apw" hidden><h4 class="sub">Parolni oʻzgartirish</h4><div class="key"><input id="apo" type="password" autocomplete="current-password" placeholder="Hozirgi parol" aria-label="Hozirgi parol"><input id="apn" type="password" autocomplete="new-password" placeholder="Yangi parol (8+ belgi)" aria-label="Yangi parol"><button id="apok" type="button">Saqlash</button></div><p id="apm" class="mute" aria-live="polite"></p></div>
    </div>
    <div id="aoff">
     <p class="mute">Kirish tizimi hali ulanmagan: hozir maʼlumot faqat shu qurilmada. Ulasangiz, sayt faqat taklif qilingan emailga kelgan kod bilan ochiladi va hamma qurilmada bir xil boʻladi.</p>
@@ -399,7 +407,7 @@
    <div id="scsyms" class="chkg"></div>
   </div>
   <div class="card" id="tgcard">
-   <h3>Telegram bot — 24/7 xabar</h3>
+   <h3>Telegram bot — 24/7 xabar</h3><div id="tgsrv" hidden><p class="mute">Bot serverda 24/7 ishlaydi: har setapni yuboradi, ostida <b>Kirdim / Kirmadim / Oʻtkazib yubordim</b> tugmalari boʻladi. Natija baribir avtomatik kuzatiladi.</p><p id="tgss" class="tag">Holat tekshirilmoqda…</p><div class="row"><button type="button" id="tglink" class="p">Botni ulash</button><button type="button" id="tgun" class="q" hidden>Uzish</button></div><p id="tgl" class="mute" hidden></p><p class="mute">Telegramda: <b>/bal 70</b> — faqat shu baldan yuqorisini yuborish, <b>/stat</b> — bal boʻyicha natija, <b>/holat</b> — bozor holati.</p></div>
    <p class="mute">Sayt yopiq, telefon qulflangan boʻlsa ham setap, ertalabki reja va kuzatilayotgan savdo xabarlari Telegramga keladi. Bot sizning Google hisobingizda (Apps Script) har daqiqada bepul ishlaydi. Shu kodning oʻzida kirish tizimi ham bor. Oʻrnatish kompyuterda qulayroq — taxminan 5 daqiqa.</p>
    <ol class="steps">
     <li>Telegramda <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> → <b>/newbot</b> → botga nom bering. U bergan <b>token</b>ni pastga joylang.</li>
@@ -475,11 +483,11 @@
 </dialog>
 <div id="toast" role="alert" hidden><span id="tt"></span><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=12"></script>
-<script defer src="assets/engine.js?v=12"></script>
-<script defer src="assets/scalp.js?v=12"></script>
-<script defer src="assets/config.js?v=12"></script>
-<script defer src="assets/lab.js?v=12"></script>
-<script defer src="assets/app.js?v=12"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=13"></script>
+<script defer src="assets/engine.js?v=13"></script>
+<script defer src="assets/scalp.js?v=13"></script>
+<script defer src="assets/config.js?v=13"></script>
+<script defer src="assets/lab.js?v=13"></script>
+<script defer src="assets/app.js?v=13"></script>
 </body>
 </html>

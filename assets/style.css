@@ -432,3 +432,26 @@ input.otp{font:700 26px/1 "Space Grotesk",Inter,sans-serif;letter-spacing:.35em;
 .ulist li>div{display:grid;gap:2px;min-width:0}
 .ulist b{overflow-wrap:anywhere}
 .ulist .mute{font-size:13px}
+
+/* ---- v13: Signallar tabi, pullik xizmat tugmasi, server rejimi ---- */
+.hr .gear.paid{margin-right:6px}
+.hr .gear.paid svg{color:#ffd166}
+.sgh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sgh h2{margin:0}
+#sgsum{display:grid;gap:12px;margin-bottom:12px}
+#sgsum .tag{margin:0}
+#sgflt{margin:4px 0 10px}
+.sglist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sgi{background:var(--card,#fff);border:1px solid var(--line,#e3e7ef);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
+.sgt{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.sgt b{font-size:1.02rem}
+.sgt span:last-child{margin-left:auto}
+.sgl{font-variant-numeric:tabular-nums}
+.sgf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.sgm{display:flex;flex-wrap:wrap;gap:6px}
+.sgm button{min-height:36px}
+.sgm button.on{background:var(--acc,#1240e0);color:#fff;border-color:transparent}
+input.lnk{width:100%;margin-top:8px;font-size:.85rem}
+#a2rc{white-space:pre-wrap;word-break:break-word}
+#apw .key{display:grid;gap:8px;grid-template-columns:1fr}
+@media (min-width:560px){#apw .key{grid-template-columns:1fr 1fr auto}}

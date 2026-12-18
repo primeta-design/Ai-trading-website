@@ -1,0 +1,10 @@
+{
+  "name": "aitt-server",
+  "private": true,
+  "version": "13.0.0",
+  "description": "AI treyding tahlilchisi — 24/7 server (Railway): sayt, kirish, robot, Telegram bot",
+  "main": "server.js",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.21.2", "pg": "^8.13.1" }
+}

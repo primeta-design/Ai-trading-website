@@ -82,6 +82,20 @@ Bot kill zone atrofida (yoki tanlansa, ish kuni davomida) ishlaydi va kuniga 400
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## Railway server (v13) — 24/7 robot, Telegram, kirish
+
+Server (`server.js`, `lib/`) saytni ham beradi, shuning uchun Railway manzili asosiy sayt boʻladi. GitHub Pages versiyasi eski (Apps Script) rejimda ishlashda davom etadi.
+
+1. Railway → **New Project → Deploy from GitHub repo** → `Ai-trading-website`.
+2. Shu loyihada **+ New → Database → PostgreSQL**. Sayt servisida **Variables → Add Reference → DATABASE_URL**.
+3. Variables: `TD_KEY` (Twelve Data), `TG_TOKEN` (BotFather), `APP_SECRET` (uzun tasodifiy satr, keyin oʻzgartirmang), `WATCH=XAUUSD`, `SCALP=1`. Batafsil: `env.example`.
+4. **Settings → Networking → Generate Domain**.
+5. **Deployments → View logs** → `BIRINCHI KIRISH KODI` → saytni oching → «Birinchi sozlash».
+6. Eski Apps Script botida `toxtatish` funksiyasini ishga tushiring (bitta token bilan ikki bot ishlay olmaydi).
+7. Saytda ⚙ Sozlama → Telegram → **Botni ulash**.
+
+Server nima qiladi: TOPGFLEET kabi kirish (parol, 5 xato → 15 daqiqa blok, Authenticator + tiklash kodlari, faqat taklif havolasi bilan), Twelve Data keshi (kalit faqat serverda), har 15 daqiqada tahlil, kill zone'da M1 skalp, har signalni bazaga yozib natijasini kuzatish, Telegramga setap + «Kirdim / Kirmadim / Oʻtkazib yubordim» tugmalari, natija va kunlik xulosa, `/stat` — bal boʻyicha natija.
+
 ## Robot qoidalari (v12)
 
 - **Bozor yopiq paytdagi shamlar olib tashlanadi.** Twelve Data dam olish kunlari (juma 17:15 — yakshanba 18:00, NY vaqti) va oltinning har kungi 17:15–18:00 tanaffusida ham deyarli harakatsiz shamlar beradi. Ular tuzilmani buzib, soxta setaplar chiqarardi. Endi sayt, backtest va Telegram bot ularni tahlil qilmaydi.
