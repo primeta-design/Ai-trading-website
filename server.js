@@ -117,9 +117,10 @@ async function main() {
       return { ok: true, code, bot: tg.me().username, link: `https://t.me/${tg.me().username}?start=${code}` };
     } },
     tg_status: { need: 'full', fn: async ({ u }) => ({ ok: true, on: !!tg, bot: tg && tg.me() ? tg.me().username : null, err: tg ? tg.err() : '', chats: (await db.q('SELECT chat_id,prefs,linked_at FROM tg WHERE user_id=$1', [u.id])).rows.map(x => ({ id: String(x.chat_id), prefs: x.prefs, at: +new Date(x.linked_at) })) }) },
-    watch: { need: 'owner', fn: async ({ b }) => {   // qaysi juftliklar 24/7 kuzatiladi (har biri ~130 Twelve Data soʻrov/kun)
-      const a = [...new Set((Array.isArray(b.watch) ? b.watch : []).map(x => String(x).toUpperCase()))].filter(x => brain.LAB.TD[x]).slice(0, 4);
-      if (!a.length) return { ok: false, err: 'bad' }; brain.setWatch(a); await db.kvSet('watch', a); return { ok: true, watch: a };
+    watch: { need: 'owner', fn: async ({ b }) => {   // qaysi juftliklar 24/7 kuzatiladi. OANDA/MT5 beradiganlari limitsiz; Twelve Data hisobidagilar (har biri ~130 soʻrov/kun) koʻpi bilan 4 ta
+      const a = [...new Set((Array.isArray(b.watch) ? b.watch : []).map(x => String(x).toUpperCase()))].filter(x => brain.LAB.TD[x]);
+      if (!a.length) return { ok: false, err: 'bad' };
+      if (a.filter(x => !mk.free(brain.LAB.TD[x])).length > 4) return { ok: false, err: 'td4', msg: 'Twelve Data hisobidan (masalan kripto) koʻpi bilan 4 ta juftlik. OANDA beradiganlari limitsiz.' }; brain.setWatch(a); await db.kvSet('watch', a); return { ok: true, watch: a };
     } },
     news: { need: 'full', fn: async () => ({ ok: true, events: news.upcoming(), err: news.st.err, at: news.st.at }) },
     tg_unlink: { need: 'full', fn: async ({ u }) => { await db.q('DELETE FROM tg WHERE user_id=$1', [u.id]); return { ok: true }; } },
