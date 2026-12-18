@@ -41,9 +41,9 @@ async function main() {
   const RES = { tp2: '🎯 Oxirgi nishon', tp1: '✅ TP1 olindi', be: '⚪ Zararsiz (BE)', sl: '❌ SL', time: '⏱ Vaqt tugadi', nodata: 'Maʼlumot yetmadi' };
   async function onNew({ id, rec, feat }) {
     if (!tg || !tg.me()) return;
-    const rows = (await db.q('SELECT chat_id,prefs FROM tg')).rows, msgs = [];
-    for (const c of rows) {
-      const p = c.prefs || {}; if ((rec.sc || 0) < (+p.thr || 0)) continue; if (rec.src === 'scalp' && p.scalp === false) continue; if (rec.src === 'intra' && p.intra === false) continue;
+    const rows = (await db.q('SELECT t.chat_id, u.prefs FROM tg t JOIN users u ON u.id=t.user_id')).rows, msgs = [];
+    for (const c of rows) {   // saytdagi «Ogohlantirishlar» chegarasi boʻyicha: intraday — thr, skalp — sthr
+      const p = Object.assign({ thr: 90, sthr: 75 }, c.prefs || {}), lim = rec.src === 'scalp' ? +p.sthr : +p.thr; if ((rec.sc || 0) < lim) continue;
       const r = await tg.send(c.chat_id, sigText(id, rec, feat), KB(id)); if (r && r.ok) msgs.push({ c: String(c.chat_id), m: r.result.message_id });
     }
     if (msgs.length) await db.q('UPDATE signals SET msgs=$2 WHERE id=$1', [id, JSON.stringify(msgs)]);
@@ -67,25 +67,27 @@ async function main() {
     await db.q(`UPDATE signals SET marks = CASE WHEN $3='' THEN marks - $2 ELSE marks || jsonb_build_object($2::text, jsonb_build_object('m',$3::text,'at',$4::bigint)) END WHERE id=$1`, [id, String(uid), m, Date.now()]);
     return { in: 'Saqlandi: kirdim', no: 'Saqlandi: kirmadim', miss: 'Saqlandi: oʻtkazib yubordim', '': 'Belgi olib tashlandi' }[m];
   }
-  const sigOut = (x, uid) => { const r = x.rec, f = x.feat || {}; return { id: x.id, src: x.src, sym: x.sym, dir: x.dir, sc: x.sc, st: x.st, res: x.res, R: x.r, e: r.e, sl: r.sl, sl0: r.sl0, t1: r.t1, t2: r.t2, t3: r.t3, t: r.created, opened: r.opened, xt: r.xt, model: r.model, ses: f.ses || '', kz: r.kz, fl: r.fl || {}, ind: f.ind ? [f.ind.n_ok, f.ind.n_all] : null, mark: x.marks && x.marks[uid] ? x.marks[uid].m : '' }; };
+  const sigOut = (x, uid) => { const r = x.rec, f = x.feat || {}; return { id: x.id, key: r.key, web: !!f.web, src: x.src, sym: x.sym, dir: x.dir, sc: x.sc, st: x.st, res: x.res, R: x.r, e: r.e, sl: r.sl, sl0: r.sl0, t1: r.t1, t2: r.t2, t3: r.t3, t: r.created, opened: r.opened, xt: r.xt, model: r.model, ses: f.ses || '', kz: r.kz, fl: r.fl || {}, ind: f.ind ? [f.ind.n_ok, f.ind.n_all] : null, mark: x.marks && x.marks[uid] ? x.marks[uid].m : '' }; };
   if (tg) {
     tg.H.kb = KB; tg.H.onMark = mark;
     const statTxt = async () => { const { sum } = await brain.stats(), a = sum.all, b = sum.byB;
       if (!a.done) return `Hali yopilgan signal yoʻq (${a.n} ta setap kuzatilmoqda). 30–50 ta yigʻilgach xulosa qilamiz.`;
       return [`📈 <b>Signallar natijasi</b> (${a.n} setap, ${a.done} tasiga kirish boʻldi)`, `Jami ${rfm(a.sum)} · oʻrtacha ${rfm(a.avg)} · TP1 ${Math.round(a.win * 100)}% · eng katta pasayish −${sum.dd}R`, '', ...['90+', '75–89', '60–74', '60 dan past'].map(k => b[k] ? `Bal ${k}: ${b[k].done} savdo · TP1 ${b[k].done ? Math.round(b[k].win * 100) : 0}% · ${b[k].done ? rfm(b[k].sum) : '—'}` : null).filter(Boolean), '', a.done < 30 ? `Hali kam (${a.done}/30). Xulosa uchun kamida 30–50 ta savdo kerak.` : ''].join('\n'); };
     Object.assign(tg.H.cmd, {
-      '/yordam': () => '/holat — bozor va robot holati\n/signallar — oxirgi 5 signal\n/stat — bal boʻyicha natija\n/bal 70 — faqat shu baldan yuqorisini yuborish (hozir: hammasi)\n/skalp off — skalp xabarlarini oʻchirish\n\nBu moliyaviy maslahat emas: signallarni avval kuzating.',
+      '/yordam': async ({ link }) => { const p = Object.assign({ thr: 90, sthr: 75 }, ((await db.q('SELECT prefs FROM users WHERE id=$1', [link.user_id])).rows[0] || {}).prefs || {}); return `/holat — bozor va robot holati\n/signallar — oxirgi 5 signal\n/stat — bal boʻyicha natija\n\nXabar chegarasi saytdagi ⚙ Sozlama → Ogohlantirishlar boʻyicha: intraday <b>${p.thr}+</b>, skalp <b>${p.sthr}+</b>. Hamma setaplar baribir saqlanadi va Signallar tabida koʻrinadi.\n\nBu moliyaviy maslahat emas: signallarni avval kuzating.`; },
       '/start': () => 'Bot ulangan. /yordam — buyruqlar.',
       '/holat': () => { const s = brain.status(), b = s.budget; return [`🕒 ${esc(s.ses.label)} · NY ${s.ses.ny}`, ...watch.map(w => s.last[w] ? `${w}: <b>${fm(s.last[w].price, w)}</b>` : `${w}: maʼlumot kutilmoqda`), `Twelve Data: bugun ${b.used}/${b.daily}`, s.err ? '⚠️ ' + esc(s.err) : ''].filter(Boolean).join('\n'); },
       '/signallar': async ({ link }) => { const r = (await db.q('SELECT * FROM signals ORDER BY created_at DESC LIMIT 5')).rows; if (!r.length) return 'Hali signal yoʻq.'; return r.map(x => { const o = sigOut(x, link.user_id); return `#${o.id} ${o.dir === 'buy' ? '🟢' : '🔴'} ${o.sym} bal ${o.sc == null ? '—' : o.sc} · ${o.st === 'closed' ? (o.R == null ? (o.res === 'skip' ? 'kirilmadi' : o.res === 'exp' ? 'eskirdi' : o.res) : (RES[o.res] || o.res) + ' ' + rfm(o.R)) : o.st === 'open' ? 'ochiq' : 'kirish kutilmoqda'}`; }).join('\n'); },
       '/stat': statTxt,
-      '/bal': async ({ chat, link, args }) => { const n = Math.max(0, Math.min(100, Math.round(+args[0] || 0))); await db.q("UPDATE tg SET prefs = prefs || jsonb_build_object('thr',$2::int) WHERE chat_id=$1", [chat, n]); return n ? `Endi faqat bal ${n}+ setaplar yuboriladi. Qolganlari ham saqlanadi va kuzatiladi.` : 'Endi hamma setaplar yuboriladi.'; },
-      '/skalp': async ({ chat, args }) => { const on = !/^(off|ochir|oʻchir|0|yoq)$/i.test(args[0] || ''); await db.q("UPDATE tg SET prefs = prefs || jsonb_build_object('scalp',$2::boolean) WHERE chat_id=$1", [chat, on]); return on ? 'Skalp setaplari yuboriladi.' : 'Skalp setaplari yuborilmaydi (lekin saqlanadi).'; },
+      '/bal': () => 'Xabar chegarasini saytda oʻzgartiring: ⚙ Sozlama → Ogohlantirishlar (intraday va skalp alohida). Telegram shu sozlamaga amal qiladi.',
     });
   }
 
   const ACT = Object.assign({}, auth.ACT, {
-    signals: { need: 'full', fn: async ({ u }) => { const { rows, sum } = await brain.stats(); return { ok: true, list: rows.slice(0, 100).map(x => sigOut(x, u.id)), sum, eng: brain.status() }; } },
+    signals: { need: 'full', fn: async ({ u }) => { const { rows, sum } = await brain.stats(); return { ok: true, list: rows.slice(0, 100).map(x => sigOut(x, u.id)), sum, eng: brain.status(), prefs: u.prefs || {} }; } },
+    recs: { need: 'full', fn: async () => { const { rows } = await brain.stats(); return { ok: true, recs: rows.map(x => Object.assign({}, x.rec, { sid: x.id })) }; } },
+    report: { need: 'full', rl: ['rep', 900, 36e5], fn: async ({ b, u }) => brain.report(b, u.id) },
+    prefs: { need: 'full', fn: async ({ b, u }) => { const c = (v, lo, d) => Number.isFinite(+v) ? Math.max(lo, Math.min(100, Math.round(+v))) : d, p = { thr: c(b.thr, 0, 90), sthr: c(b.sthr, 0, 75) }; await db.q("UPDATE users SET prefs = prefs || $2::jsonb WHERE id=$1", [u.id, JSON.stringify(p)]); return { ok: true, prefs: p }; } },
     mark: { need: 'full', rl: ['mark', 300, 36e5], fn: async ({ b, u }) => { const m = ['in', 'no', 'miss', ''].includes(b.m) ? b.m : null; if (m == null) return { ok: false, err: 'bad' }; await mark(+b.id, u.id, m); return { ok: true }; } },
     tg_link: { need: 'full', rl: ['tgl', 20, 36e5], fn: async ({ u }) => {
       if (!tg) return { ok: false, err: 'notg' }; if (!tg.me()) return { ok: false, err: 'tgdown', msg: tg.err() };
