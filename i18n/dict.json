@@ -23,6 +23,10 @@
 "(number above forecast)",
 "(цифра выше прогноза)"
 ],
+"(tanlovda ishlatilmagan)": [
+"(not used for tuning)",
+"(не использовались при подборе)"
+],
 "({0} tasi avval qoʻshilgan)": [
 "({0} added earlier)",
 "({0} добавлено ранее)"
@@ -151,6 +155,10 @@
 "Score {0}–{1}",
 "Балл {0}–{1}"
 ],
+"Bal — bajarilgan shartlar soni, gʻalaba ehtimoli emas. Likvidlik sweep va {0} koʻrsatiladi, lekin ballga qoʻshilmaydi: tarixiy sinovda ular natijani yaxshilamagan.": [
+"The score is the number of conditions met, not a win probability. Liquidity sweep and {0} are shown but add no points: in historical tests they did not improve results.",
+"Балл — число выполненных условий, а не вероятность успеха. Снятие ликвидности и {0} показываются, но баллов не дают: в историческом тесте они не улучшали результат."
+],
 "Bal — {0} dan nechta shart bajarilgani. Bu yutish ehtimoli emas: haqiqiy aniqlikni Jurnal koʻrsatadi.": [
 "Score — how many of {0} conditions are met. It's not a win probability: the Journal shows real accuracy.",
 "Балл — сколько из {0} условий выполнено. Это не вероятность выигрыша: реальную точность показывает Журнал."
@@ -270,6 +278,10 @@
 "Birinchi nuqtani bosing.": [
 "Tap the first point.",
 "Нажмите первую точку."
+],
+"Birinchi sozlash": [
+"First setup",
+"Первая настройка"
 ],
 "Birinchi yarmi": [
 "First half",
@@ -442,6 +454,14 @@
 "Bu vosita qaror qabul qilishga yordam beradi, moliyaviy maslahat emas. Avto-tahlil va {0} grafikni notoʻgʻri talqin qilishi mumkin: darajalarni tekshiring va har savdoda stop-loss qoʻying. Grafik: TradingView Lightweight Charts™ va TradingView vidjetlari. Narxlar: {1}, Bitstamp yoki Twelve Data.": [
 "This tool supports your decisions; it is not financial advice. The auto-analysis and {0} can misread the chart: check the levels and use a stop-loss on every trade. Chart: TradingView Lightweight Charts™ and TradingView widgets. Prices: {1}, Bitstamp or Twelve Data.",
 "Этот инструмент помогает принимать решения, но не является финансовой рекомендацией. Автоанализ и {0} могут неверно прочитать график: проверяйте уровни и ставьте стоп-лосс в каждой сделке. График: TradingView Lightweight Charts™ и виджеты TradingView. Цены: {1}, Bitstamp или Twelve Data."
+],
+"Bu — TradingView’ning oʻz grafigi (chizish asboblari chapda). Robot zonalari «Robot tahlili» koʻrinishida.": [
+"This is TradingView’s own chart (drawing tools on the left). The robot’s zones are in the «Robot analysis» view.",
+"Это собственный график TradingView (инструменты рисования слева). Зоны робота — в режиме «Анализ робота»."
+],
+"Bu — TradingView’ning oʻz grafigi: chapda chizish asboblari, yuqorida taymfreym, indikatorlar va shamlar turi. Taymfreym roʻyxatiga ★ bilan oʻzingizga keraklilarini qoʻshing. Robot topgan zonalar (setap, {0}, {1}, likvidlik) «Robot tahlili» koʻrinishida.": [
+"This is TradingView’s own chart: drawing tools on the left, timeframe, indicators and chart type on top. Add the timeframes you need to the list with ★. The robot’s zones (setup, {0}, {1}, liquidity) are in the «Robot analysis» view.",
+"Это собственный график TradingView: слева инструменты рисования, сверху таймфрейм, индикаторы и тип свечей. Нужные таймфреймы добавьте в список через ★. Зоны робота (сетап, {0}, {1}, ликвидность) — в режиме «Анализ робота»."
 ],
 "Buferda matn yoʻq — kalitni nusxalab keling.": [
 "Clipboard is empty — copy the key first.",
@@ -651,6 +671,10 @@
 "Board",
 "Доска"
 ],
+"Egani yaratish": [
+"Create owner",
+"Создать владельца"
+],
 "Email": [
 "Email",
 "Эл. почта"
@@ -678,6 +702,10 @@
 "Equilibrium": [
 "Equilibrium",
 "Equilibrium"
+],
+"Eski qoidalar": [
+"Old rules",
+"Старые правила"
 ],
 "Faol": [
 "Active",
@@ -1035,6 +1063,14 @@
 "Open in app",
 "Открыть в приложении"
 ],
+"Impuls eskirdi — yangisini kuting": [
+"Impulse is stale — wait for a new one",
+"Импульс устарел — ждите новый"
+],
+"Impuls eskirdi: {0} daqiqa oʻtdi ({1} dan koʻp). Kech kirishlar tarixda yomon ishlagan — yangi {2} impulsini kuting.": [
+"Impulse is stale: {0} minutes passed (more than {1}). Late entries performed poorly in history — wait for a new {2} impulse.",
+"Импульс устарел: прошло {0} мин (больше {1}). Поздние входы исторически работали плохо — ждите новый импульс {2}."
+],
 "Impuls ichida ochiq {0} yoʻq": [
 "No open {0} inside the impulse",
 "Внутри импульса нет открытого {0}"
@@ -1242,6 +1278,18 @@
 "Juma kechasi: savdoni dam olish kunlariga qoldirmang — dushanba narx sakrashi (gap) mumkin.": [
 "Friday night: don't carry trades into the weekend — Monday may open with a gap.",
 "Вечер пятницы: не переносите сделки на выходные — в понедельник возможен гэп."
+],
+"Juma kechqurun ({0} {1} dan) yangi skalp ochilmaydi.": [
+"No new scalps on Friday evening (from {1} {0}).",
+"В пятницу вечером (с {1} {0}) новые скальпы не открываются."
+],
+"Juma kechqurun — hafta yopilishidan oldin yangi skalp ochilmaydi.": [
+"Friday evening — no new scalps before the weekly close.",
+"Пятница вечером — перед закрытием недели новые скальпы не открываются."
+],
+"Juma kechqurun — yangi skalp yoʻq": [
+"Friday evening — no new scalps",
+"Пятница вечером — новых скальпов нет"
 ],
 "Jurnal": [
 "Journal",
@@ -1942,6 +1990,10 @@
 "Narx {0}–{1} ({2}) ga qaytishini kuting. Limit order: {3} ({4}).": [
 "Wait for price to return to {0}–{1} ({2}). Limit order: {3} ({4}).",
 "Ждите возврата цены к {0}–{1} ({2}). Лимитный ордер: {3} ({4})."
+],
+"Narx {0}–{1} ({2}) zonasiga qaytadi va {3} da CHoCH tasdigʻi chiqadi — faqat impulsdan keyingi {4} daqiqa ichida (kech kirishlar tarixda yomon ishlagan).": [
+"Price returns to the {0}–{1} ({2}) zone and a CHoCH confirmation prints on {3} — only within {4} minutes after the impulse (late entries performed poorly in history).",
+"Цена возвращается в зону {0}–{1} ({2}) и на {3} появляется подтверждение CHoCH — только в течение {4} минут после импульса (поздние входы исторически работали плохо)."
 ],
 "Narx {0}–{1} ({2}) zonasiga qaytishi kutiladi": [
 "Price is expected to return to the {0}–{1} ({2}) zone",
@@ -2667,6 +2719,10 @@
 "What you did",
 "Что вы сделали"
 ],
+"Siz sayt egasisiz: Railway loglaridagi «{0} {1} {2}», emailingiz va yangi parol.": [
+"You are the site owner: the «{0} {1} {2}» from the Railway logs, your email and a new password.",
+"Вы владелец сайта: «{0} {1} {2}» из логов Railway, ваш email и новый пароль."
+],
 "Siz soʻraganingizdek, faqat skalping va day trade": [
 "As you asked — scalping and day trading only",
 "Как вы просили — только скальпинг и дейтрейдинг"
@@ -2807,9 +2863,17 @@
 "Stop {0} pips",
 "Стоп {0} пипсов"
 ],
+"Stop {0} pips + spred": [
+"Stop {0} pips + spread",
+"Стоп {0} пипсов + спред"
+],
 "Stop {0} punkt": [
 "Stop {0} points",
 "Стоп {0} пунктов"
+],
+"Stop — impuls pastligi/choʻqqisi ortida, lekin kamida {0}×{1}({2})+spred. {3} koʻpi bilan {4}, keyin {5}/{6} va zararsiz ({7}).": [
+"Stop — beyond the impulse low/high, but at least {0}×{1}({2}) + spread. {3} at most {4}, then {5}/{6} and breakeven ({7}).",
+"Стоп — за минимумом/максимумом импульса, но не меньше {0}×{1}({2}) + спред. {3} не дальше {4}, затем {5}/{6} и безубыток ({7})."
 ],
 "Stop-loss": [
 "Stop-loss",
@@ -2862,6 +2926,10 @@
 "Tarix": [
 "History",
 "История"
+],
+"Tarixiy sinov (v{0})": [
+"Historical test (v{0})",
+"Исторический тест (v{0})"
 ],
 "Tasdiq bor, lekin narx kirishdan {0}R uzoqlashdi: {1} ga {2} limit qoʻying{3}": [
 "Confirmation is there, but price moved {0}R from the entry: place a {2} limit at {1}{3}",
@@ -3887,6 +3955,14 @@
 "we'll send a {0}-digit code to it",
 "мы отправим на него {0}-значный код"
 ],
+"v{0}": [
+"v{0}",
+"v{0}"
+],
+"v{0} zararni keskin kamaytirdi, lekin bu hali kichik namuna va kafolat emas. Avval demo hisobda sinang; natijalar «Signallar tahlili»da yigʻilib boradi.": [
+"v{0} cut losses sharply, but this is still a small sample and not a guarantee. Test on a demo account first; results keep adding up in «Signal analysis».",
+"v{0} резко сократила убытки, но это ещё малая выборка и не гарантия. Сначала проверьте на демо-счёте; результаты накапливаются в «Анализе сигналов»."
+],
 "xato": [
 "error",
 "ошибка"
@@ -4195,6 +4271,10 @@
 "{0} distance",
 "расстояние {0}"
 ],
+"{0} maʼlumot (spred bilan)": [
+"{0} data (with spread)",
+"Данные {0} (со спредом)"
+],
 "{0} maʼlumoti yetarli emas": [
 "Not enough {0} data",
 "Недостаточно данных {0}"
@@ -4451,6 +4531,10 @@
 "{0} · strength {1}/{2} · updated {3} {4}",
 "{0} · сила {1}/{2} · обновлено {3} {4}"
 ],
+"{0} · maʼlumot uchun, ball bermaydi": [
+"{0} · for information, no points",
+"{0} · для справки, баллов не даёт"
+],
 "{0} · namuna · tahlil {1}": [
 "{0} · sample · analysis {1}",
 "{0} · пример · анализ {1}"
@@ -4466,6 +4550,10 @@
 "{0} · {1} pips": [
 "{0} · {1} pips",
 "{0} · {1} пипсов"
+],
+"{0} · {1} savdo": [
+"{0} · {1} trades",
+"{0} · {1} сделок"
 ],
 "{0} – {1} · oʻrtasi {2}": [
 "{0} – {1} · middle {2}",
@@ -4662,5 +4750,17 @@
 "≈ {0} hafta ({1} sham)": [
 "≈ {0} weeks ({1} candles)",
 "≈ {0} нед. ({1} свечей)"
+],
+"≈ {0} hafta ({1} {2} sham)": [
+"≈ {0} weeks ({1} {2} candles)",
+"≈ {0} нед. ({1} {2} свечей)"
+],
+"≈ {0} kun ({1} sham)": [
+"≈ {0} days ({1} candles)",
+"≈ {0} дн. ({1} свечей)"
+],
+"≈ {0} oy ({1} {2} sham)": [
+"≈ {0} months ({1} {2} candles)",
+"≈ {0} мес. ({1} {2} свечей)"
 ]
 }

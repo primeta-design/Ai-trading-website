@@ -5,20 +5,20 @@
 'use strict';
 
 const INS={
- XAUUSD:{n:'oltin',tv:'OANDA:XAUUSD',cs:100,pip:.1,q:'USD',cur:'USD',dp:2,rn:5},
- XAGUSD:{n:'kumush',tv:'OANDA:XAGUSD',cs:5000,pip:.01,q:'USD',cur:'USD',dp:3,rn:.25},
- EURUSD:{tv:'OANDA:EURUSD',cs:1e5,pip:1e-4,q:'USD',cur:'EUR, USD',dp:5,rn:.005},
- GBPUSD:{tv:'OANDA:GBPUSD',cs:1e5,pip:1e-4,q:'USD',cur:'GBP, USD',dp:5,rn:.005},
- AUDUSD:{tv:'OANDA:AUDUSD',cs:1e5,pip:1e-4,q:'USD',cur:'AUD, USD',dp:5,rn:.005},
- USDJPY:{tv:'OANDA:USDJPY',cs:1e5,pip:.01,q:'JPY',base:1,cur:'USD, JPY',dp:3,rn:.5},
- USDCAD:{tv:'OANDA:USDCAD',cs:1e5,pip:1e-4,q:'CAD',base:1,cur:'USD, CAD',dp:5,rn:.005},
- USDCHF:{tv:'OANDA:USDCHF',cs:1e5,pip:1e-4,q:'CHF',base:1,cur:'USD, CHF',dp:5,rn:.005},
- GBPJPY:{tv:'OANDA:GBPJPY',cs:1e5,pip:.01,q:'JPY',cur:'GBP, JPY',dp:3,rn:.5},
- EURJPY:{tv:'OANDA:EURJPY',cs:1e5,pip:.01,q:'JPY',cur:'EUR, JPY',dp:3,rn:.5},
- BTCUSD:{n:'Bitcoin',tv:'BITSTAMP:BTCUSD',cs:1,pip:1,q:'USD',cur:'USD',dp:2,c:1,pt:1,rn:500},
- ETHUSD:{n:'Ethereum',tv:'BITSTAMP:ETHUSD',cs:1,pip:1,q:'USD',cur:'USD',dp:2,c:1,pt:1,rn:25},
- US30:{n:'Dow Jones index',tv:'OANDA:US30USD',cs:1,pip:1,q:'USD',cur:'USD',dp:1,pt:1,rn:100},
- NAS100:{n:'Nasdaq 100 index',tv:'OANDA:NAS100USD',cs:1,pip:1,q:'USD',cur:'USD',dp:1,pt:1,rn:50},
+ XAUUSD:{n:'oltin',tv:'OANDA:XAUUSD',cs:100,pip:.1,q:'USD',cur:'USD',dp:2,rn:5,sp:0.25},
+ XAGUSD:{n:'kumush',tv:'OANDA:XAGUSD',cs:5000,pip:.01,q:'USD',cur:'USD',dp:3,rn:.25,sp:0.025},
+ EURUSD:{tv:'OANDA:EURUSD',cs:1e5,pip:1e-4,q:'USD',cur:'EUR, USD',dp:5,rn:.005,sp:0.0001},
+ GBPUSD:{tv:'OANDA:GBPUSD',cs:1e5,pip:1e-4,q:'USD',cur:'GBP, USD',dp:5,rn:.005,sp:0.00015},
+ AUDUSD:{tv:'OANDA:AUDUSD',cs:1e5,pip:1e-4,q:'USD',cur:'AUD, USD',dp:5,rn:.005,sp:0.00012},
+ USDJPY:{tv:'OANDA:USDJPY',cs:1e5,pip:.01,q:'JPY',base:1,cur:'USD, JPY',dp:3,rn:.5,sp:0.012},
+ USDCAD:{tv:'OANDA:USDCAD',cs:1e5,pip:1e-4,q:'CAD',base:1,cur:'USD, CAD',dp:5,rn:.005,sp:0.00016},
+ USDCHF:{tv:'OANDA:USDCHF',cs:1e5,pip:1e-4,q:'CHF',base:1,cur:'USD, CHF',dp:5,rn:.005,sp:0.00016},
+ GBPJPY:{tv:'OANDA:GBPJPY',cs:1e5,pip:.01,q:'JPY',cur:'GBP, JPY',dp:3,rn:.5,sp:0.03},
+ EURJPY:{tv:'OANDA:EURJPY',cs:1e5,pip:.01,q:'JPY',cur:'EUR, JPY',dp:3,rn:.5,sp:0.02},
+ BTCUSD:{n:'Bitcoin',tv:'BITSTAMP:BTCUSD',cs:1,pip:1,q:'USD',cur:'USD',dp:2,c:1,pt:1,rn:500,sp:15},
+ ETHUSD:{n:'Ethereum',tv:'BITSTAMP:ETHUSD',cs:1,pip:1,q:'USD',cur:'USD',dp:2,c:1,pt:1,rn:25,sp:1},
+ US30:{n:'Dow Jones index',tv:'OANDA:US30USD',cs:1,pip:1,q:'USD',cur:'USD',dp:1,pt:1,rn:100,sp:2},
+ NAS100:{n:'Nasdaq 100 index',tv:'OANDA:NAS100USD',cs:1,pip:1,q:'USD',cur:'USD',dp:1,pt:1,rn:50,sp:1.5},
  CUSTOM:{tv:'',cs:1,pip:1e-4,q:'USD',cur:'',dp:5}
 };
 const TD={XAUUSD:'XAU/USD',XAGUSD:'XAG/USD',EURUSD:'EUR/USD',GBPUSD:'GBP/USD',AUDUSD:'AUD/USD',USDJPY:'USD/JPY',USDCAD:'USD/CAD',USDCHF:'USD/CHF',GBPJPY:'GBP/JPY',EURJPY:'EUR/JPY',BTCUSD:'BTC/USD',ETHUSD:'ETH/USD'};
@@ -194,8 +194,10 @@ function walkIntra(o){
  }
  return recs;
 }
+/* Juma kechqurun (NY 15:00 dan) yangi skalp ochilmaydi: hafta yopilishidan oldin likvidlik kam, dam olish kuni gap xavfi. Kripto — istisno. */
+function scalpOff(d,crypto){if(crypto)return'';const p=nyAt(d);return p&&p.wd==='Fri'&&p.t>=900?'Juma kechqurun — hafta yopilishidan oldin yangi skalp ochilmaydi.':''}
 function walkScalp(o){
- const X=G.SCALP,M1=clean(o.M1,60,o.sym,o.crypto),M15=clean(o.M15,900,o.sym,o.crypto),fmt=o.fmt||(v=>String(v)),recs=[],byKey=new Map();
+ const X=G.SCALP,M1=clean(o.M1,60,o.sym,o.crypto),M15=clean(o.M15,900,o.sym,o.crypto),fmt=o.fmt||(v=>String(v)),recs=[],byKey=new Map(),spr=+o.spread>0?+o.spread:((INS[o.sym]||{}).sp||0);
  const n=M1.length,from=Math.max(200,o.from||0);let j=-1,lastP=0;
  for(let i=from;i<=n;i++){
   const m1=M1.slice(Math.max(0,i-600),i),T=m1[m1.length-1].t,Tc=T+60,now=Tc*1000;
@@ -203,8 +205,8 @@ function walkScalp(o){
   const e15=j>=0?M15[j].t+900:0;
   const m15=M15.slice(Math.max(0,j+1-300),j+1).concat(X.agg(m1.filter(b=>b.t>=e15),15));
   const kz=sessAt(new Date(now-1),o.crypto);
-  let r=null;try{r=X.build(m1,m15,{fmt,rn:o.rn,spread:o.spread||0,kz:kz.kz,kzLabel:kz.label})}catch(e){r=null}
-  if(r&&r.dir!=='none'&&r.e!=null&&(r.state==='go'||r.state==='pending')&&r.choch&&r.fib){
+  let r=null;try{r=X.build(m1,m15,{fmt,rn:o.rn,spread:spr,kz:kz.kz,kzLabel:kz.label})}catch(e){r=null}
+  if(r&&r.dir!=='none'&&r.e!=null&&(r.state==='go'||r.state==='pending')&&r.choch&&r.fib&&!scalpOff(new Date(now-1),o.crypto)){
    const key=r.dir+'|'+r.fib.t0+'|'+r.choch.t2;
    if(!byKey.has(key)){const mk=r.state==='go',e=mk?r.price:r.e;
     if((e-r.sl)*(r.dir==='buy'?1:-1)>0){const rec=mkRec({src:'scalp',key,sym:o.sym,dir:r.dir,e,market:mk,sl:r.sl,t1:r.t1,t2:r.t2,t3:r.t3,sc:r.score,t:now-1,model:r.model,dp:o.dp,kz:kz.kz});recs.push(rec);byKey.set(key,rec)}}
@@ -216,5 +218,5 @@ function walkScalp(o){
  return recs;
 }
 
-G.LAB={INS,TD,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,vplOf,mkRec,advance,summary,bucket,walkIntra,walkScalp};
+G.LAB={INS,TD,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,vplOf,mkRec,advance,summary,bucket,walkIntra,walkScalp,scalpOff};
 })(typeof window!=='undefined'?window:typeof self!=='undefined'?self:globalThis);

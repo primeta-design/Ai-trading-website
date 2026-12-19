@@ -5,7 +5,9 @@
 'use strict';
 const X=window.SMC;
 const FIB=[0,.5,.618,.705,.79,1,-.27,-.618];
-const W=[['bias','M15 trendi bilan bir tomonda',15],['ote','Fibonacci OTE (0.618–0.79) ga qaytdi',15],['choch','M1 da CHoCH tasdigʻi',20],['sweep','Likvidlik olindi (sweep)',12],['zone','OTE ichida M5 FVG yoki OB',10],['ema','EMA 9/21 (M1) va EMA 50 (M5) mos',8],['kz','Kill zone vaqti',10],['round','Zonada yumaloq daraja',5],['rr','TP1 gacha R:R kamida 1:1.5',5]];
+/* Ball omillari. Sweep va OB/FVG — maʼlumot uchun (0 ball): 3 ta tarixiy sinovda (XAUUSD Sen, Okt–Dek, EURUSD Noy–Dek M1)
+   ular natijani yaxshilamagan, aksincha «koʻproq ICT tasdigʻi → yuqori bal → yomonroq savdo» boʻlgan. */
+const W=[['bias','M15 trendi bilan bir tomonda',15],['ote','Fibonacci OTE (0.618–0.79) ga qaytdi',15],['choch','M1 da CHoCH tasdigʻi',20],['sweep','Likvidlik olindi (sweep)',0],['zone','OTE ichida M5 FVG yoki OB',0],['ema','EMA 9/21 (M1) va EMA 50 (M5) mos',8],['kz','Kill zone vaqti',10],['round','Zonada yumaloq daraja',5],['rr','TP1 gacha R:R kamida 1:1.5',5]];
 
 function ema(b,n){const k=2/(n+1),o=new Array(b.length);let v=null;for(let i=0;i<b.length;i++){v=v==null?b[i].c:v+k*(b[i].c-v);o[i]=v}return o}
 function agg(b,m){const s=m*60,o=[];for(const x of b){const t=Math.floor(x.t/s)*s,L=o[o.length-1];if(L&&L.t===t){if(x.h>L.h)L.h=x.h;if(x.l<L.l)L.l=x.l;L.c=x.c}else o.push({t,o:x.o,h:x.h,l:x.l,c:x.c})}return o}
@@ -31,7 +33,11 @@ function fin(out,o){
  out.score=sc;return out;
 }
 
-/* M1 (≥150 sham) va M15 (≥60 sham) dan skalp setapi. o: {fmt, rn (yumaloq daraja qadami), spread, kz, kzLabel, news} */
+/* M1 (≥150 sham) va M15 (≥60 sham) dan skalp setapi. o: {fmt, rn (yumaloq daraja qadami), spread, kz, kzLabel, news, minR, t1max, fresh}
+   v2 qoidalari (XAUUSD M1 Sen–Dek va EURUSD M1 Noy–Dek tarixida sinalgan, research/NOTES):
+   • stop kamida 2×ATR(M1)+spred (avval 0.8×ATR — M1 shovqini stopni urib ketardi);
+   • TP1 koʻpi bilan 1.5R (uzoq TP1 kamdan-kam yetardi);
+   • faqat «yangi» impuls: tasdiq M5 impulsi choʻqqisidan keyin 30 daqiqa ichida — keyin impuls kuchsizlanadi. */
 function build(M1,M15,o){
  o=o||{};const f=o.fmt||(v=>String(+(+v).toFixed(5))),spr=Math.max(0,+o.spread||0);
  if(!M1||!M15||M1.length<150||M15.length<60)return null;
@@ -92,7 +98,7 @@ function build(M1,M15,o){
   if((up?price<E:price>E)&&(up?price>SL:price<SL))E=price;
   out.plan='confirm';out.choch={t1:M1[ce.from].t,t2:M1[ce.i].t,p:ce.lvl,type:ce.type};
  }else{E=lv(.705);SL=x0-sg*(.25*A1+spr);out.plan='limit'}
- if(Math.abs(E-SL)<.8*A1+spr)SL=E-sg*(.8*A1+spr);
+ const mr=o.minR!=null?+o.minR:2;if(Math.abs(E-SL)<mr*A1+spr)SL=E-sg*(mr*A1+spr);   // stop kamida 2×ATR(M1)+spred — shovqindan uzoqroq
  const Rr=Math.abs(E-SL);out.R=Rr;
 
  /* 5. maqsadlar: Fibonacci kengaytmalari va olinmagan likvidlik */
@@ -102,7 +108,8 @@ function build(M1,M15,o){
   ...P5.filter(q=>q.k===(up?'H':'L')&&(up?q.p>x1:q.p<x1)&&unswept(q)).map(q=>({p:q.p,lab:up?'M5 choʻqqi':'M5 pastlik'}))]
   .filter(c=>up?c.p>E+.3*Rr:c.p<E-.3*Rr).sort((a,b)=>up?a.p-b.p:b.p-a.p);
  const rr=p=>Math.abs(p-E)/Rr,beyond=(p,ref)=>up?p>ref:p<ref;
- const T1=tg.find(c=>rr(c.p)>=1)||{p:E+sg*1.5*Rr,lab:'1.5R'};
+ let T1=tg.find(c=>rr(c.p)>=1)||{p:E+sg*1.5*Rr,lab:'1.5R'};
+ const tm=o.t1max!=null?+o.t1max:1.5;if(tm>0&&rr(T1.p)>tm)T1={p:E+sg*tm*Rr,lab:tm+'R'};   // TP1 uzoq boʻlsa — realistik nishon
  const T2=tg.find(c=>beyond(c.p,T1.p)&&rr(c.p)>=Math.max(2,rr(T1.p)+.5))||{p:E+sg*Math.max(2.5*Rr,Math.abs(T1.p-E)+Rr),lab:'2.5R'};
  const T3=tg.find(c=>beyond(c.p,T2.p)&&rr(c.p)>=Math.max(3,rr(T2.p)+.5))||{p:E+sg*Math.max(4*Rr,Math.abs(T2.p-E)+1.5*Rr),lab:'4R'};
  Object.assign(out,{e:E,sl:SL,t1:T1.p,t2:T2.p,t3:T3.p,tl:[T1.lab,T2.lab,T3.lab]});
@@ -111,11 +118,14 @@ function build(M1,M15,o){
  /* 6. holat */
  const d=(price-E)*sg/Rr;
  out.state=ce?(d>1?'late':d>.3?'pending':'go'):tap>=0?'zone':'wait';
+ const age=Math.round((M1[n1-1].t+60-M5[ih].t)/60),fr=o.fresh!=null?+o.fresh:30;out.age=age;
+ if(fr>0&&age>fr&&out.state!=='late'){out.state='stale'}
  out.model=[out.sweep?(out.sweep.lab==='M1'?'M1 sweep':out.sweep.lab+' sweep'):'',`M5 ${ev.type} impulsi`,'Fib OTE',ce?'M1 '+ce.type:''].filter(Boolean).join(' + ');
  out.trigger=out.state==='wait'?`Narx ${f(zl)}–${f(zh)} (OTE) ga qaytishini kuting. Limit order: ${f(E)} (0.705).`
   :out.state==='zone'?`Narx OTE da. M1 da ${w} CHoCH chiqsa — kiring (yoki limit ${f(E)}).`
   :out.state==='go'?`Tasdiq bor: hozir ${f(E)} atrofida kiring${out.rz&&E!==price?` (M1 ${out.rz.k} ${f(out.rz.lo)}–${f(out.rz.hi)})`:' (bozor narxida)'}.`
   :out.state==='pending'?`Tasdiq bor, lekin narx kirishdan ${d.toFixed(1)}R uzoqlashdi: ${f(E)} ga ${up?'buy':'sell'} limit qoʻying${out.rz?` (M1 ${out.rz.k})`:''}. Quvmang.`
+  :out.state==='stale'?`Impuls eskirdi: ${age} daqiqa oʻtdi (30 dan koʻp). Kech kirishlar tarixda yomon ishlagan — yangi M5 impulsini kuting.`
   :`Kech: narx kirishdan ${d.toFixed(1)}R uzoqlashdi — quvmang, keyingi qaytishni kuting.`;
  out.inval=`${f(x0)} (Fib 1.0) dan ${up?'past':'yuqori'}da yopilsa — setap bekor.`;
  if(depth>.886&&!ce)out.warn.push('Qaytish juda chuqur (0.886 dan oshdi) — impuls zaiflashgan boʻlishi mumkin.');

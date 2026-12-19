@@ -56,6 +56,7 @@ async function main() {
       `SL <b>${fm(r.sl0 != null ? r.sl0 : r.sl, s)}</b> · TP1 <b>${fm(r.t1, s)}</b>${r.t2 != null ? ` · TP2 ${fm(r.t2, s)}` : ''}${r.t3 != null ? ` · TP3 ${fm(r.t3, s)}` : ''}`,
       p.lot === false ? '' : lotLine(r, v, l),
       `${esc(r.model || '')}${f && f.ind ? ' · ' + T(l, 'ind', f.ind.n_ok, f.ind.n_all) : ''}`,
+      r.src === 'scalp' ? T(l, 'scalpNote') : '',
       f && f.st && ((f.st.a || []).length || (f.st.o || []).length) ? T(l, 'strat', (f.st.b > 0 ? '+' : f.st.b < 0 ? '−' : '') + Math.abs(f.st.b), [...(f.st.a || []).map(id => '✅ ' + esc(STRAT.CAT[id] ? STRAT.CAT[id].name : id)), ...(f.st.o || []).map(id => '❌ ' + esc(STRAT.CAT[id] ? STRAT.CAT[id].name : id))].join(', ')) : '',
       f && f.news ? T(l, 'news', esc(f.news.cur + ' ' + f.news.title), f.news.m >= 0 ? T(l, 'inM', f.news.m) : T(l, 'agoM', -f.news.m)) : '',
       f && f.usd ? T(l, 'usd', T(l, f.usd.eur === 'up' ? 'usdUp' : 'usdDn'), T(l, f.usd.ok ? 'fit' : 'nofit')) : '',

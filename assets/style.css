@@ -144,9 +144,6 @@ details[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 .drawer a:focus-visible{outline:3px solid var(--cob);outline-offset:-3px}
 .drawer a[aria-current=page]{background:var(--zone2)}
 .drawer a[aria-current=page] svg,.drawer a[aria-current=page] span{color:var(--link)}
-.dlang{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto;padding-top:18px}
-.dlang button{min-height:44px;padding:0 6px;border-radius:10px;font-weight:600;font-size:14px}
-.dlang button[aria-pressed=true]{background:var(--cob);color:#fff}
 html.dopen{overflow:hidden}
 html{scroll-padding-top:16px}
 
@@ -286,7 +283,7 @@ tr.past{opacity:.55}tr.nx td{background:var(--warn);color:var(--wink)}
 
 /* ---------- TradingView ---------- */
 .tvf{width:100%;border:1px solid var(--line);border-radius:var(--rc);display:block;background:var(--bg)}
-#tvc,#stv{height:clamp(420px,68vh,760px)}
+#tvc,#stv{height:clamp(480px,74vh,880px)}
 .vseg{margin:0 0 12px}
 .vseg>button{flex:1 1 0}
 @media(min-width:900px){.vseg{max-width:380px}}
@@ -728,3 +725,9 @@ table.sgbt th,table.sgbt td{padding:5px 6px;font-size:13.5px}
 .sgsum .h3 small{margin-left:6px}
 /* Skaner: kompyuterda ikki ustun, ixcham qatorlar */
 @media(min-width:900px){.sclist{grid-template-columns:repeat(2,minmax(0,1fr))}.scrow{min-height:46px;padding:6px 12px}}
+
+/* Grafik: qatlam tugmalari ixcham (choʻzilmaydi), asboblar bir qatorda; TradingView koʻrinishi izohi */
+.chips.lay>button{flex:0 0 auto}
+@media(min-width:900px){.gtools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}.gtools .ghint{flex-basis:100%;margin:0}}
+.tvnote{margin:8px 2px 0;font-size:13.5px}
+.sv2 table{margin:6px 0 8px}.sv2 table th[scope=row]{font-weight:500;font-size:13.5px}.sv2 table td{white-space:nowrap}

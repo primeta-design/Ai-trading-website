@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=33">
+<link rel="stylesheet" href="assets/style.css?v=34">
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -64,7 +64,6 @@
  <p class="dsec">Boshqa</p>
  <a data-nav="sozlama" href="#sozlama"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></g></svg><span>Sozlamalar</span><small>Hisob, robot, Telegram, MT5</small></a>
  <a data-nav="ai" href="#ai"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.9 4.9L18 9.8l-5.1 1.9L11 16.6l-1.9-4.9L4 9.8l5.1-1.9z"/></g></svg><span>Pullik AI</span><small>Claude tahlili</small></a>
- <div class="dlang" role="group" aria-label="Til"><button type="button" data-lang="uz" aria-pressed="true">Oʻzbek</button><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="ru" aria-pressed="false">Русский</button></div>
 </nav>
 
 <section id="v-bugun" class="band" hidden aria-labelledby="hbg">
@@ -172,7 +171,8 @@
   <p id="ghint" class="mute ghint" aria-live="polite"></p>
  </div>
  <div id="chart"><div id="clg" class="clg" translate="no"></div><span id="glive" class="glive" hidden>jonli</span><div id="cmsg"><div><p id="cmt">Grafik yuklanmoqda…</p><p id="cmd" class="mute"></p><button id="conn" class="p" hidden>Sozlamani ochish</button></div></div></div>
- <iframe id="tvc" class="tvf" title="TradingView grafigi" hidden></iframe>
+ <iframe id="tvc" class="tvf" title="TradingView grafigi" hidden allow="clipboard-write; fullscreen"></iframe>
+ <p id="tvnote" class="mute tvnote" hidden>Bu — TradingView’ning oʻz grafigi: chapda chizish asboblari, yuqorida taymfreym, indikatorlar va shamlar turi. Taymfreym roʻyxatiga ★ bilan oʻzingizga keraklilarini qoʻshing. Robot topgan zonalar (setap, OB, FVG, likvidlik) «Robot tahlili» koʻrinishida.</p>
  <p id="lst" class="lst" aria-live="polite"></p>
  <div id="trades2" class="trades"></div>
  <div id="gsu" class="gsu" aria-live="polite"></div>
@@ -189,7 +189,8 @@
  </div>
  <div class="seg vseg" id="sview" role="group" aria-label="Grafik koʻrinishi"><button data-v="robot" aria-pressed="true">Robot tahlili</button><button data-v="tv" aria-pressed="false">TradingView</button></div>
  <div id="schart"><div id="smsg"><div><p id="smt">Skalping grafigi</p><p id="smd" class="mute"></p><button id="sconn" class="p" hidden>Sozlamani ochish</button></div></div></div>
- <iframe id="stv" class="tvf" title="TradingView grafigi" hidden></iframe>
+ <iframe id="stv" class="tvf" title="TradingView grafigi" hidden allow="clipboard-write; fullscreen"></iframe>
+ <p id="stvnote" class="mute tvnote" hidden>Bu — TradingView’ning oʻz grafigi (chizish asboblari chapda). Robot zonalari «Robot tahlili» koʻrinishida.</p>
  <p id="slst" class="lst" aria-live="polite"></p>
  <div class="srow"><button id="stog" class="sm">Kuzatuvni toʻxtatish</button><span id="sstat" class="mute"></span></div>
  <div id="trades3" class="trades"></div>
@@ -211,8 +212,16 @@
    <ul id="sck" class="ck"></ul>
    <div id="ssum"></div>
    <details><summary>Qanday ishlaydi</summary>
-    <ol class="steps"><li>M15 va M5 da trend yoʻnalishi aniqlanadi.</li><li>M5 da oxirgi impuls (BOS yoki CHoCH) topiladi va unga Fibonacci tortiladi.</li><li>Narx 0.618–0.79 (OTE) zonasiga qaytishi kutiladi, eng yaxshi narx — 0.705.</li><li>Zonada M1 da CHoCH chiqsa — tasdiq: kirish M1 FVG yoki OB dan, SL qaytishning eng past (yuqori) nuqtasi ortida.</li><li>Maqsadlar: Fib 0 (impuls choʻqqisi), −0.27 va −0.618 kengaytmalari yoki olinmagan likvidlik.</li></ol>
-    <p class="mute">Stop kichik — lot katta chiqadi, lekin xavf baribir sozlamadagi % da qoladi.</p>
+    <ol class="steps"><li>M15 va M5 da trend yoʻnalishi aniqlanadi.</li><li>M5 da oxirgi impuls (BOS yoki CHoCH) topiladi va unga Fibonacci tortiladi.</li><li>Narx 0.618–0.79 (OTE) zonasiga qaytadi va M1 da CHoCH tasdigʻi chiqadi — faqat impulsdan keyingi 30 daqiqa ichida (kech kirishlar tarixda yomon ishlagan).</li><li>Stop — impuls pastligi/choʻqqisi ortida, lekin kamida 2×ATR(M1)+spred. TP1 koʻpi bilan 1.5R, keyin TP2/TP3 va zararsiz (BE).</li><li>Juma kechqurun (NY 15:00 dan) yangi skalp ochilmaydi.</li></ol>
+    <p class="mute">Bal — bajarilgan shartlar soni, gʻalaba ehtimoli emas. Likvidlik sweep va OB/FVG koʻrsatiladi, lekin ballga qoʻshilmaydi: tarixiy sinovda ular natijani yaxshilamagan.</p>
+   </details>
+   <details class="sv2"><summary>Tarixiy sinov (v2)</summary>
+    <table class="st"><thead><tr><th scope="col">M1 maʼlumot (spred bilan)</th><th scope="col">Eski qoidalar</th><th scope="col">v2</th></tr></thead><tbody>
+     <tr><th scope="row">XAUUSD 20-sen — 9-okt <span class="mute">(tanlovda ishlatilmagan)</span></th><td class="sell">−20.8R · 109 savdo</td><td>+1.3R · 36 savdo</td></tr>
+     <tr><th scope="row">XAUUSD 14-okt — 18-dek</th><td class="sell">−23.1R · 460 savdo</td><td class="buy">+15.0R · 134 savdo</td></tr>
+     <tr><th scope="row">EURUSD 19-noy — 18-dek</th><td class="sell">−7.7R · 236 savdo</td><td class="buy">+7.4R · 70 savdo</td></tr>
+    </tbody></table>
+    <p class="mute">v2 zararni keskin kamaytirdi, lekin bu hali kichik namuna va kafolat emas. Avval demo hisobda sinang; natijalar «Signallar tahlili»da yigʻilib boradi.</p>
    </details>
   </div>
  </div>
@@ -584,17 +593,17 @@
 </dialog>
 <div id="toast" role="alert" hidden><div class="tb"><p id="ttm" class="ttm"></p><p id="tt"></p><p id="tts" class="tts" hidden></p></div><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=33"></script>
-<script defer src="assets/engine.js?v=33"></script>
-<script defer src="assets/scalp.js?v=33"></script>
-<script defer src="assets/config.js?v=33"></script>
-<script defer src="assets/lab.js?v=33"></script>
-<script src="assets/i18n-dict.js?v=33"></script>
-<script src="assets/i18n.js?v=33"></script>
-<script defer src="assets/app.js?v=33"></script>
-<script defer src="assets/shell.js?v=33"></script>
-<script defer src="assets/today.js?v=33"></script>
-<script defer src="assets/draw.js?v=33"></script>
-<script defer src="assets/strats.js?v=33"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=34"></script>
+<script defer src="assets/engine.js?v=34"></script>
+<script defer src="assets/scalp.js?v=34"></script>
+<script defer src="assets/config.js?v=34"></script>
+<script defer src="assets/lab.js?v=34"></script>
+<script src="assets/i18n-dict.js?v=34"></script>
+<script src="assets/i18n.js?v=34"></script>
+<script defer src="assets/app.js?v=34"></script>
+<script defer src="assets/shell.js?v=34"></script>
+<script defer src="assets/today.js?v=34"></script>
+<script defer src="assets/draw.js?v=34"></script>
+<script defer src="assets/strats.js?v=34"></script>
 </body>
 </html>

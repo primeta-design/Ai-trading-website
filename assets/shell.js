@@ -13,7 +13,7 @@
  addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen())close()});
  window.shellTab=t=>{for(const a of D.querySelectorAll('a[data-nav]')){if(a.dataset.nav===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}const p=$('pgt');if(p)p.textContent=TT[t]||''};
  { const v=document.querySelector('section[id^="v-"]:not([hidden])');if(v)shellTab(v.id.slice(2)); }   // app.js birinchi showTab() ni shell.js yuklanmasdan oldin chaqiradi — sahifa nomi shu yerda toʻgʻrilanadi
- const LS2=[D.querySelector('.dlang'),$('zlang')].filter(Boolean);   // chap menyu va Sozlamalar → Til
+ const LS2=[$('zlang')].filter(Boolean);   // til faqat Sozlamalar → Til da
  function langUi(){const l=window.I18N?I18N.lang:'uz';for(const L of LS2)for(const b of L.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.lang===l))}
  for(const L of LS2)L.addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b||!window.I18N)return;I18N.set(b.dataset.lang);langUi()});
  addEventListener('langchange',langUi);
