@@ -182,6 +182,46 @@ function summary(recs){
  return{all:aggr(all),dd:+dd.toFixed(2),streak,cs:+cs.toFixed(2),curve,byB:grp(bucket),byS:grp(r=>r.ses||'x'),bySrc:grp(r=>r.src),byModel:grp(r=>(r.model||'—').replace(/\s*\+\s*/g,' + '))};
 }
 
+/* ---------- Aniqlik: shu turdagi setaplar tarixda TP1 ga qanchalik yetgan ----------
+   Ball — strategiyalar chek-roʻyxati, foiz emas. Aniqlik — haqiqiy natijadan: setap stopga tegmasdan TP1 ga yetish ehtimoli.
+   Manba: XAUUSD, 2026-yil 8-iyul … 18-dekabr, sayt robotining oʻz kodi bilan yurgizilgan tarixiy sinov, spreddan keyin.
+   n — kirilgan savdolar, h — TP1 ga yetgani, s — stopga tekkani, R — jami sof R, Q — R² yigʻindisi,
+   B — tasodifiy kirishda TP1 ga yetish ehtimollari yigʻindisi (har setapning oʻz geometriyasi boʻyicha).
+   scalp — sifat filtridan oʻtgan skalp (v35); weak — filtr rad etgan skalp (v34 da kirilgan); swing — Day trade (M15). */
+const PRIOR={
+ scalp:{n:128,h:63,s:64,R:16.58,Q:202.87,B:57.66},
+ weak:{n:175,h:69,s:106,R:-15.93,Q:288.61,B:74.58},
+ swing:{n:208,h:63,s:98,R:29.7,Q:382.71,B:55.22}
+};
+const accWin=r=>!!((r.fl&&r.fl.tp1)||r.res==='tp2');
+/* live — robot yozuvlari (faqat spreddan keyingi, ya'ni cs bor yopilganlari): tarixiy sinovga qoʻshilib, belgi oʻzi yangilanib boradi.
+   Qaytaradi: sig → natija. sig = {e, sl, t1, mode:'scalp'|'swing', weak?}. Natija: p — aniqlik (0..1), lo/hi — taxminiy oraliq, rand — tasodifiy kirishda
+   shu geometriyada ehtimol, edge — tarixiy ustunlik, avg — oʻrtacha sof R, pv — natija tasodif boʻlish ehtimoli, g — daraja (A isbotlangan, B umidli, C noaniq, D zarar). */
+function accMk(live){
+ const P={};for(const k in PRIOR)P[k]=Object.assign({},PRIOR[k],{ln:0});
+ for(const r of live||[]){
+  if(!r||r.st!=='closed'||r.R==null||!r.opened||r.cs==null||r.res==='nodata')continue;
+  const x=P[r.mode==='scalp'?'scalp':'swing'],b=rand1(r);if(b==null)continue;
+  x.n++;x.h+=accWin(r)?1:0;x.s+=r.res==='sl'&&!accWin(r)?1:0;x.R+=r.R;x.Q+=r.R*r.R;x.B+=b;x.ln++;
+ }
+ /* daraja: A — 100+ savdoda tasodifdan ishonchli ustun (p<5%) va foyda bor; B — foyda bor, lekin hali isbotlanmagan; C — foyda ≈0 yoki savdo kam; D — zarar */
+ const stat=g=>{const x=P[g],n=x.n,avg=x.R/n,sd=n>1?Math.sqrt(Math.max(0,(x.Q-n*avg*avg)/(n-1))):0,t=sd>0?avg/(sd/Math.sqrt(n)):0,pv=pOne(t);
+  return{n,avg,t,pv,g:g==='weak'?'D':n<30?'C':avg<-.05?'D':avg>.05?(n>=100&&pv<.05?'A':'B'):'C'}};
+ const f=sig=>{
+  if(!sig||!(sig.e>0)||!(sig.t1>0)||!(sig.sl>0)||sig.e===sig.sl)return null;
+  const g=sig.weak?'weak':sig.mode==='scalp'?'scalp':'swing',x=P[g],n=x.n,hn=PRIOR[g].n;
+  const b0=rand1({e:sig.e,sl0:sig.sl,t1:sig.t1,be:sig.be,mode:g==='swing'?'swing':'scalp'});
+  const bp=x.B/n,ph=x.h/n,edge=ph-bp,w=n/(n+hn);
+  /* tasodifiy baza (bu setapning TP1 masofasi) + tarixiy ustunlikning bir qismi: qoidalar shu maʼlumotda tanlangani uchun boshida yarmi,
+     jonli savdolar qoʻshilgani sari ulush oshadi */
+  const p=Math.min(.95,Math.max(.03,(b0!=null?b0:bp)+w*edge)),se=Math.sqrt(ph*(1-ph)/n),st=stat(g);
+  return{p,lo:Math.max(0,p-1.96*se),hi:Math.min(1,p+1.96*se),n,hn,ln:x.ln,a:Math.abs(sig.t1-sig.e)/Math.abs(sig.e-sig.sl),rand:b0!=null?b0:bp,edge,avg:st.avg,t:st.t,pv:st.pv,g:st.g,grp:g,w,ph,ps:x.s/n};
+ };
+ /* jadval uchun: har guruhning umumiy koʻrsatkichlari */
+ f.pool=()=>Object.keys(P).map(k=>Object.assign({k,ln:P[k].ln,ph:P[k].h/P[k].n,ps:P[k].s/P[k].n,base:P[k].B/P[k].n},stat(k)));
+ return f;
+}
+
 /* ---------- backtest: oʻtgan shamlarda qadam-baqadam yurish ---------- */
 function tail(a,k){return a.length>k?a.slice(a.length-k):a}
 function walkIntra(o){
@@ -233,5 +273,5 @@ function walkScalp(o){
  return recs;
 }
 
-G.LAB={INS,TD,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,vplOf,mkRec,advance,summary,bucket,walkIntra,walkScalp,scalpOff};
+G.LAB={INS,TD,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,vplOf,mkRec,advance,summary,bucket,accMk,PRIOR,walkIntra,walkScalp,scalpOff};
 })(typeof window!=='undefined'?window:typeof self!=='undefined'?self:globalThis);

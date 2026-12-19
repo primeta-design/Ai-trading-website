@@ -41,7 +41,7 @@
  }
  function ideaHTML(i){
   const z=i.mk?null:i.el&&i.eh?`${fx(i.el,i.dp)}–${fx(i.eh,i.dp)}`:fx(i.e,i.dp);
-  return `<li class="idea"><a href="#signallar"><b class="ids" translate="no">${i.sym} <span class="${i.dir==='buy'?'up':'dn'}">${String(i.dir).toUpperCase()}</span></b><span class="idt mute">${i.src==='scalp'?'Skalp':'Day'} · bal ${i.sc==null?'—':i.sc}</span><span class="pill ${i.st==='open'?'pb':''}">${i.st==='open'?'Faol':'Kutilmoqda'}</span><span class="idl2 mute">${z?`Zona <span translate="no">${z}</span>`:`Kirish <span translate="no">${fx(i.e,i.dp)}</span> (darhol)`} · SL <span translate="no">${fx(i.sl,i.dp)}</span> · TP1 <span translate="no">${fx(i.t1,i.dp)}</span></span></a></li>`;
+  return `<li class="idea"><a href="#signallar"><b class="ids" translate="no">${i.sym} <span class="${i.dir==='buy'?'up':'dn'}">${String(i.dir).toUpperCase()}</span></b><span class="idt mute">${i.src==='scalp'?'Skalp':'Day'} · bal ${i.sc==null?'—':i.sc}</span><span class="pill ${i.st==='open'?'pb':''}">${i.st==='open'?'Faol':'Kutilmoqda'}</span><span class="idl2 mute">${A().accChip?A().accChip({e:i.e,sl:i.sl0!=null?i.sl0:i.sl,t1:i.t1,mode:i.src==='scalp'?'scalp':'swing'}):''}${z?`<span class="nw">Zona <span translate="no">${z}</span> ·</span>`:`<span class="nw">Kirish <span translate="no">${fx(i.e,i.dp)}</span> (darhol)<span> ·</span></span>`} <span class="nw">SL <span translate="no">${fx(i.sl,i.dp)}</span> ·</span> <span class="nw">TP1 <span translate="no">${fx(i.t1,i.dp)}</span></span></span></a></li>`;
  }
  function render(){
   const box=el('today');if(!box)return;

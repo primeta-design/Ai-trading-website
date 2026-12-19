@@ -526,6 +526,7 @@ li.inf{opacity:.75}
 .idea a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"s t p" "l l l";gap:2px 10px;align-items:center;padding:8px;border-radius:10px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
 .idea:last-child a{border-bottom:0}
 .idea .ids{grid-area:s}.idea .idt{grid-area:t;font-size:13.5px}.idea .pill{grid-area:p}.idea .idl2{grid-area:l;font-size:13px}
+.idea .idl2 .acp{margin-right:6px;font-size:12.5px;vertical-align:1px}.idea .nw{white-space:nowrap}
 .idea a:hover{background:var(--zone)}
 @media(min-width:900px){.today{grid-template-columns:1fr 1fr}.today>section:nth-child(2){grid-row:span 3}}
 
@@ -737,3 +738,29 @@ table.sgbt th,table.sgbt td{padding:5px 6px;font-size:13.5px}
 .rdg h3{font-size:15px;margin:0 0 6px}
 .rdg ul{margin:0;padding-left:18px;display:grid;gap:6px}
 .rdg li{font-size:14px;line-height:1.45}
+
+/* Aniqlik belgisi: ball yonida alohida koʻrsatkich (tarixiy TP1 ulushi) */
+.acb{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--rc);background:var(--bg)}
+.acb[hidden]{display:none}
+.acr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.acl{font-size:13.5px;font-weight:600;color:var(--mute)}
+.acv{font:700 24px/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.01em}
+.acg{margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:99px;background:var(--zone);color:var(--mute);font-size:12.5px;font-weight:700;line-height:1.6;white-space:nowrap}
+.acg.gA,.acp.gA{background:color-mix(in srgb,var(--buy) 16%,transparent);color:var(--buy)}
+.acg.gB,.acp.gB{background:var(--zone2);color:var(--link)}
+.acg.gC,.acp.gC{background:var(--zone);color:var(--mute)}
+.acg.gD,.acp.gD{background:color-mix(in srgb,var(--sell) 14%,transparent);color:var(--sell)}
+.acs{margin:4px 0 0;font-size:13.5px;line-height:1.35}
+.acd{margin-top:2px}.acd>summary{min-height:40px;font-size:14px;color:var(--link)}
+.acu{margin:0 0 6px;padding-left:18px;display:grid;gap:6px}.acu li{font-size:13.5px;line-height:1.45}
+.acp{display:inline-block;padding:1px 8px;border-radius:99px;font:600 13px/1.5 "Space Grotesk",Inter,sans-serif;white-space:nowrap}
+.sgt .sgr,.sgi .sgt .sgr{margin-left:auto;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.sgt .sgr .sgsc,.sgi .sgt .sgr .sgsc{margin-left:0}
+td .acp{margin-left:6px}
+.acx{display:grid;gap:8px;margin:8px 0}
+.acxr{padding:10px 12px;border:1px solid var(--line);border-radius:var(--rc);background:var(--bg);min-width:0}
+.acxh{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.acxh>b{font-size:14px;font-weight:600;line-height:1.3;min-width:0}.acxh .acg{margin-left:0;flex:none}
+.acxd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 0}.acxd>div{min-width:0}
+.acxd dt{font-size:12px;color:var(--mute);line-height:1.3;overflow-wrap:anywhere}.acxd dd{margin:2px 0 0;font:700 16px/1.2 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.acxd dd.buy{color:var(--buy)}.acxd dd.sell{color:var(--sell)}
+.acxr small{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
+@media(min-width:760px){.acx{grid-template-columns:repeat(3,minmax(0,1fr))}.acxd{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}}

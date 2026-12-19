@@ -23,6 +23,9 @@ function run(E,raw){
  S.sent=S.sent||{};S.tr=S.tr||[];S.ov=S.ov||{};S.st=S.st||{};S.day=S.day||{};S.cnt=S.cnt||{};
  const TG='https://api.telegram.org/bot'+C.tg,out=[];
  const send=t=>{if(!S.chat)return false;let r=null;try{r=E.post(TG+'/sendMessage',{chat_id:S.chat,text:t,disable_web_page_preview:true})}catch(e){r=null}out.push(t);return!!(r&&r.code===200)};
+ const AC=L.accMk?L.accMk([]):null;
+ /* Aniqlik: shu turdagi setaplarning tarixiy TP1 ulushi (ball bilan bogʻliq emas, kafolat emas) */
+ const acL=(e,sl,t1,mode)=>{const a=AC&&AC({e,sl,t1,mode});return a?`🎯 Aniqlik ≈${Math.round(a.p*100)}% · daraja ${a.g} (${{A:'isbotlangan',B:'umidli, isbotlanmagan',C:'noaniq',D:'zaif'}[a.g]}) — shu turdagi setaplar tarixda TP1 ga shuncha yetgan: ${a.n} savdo, spreddan keyin. Tasodifiy kirishda ≈${Math.round(a.rand*100)}%. Kafolat emas.`:''};
  const sym=()=>L.TD[S.ov.sym]?S.ov.sym:L.TD[C.sym]?C.sym:'XAUUSD';
  const syms=()=>{const a=[sym()];for(const k of(C.syms||[]))if(L.TD[k]&&a.indexOf(k)<0)a.push(k);return a.slice(0,3)};
  const bal=()=>+S.ov.bal>0?+S.ov.bal:+C.bal||0,rk=()=>+S.ov.risk>0?+S.ov.risk:+C.risk||1,srk=()=>+S.ov.srisk>0?+S.ov.srisk:+C.srisk||rk();
@@ -78,7 +81,7 @@ function run(E,raw){
    const key='i|'+k+'|'+A.dir+'|'+A.st,E0=(A.el+A.eh)/2;
    if(R.sc>=thr()&&!S.sent[key]){
     S.sent[key]=now;const lo=lotOf(k,E0,A.sl,A.t1,A.t2,rk(),0),rr=Math.abs(A.t1-E0)/Math.abs(E0-A.sl);
-    send([`🔔 ${k} ${D(A.dir)} — bal ${R.sc}/100 (Intraday M15)`,`Kirish zonasi: ${f(A.el)}–${f(A.eh)} (limit ${f(E0)})`,`SL: ${f(A.sl)} · TP1: ${f(A.t1)} (1:${rr.toFixed(1)}) · TP2: ${f(A.t2)}`,lo?`Lot: ${lo.lot.toFixed(2)} (balans ${money(bal())}, risk ${rk()}%)`:'',A.model?`Model: ${A.model}`:'',`Narx hozir: ${f(A.price)} · ${hm(now)}`,'Kirsangiz: /kirdim — bot savdoni kuzatadi.'].filter(Boolean).join('\n'));
+    send([`🔔 ${k} ${D(A.dir)} — bal ${R.sc}/100 (Intraday M15)`,acL(E0,A.sl,A.t1,'swing'),`Kirish zonasi: ${f(A.el)}–${f(A.eh)} (limit ${f(E0)})`,`SL: ${f(A.sl)} · TP1: ${f(A.t1)} (1:${rr.toFixed(1)}) · TP2: ${f(A.t2)}`,lo?`Lot: ${lo.lot.toFixed(2)} (balans ${money(bal())}, risk ${rk()}%)`:'',A.model?`Model: ${A.model}`:'',`Narx hozir: ${f(A.price)} · ${hm(now)}`,'Kirsangiz: /kirdim — bot savdoni kuzatadi.'].filter(Boolean).join('\n'));
     S.last={src:'intra',sym:k,dir:A.dir,e:E0,sl:A.sl,t1:A.t1,t2:A.t2,t3:null,mode:'swing',lim:A.state!=='in',at:now,sc:R.sc,lot:lo?lo.lot:null};
    }else if(A.state==='in'&&S.sent[key]&&!S.sent['z'+key]){S.sent['z'+key]=now;send(`📍 ${k}: narx kirish zonasida (${f(A.el)}–${f(A.eh)}). M5 da tasdiq (CHoCH) kuting.`)}
   }
@@ -96,7 +99,7 @@ function run(E,raw){
    const key='s|'+k+'|'+r.dir+'|'+r.fib.t0+'|'+r.choch.t2,busy=S.tr.some(t=>t.st!=='closed'&&t.sym===k&&t.mode==='scalp'&&t.dir===r.dir);
    if(!busy&&!S.sent[key]){
     S.sent[key]=now;const go=r.state==='go',lo=lotOf(k,r.e,r.sl,r.t1,r.t2,srk(),+C.spr||0);
-    send([`⚡ ${go?'KIRISH':'LIMIT'} ${k} ${D(r.dir)} — skalp, bal ${r.score}/100`,`${go?'Kirish':'Limit order'}: ${f(r.e)}${go?'':' (narx qaytsa ochiladi)'}`,`SL: ${f(r.sl)} · TP1: ${f(r.t1)} · TP2: ${f(r.t2)} · TP3: ${f(r.t3)}`,lo?`Lot: ${lo.lot.toFixed(2)} (risk ${srk()}%)`:'',r.model?`Model: ${r.model}`:'',`Narx hozir: ${f(r.price)} · ${hm(now)} — kirishdan oldin brokerdagi narxni tekshiring.`,'Kirsangiz: /kirdim'].filter(Boolean).join('\n'));
+    send([`⚡ ${go?'KIRISH':'LIMIT'} ${k} ${D(r.dir)} — skalp, bal ${r.score}/100`,acL(go?r.price:r.e,r.sl,r.t1,'scalp'),`${go?'Kirish':'Limit order'}: ${f(r.e)}${go?'':' (narx qaytsa ochiladi)'}`,`SL: ${f(r.sl)} · TP1: ${f(r.t1)} · TP2: ${f(r.t2)} · TP3: ${f(r.t3)}`,lo?`Lot: ${lo.lot.toFixed(2)} (risk ${srk()}%)`:'',r.model?`Model: ${r.model}`:'',`Narx hozir: ${f(r.price)} · ${hm(now)} — kirishdan oldin brokerdagi narxni tekshiring.`,'Kirsangiz: /kirdim'].filter(Boolean).join('\n'));
     S.last={src:'scalp',sym:k,dir:r.dir,e:go?r.price:r.e,sl:r.sl,t1:r.t1,t2:r.t2,t3:r.t3,mode:'scalp',lim:!go,at:now,sc:r.score,lot:lo?lo.lot:null};
    }
   }

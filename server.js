@@ -48,10 +48,23 @@ async function main() {
     const x = brain.LAB.lotCore(r.e, r.sl0 != null ? r.sl0 : r.sl, r.t1, r.t2, { bal: +v.bal, rp, cs: I.cs, q }); if (!x || !x.ok) return '';
     return T(l, 'lot', x.lot.toFixed(2), money(x.real, v.acct === 'USC'), rp) + (x.min ? T(l, 'lotMin') : '');
   }
+  // Aniqlik: shu turdagi setaplarning tarixiy TP1 ulushi (tarixiy sinov + robotning jonli savdolari), 5 daqiqa keshlanadi
+  let ACC = { at: 0, f: null };
+  async function accPool() {
+    if (!brain || (ACC.f && Date.now() - ACC.at < 3e5)) return;
+    try { const { rows } = await brain.stats(); ACC = { at: Date.now(), f: brain.LAB.accMk(rows.map(x => x.rec)) }; }
+    catch (e) { ACC.at = Date.now() - 24e4; if (!ACC.f) ACC.f = brain.LAB.accMk([]); }
+  }
+  function accLine(r, l) {
+    const f = ACC.f || (brain ? brain.LAB.accMk([]) : null); if (!f) return '';
+    const a = f({ e: r.e, sl: r.sl0 != null ? r.sl0 : r.sl, t1: r.t1, mode: r.src === 'scalp' ? 'scalp' : 'swing' }); if (!a) return '';
+    return T(l, 'acc', Math.round(a.p * 100), a.g, T(l, 'acc' + a.g), a.n, Math.round(a.rand * 100));
+  }
   function sigText(id, r, f, l = 'uz', v = null, p = {}) {
     const s = r.sym, up = r.dir === 'buy';
     return [
       `${T(l, up ? 'buy' : 'sell')} <b>${s}</b> · ${T(l, r.src === 'scalp' ? 'scalp' : 'intra')} · ${T(l, 'score')} <b>${r.sc == null ? '—' : Math.round(r.sc)}</b>`,
+      accLine(r, l),
       r.opened != null && r.opened === r.created ? T(l, 'entMkt', fm(r.e, s)) + (f && f.el != null && f.em !== 'in' ? T(l, 'zoneInfo', fm(f.el, s), fm(f.eh, s)) : '') + '\n' + T(l, r.src === 'scalp' ? 'whyGo' : f && f.em === 'in' ? 'whyIn' : 'whyMkt') : T(l, 'entLim', fm(r.e, s)) + (f && f.el != null ? T(l, 'zone', fm(f.el, s), fm(f.eh, s)) : ''),
       `SL <b>${fm(r.sl0 != null ? r.sl0 : r.sl, s)}</b> · TP1 <b>${fm(r.t1, s)}</b>${r.t2 != null ? ` · TP2 ${fm(r.t2, s)}` : ''}${r.t3 != null ? ` · TP3 ${fm(r.t3, s)}` : ''}`,
       p.lot === false ? '' : lotLine(r, v, l),
@@ -73,6 +86,7 @@ async function main() {
   }
   async function onNew({ id, rec, feat }) {
     if (!tg || !tg.me()) return;
+    await accPool();
     const msgs = [];
     for (const c of await chats()) {   // saytdagi «Ogohlantirishlar» chegarasi boʻyicha: intraday — thr, skalp — sthr
       const lim = rec.src === 'scalp' ? Math.min(80, +c.p.sthr) : +c.p.thr; if ((rec.sc || 0) < lim) continue;
@@ -82,6 +96,7 @@ async function main() {
   }
   async function editStatus(id, rec, feat, msgs, marks) {   // asl xabardagi holat qatorini yangilash (tugmalar tanlovi saqlanadi)
     if (!tg || !tg.me() || !msgs || !msgs.length) return;
+    await accPool();
     const C = new Map((await chats()).map(x => [x.c, x]));
     for (const m of msgs) { const c = C.get(String(m.c)), l = c ? c.l : 'uz', mk2 = c && marks && marks[c.uid] ? marks[c.uid].m : undefined;
       await tg.api('editMessageText', { chat_id: m.c, message_id: m.m, text: sigText(id, rec, feat, l, c && c.v, c && c.p) + '\n' + stLine(rec, l), parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: KB(id, mk2, l) }); }

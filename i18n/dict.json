@@ -99,6 +99,14 @@
 "Android (Chrome): menu ⋮ → \"Install app\" or \"Add to Home screen\".",
 "Android (Chrome): меню ⋮ → «Установить приложение» или «Добавить на главный экран»."
 ],
+"Aniqlik": [
+"Accuracy",
+"Точность"
+],
+"Aniqlik: shu turdagi setaplarning tarixiy {0} ulushi": [
+"Accuracy: share of such setups that historically reached {0}",
+"Точность: доля таких сетапов, исторически дошедших до {0}"
+],
 "Apps Scriptʼda": [
 "In Apps Script,",
 "В Apps Script:"
@@ -223,9 +231,21 @@
 "Balance {0}, risk {1}.",
 "Баланс {0}, риск {1}."
 ],
+"Ball — strategiyalar bergan chek-roʻyxat, foiz emas. Aniqlik esa haqiqiy natijadan: shu turdagi setaplar tarixda {0} ga stopdan oldin necha foiz yetgan. Har setapning {1} masofasi boshqacha, shuning uchun avval tasodifiy kirishda shu masofada ehtimol hisoblanadi, soʻng tarixiy ustunlikning bir qismi qoʻshiladi. Robotning jonli savdolari qoʻshilgani sari jadval oʻzi yangilanadi.": [
+"The score is a checklist given by the strategies, not a percentage. Accuracy comes from real results: what share of such setups reached {0} before the stop historically. Every setup has a different {1} distance, so first the probability at that distance under random entry is computed, then a part of the historical edge is added. The table updates itself as the robot’s live trades accumulate.",
+"Балл — чек-лист стратегий, а не процент. Точность считается по реальным результатам: какая доля таких сетапов исторически дошла до {0} раньше стопа. У каждого сетапа своя дистанция до {1}, поэтому сначала считается вероятность на этой дистанции при случайном входе, затем добавляется часть исторического преимущества. Таблица обновляется сама по мере накопления живых сделок робота."
+],
+"Ball — strategiyalar chek-roʻyxati, foiz emas. Aniqlik — shu setap {0} ga stopdan oldin yetish ehtimoli, tarixiy natijadan hisoblangan.": [
+"The score is a strategy checklist, not a percentage. Accuracy is the chance that this setup reaches {0} before the stop, calculated from historical results.",
+"Балл — чек-лист стратегий, а не процент. Точность — вероятность, что этот сетап дойдёт до {0} раньше стопа, рассчитанная по историческим результатам."
+],
 "Ballga faqat isbotlanganlar qoʻshiladi: shu yoʻnalishda signal bersa {0}, qarshi boʻlsa {1} (bogʻliq guruhdan bittasi, jami ±{2}).": [
 "Only proven strategies add to the score: {0} if one signals this direction, {1} if against (one per correlated group, ±{2} in total).",
 "К баллу добавляются только доказанные: {0}, если сигнал в эту сторону, {1} — если против (одна из связанной группы, всего ±{2})."
+],
+"Ballning yonidagi «Aniqlik» alohida belgi: shu turdagi setaplar tarixda {0} ga stopdan oldin necha foiz yetgani (spreddan keyin). U ballga bogʻliq emas, kafolat ham emas.": [
+"The “Accuracy” mark next to the score is separate: what share of such setups reached {0} before the stop historically (after spread). It does not depend on the score and is not a guarantee.",
+"«Точность» рядом с баллом — отдельный показатель: какая доля таких сетапов исторически дошла до {0} раньше стопа (после спреда). Она не зависит от балла и не является гарантией."
 ],
 "Barcha juftlik": [
 "All pairs",
@@ -471,6 +491,10 @@
 "Twelve Data doesn't provide this instrument. Choose gold, forex or crypto.",
 "Twelve Data не даёт этот инструмент. Выберите золото, форекс или крипту."
 ],
+"Bu kafolat emas: kelajakda natija boshqacha boʻlishi mumkin. Moliyaviy maslahat emas.": [
+"This is not a guarantee: future results may differ. Not financial advice.",
+"Это не гарантия: в будущем результат может быть другим. Не финансовый совет."
+],
 "Bu laboratoriyaning oʻzi: har bir qoida tarixda sinaladi. Alohida {0} modeli qoʻshilmadi — kam maʼlumotda oʻzini aldaydi": [
 "This is the lab itself: every rule is tested on history. No separate {0} model was added — with little data it fools itself",
 "Это и есть лаборатория: каждое правило проверяется на истории. Отдельная {0}-модель не добавлена — на малых данных она обманывает себя"
@@ -502,6 +526,10 @@
 "Bu setap yopildi: {0}. Yangi setapni kuting.": [
 "This setup is closed: {0}. Wait for a new setup.",
 "Сетап закрыт: {0}. Дождитесь нового сетапа."
+],
+"Bu setapning {0} si stopdan {1} uzoqda: narx tasodifiy yursa ham ≈{2} yetardi.": [
+"This setup’s {0} is {1} away (in stop sizes): even if price moved randomly, it would reach it ≈{2} of the time.",
+"Расстояние до {0} у этого сетапа — {1} (в размерах стопа): при случайном движении цены его достигали бы примерно в {2} случаев."
 ],
 "Bu sozlamani sayt egasi oʻzgartiradi. Hozir: bal ≥{0} boʻlsa darhol.": [
 "The site owner changes this setting. Now: at market when score ≥{0}.",
@@ -683,6 +711,14 @@
 "Compile",
 "Compile"
 ],
+"Daraja": [
+"Grade",
+"Класс"
+],
+"Daraja: isbotlangan — {0}+ savdoda tasodifdan ishonchli ustun; umidli — foyda bor, lekin hali isbotlanmagan; noaniq — foyda deyarli yoʻq yoki savdo kam; zaif — tarixda zarar bergan.": [
+"Grade: proven — a reliable edge over chance with {0}+ trades; promising — profitable, but not proven yet; unclear — profit close to zero or too few trades; weak — lost money historically.",
+"Класс: доказано — надёжное превосходство над случайностью при {0}+ сделках; перспективно — есть прибыль, но пока не доказано; неясно — прибыль около нуля или мало сделок; слабо — исторически приносил убыток."
+],
 "Darajalar": [
 "Levels",
 "Уровни"
@@ -706,6 +742,10 @@
 "Day trade": [
 "Day trade",
 "Дейтрейдинг"
+],
+"Day trade ({0})": [
+"Day trade ({0})",
+"Дейтрейд ({0})"
 ],
 "Day trade kirish usuli": [
 "Day trade entry method",
@@ -794,6 +834,10 @@
 "Faol — savdo ochiq": [
 "Active — trade open",
 "Активен — сделка открыта"
+],
+"Faqat eng kuchli setapni oling yoki kuting.": [
+"Take only the strongest setup or wait.",
+"Берите только самый сильный сетап или ждите."
 ],
 "Faqat taklif qilingan emaillar kira oladi.": [
 "Only invited emails can sign in.",
@@ -1058,6 +1102,10 @@
 "Hisob, robot, Telegram, {0}": [
 "Account, robot, Telegram, {0}",
 "Аккаунт, робот, Telegram, {0}"
+],
+"Hisoblangan lot {0} dan kichik": [
+"The calculated lot is smaller than {0}",
+"Рассчитанный лот меньше {0}"
 ],
 "Hisoblangan lot {0} — minimal {1} dan kichik. {2} bilan risk {3} boʻladi.": [
 "Calculated lot {0} is below the minimum {1}. With {2} the risk is {3}.",
@@ -1346,6 +1394,10 @@
 "Jonli narxlar, robotlar va savdo kuzatuvi uchun kerak. Bepul.": [
 "Needed for live prices, robots and trade tracking. Free.",
 "Нужен для живых цен, роботов и отслеживания сделок. Бесплатно."
+],
+"Jonli natijalar ham qoʻshilgan: robot {0} ta savdo yopdi.": [
+"Live results are included too: the robot has closed {0} trades.",
+"Живые результаты тоже учтены: робот закрыл {0} сделок."
 ],
 "Jonli yangiliklar": [
 "Live news",
@@ -1651,6 +1703,10 @@
 "Entry zone high",
 "Верх зоны входа"
 ],
+"Kirish zonasi {0}–{1}": [
+"Entry zone {0}–{1}",
+"Зона входа {0}–{1}"
+],
 "Kirish {0}": [
 "Entry {0}",
 "Вход {0}"
@@ -1911,6 +1967,10 @@
 "Lot size is calculated from this.",
 "Лот рассчитывается по этим данным."
 ],
+"Manba: {0}, {1}-yil {2} — {3}, spreddan keyin. «{4}» — tarixda {5} ga yetgan ulush, «Tasodifiy» — narx tasodifiy yursa shu setaplarda kutiladigan ulush.": [
+"Source: {0}, {2} — {3} {1}, after spread. “{4}” — the share that reached {5} historically, “Random” — the share expected for these setups if price moved randomly.",
+"Источник: {0}, {2} — {3} {1}, после спреда. «{4}» — доля, дошедшая до {5} в истории, «Случайный» — доля, ожидаемая для таких сетапов при случайном движении цены."
+],
 "Manbalar": [
 "Sources",
 "Источники"
@@ -1922,6 +1982,10 @@
 "Maqsadlar: Fib {0} (impuls choʻqqisi), {1} va {2} kengaytmalari yoki olinmagan likvidlik.": [
 "Targets: Fib {0} (impulse extreme), {1} and {2} extensions or untaken liquidity.",
 "Цели: Fib {0} (вершина импульса), расширения {1} и {2} или неснятая ликвидность."
+],
+"Marja ≈ {0} ({1})": [
+"Margin ≈ {0} ({1})",
+"Маржа ≈ {0} ({1})"
 ],
 "Marja ≈ {0} ({1}).": [
 "Margin ≈ {0} ({1}).",
@@ -2199,6 +2263,10 @@
 "From the Navigator, drag",
 "Из Навигатора перетащите"
 ],
+"Nega aynan shu foiz?": [
+"Why this exact percentage?",
+"Почему именно этот процент?"
+],
 "Nega zona emas:": [
 "Why not the zone:",
 "Почему не зона:"
@@ -2314,6 +2382,10 @@
 "Oxirgi nishon ✓ · {0}": [
 "Final target ✓ · {0}",
 "Последняя цель ✓ · {0}"
+],
+"Oxirgi setap bekor boʻldi ({0} yoki {1} buzildi)": [
+"The last setup was cancelled ({0} or {1} was broken)",
+"Последний сетап отменён (нарушен {0} или {1})"
 ],
 "Oxirgi setap bekor boʻldi ({0} yoki {1} buzildi) — yangi CHoCH kutilmoqda.": [
 "The last setup was cancelled ({0} or {1} broken) — waiting for a new CHoCH.",
@@ -2879,6 +2951,10 @@
 "Quality filter: {0} {1} {2}/{3} and {4} {5} {6} must agree, the pullback must not be deeper than {7}, and the spread must not exceed {8} of the stop. Otherwise the setup is marked “Low quality” and no alert is sent.",
 "Фильтр качества: {0} {1} {2}/{3} и {4} {5} {6} должны совпадать, откат не должен быть глубже {7}, а спред не должен превышать {8} стопа. Иначе сетап помечается «Низкое качество» и уведомление не отправляется."
 ],
+"Sifat filtridan oʻtmagan setap: bunday setaplar tarixda tasodifiy kirishdan ham yomon chiqqan. Oʻtkazib yuborish tavsiya etiladi.": [
+"A setup that failed the quality filter: such setups did worse than random entry historically. Skipping it is recommended.",
+"Сетап не прошёл фильтр качества: такие сетапы в истории показали результат хуже случайного входа. Рекомендуется пропустить."
+],
 "Sifat past": [
 "Low quality",
 "Низкое качество"
@@ -2982,6 +3058,14 @@
 "Skalp · {0}": [
 "Scalp · {0}",
 "Скальп · {0}"
+],
+"Skalp — filtr rad etgan": [
+"Scalp — rejected by the filter",
+"Скальп — отклонён фильтром"
+],
+"Skalp — sifat filtridan oʻtgan": [
+"Scalp — passed the quality filter",
+"Скальп — прошёл фильтр качества"
 ],
 "Skalpda risk, %": [
 "Scalp risk, %",
@@ -3171,9 +3255,25 @@
 "History",
 "История"
 ],
+"Tarixda bunday setaplar tasodifiy kirishdan {0} punkt past chiqqan ({1} savdo, {2}, spreddan keyin). Qoidalar shu maʼlumotda tanlangani uchun ustunlikning faqat {3} qismi hisobga olindi.": [
+"Historically, such setups came out {0} points below random entry ({1} trades, {2}, after spread). Because the rules were tuned on this data, only {3} of that gap is counted.",
+"В истории такие сетапы были на {0} п.п. хуже случайного входа ({1} сделок, {2}, после спреда). Правила подбирались на этих данных, поэтому учтено только {3} разрыва."
+],
+"Tarixda bunday setaplar tasodifiy kirishdan {0} punkt ustun chiqqan ({1} savdo, {2}, spreddan keyin). Qoidalar shu maʼlumotda tanlangani uchun ustunlikning faqat {3} qismi hisobga olindi.": [
+"Historically, such setups beat random entry by {0} points ({1} trades, {2}, after spread). Because the rules were tuned on this data, only {3} of that edge is counted.",
+"В истории такие сетапы превосходили случайный вход на {0} п.п. ({1} сделок, {2}, после спреда). Правила подбирались на этих данных, поэтому учтено только {3} преимущества."
+],
 "Tarixda ketma-ket eng koʻp {0} ta zarar boʻlgan. Kelajakda bundan uzunroq seriya ham boʻlishi mumkin.": [
 "The longest losing streak in the history was {0} trades in a row. A longer streak is possible in the future.",
 "Самая длинная серия убытков в истории — {0} подряд. В будущем возможна и более длинная."
+],
+"Tarixda: {0} ga {1} yetgan, stopga {2} tekkan, {3} breakeven yoki vaqt tugashi bilan yopilgan. Oʻrtacha natija {4} har savdoga.": [
+"In history: {1} reached {0}, {2} hit the stop, {3} closed at breakeven or on timeout. Average result {4} per trade.",
+"В истории: до {0} дошли {1}, стоп сработал у {2}, ещё {3} закрылись в безубыток или по времени. Средний результат — {4} на сделку."
+],
+"Tarixda: {0} ga {1} yetgan, stopga {2} tekkan. Oʻrtacha natija {3} har savdoga.": [
+"In history: {1} reached {0}, {2} hit the stop. Average result {3} per trade.",
+"В истории: до {0} дошли {1}, стоп сработал у {2}. Средний результат — {3} на сделку."
 ],
 "Tarixiy sinov (spreddan keyin)": [
 "Historical test (after spread)",
@@ -3182,6 +3282,10 @@
 "Tarixiy sinov (v{0})": [
 "Historical test (v{0})",
 "Исторический тест (v{0})"
+],
+"Tarixiy ustunlik faqat {0} da sinalgan — bu instrumentda foiz taxminiy.": [
+"The historical edge was tested on {0} only — for this instrument the percentage is approximate.",
+"Историческое преимущество проверено только на {0} — для этого инструмента процент приблизителен."
 ],
 "Tasdiq bor, lekin narx kirishdan {0}R uzoqlashdi: {1} ga {2} limit qoʻying{3}": [
 "Confirmation is there, but price moved {0}R from the entry: place a {2} limit at {1}{3}",
@@ -3194,6 +3298,18 @@
 "Tasdiqlash": [
 "Confirm",
 "Подтвердить"
+],
+"Tasodifiy": [
+"Random",
+"Случайный"
+],
+"Tasodifiy kirishda ≈{0} · tarixda {1} savdoga · {2} savdo": [
+"Random entry ≈{0} · history {1} per trade · {2} trades",
+"Случайный вход ≈{0} · в истории {1} на сделку · {2} сделок"
+],
+"Taxminiy oraliq {0}–{1}.": [
+"Rough range {0}–{1}.",
+"Примерный диапазон {0}–{1}."
 ],
 "Taymfreym": [
 "Timeframe",
@@ -3423,6 +3539,10 @@
 "New password ({0}+ characters)",
 "Новый пароль ({0}+ символов)"
 ],
+"Yangi setap": [
+"New setup",
+"Новый сетап"
+],
 "Yangi setap kutilmoqda.": [
 "Waiting for a new setup.",
 "Ждём новый сетап."
@@ -3510,6 +3630,10 @@
 "Yoʻnalish": [
 "Direction",
 "Направление"
+],
+"Yoʻnalish aniq emas": [
+"Direction unclear",
+"Направление неясно"
 ],
 "Yoʻnalish boʻyicha": [
 "By direction",
@@ -3647,6 +3771,10 @@
 "no clear direction",
 "нет чёткого направления"
 ],
+"aniqlik ≈{0}": [
+"accuracy ≈{0}",
+"точность ≈{0}"
+],
 "apr": [
 "Apr",
 "апр"
@@ -3667,9 +3795,17 @@
 "met",
 "выполнено"
 ],
+"bal {0}": [
+"score {0}",
+"балл {0}"
+],
 "bal {0}+ boʻlgan setaplarda narx koʻpincha zonaga qaytmaydi (tarixiy sinovda ~{1} ida qaytmagan). Shuning uchun kirish hozirgi narxda: {2} oʻsha, {3} — {4} va {5}. Faqat zonadan kirishni sayt egasi ⚙ Sozlamada tanlaydi.": [
 "in setups with a score of {0}+ price usually does not come back to the zone (in historical tests it did not in ~{1}). So the entry is at the current price: same {2}, {3} — {4} and {5}. The site owner can switch to zone-only entries in ⚙ Settings.",
 "в сетапах с баллом {0}+ цена обычно не возвращается в зону (в историческом тесте — в ~{1} случаев). Поэтому вход по текущей цене: {2} тот же, {3} — {4} и {5}. Вход только из зоны владелец сайта включает в ⚙ Настройках."
+],
+"bal {0}/{1}": [
+"score {0}/{1}",
+"балл {0}/{1}"
 ],
 "ball va undan yuqori": [
 "points and above",
@@ -3911,6 +4047,10 @@
 "live",
 "онлайн"
 ],
+"jonli: {0} ta": [
+"live: {0}",
+"живых: {0}"
+],
 "katta {0}": [
 "higher {0}",
 "старший {0}"
@@ -4102,6 +4242,10 @@
 "ni yuklab oling. {0} da": [
 "— download it. In {0}",
 "— скачайте. В {0}"
+],
+"noaniq": [
+"unclear",
+"неясно"
 ],
 "noy": [
 "Nov",
@@ -4299,6 +4443,10 @@
 "falling",
 "падение"
 ],
+"umidli": [
+"promising",
+"перспективно"
+],
 "unga {0} xonali kod yuboramiz": [
 "we'll send a {0}-digit code to it",
 "мы отправим на него {0}-значный код"
@@ -4334,6 +4482,10 @@
 "yangi": [
 "new",
 "новый"
+],
+"yangi CHoCH kutilmoqda.": [
+"waiting for a new CHoCH.",
+"ожидается новый CHoCH."
 ],
 "yangi kalit": [
 "a new key",
@@ -4379,6 +4531,10 @@
 "no",
 "нет"
 ],
+"zaif": [
+"weak",
+"слабо"
+],
 "zaiflashadi": [
 "weakens",
 "слабеет"
@@ -4390,6 +4546,10 @@
 "zona": [
 "zone",
 "зона"
+],
+"zona {0}–{1}": [
+"zone {0}–{1}",
+"зона {0}–{1}"
 ],
 "zonaga qaytishi kutilmoqda": [
 "waiting for a return to the zone",
@@ -4466,6 +4626,10 @@
 "{0} beradigan juftliklar limitsiz; qolganlari Twelve Data hisobidan, koʻpi bilan {1} ta.": [
 "Pairs from {0} are unlimited; the rest use the Twelve Data quota, {1} at most.",
 "Пары от {0} — без лимита; остальные идут за счёт Twelve Data, не больше {1}."
+],
+"{0} bilan xavf belgilangandan katta boʻladi.": [
+"with {0} the risk will be larger than set.",
+"при {0} риск будет больше заданного."
 ],
 "{0} bullish CHoCH {1}": [
 "{0} bullish CHoCH {1}",
@@ -4646,6 +4810,10 @@
 "{0} kursi": [
 "{0} rate",
 "Курс {0}"
+],
+"{0} lot": [
+"{0} lot",
+"{0} лот"
 ],
 "{0} lot hajmi": [
 "{0} lot size",
@@ -4834,6 +5002,10 @@
 "{0} va {1} kengaytmalari yoki olinmagan likvidlik.": [
 "{0} and {1} extensions or untaken liquidity.",
 "расширения {0} и {1} или неснятая ликвидность."
+],
+"{0} va {1} turlicha": [
+"{0} and {1} differ",
+"{0} и {1} расходятся"
 ],
 "{0} xonali kod": [
 "{0}-digit code",
@@ -5070,6 +5242,10 @@
 "{0}–{1} · kutilmaydi": [
 "{0}–{1} · not waited for",
 "{0}–{1} · не ждём"
+],
+"«Aniqlik» belgisi qanday hisoblanadi?": [
+"How is the “Accuracy” mark calculated?",
+"Как считается показатель «Точность»?"
 ],
 "«Bot kodini nusxalash» ni bosing — kod ichiga tokeningiz va sozlamangiz oʻzi qoʻshiladi.": [
 "Press “Copy bot code” — your token and settings are added to the code automatically.",

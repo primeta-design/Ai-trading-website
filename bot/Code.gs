@@ -549,6 +549,46 @@ function summary(recs){
  return{all:aggr(all),dd:+dd.toFixed(2),streak,cs:+cs.toFixed(2),curve,byB:grp(bucket),byS:grp(r=>r.ses||'x'),bySrc:grp(r=>r.src),byModel:grp(r=>(r.model||'—').replace(/\s*\+\s*/g,' + '))};
 }
 
+/* ---------- Aniqlik: shu turdagi setaplar tarixda TP1 ga qanchalik yetgan ----------
+   Ball — strategiyalar chek-roʻyxati, foiz emas. Aniqlik — haqiqiy natijadan: setap stopga tegmasdan TP1 ga yetish ehtimoli.
+   Manba: XAUUSD, 2026-yil 8-iyul … 18-dekabr, sayt robotining oʻz kodi bilan yurgizilgan tarixiy sinov, spreddan keyin.
+   n — kirilgan savdolar, h — TP1 ga yetgani, s — stopga tekkani, R — jami sof R, Q — R² yigʻindisi,
+   B — tasodifiy kirishda TP1 ga yetish ehtimollari yigʻindisi (har setapning oʻz geometriyasi boʻyicha).
+   scalp — sifat filtridan oʻtgan skalp (v35); weak — filtr rad etgan skalp (v34 da kirilgan); swing — Day trade (M15). */
+const PRIOR={
+ scalp:{n:128,h:63,s:64,R:16.58,Q:202.87,B:57.66},
+ weak:{n:175,h:69,s:106,R:-15.93,Q:288.61,B:74.58},
+ swing:{n:208,h:63,s:98,R:29.7,Q:382.71,B:55.22}
+};
+const accWin=r=>!!((r.fl&&r.fl.tp1)||r.res==='tp2');
+/* live — robot yozuvlari (faqat spreddan keyingi, ya'ni cs bor yopilganlari): tarixiy sinovga qoʻshilib, belgi oʻzi yangilanib boradi.
+   Qaytaradi: sig → natija. sig = {e, sl, t1, mode:'scalp'|'swing', weak?}. Natija: p — aniqlik (0..1), lo/hi — taxminiy oraliq, rand — tasodifiy kirishda
+   shu geometriyada ehtimol, edge — tarixiy ustunlik, avg — oʻrtacha sof R, pv — natija tasodif boʻlish ehtimoli, g — daraja (A isbotlangan, B umidli, C noaniq, D zarar). */
+function accMk(live){
+ const P={};for(const k in PRIOR)P[k]=Object.assign({},PRIOR[k],{ln:0});
+ for(const r of live||[]){
+  if(!r||r.st!=='closed'||r.R==null||!r.opened||r.cs==null||r.res==='nodata')continue;
+  const x=P[r.mode==='scalp'?'scalp':'swing'],b=rand1(r);if(b==null)continue;
+  x.n++;x.h+=accWin(r)?1:0;x.s+=r.res==='sl'&&!accWin(r)?1:0;x.R+=r.R;x.Q+=r.R*r.R;x.B+=b;x.ln++;
+ }
+ /* daraja: A — 100+ savdoda tasodifdan ishonchli ustun (p<5%) va foyda bor; B — foyda bor, lekin hali isbotlanmagan; C — foyda ≈0 yoki savdo kam; D — zarar */
+ const stat=g=>{const x=P[g],n=x.n,avg=x.R/n,sd=n>1?Math.sqrt(Math.max(0,(x.Q-n*avg*avg)/(n-1))):0,t=sd>0?avg/(sd/Math.sqrt(n)):0,pv=pOne(t);
+  return{n,avg,t,pv,g:g==='weak'?'D':n<30?'C':avg<-.05?'D':avg>.05?(n>=100&&pv<.05?'A':'B'):'C'}};
+ const f=sig=>{
+  if(!sig||!(sig.e>0)||!(sig.t1>0)||!(sig.sl>0)||sig.e===sig.sl)return null;
+  const g=sig.weak?'weak':sig.mode==='scalp'?'scalp':'swing',x=P[g],n=x.n,hn=PRIOR[g].n;
+  const b0=rand1({e:sig.e,sl0:sig.sl,t1:sig.t1,be:sig.be,mode:g==='swing'?'swing':'scalp'});
+  const bp=x.B/n,ph=x.h/n,edge=ph-bp,w=n/(n+hn);
+  /* tasodifiy baza (bu setapning TP1 masofasi) + tarixiy ustunlikning bir qismi: qoidalar shu maʼlumotda tanlangani uchun boshida yarmi,
+     jonli savdolar qoʻshilgani sari ulush oshadi */
+  const p=Math.min(.95,Math.max(.03,(b0!=null?b0:bp)+w*edge)),se=Math.sqrt(ph*(1-ph)/n),st=stat(g);
+  return{p,lo:Math.max(0,p-1.96*se),hi:Math.min(1,p+1.96*se),n,hn,ln:x.ln,a:Math.abs(sig.t1-sig.e)/Math.abs(sig.e-sig.sl),rand:b0!=null?b0:bp,edge,avg:st.avg,t:st.t,pv:st.pv,g:st.g,grp:g,w,ph,ps:x.s/n};
+ };
+ /* jadval uchun: har guruhning umumiy koʻrsatkichlari */
+ f.pool=()=>Object.keys(P).map(k=>Object.assign({k,ln:P[k].ln,ph:P[k].h/P[k].n,ps:P[k].s/P[k].n,base:P[k].B/P[k].n},stat(k)));
+ return f;
+}
+
 /* ---------- backtest: oʻtgan shamlarda qadam-baqadam yurish ---------- */
 function tail(a,k){return a.length>k?a.slice(a.length-k):a}
 function walkIntra(o){
@@ -600,7 +640,7 @@ function walkScalp(o){
  return recs;
 }
 
-G.LAB={INS,TD,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,vplOf,mkRec,advance,summary,bucket,walkIntra,walkScalp,scalpOff};
+G.LAB={INS,TD,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,vplOf,mkRec,advance,summary,bucket,accMk,PRIOR,walkIntra,walkScalp,scalpOff};
 })(typeof window!=='undefined'?window:typeof self!=='undefined'?self:globalThis);
 
 
@@ -630,6 +670,9 @@ function run(E,raw){
  S.sent=S.sent||{};S.tr=S.tr||[];S.ov=S.ov||{};S.st=S.st||{};S.day=S.day||{};S.cnt=S.cnt||{};
  const TG='https://api.telegram.org/bot'+C.tg,out=[];
  const send=t=>{if(!S.chat)return false;let r=null;try{r=E.post(TG+'/sendMessage',{chat_id:S.chat,text:t,disable_web_page_preview:true})}catch(e){r=null}out.push(t);return!!(r&&r.code===200)};
+ const AC=L.accMk?L.accMk([]):null;
+ /* Aniqlik: shu turdagi setaplarning tarixiy TP1 ulushi (ball bilan bogʻliq emas, kafolat emas) */
+ const acL=(e,sl,t1,mode)=>{const a=AC&&AC({e,sl,t1,mode});return a?`🎯 Aniqlik ≈${Math.round(a.p*100)}% · daraja ${a.g} (${{A:'isbotlangan',B:'umidli, isbotlanmagan',C:'noaniq',D:'zaif'}[a.g]}) — shu turdagi setaplar tarixda TP1 ga shuncha yetgan: ${a.n} savdo, spreddan keyin. Tasodifiy kirishda ≈${Math.round(a.rand*100)}%. Kafolat emas.`:''};
  const sym=()=>L.TD[S.ov.sym]?S.ov.sym:L.TD[C.sym]?C.sym:'XAUUSD';
  const syms=()=>{const a=[sym()];for(const k of(C.syms||[]))if(L.TD[k]&&a.indexOf(k)<0)a.push(k);return a.slice(0,3)};
  const bal=()=>+S.ov.bal>0?+S.ov.bal:+C.bal||0,rk=()=>+S.ov.risk>0?+S.ov.risk:+C.risk||1,srk=()=>+S.ov.srisk>0?+S.ov.srisk:+C.srisk||rk();
@@ -685,7 +728,7 @@ function run(E,raw){
    const key='i|'+k+'|'+A.dir+'|'+A.st,E0=(A.el+A.eh)/2;
    if(R.sc>=thr()&&!S.sent[key]){
     S.sent[key]=now;const lo=lotOf(k,E0,A.sl,A.t1,A.t2,rk(),0),rr=Math.abs(A.t1-E0)/Math.abs(E0-A.sl);
-    send([`🔔 ${k} ${D(A.dir)} — bal ${R.sc}/100 (Intraday M15)`,`Kirish zonasi: ${f(A.el)}–${f(A.eh)} (limit ${f(E0)})`,`SL: ${f(A.sl)} · TP1: ${f(A.t1)} (1:${rr.toFixed(1)}) · TP2: ${f(A.t2)}`,lo?`Lot: ${lo.lot.toFixed(2)} (balans ${money(bal())}, risk ${rk()}%)`:'',A.model?`Model: ${A.model}`:'',`Narx hozir: ${f(A.price)} · ${hm(now)}`,'Kirsangiz: /kirdim — bot savdoni kuzatadi.'].filter(Boolean).join('\n'));
+    send([`🔔 ${k} ${D(A.dir)} — bal ${R.sc}/100 (Intraday M15)`,acL(E0,A.sl,A.t1,'swing'),`Kirish zonasi: ${f(A.el)}–${f(A.eh)} (limit ${f(E0)})`,`SL: ${f(A.sl)} · TP1: ${f(A.t1)} (1:${rr.toFixed(1)}) · TP2: ${f(A.t2)}`,lo?`Lot: ${lo.lot.toFixed(2)} (balans ${money(bal())}, risk ${rk()}%)`:'',A.model?`Model: ${A.model}`:'',`Narx hozir: ${f(A.price)} · ${hm(now)}`,'Kirsangiz: /kirdim — bot savdoni kuzatadi.'].filter(Boolean).join('\n'));
     S.last={src:'intra',sym:k,dir:A.dir,e:E0,sl:A.sl,t1:A.t1,t2:A.t2,t3:null,mode:'swing',lim:A.state!=='in',at:now,sc:R.sc,lot:lo?lo.lot:null};
    }else if(A.state==='in'&&S.sent[key]&&!S.sent['z'+key]){S.sent['z'+key]=now;send(`📍 ${k}: narx kirish zonasida (${f(A.el)}–${f(A.eh)}). M5 da tasdiq (CHoCH) kuting.`)}
   }
@@ -703,7 +746,7 @@ function run(E,raw){
    const key='s|'+k+'|'+r.dir+'|'+r.fib.t0+'|'+r.choch.t2,busy=S.tr.some(t=>t.st!=='closed'&&t.sym===k&&t.mode==='scalp'&&t.dir===r.dir);
    if(!busy&&!S.sent[key]){
     S.sent[key]=now;const go=r.state==='go',lo=lotOf(k,r.e,r.sl,r.t1,r.t2,srk(),+C.spr||0);
-    send([`⚡ ${go?'KIRISH':'LIMIT'} ${k} ${D(r.dir)} — skalp, bal ${r.score}/100`,`${go?'Kirish':'Limit order'}: ${f(r.e)}${go?'':' (narx qaytsa ochiladi)'}`,`SL: ${f(r.sl)} · TP1: ${f(r.t1)} · TP2: ${f(r.t2)} · TP3: ${f(r.t3)}`,lo?`Lot: ${lo.lot.toFixed(2)} (risk ${srk()}%)`:'',r.model?`Model: ${r.model}`:'',`Narx hozir: ${f(r.price)} · ${hm(now)} — kirishdan oldin brokerdagi narxni tekshiring.`,'Kirsangiz: /kirdim'].filter(Boolean).join('\n'));
+    send([`⚡ ${go?'KIRISH':'LIMIT'} ${k} ${D(r.dir)} — skalp, bal ${r.score}/100`,acL(go?r.price:r.e,r.sl,r.t1,'scalp'),`${go?'Kirish':'Limit order'}: ${f(r.e)}${go?'':' (narx qaytsa ochiladi)'}`,`SL: ${f(r.sl)} · TP1: ${f(r.t1)} · TP2: ${f(r.t2)} · TP3: ${f(r.t3)}`,lo?`Lot: ${lo.lot.toFixed(2)} (risk ${srk()}%)`:'',r.model?`Model: ${r.model}`:'',`Narx hozir: ${f(r.price)} · ${hm(now)} — kirishdan oldin brokerdagi narxni tekshiring.`,'Kirsangiz: /kirdim'].filter(Boolean).join('\n'));
     S.last={src:'scalp',sym:k,dir:r.dir,e:go?r.price:r.e,sl:r.sl,t1:r.t1,t2:r.t2,t3:r.t3,mode:'scalp',lim:!go,at:now,sc:r.score,lot:lo?lo.lot:null};
    }
   }

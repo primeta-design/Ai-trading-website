@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=35">
+<link rel="stylesheet" href="assets/style.css?v=36">
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -124,6 +124,7 @@
     <svg viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="arc2" cx="50" cy="50" r="42" fill="none" stroke="var(--cob)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><text id="sc2" x="50" y="60" text-anchor="middle" font-size="30" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" fill="var(--ink)">–</text></svg>
     <div><p class="mute">Intraday robot · M15</p><p id="gr2" class="gr">Maʼlumot kutilmoqda</p><p id="st2" class="mute"></p></div>
    </div>
+   <div id="ac2" class="acb" hidden></div>
    <p class="big"><span id="ld2">—</span><span id="lot2">–</span><small>lot</small></p>
    <dl id="lv2" class="lvls"></dl>
    <div class="acts"><button id="take2" class="p hide-off" disabled>Savdoga kirdim</button><button id="ai2">Claude tahlili</button><button id="stop2" hidden>Toʻxtatish</button><button id="use2" class="hide-off" disabled>Lot hisobiga</button><button id="open2" hidden>Lot hisobini ochish</button></div>
@@ -200,6 +201,7 @@
     <svg viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="arc3" cx="50" cy="50" r="42" fill="none" stroke="var(--cob)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><text id="sc3" x="50" y="60" text-anchor="middle" font-size="30" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" fill="var(--ink)">–</text></svg>
     <div><p class="mute">Skalp robot · M1/M5</p><p id="gr3" class="gr">Maʼlumot kutilmoqda</p><p id="st3" class="mute"></p></div>
    </div>
+   <div id="ac3" class="acb" hidden></div>
    <p class="big"><span id="ld3">—</span><span id="lot3">–</span><small>lot</small></p>
    <dl id="lv3" class="lvls c5"></dl>
    <p id="cm3" class="mute"></p>
@@ -214,6 +216,7 @@
    <details><summary>Qanday ishlaydi</summary>
     <ol class="steps"><li>M15 va M5 da trend yoʻnalishi aniqlanadi.</li><li>M5 da oxirgi impuls (BOS yoki CHoCH) topiladi va unga Fibonacci tortiladi.</li><li>Narx 0.618–0.79 (OTE) zonasiga qaytadi va M1 da CHoCH tasdigʻi chiqadi — faqat impulsdan keyingi 30 daqiqa ichida (kech kirishlar tarixda yomon ishlagan).</li><li>Sifat filtri: M1 EMA 9/21 va M5 EMA 50 mos kelishi, qaytish 0.886 dan chuqur boʻlmasligi va spred stopning 12% idan oshmasligi kerak. Aks holda setap «Sifat past» deb belgilanadi va xabar yuborilmaydi.</li><li>Stop — impuls pastligi/choʻqqisi ortida, lekin kamida 2×ATR(M1)+spred. TP1 koʻpi bilan 1.5R, keyin TP2/TP3 va zararsiz (BE).</li><li>Juma kechqurun (NY 15:00 dan) yangi skalp ochilmaydi.</li></ol>
     <p class="mute">Bal — bajarilgan shartlar soni, gʻalaba ehtimoli emas, va 80 dan oshmaydi: «katta tarixiy namunada isbotlangan afzallik» (20 ball) skalpda hali yoʻq. Kill zone, sweep, OB/FVG, yumaloq daraja va R:R koʻrsatiladi, lekin ballga qoʻshilmaydi: tarixiy sinovda ular natijani barqaror yaxshilamagan.</p>
+    <p class="mute">Ballning yonidagi «Aniqlik» alohida belgi: shu turdagi setaplar tarixda TP1 ga stopdan oldin necha foiz yetgani (spreddan keyin). U ballga bogʻliq emas, kafolat ham emas.</p>
    </details>
    <details class="sv2"><summary>Tarixiy sinov (spreddan keyin)</summary>
     <table class="st"><thead><tr><th scope="col">M1 maʼlumot</th><th scope="col">Oldingi qoidalar</th><th scope="col">Hozirgi qoidalar</th></tr></thead><tbody>
@@ -308,6 +311,7 @@
     <svg viewBox="0 0 100 100" width="108" height="108" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="var(--cob)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><text id="sc" x="50" y="60" text-anchor="middle" font-size="30" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" fill="var(--ink)">–</text></svg>
     <div><h3 id="hs">Signal va lot</h3><p id="gr" class="gr">Tahlil yoʻq</p><p id="sm" class="mute"></p></div>
    </div>
+   <div id="ac0" class="acb" hidden></div>
    <p id="samp" class="tag" hidden>Namuna: raqamlar oʻylab topilgan, savdo uchun emas. Grafik tabidagi robotdan foydalaning yoki skrinshot yuklang.</p>
    <p id="gate" class="warn" hidden></p>
    <svg id="map" role="img" aria-label="Kirish, stop-loss, take-profit va zonalar xaritasi"></svg>
@@ -388,6 +392,10 @@
   <div id="btout"></div>
   <details class="card" id="btwhy"><summary><span class="h3">Nega TP1 ga yetish foizi 50% dan past?</span></summary>
    <p class="mute" style="margin:8px 0">TP1 kirishdan qanchalik uzoq boʻlsa, unga shunchalik kam yetiladi — bu oddiy geometriya. Day trade da TP1 kirishdan 2R uzoqda, stop esa 1R; narx +1R ga yetsa, stop kirishga suriladi. Narx tasodifiy yursa ham TP1 ga atigi ≈25% yetadi, robot ≈30% ga yetadi. Skalpda TP1 ≤1.5R, shuning uchun tasodifiy foiz ≈40%. TP1 ni yaqinroq qoʻysak yetish foizi oshadi (day trade da 1.5R da ≈37%), lekin oʻrtacha foyda deyarli oʻzgarmaydi. Shuning uchun foizga emas, «Oʻrtacha natija» (R) va eng katta pasayishga qarang.</p>
+  </details>
+  <details class="card" id="acwhy"><summary><span class="h3">«Aniqlik» belgisi qanday hisoblanadi?</span></summary>
+   <p class="mute" style="margin:8px 0">Ball — strategiyalar bergan chek-roʻyxat, foiz emas. Aniqlik esa haqiqiy natijadan: shu turdagi setaplar tarixda TP1 ga stopdan oldin necha foiz yetgan. Har setapning TP1 masofasi boshqacha, shuning uchun avval tasodifiy kirishda shu masofada ehtimol hisoblanadi, soʻng tarixiy ustunlikning bir qismi qoʻshiladi. Robotning jonli savdolari qoʻshilgani sari jadval oʻzi yangilanadi.</p>
+   <div id="actab"></div>
   </details>
  </div>
 
@@ -598,17 +606,17 @@
 </dialog>
 <div id="toast" role="alert" hidden><div class="tb"><p id="ttm" class="ttm"></p><p id="tt"></p><p id="tts" class="tts" hidden></p></div><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=35"></script>
-<script defer src="assets/engine.js?v=35"></script>
-<script defer src="assets/scalp.js?v=35"></script>
-<script defer src="assets/config.js?v=35"></script>
-<script defer src="assets/lab.js?v=35"></script>
-<script src="assets/i18n-dict.js?v=35"></script>
-<script src="assets/i18n.js?v=35"></script>
-<script defer src="assets/app.js?v=35"></script>
-<script defer src="assets/shell.js?v=35"></script>
-<script defer src="assets/today.js?v=35"></script>
-<script defer src="assets/draw.js?v=35"></script>
-<script defer src="assets/strats.js?v=35"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=36"></script>
+<script defer src="assets/engine.js?v=36"></script>
+<script defer src="assets/scalp.js?v=36"></script>
+<script defer src="assets/config.js?v=36"></script>
+<script defer src="assets/lab.js?v=36"></script>
+<script src="assets/i18n-dict.js?v=36"></script>
+<script src="assets/i18n.js?v=36"></script>
+<script defer src="assets/app.js?v=36"></script>
+<script defer src="assets/shell.js?v=36"></script>
+<script defer src="assets/today.js?v=36"></script>
+<script defer src="assets/draw.js?v=36"></script>
+<script defer src="assets/strats.js?v=36"></script>
 </body>
 </html>
