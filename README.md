@@ -82,6 +82,14 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## Telegram va sozlamalar (v31)
+- Bot har foydalanuvchiga **saytda tanlagan tilida** yozadi (oʻzbek, English, русский); Telegramda `/til en` bilan ham oʻzgaradi.
+- Har signalda **lot**: saytdagi balans va risk boʻyicha (Sozlamalar → Savdo va risk). 0.01 dan kichik chiqsa, xavf koʻproq ekani yoziladi.
+- Narx zonaga kirsa — qisqa xabar («savdo ochildi»); zona **bekor** boʻlsa — «limit orderni oʻchiring» xabari (Sozlamalarda oʻchirsa boʻladi).
+- Buyruqlar: `/bal 80`, `/skalp 75` (xabar chegarasi), `/strategiya XAUUSD`, `/stat`, `/holat`, `/signallar`, `/til`; inglizcha/ruscha nomlari ham ishlaydi (`/score`, `/scalp`, `/strategy`, `/status`, `/lang`).
+- Tezlik: robot har 5 soniyada tekshiradi; OANDA/MT5/Bitstamp shami yopilgach ~8 s ichida tahlil (Twelve Data — 25 s). Skalp limitsiz manbadagi hamma kuzatuvdagi juftliklarda ishlaydi.
+- Sozlamalar 4 guruhda: Savdo va risk · Xabarlar · Robot va maʼlumot · Hisob va kirish (+ Til).
+
 ## Strategiyalar laboratoriyasi (v29)
 Roʻyxatdagi 248 ta strategiyaning har biri yo alohida qoida (173 ta detektor), yo boshqasining aynan oʻzi (masalan, *Break and Retest* = *Retest Trading*), yo nega sinab boʻlmasligi yozilgan (yangiliklar arxivi yoʻq, birja savdo oqimi kerak, martingale xavfli va h.k.).
 - Server har kuni har bir instrument uchun uzun tarix oladi (OANDA: 40 000 tagacha sham, Bitstamp ham) va ikki rejimda sinaydi: **day trade (M15)** va **skalping (M5)**. Hisob alohida oqimda (`worker_threads`) — sayt sekinlashmaydi.

@@ -279,6 +279,14 @@
 "Bot ready: {0}. Press \"Connect the bot\".",
 "Бот готов: {0}. Нажмите «Подключить бота»."
 ],
+"Bot tili saytdagi til bilan bir xil": [
+"The bot uses the site’s language",
+"Бот пишет на языке сайта"
+],
+"Bot tili saytdagi til bilan bir xil. Xabar chegarasi — «Ogohlantirishlar» boʻlimida. Telegramda:": [
+"The bot uses the site’s language. The alert threshold is under «Alerts». In Telegram:",
+"Бот пишет на языке сайта. Порог уведомлений — в разделе «Уведомления». В Telegram:"
+],
 "Bot {0}/{1} ishlaydi: har setapni holati va": [
 "The bot works {0}/{1}: it sends every setup with its status and",
 "Бот работает {0}/{1}: присылает каждый сетап со статусом и"
@@ -810,6 +818,10 @@
 "Hisob": [
 "Account",
 "Счёт"
+],
+"Hisob va kirish": [
+"Account & sign-in",
+"Аккаунт и вход"
 ],
 "Hisob va risk": [
 "Account and risk",
@@ -2051,6 +2063,10 @@
 "How it is tested",
 "Как тестируется"
 ],
+"Qanday ulash — 5 qadam": [
+"How to connect — 5 steps",
+"Как подключить — 5 шагов"
+],
 "Qarama-qarshi pozitsiya — kirish qoidasi emas": [
 "Opposite position — not an entry rule",
 "Встречная позиция — не правило входа"
@@ -2118,6 +2134,10 @@
 "Robot topgan har bir setap shu yerda oʻzi sinaladi — siz kirgan-kirmaganingizdan qatʼi nazar. Kirish: limit order (zona oʻrtasi yoki Fib {0}). Chiqish: robot rejasi — {1} da yarmi, {2} kirishga, {3}, {4}. Narx kirishga qaytmasa — «kirilmadi».": [
 "Every setup the robot finds is tested here automatically — whether you entered or not. Entry: limit order (zone middle or Fib {0}). Exit: the robot's plan — half at {1}, {2} to entry, {3}, {4}. If price doesn't return to the entry — \"not entered\".",
 "Каждый найденный роботом сетап проверяется здесь автоматически — независимо от того, входили вы или нет. Вход: лимитный ордер (середина зоны или Fib {0}). Выход: план робота — половина на {1}, {2} в безубыток, {3}, {4}. Если цена не вернулась ко входу — «входа не было»."
+],
+"Robot va maʼlumot": [
+"Robot & data",
+"Робот и данные"
 ],
 "Robot:": [
 "Robot:",
@@ -2195,6 +2215,10 @@
 "Trade type",
 "Тип сделки"
 ],
+"Savdo va risk": [
+"Trading & risk",
+"Торговля и риск"
+],
 "Savdo yoʻq — kuting": [
 "No trade — wait",
 "Сделки нет — ждите"
@@ -2222,6 +2246,10 @@
 "Savdoni oʻchirish": [
 "Delete trade",
 "Удалить сделку"
+],
+"Sayt va Telegram bot shu tilda yozadi.": [
+"The site and the Telegram bot use this language.",
+"Сайт и Telegram-бот пишут на этом языке."
 ],
 "Saytni telefon bosh ekraniga qoʻshsangiz, oddiy ilovadek ochiladi.": [
 "Add the site to your phone's home screen and it opens like a regular app.",
@@ -2392,8 +2420,8 @@
 "Скальп-робот · {0}/{1}"
 ],
 "Skalp «{0}» xabari:": [
-"Scalp \"{0}\" alert:",
-"Уведомление скальпа «{0}»:"
+"Scalp \"ENTRY\" alert:",
+"Уведомление скальпа «ВХОД»:"
 ],
 "Skalp · bal {0}": [
 "Scalp · score {0}",
@@ -2450,6 +2478,10 @@
 "Sozlamalar": [
 "Settings",
 "Настройки"
+],
+"Sozlamalar hisobingizga saqlanadi va hamma qurilmangizda bir xil. Telegram bot shu yerdagi balans, risk, til va xabar chegarasiga amal qiladi.": [
+"Settings are saved to your account and are the same on all your devices. The Telegram bot follows the balance, risk, language and alert threshold set here.",
+"Настройки сохраняются в аккаунте и одинаковы на всех устройствах. Telegram-бот следует указанным здесь балансу, риску, языку и порогу уведомлений."
 ],
 "Sozlamani ochish": [
 "Open settings",
@@ -2579,6 +2611,10 @@
 "Telegram bot — {0}/{1} alerts",
 "Telegram-бот — уведомления {0}/{1}"
 ],
+"Telegramda": [
+"In Telegram",
+"В Telegram"
+],
 "Telegramda:": [
 "In Telegram:",
 "В Telegram:"
@@ -2698,6 +2734,14 @@
 "Voqea": [
 "Event",
 "Событие"
+],
+"Xabarda lot hajmini koʻrsatish (balans va risk boʻyicha)": [
+"Show lot size in messages (from balance and risk)",
+"Показывать размер лота в сообщениях (по балансу и риску)"
+],
+"Xabarlar": [
+"Notifications",
+"Сообщения"
 ],
 "Xavfli — hisobni yoʻqotish ehtimoli katta, ishlatilmaydi": [
 "Dangerous — high chance of blowing the account, not used",
@@ -2862,6 +2906,10 @@
 "Zona": [
 "Zone",
 "Зона"
+],
+"Zona bekor boʻlsa xabar berish (limit orderni oʻchirish uchun)": [
+"Notify when a zone is cancelled (to delete the limit order)",
+"Сообщать об отмене зоны (чтобы удалить лимитный ордер)"
 ],
 "Zona berildi": [
 "Zone given",

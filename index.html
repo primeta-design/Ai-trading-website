@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=30">
+<link rel="stylesheet" href="assets/style.css?v=31">
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -386,9 +386,121 @@
 
 <section id="v-sozlama" class="band" hidden aria-labelledby="hz">
 <div class="w">
- <h2 id="hz">Sozlama</h2>
- <p class="mute" style="margin-top:8px">Hamma sozlama shu qurilmada saqlanadi. Kalitlar faqat Twelve Data va Anthropic serverlariga yuboriladi — begona qurilmada kiritmang.</p>
+ <h2 id="hz">Sozlamalar</h2>
+ <p id="zintro" class="mute" style="margin-top:8px">Hamma sozlama shu qurilmada saqlanadi. Kalitlar faqat Twelve Data va Anthropic serverlariga yuboriladi — begona qurilmada kiritmang.</p>
  <div class="sg">
+  <h3 class="ssec" id="zs1">Savdo va risk</h3>
+  <div class="card">
+   <h3>Hisob va risk</h3>
+   <div class="g2">
+    <div><label for="bal">Balans</label><input id="bal" type="number" inputmode="decimal" min="0" step="any" value="1000"></div>
+    <div><label for="acct">Hisob</label><select id="acct"><option value="USD">Standart</option><option value="USC">Cent (USC)</option></select></div>
+   </div>
+   <div><label for="risk">Bitta savdoda risk, %</label><div class="g2"><input id="risk" type="number" inputmode="decimal" min="0" step="0.1" value="1"><div class="chips" role="group" aria-label="Tez risk tanlash"><button type="button" data-r="0.5">0.5%</button><button type="button" data-r="1">1%</button><button type="button" data-r="2">2%</button></div></div></div>
+   <h4 class="sub">Kunlik himoya</h4>
+   <div class="g3">
+    <div><label for="dlim">Kunlik zarar limiti, %</label><input id="dlim" type="number" inputmode="decimal" min="0.5" step="0.5" value="3"></div>
+    <div><label for="dmax">Kuniga koʻpi bilan savdo</label><input id="dmax" type="number" inputmode="numeric" min="1" step="1" value="5"></div>
+    <div><label for="dstk">Ketma-ket stopdan keyin tanaffus</label><input id="dstk" type="number" inputmode="numeric" min="1" step="1" value="2"></div>
+   </div>
+   <details><summary>Kontrakt sozlamalari</summary>
+    <div class="g2" style="margin-top:8px">
+     <div><label for="cs">1 lot hajmi</label><input id="cs" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
+     <div id="kw" hidden><label for="kurs" id="kl">USD/JPY kursi</label><input id="kurs" type="number" inputmode="decimal" min="0" step="any"></div>
+    </div>
+    <p class="mute" style="margin-top:8px">Lot balans va riskdan hisoblanadi. Brokeringizda kontrakt hajmi boshqacha boʻlsa, «Kontrakt sozlamalari»da oʻzgartiring.</p>
+   </details>
+  </div>
+  <div class="card">
+   <h3>Skalping</h3>
+   <div class="g2">
+    <div><label for="srisk">Skalpda risk, %</label><input id="srisk" type="number" inputmode="decimal" min="0" step="0.1" value="1"></div>
+    <div><label for="sspr">Spred (narxda)</label><input id="sspr" type="number" inputmode="decimal" min="0" step="any" placeholder="masalan 0.20"></div>
+    <div><label for="slev">Leverage</label><select id="slev"><option value="100">1:100</option><option value="200">1:200</option><option value="500" selected>1:500</option><option value="1000">1:1000</option><option value="2000">1:2000</option></select></div>
+   </div>
+   <p class="mute">Spred (Ask va Bid farqi) stopga qoʻshiladi, lot shunga qarab kamayadi.</p>
+  </div>
+  <h3 class="ssec" id="zs2">Xabarlar</h3>
+  <div class="card">
+   <h3>Ogohlantirishlar</h3>
+   <div><label for="thr">Intraday robot xabari: <b id="thv">90</b> ball va undan yuqori</label><input id="thr" type="range" min="60" max="100" step="1" value="90"></div>
+   <div><label for="sthr">Skalp «KIRISH» xabari: <b id="sthv">75</b> ball va undan yuqori</label><input id="sthr" type="range" min="50" max="100" step="1" value="75"></div>
+   <label class="chk"><input id="snd" type="checkbox"> Ovozli ogohlantirish</label>
+   <div class="row"><button id="ntf">Telefon bildirishnomalarini yoqish</button><span id="ntfs" class="mute" aria-live="polite"></span></div>
+   <p class="mute">Shu baldan yuqori setaplar Telegramga va telefonga xabar boʻlib keladi. Hamma setaplar baribir Signallar tabida saqlanadi.</p>
+  </div>
+  <div class="card" id="tgcard">
+   <h3>Telegram bot — 24/7 xabar</h3><div id="tgsrv" hidden><p class="mute">Bot 24/7 ishlaydi: har setapni holati va <b>Kirdim / Kirmadim / Oʻtkazib yubordim</b> tugmalari bilan yuboradi.</p><p id="tgss" class="tag">Holat tekshirilmoqda…</p><div class="row"><button type="button" id="tglink" class="p">Botni ulash</button><button type="button" id="tgun" class="q" hidden>Uzish</button></div><p id="tgl" class="mute" hidden></p>
+    <label class="chk"><input id="tglot" type="checkbox" checked> Xabarda lot hajmini koʻrsatish (balans va risk boʻyicha)</label>
+    <label class="chk"><input id="tgcx" type="checkbox" checked> Zona bekor boʻlsa xabar berish (limit orderni oʻchirish uchun)</label>
+    <p class="mute">Bot tili saytdagi til bilan bir xil. Xabar chegarasi — «Ogohlantirishlar» boʻlimida. Telegramda: <b>/bal 80</b>, <b>/skalp 75</b>, <b>/strategiya XAUUSD</b>, <b>/stat</b>, <b>/holat</b>, <b>/til en</b>.</p></div>
+   <p class="mute">Sayt yopiq, telefon qulflangan boʻlsa ham setap, ertalabki reja va kuzatilayotgan savdo xabarlari Telegramga keladi. Bot sizning Google hisobingizda (Apps Script) har daqiqada bepul ishlaydi. Shu kodning oʻzida kirish tizimi ham bor. Oʻrnatish kompyuterda qulayroq — taxminan 5 daqiqa.</p>
+   <ol class="steps">
+    <li>Telegramda <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> → <b>/newbot</b> → botga nom bering. U bergan <b>token</b>ni pastga joylang.</li>
+    <li>«Bot kodini nusxalash» ni bosing — kod ichiga tokeningiz va sozlamangiz oʻzi qoʻshiladi.</li>
+    <li><a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> da yangi loyiha: ichidagi hamma narsani oʻchiring, joylang, 💾 saqlang.</li>
+    <li>Yuqoridagi roʻyxatdan <b>ornatish</b> ni tanlab <b>Run</b> bosing → <b>Advanced → Go to … (unsafe) → Allow</b> (bu oʻz skriptingiz).</li>
+    <li>Telegramda botingizga pastdagi kodni yuboring — bir daqiqada «Ulandi ✅» keladi.</li>
+   </ol>
+   <div><label for="tgk">Bot tokeni</label><div class="key"><input id="tgk" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="tgkv" type="button" class="q">Koʻrsatish</button></div></div>
+   <div class="g3">
+    <div><label for="tgwin">Kuzatish vaqti</label><select id="tgwin"><option value="kz">Kill zone atrofida</option><option value="all">Ish kuni davomida</option></select></div>
+    <div><label for="tgsc">Skalp xabarlari</label><select id="tgsc"><option value="1">Ha</option><option value="0">Yoʻq</option></select></div>
+    <div><label for="tgbr">Ertalabki reja</label><select id="tgbr"><option value="lo">London oldidan</option><option value="ny">New York oldidan</option><option value="off">Yubormasin</option></select></div>
+   </div>
+   <div class="acts"><button id="tgcode2" type="button" class="p">Bot kodini nusxalash</button></div>
+   <textarea id="tgblob" class="blob" readonly hidden aria-label="Kalit matni"></textarea>
+   <p id="tgs" class="mute" aria-live="polite"></p>
+   <div class="tgc"><span class="mute">Botga yuboriladigan kod</span><b id="tgcode" class="n">—</b><button id="tgcc" type="button" class="sm">Nusxalash</button><button id="tgnew" type="button" class="sm q">Yangi kod</button></div>
+   <p class="mute">Kalit matnida Twelve Data va bot kalitlari bor — uni faqat Apps Scriptʼdagi AITT_BOT ga joylang, hech kimga yubormang. Keyin balans yoki instrumentni botga yozib oʻzgartirasiz: <b>/balans 1500</b>, <b>/risk 1</b>, <b>/instrument EURUSD</b>. Bot buyruqlari: <b>/holat</b>, <b>/reja</b>, <b>/kirdim</b>, <b>/yopdim</b>, <b>/pauza</b>. Kod fayli: <a href="bot/Code.gs" download>Code.gs</a>.</p>
+  </div>
+  <h3 class="ssec" id="zs3">Robot va maʼlumot</h3>
+  <div class="card">
+   <h3>Skaner juftliklari</h3>
+   <p class="mute">Belgilangan juftliklar Asosiy tabdagi skanerda har 15 daqiqada tekshiriladi.</p>
+   <div id="scsyms" class="chkg"></div>
+  </div>
+  <div class="card" id="mt5card">
+   <h3>MT5 (Exness) signal koʻrsatkichi</h3>
+   <div id="mt5srv" hidden>
+    <p class="mute">Kompyuterdagi MT5 shamlarni serverga yuboradi: soʻrov limiti yoʻq, narx aynan brokeringizniki. Server topgan setaplarni MT5 grafigida ham chizadi. Savdo qilmaydi. Kompyuter oʻchsa, robot oʻzi Twelve Data’ga qaytadi.</p>
+    <p id="m5st" class="tag" aria-live="polite">Holat tekshirilmoqda…</p>
+    <div id="m5own" hidden>
+     <details class="m5how"><summary>Qanday ulash — 5 qadam</summary><ol class="steps">
+      <li>Kompyuterga <b>MetaTrader 5</b> ni oʻrnating va hisobingizga kiring (Exness yoki OANDA demo ham boʻladi). Telefon va brauzerdagi MT5 bunga yaramaydi.</li>
+      <li><a href="mt5/AITT_Feed.mq5" download>AITT_Feed.mq5</a> ni yuklab oling. MT5 da <b>File → Open Data Folder → MQL5 → Experts</b> ga qoʻying, MetaEditor’da oching va <b>Compile</b> ni bosing.</li>
+      <li><b>Tools → Options → Expert Advisors</b>: «Allow WebRequest for listed URL» ni belgilang va roʻyxatga <b class="m5url">sayt manzili</b> ni qoʻshing.</li>
+      <li>Pastdagi <b>Kalit yaratish</b> ni bosing va kalitni nusxalang.</li>
+      <li>Navigator’dan <b>AITT_Feed</b> ni istalgan grafikka torting: <b>InpServer</b> — <b class="m5url">sayt manzili</b>, <b>InpKey</b> — kalit. Bir daqiqa ichida shu yerda «Ulangan» chiqadi.</li>
+     </ol></details>
+     <div class="row"><button type="button" id="m5key" class="p">Kalit yaratish</button><button type="button" id="m5off" class="q" hidden>MT5 ni uzish</button></div>
+     <div id="m5kw" hidden>
+      <label for="m5k">Kalit — faqat hozir koʻrinadi</label>
+      <div class="key"><input id="m5k" type="text" readonly spellcheck="false" autocomplete="off" autocapitalize="off"><button type="button" id="m5kc" class="q">Nusxalash</button></div>
+      <p class="mute">Kalitni faqat MT5 dagi EA ga qoʻying, hech kimga yubormang. Yangi kalit yaratsangiz, eskisi darhol ishlamay qoladi.</p>
+     </div>
+    </div>
+   </div>
+   <p class="mute">Telegram bot topgan darajalarni MT5 grafigida brokeringiz narxida chizadi va telefoningizdagi MetaTrader ilovasiga push xabar yuboradi. Savdo qilmaydi. MT5 kompyuterda (yoki VPSʼda) ochiq turishi kerak.</p>
+   <ol class="steps">
+    <li>Avval Telegram botni oʻrnating.</li>
+    <li>Apps Scriptʼda <b>Deploy</b> → <b>New deployment</b> → turi <b>Web app</b>, <b>Execute as: Me</b>, <b>Who has access: Anyone</b> → <b>Deploy</b>. Berilgan manzilni (…/exec) nusxalang.</li>
+    <li><a href="mt5/AITT_Signals.mq5" download>AITT_Signals.mq5</a> ni yuklab oling. MT5 da <b>Fayl → Maʼlumotlar papkasini ochish → MQL5 → Experts</b> ga qoʻying, MetaEditorʼda oching va <b>Compile</b> ni bosing.</li>
+    <li><b>Servis → Sozlamalar → Ekspert maslahatchilari</b>: «WebRequest» roʻyxatiga <b>https://script.google.com</b> va <b>https://script.googleusercontent.com</b> ni qoʻshing.</li>
+    <li>Push uchun: <b>Servis → Sozlamalar → Bildirishnomalar</b> ga telefoningizdagi MetaQuotes ID ni kiriting.</li>
+    <li>Ekspertni XAUUSD grafigiga torting: <b>InpUrl</b> — Web app manzili, <b>InpKey</b> — yuqoridagi kod.</li>
+   </ol>
+  </div>
+  <div class="card">
+   <h3 id="tdkh">Twelve Data kaliti</h3>
+   <p class="mute">Jonli narxlar, robotlar va savdo kuzatuvi uchun kerak. Bepul.</p>
+   <ol class="steps"><li><a href="https://twelvedata.com/register" target="_blank" rel="noopener">twelvedata.com</a> da bepul hisob oching.</li><li>Kabinetdagi <b>API Keys</b> boʻlimidan kalitni nusxalang.</li><li>Shu yerga joylang va saqlang.</li></ol>
+   <div><label for="ktd">Twelve Data API kaliti</label><div class="key"><input id="ktd" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="ktdv" type="button" class="q">Koʻrsatish</button></div></div>
+   <div class="acts"><button id="ktdc" class="p">Saqlash va tekshirish</button><button id="ktdx" class="q dg">Kalitni oʻchirish</button></div>
+   <p id="ktds" class="mute" aria-live="polite"></p>
+   <p class="mute">Bepul tarif: daqiqasiga 8, kuniga 800 soʻrov. Intraday robot «har 2 daqiqa» rejimida taxminan 21 soatga yetadi. Skalp robot yoqilsa, soatiga yana 60–70 soʻrov ketadi (jami taxminan 8 soat).</p>
+  </div>
+  <h3 class="ssec" id="zs4">Hisob va kirish</h3>
   <div class="card" id="acard">
    <h3>Hisob va sinxronlash</h3>
    <div id="aon" hidden>
@@ -420,111 +532,10 @@
    <ul id="ulist" class="ulist"></ul>
   </div>
   <div class="card">
-   <h3 id="tdkh">Twelve Data kaliti</h3>
-   <p class="mute">Jonli narxlar, robotlar va savdo kuzatuvi uchun kerak. Bepul.</p>
-   <ol class="steps"><li><a href="https://twelvedata.com/register" target="_blank" rel="noopener">twelvedata.com</a> da bepul hisob oching.</li><li>Kabinetdagi <b>API Keys</b> boʻlimidan kalitni nusxalang.</li><li>Shu yerga joylang va saqlang.</li></ol>
-   <div><label for="ktd">Twelve Data API kaliti</label><div class="key"><input id="ktd" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="ktdv" type="button" class="q">Koʻrsatish</button></div></div>
-   <div class="acts"><button id="ktdc" class="p">Saqlash va tekshirish</button><button id="ktdx" class="q dg">Kalitni oʻchirish</button></div>
-   <p id="ktds" class="mute" aria-live="polite"></p>
-   <p class="mute">Bepul tarif: daqiqasiga 8, kuniga 800 soʻrov. Intraday robot «har 2 daqiqa» rejimida taxminan 21 soatga yetadi. Skalp robot yoqilsa, soatiga yana 60–70 soʻrov ketadi (jami taxminan 8 soat).</p>
+   <h3>Til</h3>
+   <p class="mute">Sayt va Telegram bot shu tilda yozadi.</p>
+   <div class="seg" id="zlang" role="group" aria-label="Til"><button type="button" data-lang="uz" aria-pressed="true">Oʻzbek</button><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="ru" aria-pressed="false">Русский</button></div>
   </div>
-  <div class="card">
-   <h3>Hisob va risk</h3>
-   <div class="g2">
-    <div><label for="bal">Balans</label><input id="bal" type="number" inputmode="decimal" min="0" step="any" value="1000"></div>
-    <div><label for="acct">Hisob</label><select id="acct"><option value="USD">Standart</option><option value="USC">Cent (USC)</option></select></div>
-   </div>
-   <div><label for="risk">Bitta savdoda risk, %</label><div class="g2"><input id="risk" type="number" inputmode="decimal" min="0" step="0.1" value="1"><div class="chips" role="group" aria-label="Tez risk tanlash"><button type="button" data-r="0.5">0.5%</button><button type="button" data-r="1">1%</button><button type="button" data-r="2">2%</button></div></div></div>
-   <h4 class="sub">Kunlik himoya</h4>
-   <div class="g3">
-    <div><label for="dlim">Kunlik zarar limiti, %</label><input id="dlim" type="number" inputmode="decimal" min="0.5" step="0.5" value="3"></div>
-    <div><label for="dmax">Kuniga koʻpi bilan savdo</label><input id="dmax" type="number" inputmode="numeric" min="1" step="1" value="5"></div>
-    <div><label for="dstk">Ketma-ket stopdan keyin tanaffus</label><input id="dstk" type="number" inputmode="numeric" min="1" step="1" value="2"></div>
-   </div>
-   <details><summary>Kontrakt sozlamalari</summary>
-    <div class="g2" style="margin-top:8px">
-     <div><label for="cs">1 lot hajmi</label><input id="cs" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
-     <div id="kw" hidden><label for="kurs" id="kl">USD/JPY kursi</label><input id="kurs" type="number" inputmode="decimal" min="0" step="any"></div>
-    </div>
-    <p class="mute" style="margin-top:8px">Lot balans va riskdan hisoblanadi. Brokeringizda kontrakt hajmi boshqacha boʻlsa, «Kontrakt sozlamalari»da oʻzgartiring.</p>
-   </details>
-  </div>
-  <div class="card">
-   <h3>Ogohlantirishlar</h3>
-   <div><label for="thr">Intraday robot xabari: <b id="thv">90</b> ball va undan yuqori</label><input id="thr" type="range" min="60" max="100" step="1" value="90"></div>
-   <div><label for="sthr">Skalp «KIRISH» xabari: <b id="sthv">75</b> ball va undan yuqori</label><input id="sthr" type="range" min="50" max="100" step="1" value="75"></div>
-   <label class="chk"><input id="snd" type="checkbox"> Ovozli ogohlantirish</label>
-   <div class="row"><button id="ntf">Telefon bildirishnomalarini yoqish</button><span id="ntfs" class="mute" aria-live="polite"></span></div>
-   <p class="mute">Shu baldan yuqori setaplar Telegramga va telefonga xabar boʻlib keladi. Hamma setaplar baribir Signallar tabida saqlanadi.</p>
-  </div>
-  <div class="card">
-   <h3>Skalping</h3>
-   <div class="g2">
-    <div><label for="srisk">Skalpda risk, %</label><input id="srisk" type="number" inputmode="decimal" min="0" step="0.1" value="1"></div>
-    <div><label for="sspr">Spred (narxda)</label><input id="sspr" type="number" inputmode="decimal" min="0" step="any" placeholder="masalan 0.20"></div>
-    <div><label for="slev">Leverage</label><select id="slev"><option value="100">1:100</option><option value="200">1:200</option><option value="500" selected>1:500</option><option value="1000">1:1000</option><option value="2000">1:2000</option></select></div>
-   </div>
-   <p class="mute">Spred (Ask va Bid farqi) stopga qoʻshiladi, lot shunga qarab kamayadi.</p>
-  </div>
-  <div class="card">
-   <h3>Skaner juftliklari</h3>
-   <p class="mute">Belgilangan juftliklar Asosiy tabdagi skanerda har 15 daqiqada tekshiriladi.</p>
-   <div id="scsyms" class="chkg"></div>
-  </div>
-  <div class="card" id="tgcard">
-   <h3>Telegram bot — 24/7 xabar</h3><div id="tgsrv" hidden><p class="mute">Bot 24/7 ishlaydi: har setapni holati va <b>Kirdim / Kirmadim / Oʻtkazib yubordim</b> tugmalari bilan yuboradi.</p><p id="tgss" class="tag">Holat tekshirilmoqda…</p><div class="row"><button type="button" id="tglink" class="p">Botni ulash</button><button type="button" id="tgun" class="q" hidden>Uzish</button></div><p id="tgl" class="mute" hidden></p><p class="mute">Telegramda: <b>/bal 70</b> — faqat shu baldan yuqorisini yuborish, <b>/stat</b> — bal boʻyicha natija, <b>/holat</b> — bozor holati.</p></div>
-   <p class="mute">Sayt yopiq, telefon qulflangan boʻlsa ham setap, ertalabki reja va kuzatilayotgan savdo xabarlari Telegramga keladi. Bot sizning Google hisobingizda (Apps Script) har daqiqada bepul ishlaydi. Shu kodning oʻzida kirish tizimi ham bor. Oʻrnatish kompyuterda qulayroq — taxminan 5 daqiqa.</p>
-   <ol class="steps">
-    <li>Telegramda <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> → <b>/newbot</b> → botga nom bering. U bergan <b>token</b>ni pastga joylang.</li>
-    <li>«Bot kodini nusxalash» ni bosing — kod ichiga tokeningiz va sozlamangiz oʻzi qoʻshiladi.</li>
-    <li><a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> da yangi loyiha: ichidagi hamma narsani oʻchiring, joylang, 💾 saqlang.</li>
-    <li>Yuqoridagi roʻyxatdan <b>ornatish</b> ni tanlab <b>Run</b> bosing → <b>Advanced → Go to … (unsafe) → Allow</b> (bu oʻz skriptingiz).</li>
-    <li>Telegramda botingizga pastdagi kodni yuboring — bir daqiqada «Ulandi ✅» keladi.</li>
-   </ol>
-   <div><label for="tgk">Bot tokeni</label><div class="key"><input id="tgk" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="tgkv" type="button" class="q">Koʻrsatish</button></div></div>
-   <div class="g3">
-    <div><label for="tgwin">Kuzatish vaqti</label><select id="tgwin"><option value="kz">Kill zone atrofida</option><option value="all">Ish kuni davomida</option></select></div>
-    <div><label for="tgsc">Skalp xabarlari</label><select id="tgsc"><option value="1">Ha</option><option value="0">Yoʻq</option></select></div>
-    <div><label for="tgbr">Ertalabki reja</label><select id="tgbr"><option value="lo">London oldidan</option><option value="ny">New York oldidan</option><option value="off">Yubormasin</option></select></div>
-   </div>
-   <div class="acts"><button id="tgcode2" type="button" class="p">Bot kodini nusxalash</button></div>
-   <textarea id="tgblob" class="blob" readonly hidden aria-label="Kalit matni"></textarea>
-   <p id="tgs" class="mute" aria-live="polite"></p>
-   <div class="tgc"><span class="mute">Botga yuboriladigan kod</span><b id="tgcode" class="n">—</b><button id="tgcc" type="button" class="sm">Nusxalash</button><button id="tgnew" type="button" class="sm q">Yangi kod</button></div>
-   <p class="mute">Kalit matnida Twelve Data va bot kalitlari bor — uni faqat Apps Scriptʼdagi AITT_BOT ga joylang, hech kimga yubormang. Keyin balans yoki instrumentni botga yozib oʻzgartirasiz: <b>/balans 1500</b>, <b>/risk 1</b>, <b>/instrument EURUSD</b>. Bot buyruqlari: <b>/holat</b>, <b>/reja</b>, <b>/kirdim</b>, <b>/yopdim</b>, <b>/pauza</b>. Kod fayli: <a href="bot/Code.gs" download>Code.gs</a>.</p>
-  </div>
-  <div class="card" id="mt5card">
-   <h3>MT5 (Exness) signal koʻrsatkichi</h3>
-   <div id="mt5srv" hidden>
-    <p class="mute">Kompyuterdagi MT5 shamlarni serverga yuboradi: soʻrov limiti yoʻq, narx aynan brokeringizniki. Server topgan setaplarni MT5 grafigida ham chizadi. Savdo qilmaydi. Kompyuter oʻchsa, robot oʻzi Twelve Data’ga qaytadi.</p>
-    <p id="m5st" class="tag" aria-live="polite">Holat tekshirilmoqda…</p>
-    <div id="m5own" hidden>
-     <ol class="steps">
-      <li>Kompyuterga <b>MetaTrader 5</b> ni oʻrnating va hisobingizga kiring (Exness yoki OANDA demo ham boʻladi). Telefon va brauzerdagi MT5 bunga yaramaydi.</li>
-      <li><a href="mt5/AITT_Feed.mq5" download>AITT_Feed.mq5</a> ni yuklab oling. MT5 da <b>File → Open Data Folder → MQL5 → Experts</b> ga qoʻying, MetaEditor’da oching va <b>Compile</b> ni bosing.</li>
-      <li><b>Tools → Options → Expert Advisors</b>: «Allow WebRequest for listed URL» ni belgilang va roʻyxatga <b class="m5url">sayt manzili</b> ni qoʻshing.</li>
-      <li>Pastdagi <b>Kalit yaratish</b> ni bosing va kalitni nusxalang.</li>
-      <li>Navigator’dan <b>AITT_Feed</b> ni istalgan grafikka torting: <b>InpServer</b> — <b class="m5url">sayt manzili</b>, <b>InpKey</b> — kalit. Bir daqiqa ichida shu yerda «Ulangan» chiqadi.</li>
-     </ol>
-     <div class="row"><button type="button" id="m5key" class="p">Kalit yaratish</button><button type="button" id="m5off" class="q" hidden>MT5 ni uzish</button></div>
-     <div id="m5kw" hidden>
-      <label for="m5k">Kalit — faqat hozir koʻrinadi</label>
-      <div class="key"><input id="m5k" type="text" readonly spellcheck="false" autocomplete="off" autocapitalize="off"><button type="button" id="m5kc" class="q">Nusxalash</button></div>
-      <p class="mute">Kalitni faqat MT5 dagi EA ga qoʻying, hech kimga yubormang. Yangi kalit yaratsangiz, eskisi darhol ishlamay qoladi.</p>
-     </div>
-    </div>
-   </div>
-   <p class="mute">Telegram bot topgan darajalarni MT5 grafigida brokeringiz narxida chizadi va telefoningizdagi MetaTrader ilovasiga push xabar yuboradi. Savdo qilmaydi. MT5 kompyuterda (yoki VPSʼda) ochiq turishi kerak.</p>
-   <ol class="steps">
-    <li>Avval Telegram botni oʻrnating.</li>
-    <li>Apps Scriptʼda <b>Deploy</b> → <b>New deployment</b> → turi <b>Web app</b>, <b>Execute as: Me</b>, <b>Who has access: Anyone</b> → <b>Deploy</b>. Berilgan manzilni (…/exec) nusxalang.</li>
-    <li><a href="mt5/AITT_Signals.mq5" download>AITT_Signals.mq5</a> ni yuklab oling. MT5 da <b>Fayl → Maʼlumotlar papkasini ochish → MQL5 → Experts</b> ga qoʻying, MetaEditorʼda oching va <b>Compile</b> ni bosing.</li>
-    <li><b>Servis → Sozlamalar → Ekspert maslahatchilari</b>: «WebRequest» roʻyxatiga <b>https://script.google.com</b> va <b>https://script.googleusercontent.com</b> ni qoʻshing.</li>
-    <li>Push uchun: <b>Servis → Sozlamalar → Bildirishnomalar</b> ga telefoningizdagi MetaQuotes ID ni kiriting.</li>
-    <li>Ekspertni XAUUSD grafigiga torting: <b>InpUrl</b> — Web app manzili, <b>InpKey</b> — yuqoridagi kod.</li>
-   </ol>
-  </div>
-  
   <div class="card">
    <h3>Ilova sifatida oʻrnatish</h3>
    <p style="margin:0">Saytni telefon bosh ekraniga qoʻshsangiz, oddiy ilovadek ochiladi.</p>
@@ -558,17 +569,17 @@
 </dialog>
 <div id="toast" role="alert" hidden><div class="tb"><p id="ttm" class="ttm"></p><p id="tt"></p><p id="tts" class="tts" hidden></p></div><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=30"></script>
-<script defer src="assets/engine.js?v=30"></script>
-<script defer src="assets/scalp.js?v=30"></script>
-<script defer src="assets/config.js?v=30"></script>
-<script defer src="assets/lab.js?v=30"></script>
-<script src="assets/i18n-dict.js?v=30"></script>
-<script src="assets/i18n.js?v=30"></script>
-<script defer src="assets/app.js?v=30"></script>
-<script defer src="assets/shell.js?v=30"></script>
-<script defer src="assets/today.js?v=30"></script>
-<script defer src="assets/draw.js?v=30"></script>
-<script defer src="assets/strats.js?v=30"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=31"></script>
+<script defer src="assets/engine.js?v=31"></script>
+<script defer src="assets/scalp.js?v=31"></script>
+<script defer src="assets/config.js?v=31"></script>
+<script defer src="assets/lab.js?v=31"></script>
+<script src="assets/i18n-dict.js?v=31"></script>
+<script src="assets/i18n.js?v=31"></script>
+<script defer src="assets/app.js?v=31"></script>
+<script defer src="assets/shell.js?v=31"></script>
+<script defer src="assets/today.js?v=31"></script>
+<script defer src="assets/draw.js?v=31"></script>
+<script defer src="assets/strats.js?v=31"></script>
 </body>
 </html>

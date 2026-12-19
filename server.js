@@ -1,7 +1,7 @@
 'use strict';
 // AI treyding tahlilchisi — 24/7 server (Railway). Sayt + kirish tizimi + Twelve Data keshi + robot + Telegram bot.
 const express = require('express'), path = require('path'), crypto = require('crypto'), STRAT = require('./lib/strat'), STRATLAB = require('./lib/stratlab');
-const db = require('./lib/db'), S = require('./lib/sec'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), FEED = require('./lib/feed'), BITSTAMP = require('./lib/bitstamp'), TODAY = require('./lib/today');
+const db = require('./lib/db'), S = require('./lib/sec'), BL = require('./lib/botlang'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), FEED = require('./lib/feed'), BITSTAMP = require('./lib/bitstamp'), TODAY = require('./lib/today');
 const ROOT = __dirname, PORT = +process.env.PORT || 8080;
 const log = (...a) => console.log(new Date().toISOString().slice(5, 19).replace('T', ' '), ...a);
 const watch = String(process.env.WATCH || 'XAUUSD').toUpperCase().split(/[,\s]+/).filter(Boolean);
@@ -35,54 +35,80 @@ async function main() {
   const mk = MKT.make({ key: process.env.TD_KEY, daily: +process.env.TD_DAILY || 800, perMin: +process.env.TD_PER_MIN || 8, log, init: tdInit, oanda, crypto: bits, feed,
     onCount: v => { if (Date.now() - tdSave > 3e4 || v.n % 10 === 0) { tdSave = Date.now(); db.kvSet('td_budget', v).catch(() => {}); } } });
 
-  // ---------- signal matnlari ----------
+  // ---------- signal matnlari (har foydalanuvchiga oʻz tilida: users.prefs.lang) ----------
   const INS = s => (brain && brain.LAB.INS[s]) || { dp: 2 }, fm = (v, s) => v == null ? '—' : (+v).toFixed(INS(s).dp);
-  const esc = TG.esc, rfm = R => (R >= 0 ? '+' : '−') + Math.abs(R).toFixed(2) + 'R';
-  const KB = (id, m) => ({ inline_keyboard: [[['in', '✅ Kirdim'], ['no', '❌ Kirmadim'], ['miss', '⏭ Oʻtkazib yubordim']].map(([k, t]) => ({ text: (m === k ? '● ' : '') + t, callback_data: `m:${id}:${k}` }))] });
-  function sigText(id, r, f) {
+  const esc = TG.esc, rfm = R => (R >= 0 ? '+' : '−') + Math.abs(R).toFixed(2) + 'R', T = BL.t;
+  const KB = (id, m, l) => ({ inline_keyboard: [[['in', 'kbIn'], ['no', 'kbNo'], ['miss', 'kbMiss']].map(([k, t]) => ({ text: (m === k ? '● ' : '') + T(l, t), callback_data: `m:${id}:${k}` }))] });
+  const money = (v, usc) => (usc ? '' : '$') + (+v).toFixed(2) + (usc ? ' USC' : '');
+  // Lot: saytdagi balans va risk boʻyicha (sinxronlangan sozlama). Kross juftlikda (GBP/JPY …) USD/JPY narxi keshdan.
+  function lotLine(r, v, l) {
+    if (!v || !brain) return ''; const I = brain.LAB.INS[r.sym]; if (!I || !(+v.bal > 0)) return '';
+    const rp = +(r.src === 'scalp' ? (v.srisk || v.risk) : v.risk); if (!(rp > 0)) return '';
+    let q = 1; if (I.q !== 'USD') { if (I.base) q = 1 / r.e; else { const c = mk.cache.get('USD/' + I.q + '|1min') || mk.cache.get('USD/' + I.q + '|15min'), px = c && c.values && c.values[0] ? +c.values[0].close : 0; if (!(px > 0)) return ''; q = 1 / px; } }
+    const x = brain.LAB.lotCore(r.e, r.sl0 != null ? r.sl0 : r.sl, r.t1, r.t2, { bal: +v.bal, rp, cs: I.cs, q }); if (!x || !x.ok) return '';
+    return T(l, 'lot', x.lot.toFixed(2), money(x.real, v.acct === 'USC'), rp) + (x.min ? T(l, 'lotMin') : '');
+  }
+  function sigText(id, r, f, l = 'uz', v = null, p = {}) {
     const s = r.sym, up = r.dir === 'buy';
     return [
-      `${up ? '🟢 BUY' : '🔴 SELL'} <b>${s}</b> · ${r.src === 'scalp' ? 'Skalp' : 'Intraday'} · Bal <b>${r.sc == null ? '—' : Math.round(r.sc)}</b>`,
-      r.st === 'open' ? `Kirish: <b>${fm(r.e, s)}</b> (hozirgi narx)` : `Kirish (limit): <b>${fm(r.e, s)}</b>${f && f.el != null ? ` · zona ${fm(f.el, s)}–${fm(f.eh, s)}` : ''}`,
-      `SL <b>${fm(r.sl, s)}</b> · TP1 <b>${fm(r.t1, s)}</b>${r.t2 != null ? ` · TP2 ${fm(r.t2, s)}` : ''}${r.t3 != null ? ` · TP3 ${fm(r.t3, s)}` : ''}`,
-      `${esc(r.model || '')}${f && f.ind ? ` · indikatorlar ${f.ind.n_ok}/${f.ind.n_all}` : ''}`,
-      f && f.st && ((f.st.a || []).length || (f.st.o || []).length) ? `Strategiyalar (tarixda isbotlangan): <b>${f.st.b > 0 ? '+' : f.st.b < 0 ? '−' : ''}${Math.abs(f.st.b)}</b> — ${[...(f.st.a || []).map(id => '✅ ' + esc(STRAT.CAT[id] ? STRAT.CAT[id].name : id)), ...(f.st.o || []).map(id => '❌ ' + esc(STRAT.CAT[id] ? STRAT.CAT[id].name : id))].join(', ')}` : '',
-      f && f.news ? `⚠️ Yangilik xavfi: ${esc(f.news.cur)} ${esc(f.news.title)} (${f.news.m >= 0 ? f.news.m + ' daq keyin' : -f.news.m + ' daq oldin'}) — kirmaslik maʼqul` : '',
-      f && f.usd ? `Dollar: EUR/USD ${f.usd.eur === 'up' ? 'oʻsmoqda (dollar zaif)' : 'tushmoqda (dollar kuchli)'} — ${f.usd.ok ? 'mos' : 'mos emas'}` : '',
-      `${esc((f && f.ses) || '')} · #${id}`,
+      `${T(l, up ? 'buy' : 'sell')} <b>${s}</b> · ${T(l, r.src === 'scalp' ? 'scalp' : 'intra')} · ${T(l, 'score')} <b>${r.sc == null ? '—' : Math.round(r.sc)}</b>`,
+      r.opened != null && r.opened === r.created ? T(l, 'entMkt', fm(r.e, s)) : T(l, 'entLim', fm(r.e, s)) + (f && f.el != null ? T(l, 'zone', fm(f.el, s), fm(f.eh, s)) : ''),
+      `SL <b>${fm(r.sl0 != null ? r.sl0 : r.sl, s)}</b> · TP1 <b>${fm(r.t1, s)}</b>${r.t2 != null ? ` · TP2 ${fm(r.t2, s)}` : ''}${r.t3 != null ? ` · TP3 ${fm(r.t3, s)}` : ''}`,
+      p.lot === false ? '' : lotLine(r, v, l),
+      `${esc(r.model || '')}${f && f.ind ? ' · ' + T(l, 'ind', f.ind.n_ok, f.ind.n_all) : ''}`,
+      f && f.st && ((f.st.a || []).length || (f.st.o || []).length) ? T(l, 'strat', (f.st.b > 0 ? '+' : f.st.b < 0 ? '−' : '') + Math.abs(f.st.b), [...(f.st.a || []).map(id => '✅ ' + esc(STRAT.CAT[id] ? STRAT.CAT[id].name : id)), ...(f.st.o || []).map(id => '❌ ' + esc(STRAT.CAT[id] ? STRAT.CAT[id].name : id))].join(', ')) : '',
+      f && f.news ? T(l, 'news', esc(f.news.cur + ' ' + f.news.title), f.news.m >= 0 ? T(l, 'inM', f.news.m) : T(l, 'agoM', -f.news.m)) : '',
+      f && f.usd ? T(l, 'usd', T(l, f.usd.eur === 'up' ? 'usdUp' : 'usdDn'), T(l, f.usd.ok ? 'fit' : 'nofit')) : '',
+      `${esc(BL.ses(l, (f && f.ses) || ''))} · #${id}`,
     ].filter(Boolean).join('\n');
   }
-  // Telegram xabarida holat qatori: setap faol / kirish bajarildi / oʻtib ketdi / yopildi — xabar oʻzi tahrirlanib boradi
-  const stLine = r => r.st === 'pending' ? '🟡 <b>Holat: faol</b> — kirish kutilmoqda' : r.st === 'open' ? '🟢 <b>Holat: kirish bajarildi</b> — savdo ochiq' : r.R == null ? `⚪ <b>Holat: oʻtib ketdi</b> — ${r.res === 'exp' ? 'kirish muddati tugadi' : r.res === 'nodata' ? 'maʼlumot yetmadi' : 'narx kirishga qaytmadi'}` : `🏁 <b>Holat: yopildi</b> — ${RES[r.res] || r.res} ${rfm(r.R)}`;
-  const RES = { tp2: '🎯 Oxirgi nishon', tp1: '✅ TP1 olindi', be: '⚪ Zararsiz (BE)', sl: '❌ SL', time: '⏱ Vaqt tugadi', nodata: 'Maʼlumot yetmadi' };
+  const why = (r, l) => T(l, r.res === 'exp' ? 'whyExp' : r.res === 'nodata' ? 'whyNo' : 'whySkip');
+  // Telegram xabarida holat qatori: zona faol / narx zonaga kirdi / bekor / yopildi — xabar oʻzi tahrirlanib boradi
+  const stLine = (r, l = 'uz') => r.st === 'pending' ? T(l, 'stPend') : r.st === 'open' ? T(l, r.opened === r.created ? 'stOpenMkt' : 'stOpen') : r.R == null ? T(l, 'stMiss', why(r, l)) : T(l, 'stDone', T(l, 'res_' + r.res) || r.res, rfm(r.R));
+  // Telegramga ulangan foydalanuvchilar: til, chegara, xabar sozlamalari va saytdagi balans/risk
+  async function chats() {
+    const rows = (await db.q("SELECT t.chat_id, u.id AS uid, u.prefs, d.data->'set'->'v'->'v' AS v FROM tg t JOIN users u ON u.id=t.user_id LEFT JOIN docs d ON d.user_id=u.id")).rows;
+    return rows.map(x => { const p = Object.assign({ thr: 90, sthr: 75, lot: true, cx: true }, x.prefs || {}); return { c: String(x.chat_id), uid: x.uid, p, l: BL.lang(p.lang), v: x.v && typeof x.v === 'object' ? x.v : null }; });
+  }
   async function onNew({ id, rec, feat }) {
     if (!tg || !tg.me()) return;
-    const rows = (await db.q('SELECT t.chat_id, u.prefs FROM tg t JOIN users u ON u.id=t.user_id')).rows, msgs = [];
-    for (const c of rows) {   // saytdagi «Ogohlantirishlar» chegarasi boʻyicha: intraday — thr, skalp — sthr
-      const p = Object.assign({ thr: 90, sthr: 75 }, c.prefs || {}), lim = rec.src === 'scalp' ? +p.sthr : +p.thr; if ((rec.sc || 0) < lim) continue;
-      const r = await tg.send(c.chat_id, sigText(id, rec, feat) + '\n' + stLine(rec), KB(id)); if (r && r.ok) msgs.push({ c: String(c.chat_id), m: r.result.message_id });
+    const msgs = [];
+    for (const c of await chats()) {   // saytdagi «Ogohlantirishlar» chegarasi boʻyicha: intraday — thr, skalp — sthr
+      const lim = rec.src === 'scalp' ? +c.p.sthr : +c.p.thr; if ((rec.sc || 0) < lim) continue;
+      const r = await tg.send(c.c, sigText(id, rec, feat, c.l, c.v, c.p) + '\n' + stLine(rec, c.l), KB(id, '', c.l)); if (r && r.ok) msgs.push({ c: c.c, m: r.result.message_id });
     }
     if (msgs.length) await db.q('UPDATE signals SET msgs=$2 WHERE id=$1', [id, JSON.stringify(msgs)]);
   }
   async function editStatus(id, rec, feat, msgs, marks) {   // asl xabardagi holat qatorini yangilash (tugmalar tanlovi saqlanadi)
     if (!tg || !tg.me() || !msgs || !msgs.length) return;
-    const u = new Map((await db.q('SELECT chat_id,user_id FROM tg')).rows.map(x => [String(x.chat_id), x.user_id]));
-    for (const m of msgs) { const uid = u.get(String(m.c)), mk2 = marks && uid != null && marks[uid] ? marks[uid].m : undefined;
-      await tg.api('editMessageText', { chat_id: m.c, message_id: m.m, text: sigText(id, rec, feat) + '\n' + stLine(rec), parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: KB(id, mk2) }); }
+    const C = new Map((await chats()).map(x => [x.c, x]));
+    for (const m of msgs) { const c = C.get(String(m.c)), l = c ? c.l : 'uz', mk2 = c && marks && marks[c.uid] ? marks[c.uid].m : undefined;
+      await tg.api('editMessageText', { chat_id: m.c, message_id: m.m, text: sigText(id, rec, feat, l, c && c.v, c && c.p) + '\n' + stLine(rec, l), parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: KB(id, mk2, l) }); }
   }
-  async function onFill({ id, rec, msgs, feat, marks }) { await editStatus(id, rec, feat, msgs, marks); }
+  const head = (rec, l) => [rec.dir === 'buy' ? 'BUY' : 'SELL', rec.sym];
+  async function onFill({ id, rec, msgs, feat, marks }) {   // limit zona ishladi — xabarni yangilab, qisqa bildirishnoma ham
+    await editStatus(id, rec, feat, msgs, marks);
+    if (!tg || !tg.me() || !msgs || !msgs.length) return; const C = new Map((await chats()).map(x => [x.c, x]));
+    for (const m of msgs) { const c = C.get(String(m.c)), l = c ? c.l : 'uz', [d, s] = head(rec, l); await tg.send(m.c, T(l, 'fill', id, d, s, fm(rec.e, rec.sym), fm(rec.sl, rec.sym)), undefined, m.m); }
+  }
   async function onResult({ id, rec, msgs, feat, marks }) {
     await editStatus(id, rec, feat, msgs, marks);
-    if (!tg || !tg.me() || !rec.opened || rec.R == null) return;   // kirilmagan setap uchun alohida xabar yoʻq — asl xabarda «oʻtib ketdi» deb yoziladi
-    const t = `#${id} ${rec.dir === 'buy' ? 'BUY' : 'SELL'} ${rec.sym}: ${RES[rec.res] || rec.res} · <b>${rfm(rec.R)}</b>`;
-    for (const m of msgs || []) await tg.send(m.c, t, undefined, m.m);
+    if (!tg || !tg.me() || !msgs || !msgs.length) return;
+    const C = new Map((await chats()).map(x => [x.c, x]));
+    for (const m of msgs) {
+      const c = C.get(String(m.c)), l = c ? c.l : 'uz', [d, s] = head(rec, l);
+      if (rec.opened && rec.R != null) await tg.send(m.c, T(l, 'result', id, d, s, T(l, 'res_' + rec.res) || rec.res, rfm(rec.R)), undefined, m.m);
+      else if (!rec.opened && (!c || c.p.cx !== false)) await tg.send(m.c, T(l, 'cancel', id, d, s, why(rec, l)), undefined, m.m);   // zona bekor — limit orderni oʻchirish uchun
+    }
   }
   async function onDigest() {
     if (!tg || !tg.me()) return;
     const day = (await db.q("SELECT count(*) n, count(*) FILTER (WHERE (rec->>'opened') IS NOT NULL) f, coalesce(sum(r),0) s FROM signals WHERE created_at > now()-interval '24 hours'")).rows[0];
-    const { sum } = await brain.stats(), b = sum.byB, line = k => b[k] && b[k].done ? `${k}: ${b[k].done} savdo, TP1 ${Math.round(b[k].win * 100)}%, ${rfm(b[k].sum)}` : null;
-    const t = [`📊 <b>Kunlik xulosa</b>: ${day.n} signal, ${day.f} tasiga kirish boʻldi, natija ${rfm(+day.s)}.`, `Umumiy (${sum.all.done} savdo): ${rfm(sum.all.sum)}, eng katta pasayish −${sum.dd}R.`, ...['90+', '75–89', '60–74', '60 dan past'].map(line).filter(Boolean)].join('\n');
-    for (const c of (await db.q('SELECT chat_id FROM tg')).rows) await tg.send(c.chat_id, t);
+    const { sum } = await brain.stats(), b = sum.byB;
+    for (const c of await chats()) {
+      const l = c.l, line = k => b[k] && b[k].done ? T(l, 'digRow', k, b[k].done, Math.round(b[k].win * 100), rfm(b[k].sum)) : null;
+      await tg.send(c.c, [T(l, 'digest', day.n, day.f, rfm(+day.s)), T(l, 'digest2', sum.all.done, rfm(sum.all.sum), sum.dd), ...['90+', '75–89', '60–74', '60 dan past'].map(line).filter(Boolean)].join('\n'));
+    }
   }
   { const w = await db.kvGet('watch'); if (Array.isArray(w) && w.length) watch.splice(0, watch.length, ...w); }
   brain = BRAIN.make({ db, mk, news, log, watch, scalp: process.env.SCALP !== '0', onNew, onResult, onFill, onDigest });
@@ -91,23 +117,39 @@ async function main() {
   const strat = STRATLAB.make({ db, mk, oanda, crypto: bits, LAB: brain.LAB, log, list: () => Object.keys(brain.LAB.TD).filter(s => mk.free(brain.LAB.TD[s]) || watch.includes(s)) });
   brain.setStrats(strat);
 
-  async function mark(id, uid, m) {
+  async function mark(id, uid, m, l = 'uz') {
     await db.q(`UPDATE signals SET marks = CASE WHEN $3='' THEN marks - $2 ELSE marks || jsonb_build_object($2::text, jsonb_build_object('m',$3::text,'at',$4::bigint)) END WHERE id=$1`, [id, String(uid), m, Date.now()]);
-    return { in: 'Saqlandi: kirdim', no: 'Saqlandi: kirmadim', miss: 'Saqlandi: oʻtkazib yubordim', '': 'Belgi olib tashlandi' }[m];
+    return T(l, { in: 'mkIn', no: 'mkNo', miss: 'mkMiss', '': 'mkOff' }[m]);
   }
   const sigOut = (x, uid) => { const r = x.rec, f = x.feat || {}; return { id: x.id, key: r.key, web: !!f.web, src: x.src, sym: x.sym, dir: x.dir, sc: x.sc, st: x.st, res: x.res, R: x.r, e: r.e, sl: r.sl, sl0: r.sl0, t1: r.t1, t2: r.t2, t3: r.t3, t: r.created, opened: r.opened, xt: r.xt, exit: r.exit, mk: r.opened != null && r.opened === r.created, el: f.el != null ? f.el : null, eh: f.eh != null ? f.eh : null, model: r.model, ses: f.ses || '', kz: r.kz, fl: r.fl || {}, ind: f.ind ? [f.ind.n_ok, f.ind.n_all] : null, stb: f.st ? { b: f.st.b, a: f.st.a || [], o: f.st.o || [], m: f.st.m || [], sc0: f.st.sc0, nm: Object.fromEntries([...(f.st.a || []), ...(f.st.o || [])].map(id => [id, STRAT.CAT[id] ? STRAT.CAT[id].name : id])) } : null, mark: x.marks && x.marks[uid] ? x.marks[uid].m : '' }; };
   if (tg) {
     tg.H.kb = KB; tg.H.onMark = mark;
-    const statTxt = async () => { const { sum } = await brain.stats(), a = sum.all, b = sum.byB;
-      if (!a.done) return `Hali yopilgan signal yoʻq (${a.n} ta setap kuzatilmoqda). 30–50 ta yigʻilgach xulosa qilamiz.`;
-      return [`📈 <b>Signallar natijasi</b> (${a.n} setap, ${a.done} tasiga kirish boʻldi)`, `Jami ${rfm(a.sum)} · oʻrtacha ${rfm(a.avg)} · TP1 ${Math.round(a.win * 100)}% · eng katta pasayish −${sum.dd}R`, '', ...['90+', '75–89', '60–74', '60 dan past'].map(k => b[k] ? `Bal ${k}: ${b[k].done} savdo · TP1 ${b[k].done ? Math.round(b[k].win * 100) : 0}% · ${b[k].done ? rfm(b[k].sum) : '—'}` : null).filter(Boolean), '', a.done < 30 ? `Hali kam (${a.done}/30). Xulosa uchun kamida 30–50 ta savdo kerak.` : ''].join('\n'); };
+    const prefsOf = async uid => Object.assign({ thr: 90, sthr: 75 }, ((await db.q('SELECT prefs FROM users WHERE id=$1', [uid])).rows[0] || {}).prefs || {});
+    const setPref = (uid, o) => db.q('UPDATE users SET prefs = prefs || $2::jsonb WHERE id=$1', [uid, JSON.stringify(o)]);
+    const statTxt = async l => { const { sum } = await brain.stats(), a = sum.all, b = sum.byB;
+      if (!a.done) return T(l, 'statNone', a.n);
+      return [T(l, 'statHead', a.n, a.done), T(l, 'statSum', rfm(a.sum), rfm(a.avg), Math.round(a.win * 100), sum.dd), '', ...['90+', '75–89', '60–74', '60 dan past'].map(k => b[k] ? T(l, 'statRow', k, b[k].done, b[k].done ? Math.round(b[k].win * 100) : 0, b[k].done ? rfm(b[k].sum) : '—') : null).filter(Boolean), '', a.done < 30 ? T(l, 'statFew', a.done) : ''].join('\n'); };
+    const sgState = (o, l) => o.st === 'closed' ? (o.R == null ? T(l, o.res === 'skip' ? 'sgSkip' : o.res === 'exp' ? 'sgExp' : 'whyNo') : (T(l, 'res_' + o.res) || o.res) + ' ' + rfm(o.R)) : o.st === 'open' ? T(l, 'sgOpen') : T(l, 'sgWait');
     Object.assign(tg.H.cmd, {
-      '/yordam': async ({ link }) => { const p = Object.assign({ thr: 90, sthr: 75 }, ((await db.q('SELECT prefs FROM users WHERE id=$1', [link.user_id])).rows[0] || {}).prefs || {}); return `/holat — bozor va robot holati\n/signallar — oxirgi 5 signal\n/stat — bal boʻyicha natija\n\nXabar chegarasi saytdagi ⚙ Sozlama → Ogohlantirishlar boʻyicha: intraday <b>${p.thr}+</b>, skalp <b>${p.sthr}+</b>. Hamma setaplar baribir saqlanadi va Signallar tabida koʻrinadi.\n\nBu moliyaviy maslahat emas: signallarni avval kuzating.`; },
-      '/start': () => 'Bot ulangan. /yordam — buyruqlar.',
-      '/holat': () => { const s = brain.status(), b = s.budget; return [`🕒 ${esc(s.ses.label)} · NY ${s.ses.ny}`, ...watch.map(w => s.last[w] ? `${w}: <b>${fm(s.last[w].price, w)}</b>` : `${w}: maʼlumot kutilmoqda`), (s.provider && s.provider.name === 'MT5' ? `Maʼlumot: MT5 — ${esc(s.provider.acct || 'broker')} (limit yoʻq) · Twelve Data zaxirada: bugun ${b.used}/${b.daily}` : s.provider && s.provider.name === 'OANDA' ? `Maʼlumot: OANDA (cheksiz)${s.provider.err ? ' ⚠️ ' + esc(s.provider.err) : ''}${s.provider.crypto ? ' · kripto: Bitstamp (cheksiz)' + (s.provider.cerr ? ' ⚠️ ' + esc(s.provider.cerr) : '') : ' · Twelve Data (kripto): ' + b.used + '/' + b.daily}` : `Maʼlumot: Twelve Data — bugun ${b.used}/${b.daily}${feedHash ? ' · MT5 ulanmagan (kompyuter oʻchiqmi?)' : ''}`), s.err ? '⚠️ ' + esc(s.err) : ''].filter(Boolean).join('\n'); },
-      '/signallar': async ({ link }) => { const r = (await db.q('SELECT * FROM signals ORDER BY created_at DESC LIMIT 5')).rows; if (!r.length) return 'Hali signal yoʻq.'; return r.map(x => { const o = sigOut(x, link.user_id); return `#${o.id} ${o.dir === 'buy' ? '🟢' : '🔴'} ${o.sym} bal ${o.sc == null ? '—' : o.sc} · ${o.st === 'closed' ? (o.R == null ? (o.res === 'skip' ? 'kirilmadi' : o.res === 'exp' ? 'eskirdi' : o.res) : (RES[o.res] || o.res) + ' ' + rfm(o.R)) : o.st === 'open' ? 'ochiq' : 'kirish kutilmoqda'}`; }).join('\n'); },
-      '/stat': statTxt,
-      '/bal': () => 'Xabar chegarasini saytda oʻzgartiring: ⚙ Sozlama → Ogohlantirishlar (intraday va skalp alohida). Telegram shu sozlamaga amal qiladi.',
+      '/yordam': async ({ link, lang }) => { const p = await prefsOf(link.user_id); return T(lang, 'help', p.thr, p.sthr); },
+      '/start': ({ lang }) => T(lang, 'started'),
+      '/holat': ({ lang: l }) => { const s = brain.status(), b = s.budget, pv = s.provider || {};
+        return [`🕒 ${esc(BL.ses(l, s.ses.label))} · NY ${s.ses.ny}`, ...watch.map(w => s.last[w] ? `${w}: <b>${fm(s.last[w].price, w)}</b>` : `${w}: ${T(l, 'waitData')}`),
+          pv.name === 'MT5' ? T(l, 'srcMt5', esc(pv.acct || 'broker'), b.used, b.daily) : pv.name === 'OANDA' ? T(l, 'srcOanda') + (pv.err ? ' ⚠️ ' + esc(pv.err) : '') + (pv.crypto ? T(l, 'srcCrypto') + (pv.cerr ? ' ⚠️ ' + esc(pv.cerr) : '') : '') : T(l, 'srcTd', b.used, b.daily) + (feedHash ? T(l, 'mt5Off') : ''),
+          s.err ? '⚠️ ' + esc(s.err) : ''].filter(Boolean).join('\n'); },
+      '/signallar': async ({ link, lang: l }) => { const r = (await db.q('SELECT * FROM signals ORDER BY created_at DESC LIMIT 5')).rows; if (!r.length) return T(l, 'noSig');
+        return r.map(x => { const o = sigOut(x, link.user_id); return `#${o.id} ${o.dir === 'buy' ? '🟢' : '🔴'} ${o.sym} · ${T(l, 'score')} ${o.sc == null ? '—' : o.sc} · ${sgState(o, l)}`; }).join('\n'); },
+      '/stat': ({ lang }) => statTxt(lang),
+      '/bal': async ({ link, args, lang: l }) => { const v = Math.round(+args[0]); if (!(v >= 0 && v <= 100) || args[0] == null) { const p = await prefsOf(link.user_id); return T(l, 'thrAsk', p.thr, p.sthr); } await setPref(link.user_id, { thr: v }); return T(l, 'thrSet', v); },
+      '/skalp': async ({ link, args, lang: l }) => { const v = Math.round(+args[0]); if (!(v >= 0 && v <= 100) || args[0] == null) { const p = await prefsOf(link.user_id); return T(l, 'thrAsk', p.thr, p.sthr); } await setPref(link.user_id, { sthr: v }); return T(l, 'sthrSet', v); },
+      '/til': async ({ link, args, lang: l }) => { const v = String(args[0] || '').toLowerCase().slice(0, 2); if (!['uz', 'en', 'ru'].includes(v)) return T(l, 'langAsk'); await setPref(link.user_id, { lang: v }); return T(v, 'langSet'); },
+      '/strategiya': async ({ args, lang: l }) => {
+        const sym = String(args[0] || watch[0] || 'XAUUSD').toUpperCase().replace(/[^A-Z]/g, ''); if (!brain.LAB.TD[sym]) return T(l, 'strBad');
+        const out = [];
+        for (const mode of ['d', 's']) { const rep = await strat.get(sym, mode); if (!rep || !Array.isArray(rep.rows) || !rep.rows.length) { if (mode === 'd') out.push(T(l, 'strNone')); continue; }
+          const P = rep.rows.filter(r => r.st === 'proven').sort((a, b) => b.avg - a.avg), M = rep.rows.filter(r => r.st === 'maybe').sort((a, b) => b.avg - a.avg).slice(0, 5), row = r => T(l, 'strRow', esc(STRAT.CAT[r.id] ? STRAT.CAT[r.id].name : r.id), r.n, rfm(r.avg));
+          out.push('', T(l, 'strHead', sym, T(l, mode === 's' ? 'modeS' : 'modeD'), rep.bars), ...(P.length ? [T(l, 'strProven'), ...P.slice(0, 6).map(row)] : [T(l, 'strNo')]), ...(M.length ? [T(l, 'strMaybe'), ...M.map(row)] : [])); }
+        return out.join('\n').trim(); },
     });
   }
 
@@ -115,7 +157,11 @@ async function main() {
     signals: { need: 'full', fn: async ({ b, u }) => { const { rows, sum } = await brain.stats(), n = Math.max(20, Math.min(500, +b.n || 150)); return { ok: true, list: rows.slice(0, n).map(x => sigOut(x, u.id)), total: rows.length, sum, eng: brain.status(), prefs: u.prefs || {} }; } },
     recs: { need: 'full', fn: async () => { const { rows } = await brain.stats(); return { ok: true, recs: rows.map(x => Object.assign({}, x.rec, { sid: x.id })) }; } },
     report: { need: 'full', rl: ['rep', 900, 36e5], fn: async ({ b, u }) => brain.report(b, u.id) },
-    prefs: { need: 'full', fn: async ({ b, u }) => { const c = (v, lo, d) => Number.isFinite(+v) ? Math.max(lo, Math.min(100, Math.round(+v))) : d, p = { thr: c(b.thr, 0, 90), sthr: c(b.sthr, 0, 75) }; await db.q("UPDATE users SET prefs = prefs || $2::jsonb WHERE id=$1", [u.id, JSON.stringify(p)]); return { ok: true, prefs: p }; } },
+    prefs: { need: 'full', fn: async ({ b, u }) => {   // Telegram uchun: chegara, til, lot va bekor xabarlari
+      const c = (v, lo, d) => Number.isFinite(+v) ? Math.max(lo, Math.min(100, Math.round(+v))) : d, p = {};
+      if (b.thr != null) p.thr = c(b.thr, 0, 90); if (b.sthr != null) p.sthr = c(b.sthr, 0, 75); if (['uz', 'en', 'ru'].includes(b.lang)) p.lang = b.lang;
+      if (typeof b.lot === 'boolean') p.lot = b.lot; if (typeof b.cx === 'boolean') p.cx = b.cx;
+      await db.q("UPDATE users SET prefs = prefs || $2::jsonb WHERE id=$1", [u.id, JSON.stringify(p)]); return { ok: true, prefs: Object.assign({}, u.prefs || {}, p) }; } },
     mark: { need: 'full', rl: ['mark', 300, 36e5], fn: async ({ b, u }) => { const m = ['in', 'no', 'miss', ''].includes(b.m) ? b.m : null; if (m == null) return { ok: false, err: 'bad' }; await mark(+b.id, u.id, m); return { ok: true }; } },
     tg_link: { need: 'full', rl: ['tgl', 20, 36e5], fn: async ({ u }) => {
       if (!tg) return { ok: false, err: 'notg' }; if (!tg.me()) return { ok: false, err: 'tgdown', msg: tg.err() };

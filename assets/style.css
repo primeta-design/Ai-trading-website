@@ -619,3 +619,10 @@ body.gfull #v-grafik .gtools{position:fixed;z-index:51;left:8px;right:8px;bottom
 #sgsum .tile b{font:700 22px/1.25 "Space Grotesk",Inter,sans-serif}
 #sgsum .tile span{font-size:13.5px;color:var(--mute)}#sgsum .tile small{font-size:12.5px;color:var(--mute)}
 #sgsum .brk{border:0;padding:0;background:none}
+
+/* Sozlamalar guruhlari */
+.sg>.ssec{grid-column:1/-1;margin:14px 2px -4px;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.01em}
+.sg>.ssec:first-child{margin-top:0}
+#zlang button{min-height:44px}
+.m5how>summary{font-weight:600;min-height:44px}
+.m5how[open]>summary{margin-bottom:6px}
