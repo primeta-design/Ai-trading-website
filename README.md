@@ -82,6 +82,11 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## Ixcham sahifalar va kirish usuli (v33)
+- **Signallar tahlili**: kompyuterda uch koʻrinish — *Jadval* (vaqt, juftlik, bal, kirish, SL, TP, holat, natija, «Siz»; qatorni ochsangiz — tarix va izoh), *Doska* (Kutilmoqda · Faol · Natija · Bekor ustunlari) va *Kartalar*. Telefonda — ixcham kartalar. Bitta filtr qatori: holat (soni bilan), tur, juftlik, davr; xulosa ham shu filtr boʻyicha hisoblanadi.
+- **Nega zona emas?** Day trade’da bal ≥75 boʻlsa robot zonani kutmasdan bozor narxida kiradi (SL oʻsha, TP 2R/3R): tarixiy sinovda bunday setaplarning ~86% ida narx zonaga qaytmagan (zonani kutish: 35 kirish, +4.4R; darhol: 243 savdo, +43.7R). Kartada, jadvalda va Telegramda sababi yoziladi. Sayt egasi ⚙ Sozlamalar → *Day trade kirish usuli* da «Faqat zonadan»ni tanlashi mumkin (skalpingga taʼsir qilmaydi).
+- Takrorlar olib tashlandi: Day trade sahifasida toʻliq intraday karta + Konfluens, Grafik sahifasida grafik va qisqa setap qatori; Bugun sahifasida eski «Bugungi reja» va taqvim yoʻq (faqat TradingView yangiliklari), instrumentlar ixcham jadvalda; Jurnalda «Robot» boʻlimi yoʻq (u Signallar tahlilida); kuzatiladigan juftliklar roʻyxati bitta — ⚙ Sozlamalar → *Robot kuzatadigan juftliklar*, Day trade skaneri ham shuni koʻrsatadi.
+
 ## Telegram va sozlamalar (v31)
 - Bot har foydalanuvchiga **saytda tanlagan tilida** yozadi (oʻzbek, English, русский); Telegramda `/til en` bilan ham oʻzgaradi.
 - Har signalda **lot**: saytdagi balans va risk boʻyicha (Sozlamalar → Savdo va risk). 0.01 dan kichik chiqsa, xavf koʻproq ekani yoziladi.

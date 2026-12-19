@@ -115,13 +115,29 @@
 "Choose the score range by results: start real trading only from a range whose average result is steadily positive.",
 "Выбирайте диапазон баллов по результатам: начинайте реальную торговлю только с диапазона, где средний результат стабильно положительный."
 ],
+"Bal {0} (≥{1}). Tarixiy sinovda bunday setaplarning ~{2} ida narx zonaga qaytmagan — kutilsa, foydali savdolarning koʻpi oʻtib ketardi. Shuning uchun robot bozor narxida kirdi, {3} oʻsha, {4} — {5} va {6}. Faqat zonadan kirishni ⚙ Sozlamada tanlash mumkin.": [
+"Score {0} (≥{1}). In historical tests price did not come back to the zone in ~{2} of such setups — waiting would have missed most winning trades. So the robot entered at market: same {3}, {4} — {5} and {6}. Zone-only entries can be chosen in ⚙ Settings.",
+"Балл {0} (≥{1}). В историческом тесте в ~{2} таких сетапов цена не вернулась в зону — при ожидании большинство прибыльных сделок были бы упущены. Поэтому робот вошёл по рынку: {3} тот же, {4} — {5} и {6}. Вход только из зоны можно выбрать в ⚙ Настройках."
+],
+"Bal {0} (≥{1}). Tarixiy sinovda bunday setaplarning ~{2} ida narx zonaga qaytmagan — kutilsa, foydali savdolarning koʻpi oʻtib ketardi. Shuning uchun robot bozor narxida kirdi, {3} oʻsha, {4} — {5} va {6}. Setap zonasi {7}–{8} faqat maʼlumot uchun. Faqat zonadan kirishni ⚙ Sozlamada tanlash mumkin.": [
+"Score {0} (≥{1}). In historical tests price did not come back to the zone in ~{2} of such setups — waiting would have missed most winning trades. So the robot entered at market: same {3}, {4} — {5} and {6}. The setup zone {7}–{8} is shown for reference only. Zone-only entries can be chosen in ⚙ Settings.",
+"Балл {0} (≥{1}). В историческом тесте в ~{2} таких сетапов цена не вернулась в зону — при ожидании большинство прибыльных сделок были бы упущены. Поэтому робот вошёл по рынку: {3} тот же, {4} — {5} и {6}. Зона сетапа {7}–{8} — только для справки. Вход только из зоны можно выбрать в ⚙ Настройках."
+],
 "Bal {0} dan past": [
 "Score below {0}",
 "Балл ниже {0}"
 ],
+"Bal {0} va undan yuqori boʻlsa robot zonani kutmasdan bozor narxida kiradi ({1} oʻsha, {2} {3} va {4}). Tarixiy sinovda bunday setaplarning ~{5} ida narx zonaga qaytmagan: zonani kutish {6} ta kirish va {7}, darhol kirish {8} ta savdo va {9} bergan. «Faqat zonadan» tanlansa, hamma setap zona oʻrtasidagi limit bilan beriladi — kamroq, lekin aniq zonadan. Skalpingga taʼsir qilmaydi.": [
+"With a score of {0} or higher the robot enters at market without waiting for the zone (same {1}, {2} {3} and {4}). In historical tests price did not come back to the zone in ~{5} of such setups: waiting for the zone gave {6} entries and {7}, entering at market gave {8} trades and {9}. With «Zone only» every setup is given as a limit at the middle of the zone — fewer trades, but strictly from the zone. Scalping is not affected.",
+"При балле {0} и выше робот входит по рынку, не дожидаясь зоны ({1} тот же, {2} {3} и {4}). В историческом тесте в ~{5} таких сетапов цена не вернулась в зону: ожидание зоны дало {6} входов и {7}, вход по рынку — {8} сделок и {9}. При «Только из зоны» каждый сетап выдаётся лимитом в середине зоны — сделок меньше, но строго из зоны. На скальпинг не влияет."
+],
 "Bal {0}+": [
 "Score {0}+",
 "Балл {0}+"
+],
+"Bal {0}+ — zonani kutmasdan, hozirgi narxda kirish. {1} va {2} quyida.": [
+"Score {0}+ — enter at the current price without waiting for the zone. {1} and {2} below.",
+"Балл {0}+ — вход по текущей цене, не дожидаясь зоны. {1} и {2} ниже."
 ],
 "Bal {0}–{1}": [
 "Score {0}–{1}",
@@ -130,6 +146,10 @@
 "Bal — {0} dan nechta shart bajarilgani. Bu yutish ehtimoli emas: haqiqiy aniqlikni Jurnal koʻrsatadi.": [
 "Score — how many of {0} conditions are met. It's not a win probability: the Journal shows real accuracy.",
 "Балл — сколько из {0} условий выполнено. Это не вероятность выигрыша: реальную точность показывает Журнал."
+],
+"Bal ≥{0} — zona kutilmadi, darhol kirildi": [
+"Score ≥{0} — no wait for the zone, entered at market",
+"Балл ≥{0} — зону не ждали, вход по рынку"
 ],
 "Balans": [
 "Balance",
@@ -151,6 +171,14 @@
 "Only proven strategies add to the score: {0} if one signals this direction, {1} if against (one per correlated group, ±{2} in total).",
 "К баллу добавляются только доказанные: {0}, если сигнал в эту сторону, {1} — если против (одна из связанной группы, всего ±{2})."
 ],
+"Barcha juftlik": [
+"All pairs",
+"Все пары"
+],
+"Barcha tur": [
+"All types",
+"Все типы"
+],
 "Barcha yangiliklar TradingViewʼda ↗": [
 "All news on TradingView ↗",
 "Все новости в TradingView ↗"
@@ -158,6 +186,14 @@
 "Barmoq yoki sichqonchani chiziq ustida yuring — har savdodan keyingi natija.": [
 "Move your finger or mouse along the line — result after each trade.",
 "Ведите пальцем или мышью по линии — результат после каждой сделки."
+],
+"Batafsil": [
+"Details",
+"Подробнее"
+],
+"Batafsil: {0} {1}": [
+"Details: {0} {1}",
+"Подробнее: {0} {1}"
 ],
 "Bekor": [
 "Cancelled",
@@ -194,6 +230,10 @@
 "Belgilangan juftliklar Asosiy tabdagi skanerda har {0} daqiqada tekshiriladi.": [
 "Selected pairs are checked by the Day trade scanner every {0} min.",
 "Отмеченные пары проверяются сканером на странице «Дейтрейдинг» каждые {0} мин."
+],
+"Belgilangan juftliklar Day trade sahifasidagi skanerda har {0} daqiqada tekshiriladi.": [
+"Ticked pairs are checked by the scanner on the Day trade page every {0} minutes.",
+"Отмеченные пары проверяются сканером на странице Day trade каждые {0} минут."
 ],
 "Bepul iqtisodiy taqvim (ForexFactory). Kuchli yangilikdan {0} daqiqa oldin va {1} daqiqa keyin robot yangi signal bermaydi.": [
 "Free economic calendar (ForexFactory). The robot gives no new signals {0} minutes before and {1} minutes after a high-impact release.",
@@ -303,6 +343,10 @@
 "Entered at market price",
 "Вход по рыночной цене"
 ],
+"Bozor yopiq": [
+"Market closed",
+"Рынок закрыт"
+],
 "Bozor yopiq (dam olish)": [
 "Market closed (weekend)",
 "Рынок закрыт (выходные)"
@@ -310,6 +354,10 @@
 "Bozor yopiq (dam olish) · maʼlumot: Twelve Data · yangilandi {0}": [
 "Market closed (weekend) · data: Twelve Data · updated {0}",
 "Рынок закрыт (выходные) · данные: Twelve Data · обновлено {0}"
+],
+"Bozor yopiq — yangi setap bozor ochilganda": [
+"Market closed — new setups when it opens",
+"Рынок закрыт — новые сетапы после открытия"
 ],
 "Boʻlimlar": [
 "Sections",
@@ -347,6 +395,10 @@
 "This data is for {0}. Press \"Refresh\" for {1}.",
 "Эти данные для {0}. Для {1} нажмите «Обновить»."
 ],
+"Bu qurilmada kuzatuv oʻchiq": [
+"Watching is off on this device",
+"На этом устройстве наблюдение выключено"
+],
 "Bu robotning oʻzi — natijasi «Signallar tahlili» sahifasida": [
 "This is the robot itself — its results are on the «Signal analysis» page",
 "Это сам робот — его результаты на странице «Анализ сигналов»"
@@ -366,6 +418,14 @@
 "Bu setap yopildi: {0}. Yangi setapni kuting.": [
 "This setup is closed: {0}. Wait for a new setup.",
 "Сетап закрыт: {0}. Дождитесь нового сетапа."
+],
+"Bu sozlamani sayt egasi oʻzgartiradi. Hozir: bal ≥{0} boʻlsa darhol.": [
+"The site owner changes this setting. Now: at market when score ≥{0}.",
+"Эту настройку меняет владелец сайта. Сейчас: по рынку при балле ≥{0}."
+],
+"Bu sozlamani sayt egasi oʻzgartiradi. Hozir: faqat zonadan.": [
+"The site owner changes this setting. Now: zone only.",
+"Эту настройку меняет владелец сайта. Сейчас: только из зоны."
 ],
 "Bu vosita qaror qabul qilishga yordam beradi, moliyaviy maslahat emas. Avto-tahlil va {0} grafikni notoʻgʻri talqin qilishi mumkin: darajalarni tekshiring va har savdoda stop-loss qoʻying. Grafik: TradingView Lightweight Charts™ va TradingView vidjetlari. Narxlar: Twelve Data.": [
 "This tool supports your decisions; it is not financial advice. The auto-analysis and {0} can misread the chart: check the levels and use a stop-loss on every trade. Chart: TradingView Lightweight Charts™ and TradingView widgets. Prices: Twelve Data.",
@@ -422,6 +482,10 @@
 "Bullish — oʻsish": [
 "Bullish — up",
 "Бычий — рост"
+],
+"Butun davr": [
+"All time",
+"Весь период"
 ],
 "CHoCH {0}": [
 "CHoCH {0}",
@@ -527,6 +591,10 @@
 "Levels",
 "Уровни"
 ],
+"Darhol (bal ≥{0}) — tavsiya": [
+"At market (score ≥{0}) — recommended",
+"По рынку (балл ≥{0}) — рекомендуется"
+],
 "Davom etish": [
 "Continue",
 "Продолжить"
@@ -535,9 +603,25 @@
 "Period",
 "Период"
 ],
+"Day": [
+"Day",
+"Day"
+],
 "Day trade": [
 "Day trade",
 "Дейтрейдинг"
+],
+"Day trade kirish usuli": [
+"Day trade entry method",
+"Способ входа Day trade"
+],
+"Day trade’da batafsil": [
+"Details in Day trade",
+"Подробно в Day trade"
+],
+"Diapazon": [
+"Range",
+"Диапазон"
 ],
 "Diapazon:": [
 "Range:",
@@ -550,6 +634,10 @@
 "Doimiy zarar qilgan strategiya yoʻq.": [
 "No consistently losing strategies.",
 "Нет стабильно убыточных стратегий."
+],
+"Doska": [
+"Board",
+"Доска"
 ],
 "Email": [
 "Email",
@@ -594,6 +682,10 @@
 "Faqat taklif qilingan emaillar kira oladi.": [
 "Only invited emails can sign in.",
 "Войти могут только приглашённые email."
+],
+"Faqat zonadan": [
+"Zone only",
+"Только из зоны"
 ],
 "Fayl oʻqilmadi:": [
 "Couldn't read the file:",
@@ -847,6 +939,10 @@
 "Report",
 "Отчёт"
 ],
+"Holat": [
+"Status",
+"Статус"
+],
 "Holat boʻyicha": [
 "By status",
 "По статусу"
@@ -987,6 +1083,18 @@
 "Intraday robot · {0}",
 "Интрадей-робот · {0}"
 ],
+"Intraday robot: maʼlumot kutilmoqda": [
+"Intraday robot: waiting for data",
+"Интрадей-робот: ждём данные"
+],
+"Intraday robot: oxirgi setap yopildi — yangisini kuting": [
+"Intraday robot: last setup closed — wait for a new one",
+"Интрадей-робот: последний сетап закрыт — ждите новый"
+],
+"Intraday robot: setap yoʻq — kuting": [
+"Intraday robot: no setup — wait",
+"Интрадей-робот: сетапа нет — ждите"
+],
 "Intraday robotni yoqsangiz": [
 "If you turn on the intraday robot",
 "Если включить интрадей-робота"
@@ -1059,6 +1167,10 @@
 "Note (optional)",
 "Комментарий (необязательно)"
 ],
+"Jadval": [
+"Table",
+"Таблица"
+],
 "Jami": [
 "Total",
 "Всего"
@@ -1079,6 +1191,10 @@
 "Live news",
 "Новости онлайн"
 ],
+"Jonli yangiliklar (TradingView)": [
+"Live news (TradingView)",
+"Новости онлайн (TradingView)"
+],
 "Jonli: {0} {1} — bal {2}/{3} Kirish zonasi {4}–{5}, {6} {7}, {8} {9}.": [
 "Live: {0} {1} — score {2}/{3} Entry zone {4}–{5}, {6} {7}, {8} {9}.",
 "Онлайн: {0} {1} — балл {2}/{3} Зона входа {4}–{5}, {6} {7}, {8} {9}."
@@ -1098,6 +1214,10 @@
 "Juda tez ulanish yoki birjalar orasidagi farq kerak — chakana savdoda imkonsiz": [
 "Needs ultra-fast connections or cross-exchange gaps — impossible for retail",
 "Нужно сверхбыстрое подключение или разница между биржами — недоступно розничному трейдеру"
+],
+"Juftlik": [
+"Pair",
+"Пара"
 ],
 "Juftlik instrumentining tarixi yoʻq": [
 "No history for the paired instrument",
@@ -1166,6 +1286,10 @@
 "Kam savdo": [
 "Few trades",
 "Мало сделок"
+],
+"Kartalar": [
+"Cards",
+"Карточки"
 ],
 "Katta taymfreym trendi mos": [
 "Higher-timeframe trend agrees",
@@ -1271,6 +1395,10 @@
 "Entry (Claude)",
 "Вход (Claude)"
 ],
+"Kirish (darhol)": [
+"Entry (at market)",
+"Вход (по рынку)"
+],
 "Kirish (hozir)": [
 "Entry (now)",
 "Вход (сейчас)"
@@ -1311,6 +1439,10 @@
 "Entry condition:",
 "Условие входа:"
 ],
+"Kirish usuli": [
+"Entry method",
+"Способ входа"
+],
 "Kirish va stop-loss narxini kiriting.": [
 "Enter the entry and stop-loss prices.",
 "Введите цену входа и стоп-лосс."
@@ -1334,6 +1466,10 @@
 "Kirish {0}": [
 "Entry {0}",
 "Вход {0}"
+],
+"Kirish {0} (darhol)": [
+"Entry {0} (at market)",
+"Вход {0} (по рынку)"
 ],
 "Kirish — zona oʻrtasi ({0}), limit order. Darajalarni oʻzgartirsangiz, lot qayta hisoblanadi.": [
 "Entry — zone middle ({0}), limit order. If you change the levels, the lot is recalculated.",
@@ -1387,6 +1523,10 @@
 "Show more",
 "Показать ещё"
 ],
+"Koʻrinish": [
+"View",
+"Вид"
+],
 "Koʻrsatish": [
 "Show",
 "Показать"
@@ -1402,6 +1542,14 @@
 "Kuchli yangilikdan {0} daqiqa oldin va {1} daqiqa keyin robot yangi signal bermaydi — bu vaqtda savdo xavfli.": [
 "The robot gives no new signals {0} minutes before and {1} minutes after high-impact news — trading then is risky.",
 "Робот не даёт новых сигналов за {0} минут до и {1} минут после важной новости — торговать в это время рискованно."
+],
+"Kun": [
+"Day",
+"День"
+],
+"Kun diapazoni": [
+"Day range",
+"Дневной диапазон"
 ],
 "Kun nomaʼlum": [
 "Unknown day",
@@ -1422,6 +1570,10 @@
 "Kutilganidan yaxshi chiqsa": [
 "If better than expected",
 "Если лучше ожиданий"
+],
+"Kutilmoqda": [
+"Waiting",
+"Ожидание"
 ],
 "Kutish": [
 "Waiting",
@@ -1483,6 +1635,10 @@
 "Liquidity:",
 "Ликвидность:"
 ],
+"Limit": [
+"Limit",
+"Лимит"
+],
 "Limit kirish berildi": [
 "Limit entry given",
 "Выдан лимитный вход"
@@ -1514,6 +1670,14 @@
 "London": [
 "London",
 "Лондон"
+],
+"London close": [
+"London close",
+"Закрытие Лондона"
+],
+"London kill zone": [
+"London kill zone",
+"Лондон kill zone"
 ],
 "London oldidan": [
 "Before London",
@@ -1719,6 +1883,14 @@
 "If price returns, the re-entry zone: {0} {1} {2}–{3}.",
 "Если цена вернётся, зона повторного входа: {0} {1} {2}–{3}."
 ],
+"Narx zonada edi — darhol kirildi": [
+"Price was in the zone — entered at market",
+"Цена была в зоне — вход по рынку"
+],
+"Narx zonada — hozirgi narxda kirish. {0} va {1} quyida.": [
+"Price is in the zone — enter at the current price. {0} and {1} below.",
+"Цена в зоне — вход по текущей цене. {0} и {1} ниже."
+],
 "Narx zonada — {0} da tasdiq (CHoCH) boʻlsa kiring": [
 "Price is in the zone — enter on confirmation (CHoCH) on {0}",
 "Цена в зоне — входите при подтверждении (CHoCH) на {0}"
@@ -1803,13 +1975,21 @@
 "From the Navigator, drag",
 "Из Навигатора перетащите"
 ],
+"Nega zona emas:": [
+"Why not the zone:",
+"Почему не зона:"
+],
+"Nega zona emas?": [
+"Why not the zone?",
+"Почему не зона?"
+],
 "New York": [
 "New York",
 "Нью-Йорк"
 ],
 "New York kill zone": [
 "New York kill zone",
-"Kill zone Нью-Йорка"
+"Нью-Йорк kill zone"
 ],
 "New York oldidan": [
 "Before New York",
@@ -1871,6 +2051,10 @@
 "Asian low",
 "Минимум Азии"
 ],
+"Osiyo sessiyasi": [
+"Asian session",
+"Азиатская сессия"
+],
 "Osiyo sessiyasi teng choʻqqilari ({0}) olingan": [
 "Asian session equal highs ({0}) taken",
 "Равные максимумы азиатской сессии ({0}) сняты"
@@ -1918,6 +2102,10 @@
 "Oxirgi xabarlar": [
 "Latest alerts",
 "Последние уведомления"
+],
+"Oxirgi {0} kun": [
+"Last {0} days",
+"Последние {0} дн."
 ],
 "Oxirgi {0} setap {1} ga yetdi. Keyin nima boʻladi:": [
 "The last {0} setup reached {1}. What happens next:",
@@ -2139,6 +2327,10 @@
 "With robot levels",
 "С уровнями робота"
 ],
+"Robot kuzatadigan juftliklar": [
+"Pairs the robot watches",
+"Пары, которые отслеживает робот"
+],
 "Robot tahlili": [
 "Robot analysis",
 "Анализ робота"
@@ -2183,6 +2375,10 @@
 "Remove from list",
 "Убрать из списка"
 ],
+"Roʻyxatni sayt egasi oʻzgartiradi.": [
+"The site owner changes this list.",
+"Список меняет владелец сайта."
+],
 "S {0}": [
 "S {0}",
 "S {0}"
@@ -2194,6 +2390,10 @@
 "Sana": [
 "Date",
 "Дата"
+],
+"Saqlandi — keyingi setapdan boshlab amal qiladi.": [
+"Saved — applies from the next setup.",
+"Сохранено — действует со следующего сетапа."
 ],
 "Saqlash": [
 "Save",
@@ -2283,6 +2483,10 @@
 "The server tests all instruments every day. In queue: {0}.",
 "Сервер каждый день проверяет все инструменты. В очереди: {0}."
 ],
+"Server holati yuklanmoqda…": [
+"Loading server status…",
+"Загружаем статус сервера…"
+],
 "Server hozir strategiyalarni sinamoqda — bir necha daqiqada tayyor boʻladi.": [
 "The server is testing strategies now — ready in a few minutes.",
 "Сервер сейчас тестирует стратегии — будет готово через несколько минут."
@@ -2302,6 +2506,22 @@
 "Server maʼlumoti yuklanmoqda…": [
 "Loading server data…",
 "Загрузка данных сервера…"
+],
+"Server shu juftliklarni {0}/{1} tahlil qiladi (Day trade {2} va skalping). Signallar Telegramga va «Signallar tahlili»ga tushadi, Day trade sahifasidagi skaner ham shu roʻyxatni koʻrsatadi.": [
+"The server analyses these pairs {0}/{1} (Day trade {2} and scalping). Signals go to Telegram and to «Signal analysis»; the scanner on the Day trade page shows the same list.",
+"Сервер анализирует эти пары {0}/{1} (Day trade {2} и скальпинг). Сигналы приходят в Telegram и в «Анализ сигналов», сканер на странице Day trade показывает этот же список."
+],
+"Server {0} ta juftlikni {1}/{2} kuzatadi (yangilanish har {3} daqiqada). Qatorni bossangiz — shu juftlik yuqorida ochiladi. Roʻyxat ⚙ Sozlamada.": [
+"The server watches {0} pairs {1}/{2} (updates every {3} minutes). Tap a row to open that pair above. The list is in ⚙ Settings.",
+"Сервер следит за {0} парами {1}/{2} (обновление каждые {3} минуты). Нажмите строку — пара откроется выше. Список — в ⚙ Настройках."
+],
+"Server {0}/{1}": [
+"Server {0}/{1}",
+"Сервер {0}/{1}"
+],
+"Server {0}/{1} kuzatadi · bu tugma faqat shu qurilmadagi yangilanish va xabar uchun": [
+"The server watches {0}/{1} · this button only controls updates and alerts on this device",
+"Сервер следит {0}/{1} · эта кнопка управляет только обновлением и уведомлениями на этом устройстве"
 ],
 "Sessiya boʻyicha": [
 "By session",
@@ -2351,9 +2571,21 @@
 "Setup closed",
 "Сетап закрыт"
 ],
+"Setap zonasi": [
+"Setup zone",
+"Зона сетапа"
+],
 "Setap:": [
 "Setup:",
 "Сетап:"
+],
+"Setap: {0} · bal {1} · savdo ochiq": [
+"Setup: {0} · score {1} · trade open",
+"Сетап: {0} · балл {1} · сделка открыта"
+],
+"Setap: {0} · bal {1} · zona kutilmoqda": [
+"Setup: {0} · score {1} · waiting for the zone",
+"Сетап: {0} · балл {1} · ждём зону"
 ],
 "Setaplar": [
 "Setups",
@@ -2395,6 +2627,10 @@
 "Signals are collected on the server {0}/{1}. When the site is opened from the Railway server, every setup and its result appear here.",
 "Сигналы собираются на сервере {0}/{1}. Когда сайт открыт с сервера Railway, здесь видны все сетапы и их результаты."
 ],
+"Silver Bullet": [
+"Silver Bullet",
+"Silver Bullet"
+],
 "Sinab boʻlmadi": [
 "Not testable",
 "Не проверить"
@@ -2407,6 +2643,10 @@
 "Syncing…",
 "Синхронизация…"
 ],
+"Siz": [
+"You",
+"Вы"
+],
 "Siz nima qildingiz": [
 "What you did",
 "Что вы сделали"
@@ -2414,6 +2654,10 @@
 "Siz soʻraganingizdek, faqat skalping va day trade": [
 "As you asked — scalping and day trading only",
 "Как вы просили — только скальпинг и дейтрейдинг"
+],
+"Siz:": [
+"You:",
+"Вы:"
 ],
 "Skalp": [
 "Scalp",
@@ -2607,6 +2851,10 @@
 "Confirmation is there, but price moved {0}R from the entry: place a {2} limit at {1}{3}",
 "Подтверждение есть, но цена ушла на {0}R от входа: поставьте лимит {2} на {1}{3}"
 ],
+"Tasdiq shami keldi — darhol kirildi": [
+"Confirmation candle — entered at market",
+"Свеча-подтверждение — вход по рынку"
+],
 "Tasdiqlash": [
 "Confirm",
 "Подтвердить"
@@ -2691,6 +2939,14 @@
 "Trend:",
 "Тренд:"
 ],
+"Tur va bal boʻyicha": [
+"By type and score",
+"По типу и баллу"
+],
+"Tur, bal va sessiya boʻyicha": [
+"By type, score and session",
+"По типу, баллу и сессии"
+],
 "Turi boʻyicha": [
 "By type",
 "По типу"
@@ -2706,6 +2962,10 @@
 "Twelve Data bilan aloqa yoʻq.": [
 "No connection to Twelve Data.",
 "Нет связи с Twelve Data."
+],
+"Twelve Data hisobidan koʻpi bilan {0} ta juftlik.": [
+"At most {0} pairs on the Twelve Data quota.",
+"Не больше {0} пар за счёт Twelve Data."
 ],
 "Twelve Data kalitini ulang": [
 "Connect the Twelve Data key",
@@ -2742,6 +3002,10 @@
 "Vaqt": [
 "Time",
 "Время"
+],
+"Vaqt tugadi": [
+"Time ran out",
+"Время вышло"
 ],
 "Vaqt tugadi — yopildi · {0}": [
 "Time limit — closed · {0}",
@@ -2790,6 +3054,14 @@
 "Yangi setap kutilmoqda.": [
 "Waiting for a new setup.",
 "Ждём новый сетап."
+],
+"Yangi setap: {0} {1} · bal {2} · kirish {3} (darhol), {4} {5} {6} {7}": [
+"New setup: {0} {1} · score {2} · entry {3} (at market), {4} {5} {6} {7}",
+"Новый сетап: {0} {1} · балл {2} · вход {3} (по рынку), {4} {5} {6} {7}"
+],
+"Yangi setap: {0} {1} · bal {2} · zona {3}–{4} {5} {6} {7} {8}": [
+"New setup: {0} {1} · score {2} · zone {3}–{4} {5} {6} {7} {8}",
+"Новый сетап: {0} {1} · балл {2} · зона {3}–{4} {5} {6} {7} {8}"
 ],
 "Yangilanmoqda…": [
 "Updating…",
@@ -2863,9 +3135,17 @@
 "Turn it on and {0}, {1}, {2} will also be watched on {3}; you'll be alerted at score {4}+.",
 "Включите — {0}, {1}, {2} тоже будут отслеживаться на {3}; уведомление при балле {4}+."
 ],
+"Yoʻnalish": [
+"Direction",
+"Направление"
+],
 "Yoʻnalish boʻyicha": [
 "By direction",
 "По направлению"
+],
+"Yoʻnalish — {0} va {1} dagi {2} {3}/{4} trendi bir xil boʻlsa {5} yoki {6}, boʻlmasa «aralash». Bu kirish signali emas: kirishni robot setapi va bali beradi.": [
+"Direction — {5} or {6} when the {2} {3}/{4} trend on {0} and {1} agrees, otherwise «mixed». This is not an entry signal: entries come from the robot's setup and score.",
+"Направление — {5} или {6}, если тренд {2} {3}/{4} на {0} и {1} совпадает, иначе «смешанно». Это не сигнал на вход: вход даёт сетап и балл робота."
 ],
 "Yoʻnalish — {0} va {1} dagi {2} {3}/{4} trendi. Bu kirish signali emas: kirishni robot setapi va bali beradi.": [
 "Direction is the {2} {3}/{4} trend on {0} and {1}. It isn't an entry signal: entries come from the robot's setup and score.",
@@ -2919,6 +3199,10 @@
 "Losing",
 "Убыточные"
 ],
+"Zararsiz ({0})": [
+"Breakeven ({0})",
+"Безубыток ({0})"
+],
 "Zararsiz yopildi ({0})": [
 "Closed at breakeven ({0})",
 "Закрыта в безубыток ({0})"
@@ -2950,6 +3234,10 @@
 "Zona yonida {0}/{1} S/R yoʻq": [
 "No {0}/{1} S/R next to the zone",
 "Рядом с зоной нет S/R {0}/{1}"
+],
+"Zona {0}–{1}": [
+"Zone {0}–{1}",
+"Зона {0}–{1}"
 ],
 "Zona, faol, natija yoki bekor": [
 "Zone, active, result or cancelled",
@@ -2987,6 +3275,10 @@
 "Apr",
 "апр"
 ],
+"aralash": [
+"mixed",
+"смешанно"
+],
 "asosiy": [
 "main",
 "основной"
@@ -2998,6 +3290,10 @@
 "bajarilgan": [
 "met",
 "выполнено"
+],
+"bal {0}+ boʻlgan setaplarda narx koʻpincha zonaga qaytmaydi (tarixiy sinovda ~{1} ida qaytmagan). Shuning uchun kirish hozirgi narxda: {2} oʻsha, {3} — {4} va {5}. Faqat zonadan kirishni sayt egasi ⚙ Sozlamada tanlaydi.": [
+"in setups with a score of {0}+ price usually does not come back to the zone (in historical tests it did not in ~{1}). So the entry is at the current price: same {2}, {3} — {4} and {5}. The site owner can switch to zone-only entries in ⚙ Settings.",
+"в сетапах с баллом {0}+ цена обычно не возвращается в зону (в историческом тесте — в ~{1} случаев). Поэтому вход по текущей цене: {2} тот же, {3} — {4} и {5}. Вход только из зоны владелец сайта включает в ⚙ Настройках."
 ],
 "ball va undan yuqori": [
 "points and above",
@@ -3047,6 +3343,14 @@
 "bullish {0} {1}–{2}",
 "бычий {0} {1}–{2}"
 ],
+"butun davr": [
+"all time",
+"весь период"
+],
+"chiqish {0}": [
+"exit {0}",
+"выход {0}"
+],
 "da hisob oching va balansni toʻldiring.": [
 "— open an account and top up the balance.",
 "— откройте счёт и пополните баланс."
@@ -3055,9 +3359,25 @@
 "in.",
 "в."
 ],
+"darhol": [
+"at market",
+"по рынку"
+],
+"darhol kirildi — savdo ochiq": [
+"entered at market — trade open",
+"вход по рынку — сделка открыта"
+],
+"darhol kirish (bal ≥{0})": [
+"entry at market (score ≥{0})",
+"вход по рынку (балл ≥{0})"
+],
 "dek": [
 "Dec",
 "дек"
+],
+"discount": [
+"discount",
+"дисконт"
 ],
 "discount (sotib olish uchun qulayroq).": [
 "discount (better for buying).",
@@ -3138,6 +3458,10 @@
 "iPhone (Safari): Ulashish → «Bosh ekranga».": [
 "iPhone (Safari): Share → \"Add to Home Screen\".",
 "iPhone (Safari): Поделиться → «На экран „Домой“»."
+],
+"indikatorlar {0}/{1}": [
+"indicators {0}/{1}",
+"индикаторы {0}/{1}"
 ],
 "intraday robot oʻchiq": [
 "intraday robot off",
@@ -3227,6 +3551,14 @@
 "grey {0} {1}",
 "серая {0} {1}"
 ],
+"kuzatuv oʻchiq": [
+"watching off",
+"наблюдение выключено"
+],
+"kuzatuvda {0} ta juftlik": [
+"pairs watched: {0}",
+"пар под наблюдением: {0}"
+],
 "lekin xavf baribir sozlamadagi % da qoladi.": [
 "but the risk still stays at the % from settings.",
 "но риск всё равно остаётся в % из настроек."
@@ -3295,6 +3627,10 @@
 "price didn't come back",
 "цена не вернулась"
 ],
+"narx zonada — kirish": [
+"price in the zone — entry",
+"цена в зоне — вход"
+],
 "narx {0}": [
 "price {0}",
 "цена {0}"
@@ -3347,6 +3683,10 @@
 "Nov",
 "ноя"
 ],
+"ochiq": [
+"open",
+"открыт"
+],
 "okt": [
 "Oct",
 "окт"
@@ -3367,9 +3707,17 @@
 "on the last candle",
 "на последней свече"
 ],
+"oxirgi {0} kun": [
+"last {0} days",
+"последние {0} дн."
+],
 "oxirgi {0} setap yopildi": [
 "the last {0} setup closed",
 "последний сетап {0} закрыт"
+],
+"oʻrtada": [
+"middle",
+"середина"
 ],
 "oʻrtasida": [
 "in the middle",
@@ -3386,6 +3734,10 @@
 "platform.claude.com": [
 "platform.claude.com",
 "platform.claude.com"
+],
+"premium": [
+"premium",
+"премиум"
 ],
 "premium (sotish uchun qulayroq).": [
 "premium (better for selling).",
@@ -3427,6 +3779,10 @@
 "trades",
 "сделок"
 ],
+"savdo ochiq": [
+"trade open",
+"сделка открыта"
+],
 "sayt manzili": [
 "site address",
 "адрес сайта"
@@ -3442,6 +3798,10 @@
 "sessiyalar) shu yerda tuziladi.": [
 "sessions) is built here.",
 "сессии) строится здесь."
+],
+"setap yoʻq": [
+"no setup",
+"сетапа нет"
 ],
 "setap zonasi {0}–{1}": [
 "setup zone {0}–{1}",
@@ -3511,6 +3871,14 @@
 "Jan",
 "янв"
 ],
+"yana {0} daqiqa": [
+"{0} min left",
+"ещё {0} мин"
+],
+"yana ~{0} soat": [
+"~{0} h left",
+"ещё ~{0} ч"
+],
 "yangi": [
 "new",
 "новый"
@@ -3535,6 +3903,10 @@
 "closed: not entered — price didn't come back",
 "закрыт: входа не было — цена не вернулась"
 ],
+"yopildi: {0} ✓": [
+"closed: {0} ✓",
+"закрыт: {0} ✓"
+],
 "yopilgan pozitsiyalar jurnalga qoʻshiladi.": [
 "closed positions are added to the journal.",
 "закрытые позиции добавятся в журнал."
@@ -3542,6 +3914,10 @@
 "yopilgan savdo yoʻq": [
 "no closed trades",
 "закрытых сделок нет"
+],
+"yoʻnalish bor, setap shartlari toʻliq emas": [
+"direction is there, setup conditions not complete",
+"направление есть, условия сетапа не полные"
 ],
 "yoʻq": [
 "no",
@@ -3554,6 +3930,18 @@
 "zaiflashdi": [
 "weakened",
 "ослаб"
+],
+"zona": [
+"zone",
+"зона"
+],
+"zonaga qaytishi kutilmoqda": [
+"waiting for a return to the zone",
+"ждём возврата в зону"
+],
+"zonaga qaytishi kutilmoqda · yana ~{0} soat": [
+"waiting for a return to the zone · ~{0} h left",
+"ждём возврата в зону · ещё ~{0} ч"
 ],
 "{0}": [
 "{0}",
@@ -3598,6 +3986,10 @@
 "{0} bearish {1} {2}–{3}": [
 "{0} bearish {1} {2}–{3}",
 "{0} медвежий {1} {2}–{3}"
+],
+"{0} beradigan juftliklar limitsiz; qolganlari Twelve Data hisobidan, koʻpi bilan {1} ta.": [
+"Pairs from {0} are unlimited; the rest use the Twelve Data quota, {1} at most.",
+"Пары от {0} — без лимита; остальные идут за счёт Twelve Data, не больше {1}."
 ],
 "{0} bullish CHoCH {1}": [
 "{0} bullish CHoCH {1}",
@@ -3706,6 +4098,10 @@
 "{0} gacha {1}": [
 "{1} to {0}",
 "{1} до {0}"
+],
+"{0} har {1} daqiqada tekshiriladi": [
+"{0} is checked every {1} minutes",
+"{0} проверяется каждые {1} минут"
 ],
 "{0} hisoblanmadi": [
 "{0} not calculated",
@@ -4150,6 +4546,10 @@
 "{0}: {1} da pastga CHoCH": [
 "{0}: bearish CHoCH on {1}",
 "{0}: CHoCH вниз на {1}"
+],
+"{0}–{1} · kutilmaydi": [
+"{0}–{1} · not waited for",
+"{0}–{1} · не ждём"
 ],
 "«Kontrakt sozlamalari»da oʻzgartiring.": [
 "change it in \"Contract settings\".",

@@ -264,7 +264,7 @@ tr.past{opacity:.55}tr.nx td{background:var(--warn);color:var(--wink)}
 #cmt,#smt{font-size:20px;font-weight:700;line-height:1.2}
 .lst{font-size:13px;color:var(--mute);margin:8px 2px 0}
 .ap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:16px}
-@media(min-width:900px){.ap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+@media(min-width:900px){.ap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
 .lvls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
 @media(max-width:520px){.lvls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lvls:empty{display:none}
@@ -509,9 +509,17 @@ li.inf{opacity:.75}
 .scn,.rx{display:grid;gap:4px;font-size:14px}
 .fxl{display:flex;flex-wrap:wrap;gap:6px}
 .fxi{padding:2px 8px;border-radius:8px;background:var(--zone);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
-.bi{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
-.bih{display:flex;align-items:baseline;gap:10px;min-height:44px;padding:0;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;font-size:15px}
-.bih .px{margin-left:auto;font-variant-numeric:tabular-nums}
+.bil{gap:0}
+.bi{display:grid;gap:4px;padding:0 0 4px;border-bottom:1px solid var(--line)}.bi:last-child{border-bottom:0}
+.bih,.bhd{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;grid-template-areas:"s p c" "t o d";gap:2px 10px;align-items:center}
+.bih{width:100%;min-height:52px;padding:6px 8px;margin:0;border:0;border-radius:10px;background:none;color:var(--ink);text-align:left;cursor:pointer;font-size:14.5px;font-weight:400}
+.bih:hover{background:var(--zone)}
+.bih .bs{grid-area:s;font-weight:700}.bih .px{grid-area:p;text-align:right;font-variant-numeric:tabular-nums;font-family:"Space Grotesk",Inter,sans-serif}.bih .bc{grid-area:c;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.bih .btr{grid-area:t;font-size:13px;color:var(--mute)}.bih .bpos{grid-area:o;font-size:13px;text-align:right}.bih .bdir{grid-area:d;justify-self:end;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--zone)}
+.bdir.up{background:color-mix(in srgb,var(--buy) 14%,transparent)}.bdir.dn{background:color-mix(in srgb,var(--sell) 14%,transparent)}
+.bhd{display:none;padding:0 8px 6px;font-size:12px;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line)}
+.bi .bits{padding:0 8px}
+@media(min-width:1100px){.bih,.bhd{grid-template-columns:minmax(64px,1fr) auto 62px 104px 76px 68px;grid-template-areas:"s p c t o d"}.bih{min-height:44px}.bhd{display:grid}.bhd span:nth-child(n+2){text-align:right}.bhd span:nth-child(4){text-align:left}}
 .bits{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mute)}
 .bv{font-size:13px;font-weight:600}
 .pill.pb{background:color-mix(in srgb,var(--buy) 16%,transparent);color:var(--buy)}
@@ -626,3 +634,92 @@ body.gfull #v-grafik .gtools{position:fixed;z-index:51;left:8px;right:8px;bottom
 #zlang button{min-height:44px}
 .m5how>summary{font-weight:600;min-height:44px}
 .m5how[open]>summary{margin-bottom:6px}
+
+/* Grafik ostidagi qisqa setap qatori */
+.gsu{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:14.5px}
+.gsu b{font-weight:700}.gsu a{margin-left:auto;font-weight:600}.gsu .sgsc{padding:1px 9px;border-radius:99px;background:var(--zone);color:var(--mute);font:700 14px/1.5 "Space Grotesk",Inter,sans-serif}
+.gsu .sgsc.mid{background:var(--zone2);color:var(--link)}.gsu .sgsc.hi{background:color-mix(in srgb,var(--buy) 16%,transparent);color:var(--buy)}
+#v-asosiy .srow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 -4px}
+/* Bugun: yangiliklar kartasi chap ustundagi kartalar balandligiga choʻzilmasin */
+@media(min-width:900px){.today{grid-template-rows:auto auto 1fr;align-items:start}.today>section:nth-child(2){align-self:start}}
+
+/* ---- Signallar: ixcham xulosa, bitta filtr paneli, jadval / doska / kartalar ---- */
+.sgsum{display:grid;gap:14px 24px;margin-bottom:12px}
+@media(min-width:900px){.sgsum{grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1.3fr);align-items:start}}
+.sgsum .h3{margin:0 0 10px}.sgsum .h3 small{font-weight:500;font-size:13px}
+.sgs2,.sgs3{display:grid;gap:10px}
+.sgsum .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+table.sgbt caption{text-align:left;font-weight:600;font-size:14px;padding:0 0 2px;color:var(--ink)}
+table.sgbt th,table.sgbt td{padding:5px 6px;font-size:13.5px}
+.sgbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 12px}
+.sgbar .seg{flex:0 0 auto}
+.sgbar .seg button{flex:0 0 auto;min-height:36px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.sgbar .cnt{margin-left:3px;font-size:12px;opacity:.72;font-variant-numeric:tabular-nums}
+.sgsels{display:flex;flex-wrap:wrap;gap:8px}
+.sgsel select{width:auto;height:40px;padding:0 10px;font-size:14px;border-radius:10px}
+.sgh{align-items:flex-end}.sgh p{margin:4px 0 0;font-size:13.5px}.sgview{flex:0 0 auto}.sgview button{flex:0 0 auto;min-height:36px;padding:4px 14px;font-size:14px}
+.sgses>summary{cursor:pointer;font-weight:600;font-size:14px;padding:4px 0;color:var(--link)}.sgses[open]>summary{color:var(--ink)}.sgses table caption{display:none}
+@media(max-width:699px){
+ .sgbar .sgseg{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.sgbar .sgseg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:44px;padding:3px 2px;font-size:13px;line-height:1.2}.sgbar .sgseg .cnt{margin:0;font-size:11.5px}
+ .sgsels{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.sgsel select{width:100%;padding:0 4px;font-size:13px}
+ .sgview{display:none}
+}
+/* jadval */
+.sgtabw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--rc);background:var(--bg)}
+.sgtab{min-width:940px;font-size:14px;font-variant-numeric:tabular-nums}
+.sgtab thead th{position:sticky;top:0;background:var(--zone);color:var(--mute);font-size:12.5px;font-weight:600;text-align:left;padding:8px 10px;white-space:nowrap}
+.sgtab td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+.sgtab td.sgn{font-family:"Space Grotesk",Inter,sans-serif}
+.sgtab td small{font-family:Inter,sans-serif;font-size:12px}
+.sgtab tr.sgr:hover td{background:color-mix(in srgb,var(--zone) 55%,transparent)}
+.sgtab tr.sgr.cancel td{color:var(--mute)}.sgtab tr.sgr.cancel td b{opacity:.85}
+.sgtab .sgtm{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}.sgtab .sgtm time{color:var(--mute);font-size:13px}
+.sgx{flex:none;width:28px;height:28px;min-height:0;padding:0;border-radius:8px;background:transparent;color:var(--mute);position:relative}
+.sgx::before{content:"";position:absolute;left:10px;top:9px;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.sgx[aria-expanded=true]::before{transform:rotate(45deg);left:10px;top:7px}
+.sgx:hover{background:var(--zone);color:var(--ink)}
+.sgsc{display:inline-block;min-width:36px;padding:1px 8px;border-radius:99px;background:var(--zone);color:var(--mute);font:700 14px/1.5 "Space Grotesk",Inter,sans-serif;text-align:center}
+.sgsc.mid{background:var(--zone2);color:var(--link)}.sgsc.hi{background:color-mix(in srgb,var(--buy) 16%,transparent);color:var(--buy)}
+.sgs{font-size:13.5px}.sgtab td.sgs{white-space:normal;min-width:120px;max-width:190px;line-height:1.3}.sgs.wait{color:var(--wink)}.sgs.live{color:var(--link);font-weight:600}.sgs.cancel{color:var(--mute)}
+.sgms{width:auto;height:32px;padding:0 6px;font-size:13px;border-radius:8px;max-width:150px}
+.sgtab tr.sgd td{background:var(--zone);padding:10px 14px 12px 44px;white-space:normal}
+.sgdx{display:grid;gap:10px 28px}
+@media(min-width:900px){.sgtab .sgdx{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+.sgdi{display:grid;gap:6px;align-content:start}.sgdi p{margin:0;font-size:14px}
+.sgwhy{padding:8px 10px;border-left:3px solid var(--cob);background:var(--bg);border-radius:0 8px 8px 0}
+.sgmeta{font-size:13px}
+.sgempty{margin:0;padding:14px 4px}
+/* doska */
+.sgboard{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+.sgcol{background:var(--zone);border-radius:var(--rc);padding:10px;min-width:0}
+.sgcol h3{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 8px;font-size:14px}
+.sgcol h3 .cnt{min-width:26px;padding:0 8px;border-radius:99px;background:var(--bg);color:var(--mute);font:600 12.5px/1.7 Inter,sans-serif;text-align:center}
+.sgcol .sglist{max-height:70vh;overflow-y:auto;gap:8px;padding-right:2px}
+.sgcol.wait h3{color:var(--wink)}.sgcol.live h3{color:var(--link)}
+@media(max-width:899px){.sgboard{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.sgcol{flex:0 0 min(86vw,340px);scroll-snap-align:start}}
+/* kartalar (roʻyxat va doska) */
+.sgi{padding:0;gap:0}
+.sgi>details>summary{display:grid;gap:6px;padding:12px 14px;cursor:pointer;list-style:none;font-weight:400;position:relative;min-height:0}
+.sgi>details>summary::after{position:absolute;right:16px;bottom:18px;margin:0}.sgi>details[open]>summary::after{bottom:14px}
+.sgi .sgfoot{padding-right:26px}
+.sgi>details>summary::-webkit-details-marker{display:none}
+.sgi>details[open]>summary{border-bottom:1px solid var(--line)}
+.sgi>details>.sgdx{padding:10px 14px 4px}
+.sgi .sgm{display:flex;align-items:center;gap:8px;padding:8px 14px 12px}
+.sgi .sgt .sgsc{margin-left:auto}
+.sgi .sgz{font-size:14.5px}
+.sgfoot{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:13.5px}.sgfoot time{margin-left:auto;font-size:12.5px}
+.sgcol .sgi>details>summary{padding:10px 12px}.sgcol .sgt b{font-size:14px}.sgcol .sgt{gap:2px 8px}.sgcol .sgz{font-size:13.5px}.sgcol .sgfoot{font-size:12.5px}
+.sgcol .sgdx{padding:8px 12px 2px;gap:8px}.sgcol .sgi .sgm{padding:6px 12px 10px}
+
+@media(min-width:900px){#sglist:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.sgs3{display:grid;gap:10px;align-content:start}.sgs3>summary{font-size:14px;color:var(--link);min-height:36px}.sgs3[open]>summary{color:var(--ink)}
+@media(min-width:900px){.sgs3>summary{display:none}}
+/* Sozlama: server kuzatadigan juftliklar */
+.chkg.wsel{display:flex;flex-wrap:wrap;gap:8px}
+.chkg.wsel button{min-height:40px;padding:0 14px;font-size:14px}
+.chkg.wsel button[aria-pressed=true]{background:var(--cob);color:#fff}
+.chkg.wsel button[aria-pressed=true]:hover{background:var(--cobh)}
+.chkg.wsel button:disabled{opacity:.75;cursor:default}
+#enseg button{white-space:normal;line-height:1.25}
+.sgsum .h3 small{margin-left:6px}
