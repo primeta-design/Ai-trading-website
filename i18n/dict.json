@@ -887,6 +887,14 @@
 "No strategy is proven on this instrument's history yet, so the score comes only from the robot's core factors — we don't trust lucky results.",
 "Пока ни одна стратегия не доказана на истории этого инструмента, поэтому балл — только из основных факторов робота: случайным результатам мы не доверяем."
 ],
+"Hozircha {0} qaytdi": [
+"Retraced to {0} so far",
+"Пока откат до {0}"
+],
+"Hozircha {0} qaytdi · {1} {2}–{3}": [
+"Retraced to {0} so far · {1} {2}–{3}",
+"Пока откат до {0} · {1} {2}–{3}"
+],
 "Hozirgi parol": [
 "Current password",
 "Текущий пароль"
@@ -1554,6 +1562,10 @@
 "Maqsadlar: Fib {0} (impuls choʻqqisi), {1} va {2} kengaytmalari yoki olinmagan likvidlik.": [
 "Targets: Fib {0} (impulse extreme), {1} and {2} extensions or untaken liquidity.",
 "Цели: Fib {0} (вершина импульса), расширения {1} и {2} или неснятая ликвидность."
+],
+"Marja ≈ {0} ({1}).": [
+"Margin ≈ {0} ({1}).",
+"Маржа ≈ {0} ({1})."
 ],
 "Mashq": [
 "Practice",
@@ -2531,6 +2543,14 @@
 "Small stop — big lot, but the risk still stays at the % from settings.",
 "Маленький стоп — большой лот, но риск всё равно остаётся в % из настроек."
 ],
+"Stop {0} pips": [
+"Stop {0} pips",
+"Стоп {0} пипсов"
+],
+"Stop {0} punkt": [
+"Stop {0} points",
+"Стоп {0} пунктов"
+],
 "Stop-loss": [
 "Stop-loss",
 "Стоп-лосс"
@@ -2742,6 +2762,10 @@
 "Xabarlar": [
 "Notifications",
 "Сообщения"
+],
+"Xavf": [
+"Risk",
+"Риск"
 ],
 "Xavfli — hisobni yoʻqotish ehtimoli katta, ishlatilmaydi": [
 "Dangerous — high chance of blowing the account, not used",
@@ -3275,6 +3299,14 @@
 "price {0}",
 "цена {0}"
 ],
+"narx {0} ({1}) dan pastda": [
+"price below {0} ({1})",
+"цена ниже {0} ({1})"
+],
+"narx {0} ({1}) dan yuqorida": [
+"price above {0} ({1})",
+"цена выше {0} ({1})"
+],
 "ni bosing va kalitni nusxalang.": [
 "below and copy the key.",
 "ниже и скопируйте ключ."
@@ -3419,6 +3451,10 @@
 "setup — zone {0}–{1}, {2} {3}, {4} {5}.",
 "сетап — зона {0}–{1}, {2} {3}, {4} {5}."
 ],
+"shuning uchun lot {0}": [
+"so the lot is {0}",
+"поэтому лот {0}"
+],
 "sinaladi: signal shamidan keyingi sham ochilishida kirish (zona strategiyalarida — oʻsha darajada limit), {0} strategiyaniki yoki {1} {2}, {3} {4} (oʻrtachaga qaytish strategiyalarida — oʻrtacha qiymat), spred va sirpanish ayriladi. Day trade savdosi {5} soat, skalping {6} soat ichida yopiladi.": [
 ": entry at the open of the candle after the signal (zone strategies — a limit at that level), {0} from the strategy or {1} {2}, {3} {4} (mean-reversion strategies — the mean), spread and slippage subtracted. Day trades close within {5} hours, scalps within {6} hours.",
 ": вход на открытии свечи после сигнала (в зонных стратегиях — лимит на этом уровне), {0} от стратегии или {1} {2}, {3} {4} (в стратегиях возврата к среднему — среднее значение), спред и проскальзывание вычитаются. Дневная сделка закрывается в течение {5} ч, скальпинг — {6} ч."
@@ -3523,6 +3559,14 @@
 "{0}",
 "{0}"
 ],
+"{0} (Fib {1}) dan pastda yopilsa — setap bekor.": [
+"A close below {0} (Fib {1}) cancels the setup.",
+"Закрытие ниже {0} (Fib {1}) — сетап отменяется."
+],
+"{0} (Fib {1}) dan yuqorida yopilsa — setap bekor.": [
+"A close above {0} (Fib {1}) cancels the setup.",
+"Закрытие выше {0} (Fib {1}) — сетап отменяется."
+],
 "{0} (Fib {1}) dan {2}da yopilsa — setap bekor.": [
 "If it closes {2} {0} (Fib {1}) — the setup is cancelled.",
 "Если закроется {2} {0} (Fib {1}) — сетап отменяется."
@@ -3534,6 +3578,14 @@
 "{0} (ixtiyoriy)": [
 "{0} (optional)",
 "{0} (необязательно)"
+],
+"{0} < {1} · narx {2} ({3}) dan yuqorida": [
+"{0} < {1} · price above {2} ({3})",
+"{0} < {1} · цена выше {2} ({3})"
+],
+"{0} > {1} · narx {2} ({3}) dan pastda": [
+"{0} > {1} · price below {2} ({3})",
+"{0} > {1} · цена ниже {2} ({3})"
 ],
 "{0} CHoCH bearish {1}": [
 "{0} bearish CHoCH {1}",
@@ -3554,6 +3606,10 @@
 "{0} choʻqqi": [
 "{0} high",
 "максимум {0}"
+],
+"{0} choʻqqisi {1} olindi": [
+"{0} high {1} swept",
+"Снят максимум {0} {1}"
 ],
 "{0} da CHoCH ({1})": [
 "CHoCH on {0} ({1})",
@@ -3602,6 +3658,10 @@
 "{0} da yarmini yoping va {1} ni kirishga suring, {2} da yana {3}, qolgani {4} gacha. «Savdoga kirdim» ni bossangiz, buni robot kuzatib boradi.": [
 "At {0} close half and move {1} to entry, at {2} another {3}, the rest to {4}. Tap «I entered the trade» and the robot will track it.",
 "На {0} закройте половину и перенесите {1} на вход, на {2} ещё {3}, остаток до {4}. Нажмите «Я вошёл в сделку» — робот будет это отслеживать."
+],
+"{0} da yarmini yopsangiz {1}": [
+"closing half at {0} gives {1}",
+"закрыв половину на {0}, получите {1}"
 ],
 "{0} da {1} CHoCH yoki {2} kutilmoqda (oldin qarama-qarshi likvidlik olinsa yaxshi).": [
 "Waiting for a {1} CHoCH or {2} on {0} (better if opposite liquidity is taken first).",
@@ -3802,6 +3862,10 @@
 "{0} sweep + {1} CHoCH + bearish {2}": [
 "{0} sweep + {1} CHoCH + bearish {2}",
 "{0} sweep + {1} CHoCH + медвежий {2}"
+],
+"{0} sweep + {1} CHoCH impulsi + Fib {2}": [
+"{0} sweep + {1} CHoCH impulse + Fib {2}",
+"{0} sweep + импульс {1} CHoCH + Fib {2}"
 ],
 "{0} ta": [
 "{0}",

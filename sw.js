@@ -1,6 +1,6 @@
 /* Service worker: avval tarmoqdan oladi (doim yangi versiya), internet boʻlmasa keshdan ochadi va bildirishnomani bosganda saytni ochadi. API soʻrovlari keshlanmaydi. */
-const V='aitt-v31';
-const ASSETS=['./','./index.html','./assets/style.css?v=31','./assets/app.js?v=31','./assets/config.js?v=31','./assets/lab.js?v=31','./assets/bt.js?v=31','./assets/engine.js?v=31','./assets/scalp.js?v=31','./assets/i18n-dict.js?v=31','./assets/i18n.js?v=31','./assets/shell.js?v=31','./assets/today.js?v=31','./assets/draw.js?v=31','./assets/strats.js?v=31','./assets/vendor/lightweight-charts.standalone.production.js?v=31','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
+const V='aitt-v32';
+const ASSETS=['./','./index.html','./assets/style.css?v=32','./assets/app.js?v=32','./assets/config.js?v=32','./assets/lab.js?v=32','./assets/bt.js?v=32','./assets/engine.js?v=32','./assets/scalp.js?v=32','./assets/i18n-dict.js?v=32','./assets/i18n.js?v=32','./assets/shell.js?v=32','./assets/today.js?v=32','./assets/draw.js?v=32','./assets/strats.js?v=32','./assets/vendor/lightweight-charts.standalone.production.js?v=32','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
