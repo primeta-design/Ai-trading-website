@@ -9,7 +9,7 @@ const SMC=window.SMC;
 
 /* ---------- maʼlumotnomalar ---------- */
 const {INS,TD,W,WI}=LAB;
-const IV={M1:'1min',M15:'15min',H1:'1h',H4:'4h',D1:'1day'},OUT={M1:600,M15:500,H1:400,H4:260,D1:200},TFS={M1:60,M15:900,H1:3600,H4:14400,D1:86400},IVS={'1min':60,'5min':300,'15min':900,'1h':3600,'4h':14400,'1day':86400},RFX={M15:12e4,H1:6e5,H4:18e5,D1:36e5};
+const IV={M1:'1min',M5:'5min',M15:'15min',H1:'1h',H4:'4h',D1:'1day'},OUT={M1:600,M5:500,M15:500,H1:400,H4:260,D1:200},TFS={M1:60,M5:300,M15:900,H1:3600,H4:14400,D1:86400},IVS={'1min':60,'5min':300,'15min':900,'1h':3600,'4h':14400,'1day':86400},RFX={M1:6e4,M5:12e4,M15:12e4,H1:6e5,H4:18e5,D1:36e5};
 const BIAS={bullish:'Bullish — oʻsish',bearish:'Bearish — tushish',neutral:'Neytral'};
 const RES=[['open','Kutilmoqda'],['tp1','TP1 ✓'],['tp2','TP2 ✓'],['sl','SL ✗'],['be','Breakeven'],['skip','Kirilmadi']];
 const SRC={shot:'Claude · skrinshot',data:'Claude · jonli maʼlumot',auto:'Avto-tahlil · jonli'};
@@ -24,7 +24,7 @@ const SRV=!!window.AITT_SERVER;   /* Railway serveridan ochilgan: kalitlar serve
 if(SRV){const g0=KEY.get;KEY.get=k=>k==='td'?'server':g0(k)}
 const S={view:{g:'robot',s:'robot'},trades:[],tconf:null,dopen:{},A:null,F:null,auto:null,files:[],urls:[],busy:false,fbusy:false,manual:false,last:null,lastAuto:null,lastState:null,kzWas:null,fired:{},jdirty:false,tab:'signal',ctf:'M15',journal:[],liveOn:false,connMode:'settings',tvKey:''};
 const POLL={t:null,busy:false,stamps:[],until:0,err:{},stop:false};
-const SC={on:false,res:null,tf:'M1',fired:{},kzPrev:null,c1:null},CACHE={},MAIN=['M15','H1','H4','D1'];
+const SC={on:false,res:null,tf:'M1',fired:{},kzPrev:null,c1:null},CACHE={},MAIN=['M1','M5','M15','H1','H4','D1'];
 let ac=null,ctl=null,fctl=null,BARS={},LV={sym:''},ch=null,cs=null,pls=[],drawn=null,dip=null,sch=null,scs=null,se9=null,se21=null,sdrawn=null,spls=[];
 
 /* ---------- yordamchilar ---------- */
@@ -39,7 +39,8 @@ const usc=()=>$('acct').value==='USC';
 const money=n=>(n<0?'−':'')+(usc()?'':'$')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+(usc()?' USC':'');
 const hm=d=>new Date(d).toLocaleTimeString('uz',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const MON=['yan','fev','mar','apr','may','iyn','iyl','avg','sen','okt','noy','dek'];
-const dt=d=>{const x=new Date(d);return `${x.getDate()}-${MON[x.getMonth()]} ${hm(x)}`};
+const dt=d=>{const x=new Date(d);return tr(`${x.getDate()}-${MON[x.getMonth()]}`)+' '+hm(x)};
+const tr=s=>window.I18N?I18N.t(s):s;   /* kanvasdagi (grafik) matnlar uchun tarjima */
 const D=d=>d==='buy'?'BUY':d==='sell'?'SELL':'—';
 const st=m=>{$('st').textContent=m};
 const fst=m=>{$('fst').textContent=m};
@@ -487,7 +488,7 @@ function drawPrim(target,[chart,series],d){
   const bg=col('--bg');for(const[t,a,b,c]of txt){const w=x.measureText(t).width+6;if(!free(a-3,b,w,15))continue;x.fillStyle=rgba(bg,.78);x.fillRect(a-3,b-7.5,w,15);x.fillStyle=c;x.fillText(t,a,b)}
  });
 }
-function tick2(t,type){const d=new Date(t*1000);return type===0?String(d.getFullYear()):type===1?MON[d.getMonth()]:type===2?`${d.getDate()}-${MON[d.getMonth()]}`:hm(d)}
+function tick2(t,type){const d=new Date(t*1000);return type===0?String(d.getFullYear()):type===1?tr(MON[d.getMonth()]):type===2?tr(`${d.getDate()}-${MON[d.getMonth()]}`):hm(d)}
 function initChart(){
  if(ch)return true;
  if(!window.LightweightCharts){cmsg('Grafik kutubxonasi yuklanmadi','Sahifani yangilang.',false);return false}
@@ -495,6 +496,7 @@ function initChart(){
  ch=LightweightCharts.createChart($('chart'),{autoSize:true,layout:{background:{type:'solid',color:C.bg},textColor:C.ink,fontFamily:'Inter, system-ui, sans-serif'},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},rightPriceScale:{borderColor:C.line},timeScale:{borderColor:C.line,timeVisible:true,secondsVisible:false,rightOffset:6,tickMarkFormatter:tick2},localization:{timeFormatter:t=>dt(t*1000),priceFormatter:p=>f(p)},crosshair:{mode:0}});
  cs=ch.addCandlestickSeries({upColor:C.buy,downColor:C.sell,borderVisible:false,wickUpColor:C.buy,wickDownColor:C.sell});
  if(cs.attachPrimitive)cs.attachPrimitive(prim);
+ ch.subscribeCrosshairMove(p=>legend(p));
  return true;
 }
 function themeChart(){renderTV();themeS();drTheme();if(!ch)return;const C=cc();ch.applyOptions({layout:{background:{type:'solid',color:C.bg},textColor:C.ink},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},rightPriceScale:{borderColor:C.line},timeScale:{borderColor:C.line}});cs.applyOptions({upColor:C.buy,downColor:C.sell,wickUpColor:C.buy,wickDownColor:C.sell});marks()}
@@ -582,21 +584,56 @@ const act=()=>{const A=S.A;return A&&A.src==='data'&&A.sym===sym()&&Date.now()-A
 function marks(){
  if(!cs)return;const B=BARS[S.ctf];if(!B||!B.bars||!drawn){prim.set({z:[],l:[]});return}
  const b=B.bars,n=b.length;if(n<20)return;
- const C=cc(),a=SMC.atrA(b),L=S.ctf==='H4'||S.ctf==='D1'?2:3,P=SMC.pivots(b,L),St=SMC.structure(b,P,L),F=SMC.fvgs(b,a),z=[],l=[];
- let nb=0,ns=0;for(const e of St.ev.slice(-12).reverse()){const o=SMC.obFor(b,e),q=SMC.zoneState(b,o,e.i+1);if(q.broken>=0)continue;if(e.dir>0){if(nb>=2)continue;nb++}else{if(ns>=2)continue;ns++}z.push({t:b[o.i].t,top:o.top,bottom:o.bottom,fill:rgba(e.dir>0?C.buy:C.sell,.16),ink:e.dir>0?C.buy:C.sell,lab:'OB'})}
- for(const q of F.filter(q=>q.filled<0).slice(-4))z.push({t:b[q.i].t,top:q.top,bottom:q.bottom,fill:rgba(q.dir>0?C.buy:C.sell,.09),ink:q.dir>0?C.buy:C.sell,lab:'FVG'});
- for(const e of St.ev.slice(-6))l.push({t1:b[e.from].t,t2:b[e.i].t,p:e.lvl,c:e.dir>0?C.buy:C.sell,w:1.2,dash:[5,4],lab:e.type});
- const au=S.auto;if(au&&au.sym===sym()){const px=b[n-1].c,t0=b[Math.max(0,n-36)].t;for(const q of [...au.liq].sort((x,y)=>Math.abs(x.price-px)-Math.abs(y.price-px)).slice(0,4))l.push({t1:t0,t2:null,p:q.price,c:C.mute,w:1,dash:[2,3],lab:q.kind+(q.swept?' ✓':''),la:1})}
+ const C=cc(),a=SMC.atrA(b),L=S.ctf==='H4'||S.ctf==='D1'?2:3,P=SMC.pivots(b,L),St=SMC.structure(b,P,L),F=SMC.fvgs(b,a),z=[],l=[],Y=LAYS();
+ let nb=0,ns=0;if(Y.ob)for(const e of St.ev.slice(-12).reverse()){const o=SMC.obFor(b,e),q=SMC.zoneState(b,o,e.i+1);if(q.broken>=0)continue;if(e.dir>0){if(nb>=2)continue;nb++}else{if(ns>=2)continue;ns++}z.push({t:b[o.i].t,top:o.top,bottom:o.bottom,fill:rgba(e.dir>0?C.buy:C.sell,.16),ink:e.dir>0?C.buy:C.sell,lab:'OB'})}
+ if(Y.fvg)for(const q of F.filter(q=>q.filled<0).slice(-4))z.push({t:b[q.i].t,top:q.top,bottom:q.bottom,fill:rgba(q.dir>0?C.buy:C.sell,.09),ink:q.dir>0?C.buy:C.sell,lab:'FVG'});
+ if(Y.st)for(const e of St.ev.slice(-6))l.push({t1:b[e.from].t,t2:b[e.i].t,p:e.lvl,c:e.dir>0?C.buy:C.sell,w:1.2,dash:[5,4],lab:e.type});
+ gzPd(b,P,St,C,z,l,Y);
+ const au=S.auto;if(Y.liq&&au&&au.sym===sym()){const px=b[n-1].c,t0=b[Math.max(0,n-36)].t;for(const q of [...au.liq].sort((x,y)=>Math.abs(x.price-px)-Math.abs(y.price-px)).slice(0,4))l.push({t1:t0,t2:null,p:q.price,c:C.mute,w:1,dash:[2,3],lab:q.kind+(q.swept?' ✓':''),la:1})}
  const A=act();
  for(const p of pls)cs.removePriceLine(p);pls=[];
- if(A&&A.dir!=='none'&&A.el!=null&&A.sym===sym()){
-  const t0=A.st&&b.find(x=>x.t>=A.st);z.push({t:t0?t0.t:b[Math.max(0,n-24)].t,top:A.eh,bottom:A.el,fill:rgba(C.cob,.22),ink:C.cob,lab:A.src==='data'?'Kirish (Claude)':'Kirish'});
+ if(Y.set&&A&&A.dir!=='none'&&A.el!=null&&A.sym===sym()){
+  const t0=A.st&&b.find(x=>x.t>=A.st);z.push({t:t0?t0.t:b[Math.max(0,n-24)].t,top:A.eh,bottom:A.el,fill:rgba(C.cob,.22),ink:C.cob,lab:tr(A.src==='data'?'Kirish (Claude)':'Kirish')});
   const pl=(price,color,title,ls)=>pls.push(cs.createPriceLine({price,color,lineWidth:2,lineStyle:ls||0,axisLabelVisible:true,title}));
-  pl((A.el+A.eh)/2,C.cob,'Kirish');pl(A.sl,C.sell,'SL');if(A.t1!=null)pl(A.t1,C.buy,'TP1');if(A.t2!=null)pl(A.t2,C.buy,'TP2',2);
+  pl((A.el+A.eh)/2,C.cob,tr('Kirish'));pl(A.sl,C.sell,'SL');if(A.t1!=null)pl(A.t1,C.buy,'TP1');if(A.t2!=null)pl(A.t2,C.buy,'TP2',2);
  }
- for(const t of openTrades().filter(t=>t.tds===tdSym())){pls.push(cs.createPriceLine({price:t.e,color:C.ink,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'Savdo'}));pls.push(cs.createPriceLine({price:t.sl,color:C.sell,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'Savdo SL'}))}
+ for(const t of openTrades().filter(t=>t.tds===tdSym())){pls.push(cs.createPriceLine({price:t.e,color:C.ink,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:tr('Savdo')}));pls.push(cs.createPriceLine({price:t.sl,color:C.sell,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:tr('Savdo SL')}))}
  prim.set({z,l});
 }
+/* grafik qatlamlari (☰ Grafik): qaysi zonalar chiziladi */
+const LAYD={set:1,ob:1,fvg:1,gz:1,liq:1,st:1,pd:0};
+const LAYS=()=>Object.assign({},LAYD,LS.get('lay')||{});
+function layBtns(){const Y=LAYS();for(const b of $('glay').children)b.setAttribute('aria-pressed',String(!!Y[b.dataset.l]))}
+/* Golden zone (OTE 0.618–0.786) — oxirgi impuls boʻyicha; Premium/Discount — oxirgi swing diapazonining 50% chizigʻi */
+function gzPd(b,P,St,C,z,l,Y){
+ const n=b.length,e=St.ev[St.ev.length-1];
+ if(Y.gz&&e&&e.i<n-1){let s=e.from,x=e.i;for(let i=e.from;i<=e.i;i++)if(e.dir>0?b[i].l<b[s].l:b[i].h>b[s].h)s=i;for(let i=e.i;i<n;i++)if(e.dir>0?b[i].h>b[x].h:b[i].l<b[x].l)x=i;
+  const lo=e.dir>0?b[s].l:b[x].l,hi=e.dir>0?b[x].h:b[s].h,rg=hi-lo;
+  if(rg>0){const a1=e.dir>0?hi-rg*.786:lo+rg*.618,a2=e.dir>0?hi-rg*.618:lo+rg*.786,gold='rgb(214,164,42)';
+   z.push({t:b[x].t,top:a2,bottom:a1,fill:'rgba(214,164,42,.18)',ink:gold,lab:tr('Golden zone 0.62–0.79')});
+   l.push({t1:b[x].t,t2:null,p:(hi+lo)/2,c:gold,w:1,dash:[6,4],lab:'0.5',la:1})}}
+ if(Y.pd){const hs=P.filter(p=>p.k==='H'),ls=P.filter(p=>p.k==='L'),H=hs[hs.length-1],Lw=ls[ls.length-1];
+  if(H&&Lw){const hi=b[H.i].h,lo=b[Lw.i].l;if(hi>lo){const eq=(hi+lo)/2,t0=b[Math.min(H.i,Lw.i)].t;
+   z.push({t:t0,top:hi,bottom:eq,fill:rgba(C.sell,.06),ink:C.sell,lab:tr('Premium')});z.push({t:t0,top:eq,bottom:lo,fill:rgba(C.buy,.06),ink:C.buy,lab:tr('Discount')});
+   l.push({t1:t0,t2:null,p:eq,c:C.mute,w:1,dash:[3,3],lab:tr('Equilibrium'),la:1})}}}
+}
+/* jonli narx: har soniyada /api/tick → oxirgi sham yangilanadi (OANDA, Bitstamp, MT5 boʻlsa) */
+const LT={busy:false,ok:0,miss:0};
+async function liveTick(){
+ if(LT.busy||!SRV||document.hidden)return;const g=S.tab==='grafik'&&S.view.g!=='tv'&&cs&&drawn,sk=S.tab==='skalping'&&S.view.s!=='tv'&&scs&&sdrawn;if(!g&&!sk){$('glive').hidden=true;return}
+ const s=tdSym();if(!s)return;if(LT.miss>=5&&Date.now()-LT.ok<6e4)return;LT.busy=true;
+ try{const r=await fetch('/api/tick?s='+encodeURIComponent(s),{cache:'no-store',credentials:'same-origin'}),j=r.ok?await r.json():null;
+  if(!j||!j.ok||!isFinite(j.p)){LT.miss++;if(LT.miss>=5)LT.ok=Date.now();$('glive').hidden=true;return}LT.miss=0;
+  const ap=(B,sec,ser)=>{if(!B||B.s!==s||!B.bars||!B.bars.length)return null;const bs=B.bars,last=bs[bs.length-1],t=Math.floor(j.t/1000/sec)*sec;if(t<last.t)return null;
+   if(t===last.t){last.c=j.p;if(j.p>last.h)last.h=j.p;if(j.p<last.l)last.l=j.p}else bs.push({t,o:last.c,h:Math.max(last.c,j.p),l:Math.min(last.c,j.p),c:j.p});
+   const z=bs[bs.length-1];ser.update({time:z.t,open:z.o,high:z.h,low:z.l,close:z.c});return z};
+  if(g){const z=ap(BARS[S.ctf],TFS[S.ctf],cs);if(z){drawn.last=Math.max(drawn.last,z.t);$('glive').hidden=false;legend(null)}}
+  if(sk){const B=CACHE[s+'|M1'];if(B)ap(B,60,scs)}
+ }catch(e){LT.miss++}finally{LT.busy=false}
+}
+function legend(p){const el=$('clg');if(!el||!cs)return;const B=BARS[S.ctf];if(!B||!B.bars||!B.bars.length){el.textContent='';return}
+ let x=null;if(p&&p.time!=null){x=B.bars.find(v=>v.t===p.time)}if(!x)x=B.bars[B.bars.length-1];const pv=B.bars[B.bars.indexOf(x)-1],ch2=pv?(x.c/pv.c-1)*100:0;
+ el.innerHTML=`<b>${esc(B.s)} · ${esc(S.ctf)}</b> O <span>${f(x.o)}</span> H <span>${f(x.h)}</span> L <span>${f(x.l)}</span> C <span>${f(x.c)}</span> <span class="${ch2>=0?'up':'dn'}">${ch2>=0?'+':''}${ch2.toFixed(2)}%</span>`}
 function recompute(){
  const s=tdSym(),M=BARS.M15,H1=BARS.H1,H4=BARS.H4;
  if(!M||!H1||!H4||!M.bars||!H1.bars||!H4.bars||M.s!==s||H1.s!==s||H4.s!==s){renderLive();return}
@@ -699,7 +736,7 @@ function smarks(){
   if(r.sweep)l.push({t1:r.sweep.t||F.t1,t2:null,p:r.sweep.p,c:C.mute,w:1,dash:[2,3],lab:'sweep ✓',la:1});
   if(r.e!=null){const pl=(price,color,title,ls)=>spls.push(scs.createPriceLine({price,color,lineWidth:2,lineStyle:ls||0,axisLabelVisible:true,title}));pl(r.e,C.cob,'Kirish');pl(r.sl,C.sell,'SL');pl(r.t1,C.buy,'TP1');pl(r.t2,C.buy,'TP2',2);pl(r.t3,C.buy,'TP3',2)}
  }
- for(const t of openTrades().filter(t=>t.tds===tdSym())){spls.push(scs.createPriceLine({price:t.e,color:C.ink,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'Savdo'}));spls.push(scs.createPriceLine({price:t.sl,color:C.sell,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:'Savdo SL'}))}
+ for(const t of openTrades().filter(t=>t.tds===tdSym())){spls.push(scs.createPriceLine({price:t.e,color:C.ink,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:tr('Savdo')}));spls.push(scs.createPriceLine({price:t.sl,color:C.sell,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:tr('Savdo SL')}))}
  prim2.set({z,l});
 }
 function stfBtns(){for(const b of $('stfs').children)b.setAttribute('aria-pressed',String(b.dataset.tf===SC.tf))}
@@ -971,7 +1008,7 @@ async function btRun(){
   const main=kind==='intra'?d.M15:d.M1;if(!BT.busy)return;
   if(!main||main.length<400){btStop('Maʼlumot yetarli emas (kamida 400 ta sham kerak).');return}
   $('bts').textContent='Robot oʻtgan shamlarda qadam-baqadam yurmoqda…';
-  BT.w=new Worker('assets/bt.js?v=27');
+  BT.w=new Worker('assets/bt.js?v=28');
   BT.w.onmessage=e=>{const m=e.data||{};
    if(m.p!=null){$('btp').value=m.p;$('bts').textContent=`Hisoblanmoqda… ${Math.round(m.p*100)}%`;return}
    if(m.err){btStop('Backtest xatosi: '+str(m.err,160));return}
@@ -1672,7 +1709,7 @@ $('tgkv').addEventListener('click',()=>{const i=$('tgk'),sh=i.type==='password';
 $('tgwin').addEventListener('change',()=>LS.set('tgwin',$('tgwin').value));
 $('tgsc').addEventListener('change',()=>LS.set('tgsc',$('tgsc').value==='1'));
 $('tgbr').addEventListener('change',()=>LS.set('tgbr',$('tgbr').value));
-$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=27',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
+$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=28',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
 if($('tgcp'))$('tgcp').addEventListener('click',async()=>{
  const tg=$('tgk').value.trim();KEY.set('tg',tg);
  if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}
@@ -1725,7 +1762,13 @@ function start(){
  renderAcct();
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }
-/* boshqa fayllar (today.js, chart.js …) uchun kichik oyna */
-window.APP={get SRV(){return SRV},auCall,auErr,S,$,showTab,get AU(){return AU}};
+/* grafik asboblari: qatlamlar, toʻliq ekran, jonli narx */
+$('glay').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const Y=LAYS();Y[b.dataset.l]=Y[b.dataset.l]?0:1;LS.set('lay',Y);layBtns();marks()});
+$('gfs').addEventListener('click',()=>{const on=document.body.classList.toggle('gfull');$('gfs').setAttribute('aria-pressed',String(on));if(ch)setTimeout(()=>ch.timeScale().scrollToRealTime(),60)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('gfull')){document.body.classList.remove('gfull');$('gfs').setAttribute('aria-pressed','false')}});
+layBtns();setInterval(liveTick,1000);
+addEventListener('langchange',()=>{if(ch){ch.timeScale().applyOptions({tickMarkFormatter:tick2});marks()}if(sch)sch.timeScale().applyOptions({tickMarkFormatter:tick2})});
+/* boshqa fayllar (today.js, draw.js …) uchun kichik oyna */
+window.APP={get SRV(){return SRV},auCall,auErr,S,$,showTab,get AU(){return AU},chart:()=>({ch,cs,sym:tdSym(),bars:BARS[S.ctf],sec:TFS[S.ctf],tf:S.ctf}),marks:()=>marks()};
 start();
 })();

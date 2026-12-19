@@ -183,6 +183,10 @@
 "First sign-in code (Railway → Deployments → Logs)",
 "Код первого входа (Railway → Deployments → Logs)"
 ],
+"Birinchi nuqtani bosing.": [
+"Tap the first point.",
+"Нажмите первую точку."
+],
 "Bitta savdoda risk": [
 "Risk per trade",
 "Риск на сделку"
@@ -375,6 +379,14 @@
 "Exit:",
 "Выход:"
 ],
+"Chiziq qoʻyiladigan narxni grafikda bosing.": [
+"Tap the price on the chart where the line goes.",
+"Нажмите на графике цену, где будет линия."
+],
+"Chizish asboblari": [
+"Drawing tools",
+"Инструменты рисования"
+],
 "Claude Haiku {0} — eng arzon": [
 "Claude Haiku {0} — cheapest",
 "Claude Haiku {0} — самый дешёвый"
@@ -447,6 +459,10 @@
 "Range:",
 "Диапазон:"
 ],
+"Discount": [
+"Discount",
+"Discount"
+],
 "Email": [
 "Email",
 "Эл. почта"
@@ -462,6 +478,10 @@
 "English": [
 "English",
 "English"
+],
+"Equilibrium": [
+"Equilibrium",
+"Equilibrium"
 ],
 "Faol": [
 "Active",
@@ -494,6 +514,10 @@
 "Fib {0} (impuls choʻqqisi)": [
 "Fib {0} (impulse extreme)",
 "Fib {0} (вершина импульса)"
+],
+"Fibonacci": [
+"Fibonacci",
+"Фибоначчи"
 ],
 "Fibonacci {0} ({1}–{2}) ga qaytdi": [
 "Pulled back to Fibonacci {0} ({1}–{2})",
@@ -535,9 +559,21 @@
 "Fundamental direction agrees",
 "Фундаментальное направление совпадает"
 ],
+"Golden zone": [
+"Golden zone",
+"Golden zone"
+],
+"Golden zone {0}.{1}–{2}.{3}": [
+"Golden zone {0}.{1}–{2}.{3}",
+"Golden zone {0}.{1}–{2}.{3}"
+],
 "Google Authenticator (yoki shunga oʻxshash ilova)da": [
 "In Google Authenticator (or a similar app)",
 "В Google Authenticator (или похожем приложении)"
+],
+"Gorizontal chiziq": [
+"Horizontal line",
+"Горизонтальная линия"
 ],
 "Grafik": [
 "Chart",
@@ -546,6 +582,10 @@
 "Grafik koʻrinishi": [
 "Chart view",
 "Вид графика"
+],
+"Grafik qatlamlari": [
+"Chart layers",
+"Слои графика"
 ],
 "Grafik yuklanmoqda…": [
 "Loading chart…",
@@ -615,6 +655,14 @@
 "No closed trades yet.",
 "Закрытых сделок пока нет."
 ],
+"Hamma chizmalarni oʻchirish": [
+"Delete all drawings",
+"Удалить все рисунки"
+],
+"Hamma chizmalarni oʻchirish uchun yana bosing.": [
+"Press again to delete all drawings.",
+"Нажмите ещё раз, чтобы удалить все рисунки."
+],
 "Hamma sozlama shu qurilmada saqlanadi. Kalitlar faqat Twelve Data va Anthropic serverlariga yuboriladi — begona qurilmada kiritmang.": [
 "All settings are stored on this device. Keys are sent only to Twelve Data and Anthropic servers — don't enter them on someone else's device.",
 "Все настройки хранятся на этом устройстве. Ключи отправляются только на серверы Twelve Data и Anthropic — не вводите их на чужом устройстве."
@@ -682,6 +730,10 @@
 "Ikki bosqichli himoya": [
 "Two-step protection",
 "Двухэтапная защита"
+],
+"Ikkinchi nuqtani bosing.": [
+"Tap the second point.",
+"Нажмите вторую точку."
 ],
 "Ilova sifatida oʻrnatish": [
 "Install as an app",
@@ -976,8 +1028,12 @@
 "Без входа"
 ],
 "Kirish": [
-"Sign in",
+"Entry",
 "Вход"
+],
+"Kirish (Claude)": [
+"Entry (Claude)",
+"Вход (Claude)"
 ],
 "Kirish (hozir)": [
 "Entry (now)",
@@ -1146,6 +1202,10 @@
 "Leverage": [
 "Leverage",
 "Кредитное плечо"
+],
+"Likvidlik": [
+"Liquidity",
+"Ликвидность"
 ],
 "Likvidlik olindi (sweep)": [
 "Liquidity taken (sweep)",
@@ -1487,6 +1547,10 @@
 "Sound alert",
 "Звуковое оповещение"
 ],
+"Oxirgi chizmani oʻchirish": [
+"Undo last drawing",
+"Удалить последний рисунок"
+],
 "Oxirgi maqsad ✓ {0}: savdoni toʻliq yoping. Natija {1}.": [
 "Final target ✓ {0}: close the whole trade. Result {1}.",
 "Последняя цель ✓ {0}: закройте сделку полностью. Результат {1}."
@@ -1594,6 +1658,14 @@
 "Pochtangizga kelgan kod": [
 "Code from your inbox",
 "Код из письма"
+],
+"Premium": [
+"Premium",
+"Premium"
+],
+"Premium / Discount": [
+"Premium / Discount",
+"Premium / Discount"
 ],
 "Premium / discount, {0}": [
 "Premium / discount, {0}",
@@ -1732,8 +1804,12 @@
 "Сохранить и проверить"
 ],
 "Savdo": [
-"Trading",
-"Торговля"
+"Trade",
+"Сделка"
+],
+"Savdo SL": [
+"Trade SL",
+"SL сделки"
 ],
 "Savdo ochilmadi (limit ishlamadi yoki bekor qilindi).": [
 "Trade didn't open (limit didn't fill or was cancelled).",
@@ -1999,6 +2075,10 @@
 "Stop-loss",
 "Стоп-лосс"
 ],
+"Struktura": [
+"Structure",
+"Структура"
+],
 "Struktura teskari buzildi — shu yoʻnalishda qayta kirmang, yangi setapni kuting.": [
 "Structure broke the other way — don't re-enter in this direction, wait for a new setup.",
 "Структура сломалась в обратную сторону — не входите повторно в этом направлении, ждите новый сетап."
@@ -2071,6 +2151,14 @@
 "Tools → Options → Expert Advisors",
 "Tools → Options → Expert Advisors"
 ],
+"Toʻliq ekran": [
+"Full screen",
+"Во весь экран"
+],
+"Toʻrtburchak (zona)": [
+"Rectangle (zone)",
+"Прямоугольник (зона)"
+],
 "Toʻxtatish": [
 "Stop",
 "Остановить"
@@ -2086,6 +2174,10 @@
 "Trend": [
 "Trend",
 "Тренд"
+],
+"Trend chizigʻi": [
+"Trend line",
+"Линия тренда"
 ],
 "Trend davomi ({0}), qaytish emas": [
 "Trend continuation ({0}), not a reversal",
@@ -2327,9 +2419,17 @@
 "no clear direction",
 "нет чёткого направления"
 ],
+"apr": [
+"Apr",
+"апр"
+],
 "asosiy": [
 "main",
 "основной"
+],
+"avg": [
+"Aug",
+"авг"
 ],
 "bajarilgan": [
 "met",
@@ -2383,6 +2483,10 @@
 "in.",
 "в."
 ],
+"dek": [
+"Dec",
+"дек"
+],
 "discount (sotib olish uchun qulayroq).": [
 "discount (better for buying).",
 "discount (удобнее для покупок)."
@@ -2414,6 +2518,10 @@
 "faqat hozir koʻrinadi": [
 "shown only now",
 "показывается только сейчас"
+],
+"fev": [
+"Feb",
+"фев"
 ],
 "ga qoʻying, MetaEditor’da oching va": [
 "put it there, open it in MetaEditor and press",
@@ -2471,6 +2579,18 @@
 "intraday · score {0} · ind {1}/{2}",
 "интрадей · балл {0} · инд {1}/{2}"
 ],
+"iyl": [
+"Jul",
+"июл"
+],
+"iyn": [
+"Jun",
+"июн"
+],
+"jonli": [
+"live",
+"онлайн"
+],
 "katta {0}": [
 "higher {0}",
 "старший {0}"
@@ -2523,6 +2643,10 @@
 "big lot",
 "большой лот"
 ],
+"mar": [
+"Mar",
+"мар"
+],
 "masalan {0}": [
 "e.g. {0}",
 "например, {0}"
@@ -2530,6 +2654,10 @@
 "masalan: {0}, {1}, {2} · London sessiyasi": [
 "e.g.: {0}, {1}, {2} · London session",
 "например: {0}, {1}, {2} · Лондонская сессия"
+],
+"may": [
+"May",
+"май"
 ],
 "maʼlumot": [
 "data",
@@ -2599,6 +2727,14 @@
 "— download it. In {0}",
 "— скачайте. В {0}"
 ],
+"noy": [
+"Nov",
+"ноя"
+],
+"okt": [
+"Oct",
+"окт"
+],
 "olingan ✓": [
 "taken ✓",
 "снят ✓"
@@ -2659,6 +2795,10 @@
 "site address",
 "адрес сайта"
 ],
+"sen": [
+"Sep",
+"сен"
+],
 "server": [
 "server",
 "сервер"
@@ -2706,6 +2846,10 @@
 "xato": [
 "error",
 "ошибка"
+],
+"yan": [
+"Jan",
+"янв"
 ],
 "yangi": [
 "new",
@@ -3210,6 +3354,54 @@
 "{0}, {1} va {2} skrinshotlarini yuklang — Claude darajalarni topib, lotni hisoblaydi (Claude {3} kaliti kerak).": [
 "Upload {0}, {1} and {2} screenshots — Claude finds the levels and calculates the lot (needs a Claude {3} key).",
 "Загрузите скриншоты {0}, {1} и {2} — Claude найдёт уровни и рассчитает лот (нужен ключ Claude {3})."
+],
+"{0}-apr": [
+"{0} Apr",
+"{0} апр"
+],
+"{0}-avg": [
+"{0} Aug",
+"{0} авг"
+],
+"{0}-dek": [
+"{0} Dec",
+"{0} дек"
+],
+"{0}-fev": [
+"{0} Feb",
+"{0} фев"
+],
+"{0}-iyl": [
+"{0} Jul",
+"{0} июл"
+],
+"{0}-iyn": [
+"{0} Jun",
+"{0} июн"
+],
+"{0}-mar": [
+"{0} Mar",
+"{0} мар"
+],
+"{0}-may": [
+"{0} May",
+"{0} мая"
+],
+"{0}-noy": [
+"{0} Nov",
+"{0} ноя"
+],
+"{0}-okt": [
+"{0} Oct",
+"{0} окт"
+],
+"{0}-sen": [
+"{0} Sep",
+"{0} сен"
+],
+"{0}-yan": [
+"{0} Jan",
+"{0} янв"
 ],
 "{0}/{1} · Fibonacci {2}, sweep, CHoCH · server {3}/{4} kuzatadi, tugma faqat shu qurilmadagi xabar uchun": [
 "{0}/{1} · Fibonacci {2}, sweep, CHoCH · server watches {3}/{4}; this button only controls alerts on this device",

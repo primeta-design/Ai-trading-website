@@ -148,6 +148,14 @@ async function main() {
     if (!auth.limit('td:' + u.id, 240, 60e3)) return res.json({ status: 'error', code: 429, message: 'Juda koʻp soʻrov' });
     try { res.json(await mk.proxy(req.params.path, req.query)); } catch (e) { res.json({ status: 'error', code: (e && e.status) || 500, message: (e && e.message) || 'Xato' }); }
   }));
+  // Joriy narx — sayt grafigi har soniyada soʻraydi (1 s kesh, faqat kirgan foydalanuvchi)
+  app.get('/api/tick', wrap(async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const u = await auth.session(req, res); if (!u || u.kind !== 'full') return res.status(401).json({ ok: false });
+    if (!auth.limit('tick:' + u.id, 300, 60e3)) return res.status(429).json({ ok: false });
+    const s = String(req.query.s || '').slice(0, 20); if (!Object.values(brain.LAB.TD).includes(s)) return res.status(400).json({ ok: false });
+    const v = await mk.tick(s); res.json(v ? { ok: true, p: v.p, t: v.t, src: v.src } : { ok: false });
+  }));
   // MT5 EA → server (sessiya emas, kalit bilan). Javob ham oddiy matn — MQL5 da oʻqish oson.
   const keyOk = k => { if (!feedHash || !k || k.length > 200) return false; const a = Buffer.from(S.sha('feed:' + k)), b = Buffer.from(String(feedHash)); return a.length === b.length && crypto.timingSafeEqual(a, b); };
   app.post('/api/feed', express.text({ type: '*/*', limit: '4mb' }), wrap(async (req, res) => {

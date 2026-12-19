@@ -26,7 +26,7 @@
  const miss=new Map();
  function tr(src){
   if(lang==='uz')return null;
-  const t=norm(src);if(!t||!LETTER.test(t.replace(TOK,'')))return null;
+  const t=norm(src);if(!t||(!LETTER.test(t.replace(TOK,''))&&!/\d-(?:yan|fev|mar|apr|may|iyn|iyl|avg|sen|okt|noy|dek)\b/.test(t)))return null;
   let r=look(t);
   if(r==null){
    const parts=t.split(SEP);

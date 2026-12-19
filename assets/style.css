@@ -520,3 +520,23 @@ li.inf{opacity:.75}
 .idea a{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
 .idea a:hover{background:var(--zone)}
 @media(min-width:900px){.today{grid-template-columns:1fr 1fr}.today>section:nth-child(2){grid-row:span 3}}
+
+/* ---------- Grafik sahifasi: qatlamlar, chizish asboblari, legenda, toʻliq ekran ---------- */
+.gtools{display:grid;gap:8px;margin:12px 0 10px}
+.chips.lay{display:flex;flex-wrap:wrap;gap:6px}
+.chips.lay button{min-height:36px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:600}
+.chips.lay button[aria-pressed=false]{background:var(--zone);color:var(--mute)}
+.dtools{display:flex;flex-wrap:wrap;gap:6px}
+.dtools button{min-width:44px;min-height:40px;padding:0 10px;border-radius:10px;font-size:16px;font-weight:600;background:var(--zone);color:var(--ink)}
+.dtools button[aria-pressed=true]{background:var(--cob);color:#fff}
+.dtools #gfs{margin-left:auto}
+.ghint{min-height:1.2em;font-size:13px}
+.clg{position:absolute;z-index:3;top:6px;left:8px;right:70px;pointer-events:none;font:500 12px/1.5 Inter,system-ui,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clg b{color:var(--ink);margin-right:6px}.clg span{color:var(--ink);margin-right:4px}.clg .up{color:var(--buy)}.clg .dn{color:var(--sell)}
+.glive{position:absolute;z-index:3;top:6px;right:62px;display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--buy) 16%,transparent);color:var(--buy);font:600 11px/1.6 Inter,sans-serif;pointer-events:none}
+.glive::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--buy);animation:gl 1.6s ease-in-out infinite}
+@keyframes gl{50%{opacity:.25}}
+body.gfull{overflow:hidden}
+body.gfull #v-grafik #chart{position:fixed;inset:0;z-index:50;height:auto;border-radius:0;border:0}
+body.gfull #v-grafik .gtools{position:fixed;z-index:51;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));margin:0;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--line)}
+@media(min-width:900px){#v-grafik #chart{height:clamp(460px,72vh,820px)}}

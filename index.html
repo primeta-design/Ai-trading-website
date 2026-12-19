@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=27">
+<link rel="stylesheet" href="assets/style.css?v=28">
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -141,11 +141,16 @@
  <div class="gbar">
   <h2 id="hg2" class="sr">Grafik</h2>
   <div class="a-s"><label for="gsym">Instrument</label><select id="gsym"></select></div>
-  <div class="a-t"><span class="lab">Taymfreym</span><div class="seg" id="tfs" role="group" aria-label="Taymfreym"><button data-tf="M15" aria-pressed="true">M15</button><button data-tf="H1" aria-pressed="false">H1</button><button data-tf="H4" aria-pressed="false">H4</button><button data-tf="D1" aria-pressed="false">D1</button></div></div>
+  <div class="a-t"><span class="lab">Taymfreym</span><div class="seg" id="tfs" role="group" aria-label="Taymfreym"><button data-tf="M1" aria-pressed="false">M1</button><button data-tf="M5" aria-pressed="false">M5</button><button data-tf="M15" aria-pressed="true">M15</button><button data-tf="H1" aria-pressed="false">H1</button><button data-tf="H4" aria-pressed="false">H4</button><button data-tf="D1" aria-pressed="false">D1</button></div></div>
   <div class="a-r"><label for="rf">Yangilash</label><select id="rf"><option value="60000">har 1 daqiqa</option><option value="120000" selected>har 2 daqiqa</option><option value="300000">har 5 daqiqa</option></select></div>
  </div>
  <div class="seg vseg" id="gview" role="group" aria-label="Grafik koʻrinishi"><button data-v="robot" aria-pressed="true">Robot tahlili</button><button data-v="tv" aria-pressed="false">TradingView</button></div>
- <div id="chart"><div id="cmsg"><div><p id="cmt">Grafik yuklanmoqda…</p><p id="cmd" class="mute"></p><button id="conn" class="p" hidden>Sozlamani ochish</button></div></div></div>
+ <div id="gtools" class="gtools">
+  <div class="chips lay" id="glay" role="group" aria-label="Grafik qatlamlari"><button type="button" data-l="set">Setap</button><button type="button" data-l="ob">OB</button><button type="button" data-l="fvg">FVG</button><button type="button" data-l="gz">Golden zone</button><button type="button" data-l="liq">Likvidlik</button><button type="button" data-l="st">Struktura</button><button type="button" data-l="pd">Premium / Discount</button></div>
+  <div class="dtools" id="gdraw" role="group" aria-label="Chizish asboblari"><button type="button" data-d="h" aria-pressed="false" title="Gorizontal chiziq">―</button><button type="button" data-d="t" aria-pressed="false" title="Trend chizigʻi">╱</button><button type="button" data-d="r" aria-pressed="false" title="Toʻrtburchak (zona)">▭</button><button type="button" data-d="f" aria-pressed="false" title="Fibonacci">Fib</button><button type="button" data-d="u" title="Oxirgi chizmani oʻchirish">↶</button><button type="button" data-d="x" title="Hamma chizmalarni oʻchirish">✕</button><button type="button" id="gfs" title="Toʻliq ekran">⛶</button></div>
+  <p id="ghint" class="mute ghint" aria-live="polite"></p>
+ </div>
+ <div id="chart"><div id="clg" class="clg" translate="no"></div><span id="glive" class="glive" hidden>jonli</span><div id="cmsg"><div><p id="cmt">Grafik yuklanmoqda…</p><p id="cmd" class="mute"></p><button id="conn" class="p" hidden>Sozlamani ochish</button></div></div></div>
  <iframe id="tvc" class="tvf" title="TradingView grafigi" hidden></iframe>
  <p id="lst" class="lst" aria-live="polite"></p>
  <div id="trades2" class="trades"></div>
@@ -519,15 +524,16 @@
 </dialog>
 <div id="toast" role="alert" hidden><div class="tb"><p id="ttm" class="ttm"></p><p id="tt"></p><p id="tts" class="tts" hidden></p></div><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=27"></script>
-<script defer src="assets/engine.js?v=27"></script>
-<script defer src="assets/scalp.js?v=27"></script>
-<script defer src="assets/config.js?v=27"></script>
-<script defer src="assets/lab.js?v=27"></script>
-<script src="assets/i18n-dict.js?v=27"></script>
-<script src="assets/i18n.js?v=27"></script>
-<script defer src="assets/app.js?v=27"></script>
-<script defer src="assets/shell.js?v=27"></script>
-<script defer src="assets/today.js?v=27"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=28"></script>
+<script defer src="assets/engine.js?v=28"></script>
+<script defer src="assets/scalp.js?v=28"></script>
+<script defer src="assets/config.js?v=28"></script>
+<script defer src="assets/lab.js?v=28"></script>
+<script src="assets/i18n-dict.js?v=28"></script>
+<script src="assets/i18n.js?v=28"></script>
+<script defer src="assets/app.js?v=28"></script>
+<script defer src="assets/shell.js?v=28"></script>
+<script defer src="assets/today.js?v=28"></script>
+<script defer src="assets/draw.js?v=28"></script>
 </body>
 </html>
