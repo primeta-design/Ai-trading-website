@@ -157,7 +157,8 @@ const bucket=r=>r.sv!==2?'eski':r.scm==null?'â€”':r.scm>=90?'90+':r.scm>=75?'75â
 function aggr(a){
  const d=a.filter(r=>r.st==='closed'&&r.R!=null),w=d.filter(r=>(r.fl&&r.fl.tp1)||r.res==='tp2').length,sum=d.reduce((s,r)=>s+r.R,0);
  return{n:a.length,done:d.length,miss:a.filter(r=>r.res==='skip'||r.res==='exp').length,open:a.filter(r=>r.st!=='closed').length,
-  win:d.length?w/d.length:null,avg:d.length?sum/d.length:null,sum,plus:d.filter(r=>r.R>.05).length,minus:d.filter(r=>r.R<-.05).length};
+  win:d.length?w/d.length:null,avg:d.length?sum/d.length:null,sum,plus:d.filter(r=>r.R>.05).length,minus:d.filter(r=>r.R<-.05).length,
+  ent:a.filter(r=>r.opened).length,pend:a.filter(r=>r.st==='pending').length,live:a.filter(r=>r.st==='open').length,skip:a.filter(r=>r.res==='skip').length,exp:a.filter(r=>r.res==='exp').length,nod:a.filter(r=>r.res==='nodata').length};
 }
 function summary(recs){
  const all=(recs||[]).filter(Boolean),grp=fn=>{const m={};for(const r of all){const k=fn(r);(m[k]=m[k]||[]).push(r)}const o={};for(const k in m)o[k]=aggr(m[k]);return o};

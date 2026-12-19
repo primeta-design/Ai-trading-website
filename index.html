@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=29">
+<link rel="stylesheet" href="assets/style.css?v=30">
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -219,11 +219,15 @@
 
 <section id="v-signallar" class="band" hidden aria-labelledby="hsg">
  <div class="w">
-  <div class="sgh"><h2 id="hsg">Signallar</h2><span id="sgst" class="mute" aria-live="polite"></span></div>
+  <div class="sgh"><h2 id="hsg">Signallar tahlili</h2><span id="sgst" class="mute" aria-live="polite"></span></div>
   <div id="sgoff" class="card" hidden><p style="margin:0">Signallar 24/7 serverda yigʻiladi. Sayt Railway serveridan ochilganda shu yerda har bir setap va uning natijasi koʻrinadi.</p></div>
   <div id="sgw" class="sgw" hidden></div><div id="sgsum" class="card"></div>
-  <div class="seg" id="sgflt" role="group" aria-label="Signallar filtri"><button type="button" data-f="all" aria-pressed="true">Hammasi</button><button type="button" data-f="live" aria-pressed="false">Faol</button><button type="button" data-f="in" aria-pressed="false">Kirilgan</button><button type="button" data-f="miss" aria-pressed="false">Kirilmagan</button></div>
+  <div class="sgfl">
+   <div class="seg" id="sgflt" role="group" aria-label="Holat boʻyicha"><button type="button" data-f="all" aria-pressed="true">Hammasi</button><button type="button" data-f="wait" aria-pressed="false">Kutish</button><button type="button" data-f="live" aria-pressed="false">Faol</button><button type="button" data-f="done" aria-pressed="false">Natija</button><button type="button" data-f="cancel" aria-pressed="false">Bekor</button></div>
+   <div class="chips" id="sgsrc" role="group" aria-label="Savdo turi"><button type="button" data-s="all" aria-pressed="true">Hammasi</button><button type="button" data-s="intra" aria-pressed="false">Day trade</button><button type="button" data-s="scalp" aria-pressed="false">Skalping</button></div>
+  </div>
   <ol id="sglist" class="sglist"></ol>
+  <p id="sgmore" class="sgmore" hidden><button type="button" id="sgmoreb">Koʻproq koʻrsatish</button></p>
  </div>
 </section>
 <section id="v-strategiya" class="band" hidden aria-labelledby="hst">
@@ -554,17 +558,17 @@
 </dialog>
 <div id="toast" role="alert" hidden><div class="tb"><p id="ttm" class="ttm"></p><p id="tt"></p><p id="tts" class="tts" hidden></p></div><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=29"></script>
-<script defer src="assets/engine.js?v=29"></script>
-<script defer src="assets/scalp.js?v=29"></script>
-<script defer src="assets/config.js?v=29"></script>
-<script defer src="assets/lab.js?v=29"></script>
-<script src="assets/i18n-dict.js?v=29"></script>
-<script src="assets/i18n.js?v=29"></script>
-<script defer src="assets/app.js?v=29"></script>
-<script defer src="assets/shell.js?v=29"></script>
-<script defer src="assets/today.js?v=29"></script>
-<script defer src="assets/draw.js?v=29"></script>
-<script defer src="assets/strats.js?v=29"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=30"></script>
+<script defer src="assets/engine.js?v=30"></script>
+<script defer src="assets/scalp.js?v=30"></script>
+<script defer src="assets/config.js?v=30"></script>
+<script defer src="assets/lab.js?v=30"></script>
+<script src="assets/i18n-dict.js?v=30"></script>
+<script src="assets/i18n.js?v=30"></script>
+<script defer src="assets/app.js?v=30"></script>
+<script defer src="assets/shell.js?v=30"></script>
+<script defer src="assets/today.js?v=30"></script>
+<script defer src="assets/draw.js?v=30"></script>
+<script defer src="assets/strats.js?v=30"></script>
 </body>
 </html>

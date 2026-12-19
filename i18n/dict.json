@@ -159,6 +159,10 @@
 "Move your finger or mouse along the line — result after each trade.",
 "Ведите пальцем или мышью по линии — результат после каждой сделки."
 ],
+"Bekor": [
+"Cancelled",
+"Отменён"
+],
 "Bekor boʻladi:": [
 "Invalidated:",
 "Отмена:"
@@ -166,6 +170,26 @@
 "Bekor qilish": [
 "Cancel",
 "Отмена"
+],
+"Bekor — kirmasdan {0} ga ketdi": [
+"Cancelled — went to {0} without entry",
+"Отмена — ушла к {0} без входа"
+],
+"Bekor — maʼlumot yetmadi": [
+"Cancelled — not enough data",
+"Отмена — не хватило данных"
+],
+"Bekor — narx kelmadi": [
+"Cancelled — price never came",
+"Отмена — цена не пришла"
+],
+"Bekor — narx kelmadi, muddat tugadi": [
+"Cancelled — price never came, expired",
+"Отмена — цена не пришла, срок истёк"
+],
+"Bekor — narx qaytmasdan {0} ga ketdi": [
+"Cancelled — price went to {0} without coming back",
+"Отмена — цена ушла к {0}, не вернувшись"
 ],
 "Belgilangan juftliklar Asosiy tabdagi skanerda har {0} daqiqada tekshiriladi.": [
 "Selected pairs are checked by the Day trade scanner every {0} min.",
@@ -266,6 +290,10 @@
 "Bozor muvozanatda — keyingi aniq setapni kuting.": [
 "Market is balanced — wait for the next clear setup.",
 "Рынок в балансе — дождитесь следующего чёткого сетапа."
+],
+"Bozor narxida kirildi": [
+"Entered at market price",
+"Вход по рыночной цене"
 ],
 "Bozor yopiq (dam olish)": [
 "Market closed (weekend)",
@@ -545,7 +573,7 @@
 ],
 "Faol": [
 "Active",
-"Активные"
+"Активна"
 ],
 "Faol — kirish kutilmoqda": [
 "Active — waiting for entry",
@@ -807,6 +835,10 @@
 "Report",
 "Отчёт"
 ],
+"Holat boʻyicha": [
+"By status",
+"По статусу"
+],
 "Holat tekshirilmoqda…": [
 "Checking status…",
 "Проверяем статус…"
@@ -818,6 +850,14 @@
 "Hozir faol setap yoʻq. Robot topishi bilan shu yerda va Telegramda chiqadi.": [
 "No active setups now. As soon as the robot finds one, it appears here and in Telegram.",
 "Активных сетапов сейчас нет. Как только робот найдёт, он появится здесь и в Telegram."
+],
+"Hozir kutilmoqda": [
+"Waiting now",
+"Сейчас ожидают"
+],
+"Hozir ochiq": [
+"Open now",
+"Сейчас открыты"
 ],
 "Hozir oʻrnatish": [
 "Install now",
@@ -1323,6 +1363,10 @@
 "Enter the {0}/{1} rate in contract settings.",
 "Укажите курс {0}/{1} в параметрах контракта."
 ],
+"Koʻproq koʻrsatish": [
+"Show more",
+"Показать ещё"
+],
 "Koʻrsatish": [
 "Show",
 "Показать"
@@ -1358,6 +1402,10 @@
 "Kutilganidan yaxshi chiqsa": [
 "If better than expected",
 "Если лучше ожиданий"
+],
+"Kutish": [
+"Waiting",
+"Ожидание"
 ],
 "Kutish — narx {0} ga qaytsin": [
 "Wait — let price return to {0}",
@@ -1414,6 +1462,10 @@
 "Likvidlik:": [
 "Liquidity:",
 "Ликвидность:"
+],
+"Limit kirish berildi": [
+"Limit entry given",
+"Выдан лимитный вход"
 ],
 "Limit order": [
 "Limit order",
@@ -1519,6 +1571,10 @@
 "Not enough data",
 "Недостаточно данных"
 ],
+"Maʼlumot yetmadi": [
+"Not enough data",
+"Не хватило данных"
+],
 "Menyu": [
 "Menu",
 "Меню"
@@ -1575,6 +1631,14 @@
 "Price is in the upper part of the range (premium): a pullback may come before continuation.",
 "Цена в верхней части диапазона (premium): перед продолжением возможен откат."
 ],
+"Narx kirdi — savdo boʻldi": [
+"Price came in — trade taken",
+"Цена пришла — сделка была"
+],
+"Narx kirish darajasiga keldi — savdo faol": [
+"Price reached the entry — trade active",
+"Цена дошла до входа — сделка активна"
+],
 "Narx kirish zonasida — kichik {0} da tasdiq kuting.": [
 "Price is in the entry zone — wait for confirmation on lower {0}.",
 "Цена в зоне входа — ждите подтверждения на младшем {0}."
@@ -1615,6 +1679,18 @@
 "Price is in the {0}% part of the daily range — {1}.",
 "Цена в {0}% части дневного диапазона — {1}."
 ],
+"Narx kutilmoqda": [
+"Waiting for price",
+"Ожидаем цену"
+],
+"Narx kutilmoqda · yana {0} daqiqa": [
+"Waiting for price · {0} min left",
+"Ожидаем цену · ещё {0} мин"
+],
+"Narx kutilmoqda · yana ~{0} soat": [
+"Waiting for price · ~{0} h left",
+"Ожидаем цену · ещё ~{0} ч"
+],
 "Narx qaytsa, qayta kirish zonasi: {0} {1} {2}–{3}.": [
 "If price returns, the re-entry zone: {0} {1} {2}–{3}.",
 "Если цена вернётся, зона повторного входа: {0} {1} {2}–{3}."
@@ -1634,6 +1710,10 @@
 "Narx zonadan uzoqda — zonaga qaytishini kuting (limit order).": [
 "Price is far from the zone — wait for it to return (limit order).",
 "Цена далеко от зоны — ждите возврата в зону (лимитный ордер)."
+],
+"Narx zonaga kirdi — savdo faol": [
+"Price entered the zone — trade active",
+"Цена вошла в зону — сделка активна"
 ],
 "Narx zonaga qaytishini kuting (limit order)": [
 "Wait for price to return to the zone (limit order)",
@@ -1783,6 +1863,14 @@
 "Final target ✓ {0}: close the whole trade. Result {1}.",
 "Последняя цель ✓ {0}: закройте сделку полностью. Результат {1}."
 ],
+"Oxirgi nishon ✓": [
+"Final target ✓",
+"Последняя цель ✓"
+],
+"Oxirgi nishon ✓ · {0}": [
+"Final target ✓ · {0}",
+"Последняя цель ✓ · {0}"
+],
 "Oxirgi setap bekor boʻldi ({0} yoki {1} buzildi) — yangi CHoCH kutilmoqda.": [
 "The last setup was cancelled ({0} or {1} broken) — waiting for a new CHoCH.",
 "Последний сетап отменён ({0} или {1} пробит) — ждём новый CHoCH."
@@ -1850,6 +1938,10 @@
 "Oʻrtacha natija": [
 "Average result",
 "Средний результат"
+],
+"Oʻrtacha savdo": [
+"Average trade",
+"Средняя сделка"
 ],
 "Oʻrtacha — ehtiyot boʻling": [
 "Medium — be careful",
@@ -2090,6 +2182,18 @@
 "Savdo ochilmadi (limit ishlamadi yoki bekor qilindi).": [
 "Trade didn't open (limit didn't fill or was cancelled).",
 "Сделка не открылась (лимит не исполнился или был отменён)."
+],
+"Savdo ochiq": [
+"Trade open",
+"Сделка открыта"
+],
+"Savdo ochiq · {0} ✓, {1} kirishda": [
+"Trade open · {0} ✓, {1} at entry",
+"Сделка открыта · {0} ✓, {1} на входе"
+],
+"Savdo turi": [
+"Trade type",
+"Тип сделки"
 ],
 "Savdo yoʻq — kuting": [
 "No trade — wait",
@@ -2583,6 +2687,10 @@
 "Time",
 "Время"
 ],
+"Vaqt tugadi — yopildi · {0}": [
+"Time limit — closed · {0}",
+"Время вышло — закрыта · {0}"
+],
 "Vaqtlar sizning soatingizda. Yuqori taʼsirli yangilikdan {0} daqiqa oldin va keyin yangi savdo ochmang.": [
 "Times are in your clock. Don't open new trades {0} minutes before and after high-impact news.",
 "Время по вашим часам. Не открывайте новые сделки за {0} минут до и после важных новостей."
@@ -2743,9 +2851,21 @@
 "Losing",
 "Убыточные"
 ],
+"Zararsiz yopildi ({0})": [
+"Closed at breakeven ({0})",
+"Закрыта в безубыток ({0})"
+],
+"Zararsiz yopildi ({0}) · {1}": [
+"Closed at breakeven ({0}) · {1}",
+"Закрыта в безубыток ({0}) · {1}"
+],
 "Zona": [
 "Zone",
 "Зона"
+],
+"Zona berildi": [
+"Zone given",
+"Зона выдана"
 ],
 "Zona kutilmoqda": [
 "Waiting for the zone",
@@ -2778,6 +2898,10 @@
 "Zonada {0} da CHoCH chiqsa — tasdiq: kirish {1} {2} yoki {3} dan, {4} qaytishning eng past (yuqori) nuqtasi ortida.": [
 "If a CHoCH forms on {0} in the zone — confirmation: entry {1} {2} or from {3}, {4} beyond the pullback's low (high).",
 "Если в зоне на {0} появится CHoCH — подтверждение: вход {1} {2} или от {3}, {4} за минимумом (максимумом) отката."
+],
+"Zonalar qanday ishladi": [
+"How the zones played out",
+"Как отработали зоны"
 ],
 "Zonalar:": [
 "Zones:",
@@ -2822,6 +2946,10 @@
 "bosing — Day trade’da ochiladi": [
 "tap — opens in Day trade",
 "нажмите — откроется в «Дейтрейдинге»"
+],
+"bozor narxida": [
+"at market price",
+"по рыночной цене"
 ],
 "boʻlimida kalit yarating.": [
 "— create a key in this section.",
@@ -3171,6 +3299,10 @@
 "rising",
 "рост"
 ],
+"oʻzgartirish": [
+"change",
+"изменить"
+],
 "platform.claude.com": [
 "platform.claude.com",
 "platform.claude.com"
@@ -3230,6 +3362,10 @@
 "sessiyalar) shu yerda tuziladi.": [
 "sessions) is built here.",
 "сессии) строится здесь."
+],
+"setap zonasi {0}–{1}": [
+"setup zone {0}–{1}",
+"зона сетапа {0}–{1}"
 ],
 "setap — zona {0}–{1}, {2} {3}, {4} {5}.": [
 "setup — zone {0}–{1}, {2} {3}, {4} {5}.",
@@ -3819,6 +3955,10 @@
 "{0} — gold",
 "{0} — золото"
 ],
+"{0} — zarar rejadagidek · {1}": [
+"{0} — loss as planned · {1}",
+"{0} — убыток по плану · {1}"
+],
 "{0} ✓ {1}: pozitsiyaning yarmini yoping va {2} ni kirish narxiga ({3}) suring.": [
 "{0} ✓ {1}: close half the position and move {2} to the entry price ({3}).",
 "{0} ✓ {1}: закройте половину позиции и переставьте {2} на цену входа ({3})."
@@ -3826,6 +3966,10 @@
 "{0} ✓ {1}: yana {2} yoping va {3} ni {4} ({5}) ga suring. Qolgani {6} gacha.": [
 "{0} ✓ {1}: close another {2} and move {3} to {4} ({5}). The rest to {6}.",
 "{0} ✓ {1}: закройте ещё {2} и переставьте {3} на {4} ({5}). Остаток — до {6}."
+],
+"{0} ✓ — foyda bilan yopildi · {1}": [
+"{0} ✓ — closed in profit · {1}",
+"{0} ✓ — закрыта с прибылью · {1}"
 ],
 "{0}, {1} va {2} skrinshotlarini yuklang — Claude darajalarni topib, lotni hisoblaydi (Claude {3} kaliti kerak).": [
 "Upload {0}, {1} and {2} screenshots — Claude finds the levels and calculates the lot (needs a Claude {3} key).",
