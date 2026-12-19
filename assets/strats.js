@@ -53,12 +53,29 @@
    ${top.length?`<ul class="stnow">${top.map(one).join('')}</ul>`:'<p class="mute">Isbotlangan yoki istiqbolli strategiyalardan signal yoʻq.</p>'}
    ${rest.length?`<details class="stmore"><summary>Qolganlari (${rest.length}) — tarixda ustunligi isbotlanmagan</summary><ul class="stnow">${rest.map(one).join('')}</ul></details>`:''}`;
  }
+ // Jamlanma natija (R) egri chizigʻi: bitta chiziq, nol chizigʻi, oxirgi nuqta; jadval varianti — «Oxirgi savdolar»
+ const EXN={tp:'TP',sl:'SL',time:'Vaqt tugadi',gap:'Gap'};
+ function eqHTML(r){
+  const e=r.eq;if(!Array.isArray(e)||e.length<3)return '';
+  const W=320,H=92,px=8,rx=34,py=10,lo=Math.min(0,...e),hi=Math.max(0,...e),sp=hi-lo||1,last=e[e.length-1];
+  const X=i=>px+i*(W-px-rx)/(e.length-1),Y=v=>py+(hi-v)*(H-2*py)/sp;
+  const pts=e.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' '),y0=Y(0).toFixed(1);
+  const up=last>=0;
+  return `<figure class="steq ${up?'up':'dn'}"><figcaption><span>Jamlanma natija</span><b class="num ${up?'up':'dn'}">${Rf(last)}</b></figcaption>
+   <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Jamlanma natija egri chizigʻi"><line class="z" x1="${px}" x2="${W-rx+6}" y1="${y0}" y2="${y0}"/><text class="zt" x="${W-rx+12}" y="${(+y0+4).toFixed(1)}">0R</text><polyline points="${pts}"/><circle cx="${X(e.length-1).toFixed(1)}" cy="${Y(last).toFixed(1)}" r="4.5"/></svg>
+   ${r.et?`<div class="steqx"><span>${dm(r.et[0])}</span><span>${dm(r.et[1])}</span></div>`:''}</figure>`;
+ }
+ function tlHTML(r){
+  const L=r.tl;if(!Array.isArray(L)||!L.length)return '';
+  return `<div class="sttlw"><h5 class="sttlh">Oxirgi savdolar</h5><table class="sttl"><thead><tr><th>Vaqt</th><th>Yoʻnalish</th><th>Yopilish</th><th>Natija</th></tr></thead><tbody>${L.slice().reverse().map(([t,d,R,x])=>`<tr><td>${dmt(t)}</td><td class="${d>0?'up':'dn'}"><i aria-hidden="true">${d>0?'▲':'▼'}</i> ${d>0?'BUY':'SELL'}</td><td>${esc(EXN[x]||x||'')}</td><td class="num ${R>0?'up':R<0?'dn':''}">${Rf(R)}</td></tr>`).join('')}</tbody></table></div>`;
+ }
  function rowHTML(r,rep){
   const m=T.cat&&T.cat.byId[r.id],fam=m?FAMN[m.fam]||m.fam:'',names=(T.cat&&T.cat.names[r.id]||[]).filter(x=>x!==nm(r.id));
   const grp=r.g!=null&&rep.groups&&rep.groups[r.g]&&rep.groups[r.g].length>1?rep.groups[r.g].filter(x=>x!==r.id):[];
-  const kv=[['Foyda omili (PF)',r.pf>=99?'∞':(+r.pf).toFixed(2)],['Birinchi yarmi',`${Rf(r.h1.avg)} · ${r.h1.n}`],['Ikkinchi yarmi',`${Rf(r.h2.avg)} · ${r.h2.n}`],['t-statistika',(+r.t).toFixed(2)],['Eng katta pasayish','−'+(+r.dd).toFixed(1)+'R'],...(r.mc!=null?[['Monte Carlo pasayishi (95%)','−'+(+r.mc).toFixed(1)+'R']]:[]),['Oxirgi signal',r.last?`${dmt(r.last.t)} · ${r.last.d>0?'BUY':'SELL'}`:'—']];
+  const kv=[...(Array.isArray(r.eq)?[]:[['Jami natija',Rf(r.sum)]]),['Foyda omili (PF)',r.pf>=99?'∞':(+r.pf).toFixed(2)],['Birinchi yarmi',`${Rf(r.h1.avg)} · ${r.h1.n}`],['Ikkinchi yarmi',`${Rf(r.h2.avg)} · ${r.h2.n}`],['t-statistika',(+r.t).toFixed(2).replace('-','−')],['Eng katta pasayish','−'+(+r.dd).toFixed(1)+'R'],...(r.mc!=null?[['Monte Carlo pasayishi (95%)','−'+(+r.mc).toFixed(1)+'R']]:[]),['Oxirgi signal',r.last?`${dmt(r.last.t)} · ${r.last.d>0?'BUY':'SELL'}`:'—']];
   return `<details class="sti ${esc(r.st)}"><summary><span class="stn"><b translate="no">${esc(nm(r.id))}</b><small>${esc(fam)}</small></span>${badge(r.st)}<span class="stv"><span class="num ${r.avg>0?'up':r.avg<0?'dn':''}">${Rf(r.avg)}</span><small>${r.n} savdo · TP ${Math.round(r.w*100)}%</small></span></summary>
-   <div class="stx"><dl class="stdl">${kv.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+   <div class="stx">${eqHTML(r)}<dl class="stdl">${kv.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+   ${tlHTML(r)}
    ${grp.length?`<p class="mute">Bir vaqtda kiradigan (bogʻliq) guruh: <span translate="no">${grp.map(id=>esc(nm(id))).join(', ')}</span> — ballda guruhdan bittasi hisoblanadi.</p>`:''}
    ${names.length?`<p class="mute">Roʻyxatdagi boshqa nomi: <span translate="no">${names.map(esc).join(', ')}</span></p>`:''}</div></details>`;
  }

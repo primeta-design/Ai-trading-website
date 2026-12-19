@@ -9,7 +9,7 @@ Forex, oltin va kripto uchun jonli grafik va tahlil paneli. Telefonda ham, kompy
 | Tab | Nima bor |
 | --- | --- |
 | **Asosiy** | Birinchi ochilishda 3 qadamli sozlash (kalit, balans va risk, bildirishnoma). Keyin: ochiq savdolar, «Bugun» kartasi (kunlik natija va zarar limiti), ikki robot (Intraday M15 va Skalp M1), skaner (3–4 juftlik), bugungi reja, oxirgi xabarlar, iqtisodiy taqvim va yangiliklar. |
-| **Grafik** | Intraday robot: M15/H1/H4/D1 jonli grafik, setap, lot va konfluens. «TradingView» tugmasi bilan TradingViewʼning toʻliq grafigiga oʻtiladi. |
+| **Grafik** | Intraday robot: M15/H1/H4/D1 jonli grafik, indikator qatlamlari, «Texnik oʻqish» kartasi, setap, lot va konfluens. «TradingView» tugmasi bilan TradingViewʼning toʻliq grafigiga oʻtiladi. |
 | **Skalping** | Skalp robot: M1/M5 grafik, Fibonacci OTE setapi, lot, uchta TP. «TradingView» koʻrinishi ham bor. |
 | **AI tahlil** | Claude bilan skrinshot tahlili, «Signal va lot» kalkulyatori (kalitsiz ham ishlaydi), fundamental tahlil. |
 | **Jurnal** | Toʻrt boʻlim: **Savdolarim** (jurnal, balans egri chizigʻi, sessiya/kun/tur boʻyicha natija, MT5 hisobotini import qilish), **Robot** (robot topgan har setapning avtomatik natijasi), **Backtest** (robotni oʻtgan shamlarda sinash), **Mashq** (oʻtgan kunni sham-sham ochib, pulsiz BUY/SELL mashqi). |
@@ -81,6 +81,31 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 ## Maxfiylik
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
+
+## Vela (LuxAlgo) bilan taqqoslash va «Texnik oʻqish» (v37)
+Vela — grafik platforma (800+ indikator, chizish asboblari, replay, paper trading va Quant: AI strategiya yozib backtest qiladi). Uning «Technical reading» qismi 5 ta tekshiruvning (trend, RSI, MACD, ATR, balans) umumiy xulosasi — tarixda sinalmagan. Bu saytda esa har bir indikator laboratoriyadagi oʻz strategiyalarining natijasi bilan yonma-yon koʻrsatiladi.
+
+| | Vela | Bu sayt |
+| --- | --- | --- |
+| Indikatorlar | 800+ | 13 ta asosiysi, laboratoriyada sinalgan |
+| Indikator xulosasi | 5 tekshiruv, dalilsiz | 13 indikator 3 oilada (trend, momentum, joylashuv) + har birining tarixiy sinovi |
+| Strategiya tekshiruvi | Quant yozgan qoida, bitta backtest | 150+ strategiya, spred hisobi, koʻp sinov nazorati (Benjamini–Hochberg), jamlanma natija egri chizigʻi va oxirgi savdolar |
+| Robot, Telegram, til | alertlar va paper trading | Railway da 24/7 robot, Telegram bot, 3 til (uz/en/ru), bepul |
+
+- **Grafik → «Texnik oʻqish»:** M15/H1/H4/D1 boʻyicha EMA 20/50, EMA 200, Supertrend, Parabolic SAR, Ichimoku, ADX/DI, RSI, MACD, Stochastic, CCI, Bollinger %B, VWAP, Donchian va ATR (maʼlumot uchun). Bir oiladagi indikatorlar deyarli bir narsani oʻlchaydi, shuning uchun «9 ta oʻsish» 9 ta mustaqil tasdiq emas — kartada oilalar alohida va robot setapi bilan solishtiriladi. Hisob: `assets/ind.js` (laboratoriya bilan bir xil formulalar, `t_ind` 89 tekshiruv; lookahead yoʻq).
+- **Grafik → «Indikatorlar»:** EMA 20/50/200, Bollinger, Supertrend, VWAP, Donchian va Osiyo diapazoni (00:00–08:00 London) qatlami. Supertrend va VWAP trend/kun almashganda uziladi (Lightweight Charts 4.2 boʻsh nuqtada chiziqni uzmaydi, shuning uchun chiziqlar `assets/tech.js` da oʻzimiz chiziladi).
+- **Strategiyalar → hisobot:** har bir isbotlangan/istiqbolli/zararli strategiyada jamlanma natija (R) egri chizigʻi va oxirgi 6 savdo (`lib/strat/index.js`: `eq`, `et`, `tl`; eski hisobotlarda yoʻq boʻlsa koʻrsatilmaydi).
+- **Indikatorlar kelishuvi ballga qoʻshilmadi.** Robotning XAUUSD dagi 208 ta Day trade va 124 ta skalp savdosida (8-iyul — 18-dek 2026) kirish paytidagi indikatorlar kelishuvi 17 ta oldindan belgilangan xususiyat boʻyicha sinaldi (koʻp sinov nazorati, q = 10%). Day trade: hech biri TP1 yoki R boʻyicha ishonchli emas (eng yaxshi xom p = 0.073 va 0.014, tuzatishdan oʻtmaydi; 208 savdoning 180 tasida hamma oilalar allaqachon mos edi). Skalp: bogʻliq emas (ρ = −0.087, p = 0.34; TP1 50.6% va 48.9%). Laboratoriyada indikator strategiyalari XAUUSD M15 da: EMA 200 «istiqbolli» (+0.134R, PF 1.22), qolganlari «ustunligi yoʻq» (EMA kesishmasi −0.061R, PF 0.91). Shuning uchun kartadagi kelishuv tavsif, ball emas.
+
+### London Breakout (Osiyo diapazoni) tekshiruvi
+Vela Quant chatidagi qoida: Osiyo diapazoni 00:00–08:00 London; 08:00–12:00 ichida diapazondan tashqarida birinchi yopilishda kirish; sessiyada 1 savdo; stop diapazonning qarama-qarshi chetida; maqsad 1.5R; XAUUSD H1; komissiya va slippage yoʻq.
+- **Bizning maʼlumotda qayta hisoblash:** Vela oynasida (2026-mart — noyabr) 44 savdo, Velaning 40 savdosidan 39 tasi sana va yoʻnalish boʻyicha mos keldi. Yutuq 56.8%, PF 2.05, sof +1364 (Vela: 60%, PF 2.33, +1425). Raqamlari ichki izchil: 24 yutuq, 60.0%.
+- **Oynadan oldin** (2025-01-22 — 2026-02-28): 101 savdo, yutuq 38.6%, PF 1.38, maksimal pasayish 510 (1 unsiya uchun $). Yarim yilliklar: 2025-I PF 2.02; 2025-II PF 0.77 (zarar); 2026 yan–fev PF 3.03. 2026 sen–dek: 13 savdo, PF 1.04 (deyarli nol).
+- **Tasodifiy yoʻnalish testi** (4000 marta, kirish va stop geometriyasi bir xil): Vela oynasida P = 0.005; oynadan oldin P = 0.128 (ishonchli emas); oxirgi 4 oyda P = 0.28.
+- **Savdolar xarakteri:** Velaning 40 savdosidan 28 tasi 24 soatdan koʻp ushlangan (median 47 soat, eng uzogʻi 595); qisqa pozitsiyalar 28 savdo +1333, uzunlari 12 savdo +92; birinchi 20 savdo PF 3.75, oxirgi 20 savdo PF 1.36. Oltin shu davrda 5192 dan 3490 gacha tushgan — qoida koʻp kunli trend davrida ishlagan. 24 soatlik vaqt chegarasi qoʻyilsa oynadan oldingi ustunlik yoʻqoladi (PF 0.93).
+- **Xulosa:** qoida bitta tushish trendida yaxshi, boshqa davrlarda zaif yoki zarar. Ballga va laboratoriyaga qoʻshilmadi (laboratoriya simulyatori koʻp kunlik ushlash va diapazon stopini aks ettira olmaydi); grafikda faqat «Osiyo diapazoni» qatlami bor. Real hisobda 1 unsiya (≈0.01 lot) uchun maksimal pasayish $245–$510 — kichik hisob uchun xavfli. Avval demo (OANDA practice) va 30–50 savdo kuzatish tavsiya etiladi.
+- **Maʼlumot eslatmasi:** Twelve Data MCP XAU/USD soatlik vaqtlarini Sydney mahalliy vaqtida (UTC emas) qaytaradi — tadqiqotda `Australia/Sydney` bilan UTC ga oʻtkazilgan (mavjud UTC fayl bilan tekshirilgan: farq 0).
+- Kod: `assets/ind.js`, `assets/tech.js`, `lib/strat/index.js` (`curve`), `assets/strats.js` (`eqHTML`, `tlHTML`). Testlar: `t_ind` (89), `t_rep` (522).
 
 ## «Aniqlik» belgisi — ball yonida setapning tarixiy TP1 ehtimoli (v36)
 **Ball oʻzgarmadi** — u strategiyalar bergan chek-roʻyxat bali. Uning yoniga alohida belgi qoʻyildi: **Aniqlik ≈X%** va daraja (A/B/C/D). Bu «90–95% yutaman» degan va'da **emas**: shu turdagi setaplar tarixda TP1 ga stopdan oldin necha foiz yetgan — shu.
@@ -211,6 +236,7 @@ Server nima qiladi: TOPGFLEET kabi kirish (parol, 5 xato → 15 daqiqa blok, Aut
 | `assets/engine.js` | SMC/ICT avto-tahlil dvigateli |
 | `assets/scalp.js` | Skalping dvigateli, ochiq savdoni boshqarish va «keyin nima boʻladi» tahlili |
 | `assets/lab.js` | Umumiy modul: instrumentlar, sessiyalar, bal, lot, robot statistikasi, backtest |
+| `assets/ind.js`, `assets/tech.js` | 13 indikator hisobi (laboratoriya bilan bir xil formulalar), «Texnik oʻqish» kartasi va grafik qatlamlari |
 | `assets/bt.js` | Backtest fon oqimi (Web Worker) |
 | `bot/core.js`, `bot/gas.js` | Telegram bot yadrosi va Google Apps Script ulanishi |
 | `bot/auth.js` | Kirish serveri: email kodi, Authenticator, taklif, sinxron (Apps Script Web app) |

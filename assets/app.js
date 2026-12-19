@@ -9,7 +9,7 @@ const SMC=window.SMC;
 
 /* ---------- maʼlumotnomalar ---------- */
 const {INS,TD,W,WI}=LAB;
-const IV={M1:'1min',M5:'5min',M15:'15min',H1:'1h',H4:'4h',D1:'1day'},OUT={M1:600,M5:500,M15:500,H1:400,H4:260,D1:200},TFS={M1:60,M5:300,M15:900,H1:3600,H4:14400,D1:86400},IVS={'1min':60,'5min':300,'15min':900,'1h':3600,'4h':14400,'1day':86400},RFX={M1:6e4,M5:12e4,M15:12e4,H1:6e5,H4:18e5,D1:36e5};
+const IV={M1:'1min',M5:'5min',M15:'15min',H1:'1h',H4:'4h',D1:'1day'},OUT={M1:600,M5:500,M15:500,H1:400,H4:300,D1:320},TFS={M1:60,M5:300,M15:900,H1:3600,H4:14400,D1:86400},IVS={'1min':60,'5min':300,'15min':900,'1h':3600,'4h':14400,'1day':86400},RFX={M1:6e4,M5:12e4,M15:12e4,H1:6e5,H4:18e5,D1:36e5};
 const BIAS={bullish:'Bullish — oʻsish',bearish:'Bearish — tushish',neutral:'Neytral'};
 const RES=[['open','Kutilmoqda'],['tp1','TP1 ✓'],['tp2','TP2 ✓'],['sl','SL ✗'],['be','Breakeven'],['skip','Kirilmadi']];
 const SRC={shot:'Claude · skrinshot',data:'Claude · jonli maʼlumot',auto:'Avto-tahlil · jonli'};
@@ -546,7 +546,7 @@ function drawPrim(target,[chart,series],d){
   const put=[],free=(a,b,w,h)=>{if(b<4||b>m.height-4||a<0||a+w>m.width)return false;for(const r of put)if(a<r[0]+r[2]&&a+w>r[0]&&b-h/2<r[1]+r[3]/2&&b+h/2>r[1]-r[3]/2)return false;put.push([a,b,w,h]);return true};
   const txt=[];
   for(const z of d.z){const y1=Y(z.top),y2=Y(z.bottom);if(y1==null||y2==null)continue;let xa=X(z.t);xa=xa==null?0:Math.max(0,xa);const xb=m.width;if(xb-xa<2)continue;const top=Math.min(y1,y2),hh=Math.max(1.5,Math.abs(y2-y1));x.fillStyle=z.fill;x.fillRect(xa,top,xb-xa,hh);if(z.lab&&xa<xb-30)txt.push([z.lab,xa+4,top+Math.min(9,hh/2+1),z.ink])}
-  for(const l of d.l){const y=Y(l.p);if(y==null)continue;let xa=l.t1==null?0:X(l.t1),xb=l.t2==null?m.width:X(l.t2);if(xa==null)xa=0;if(xb==null)xb=m.width;if(xb-xa<2)continue;x.strokeStyle=l.c;x.lineWidth=l.w||1;x.setLineDash(l.dash||[]);x.beginPath();x.moveTo(xa,y);x.lineTo(xb,y);x.stroke();x.setLineDash([]);if(l.lab){const tw=x.measureText(l.lab).width,tx=l.la?xa+4:l.t2==null?Math.max(xa+4,xb-tw-8):Math.max(xa,(xa+xb)/2-tw/2);txt.push([l.lab,tx,y-8,l.c])}}
+  for(const l of d.l){const y=Y(l.p);if(y==null)continue;let xa=l.t1==null?0:X(l.t1),xb=l.t2==null?m.width:X(l.t2);if(xa==null)xa=0;if(xb==null)xb=m.width;if(xb-xa<2)continue;x.strokeStyle=l.c;x.lineWidth=l.w||1;x.setLineDash(l.dash||[]);x.beginPath();x.moveTo(xa,y);x.lineTo(xb,y);x.stroke();x.setLineDash([]);if(l.lab){const tw=x.measureText(l.lab).width,tx=l.la===2?Math.max(xa+4,xb-tw-8):l.la?xa+4:l.t2==null?Math.max(xa+4,xb-tw-8):Math.max(xa,(xa+xb)/2-tw/2);txt.push([l.lab,tx,y-8,l.c])}}
   const bg=col('--bg');for(const[t,a,b,c]of txt){const w=x.measureText(t).width+6;if(!free(a-3,b,w,15))continue;x.fillStyle=rgba(bg,.78);x.fillRect(a-3,b-7.5,w,15);x.fillStyle=c;x.fillText(t,a,b)}
  });
 }
@@ -561,7 +561,7 @@ function initChart(){
  ch.subscribeCrosshairMove(p=>legend(p));
  return true;
 }
-function themeChart(){renderTV();themeS();drTheme();if(!ch)return;const C=cc();ch.applyOptions({layout:{background:{type:'solid',color:C.bg},textColor:C.ink},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},rightPriceScale:{borderColor:C.line},timeScale:{borderColor:C.line}});cs.applyOptions({upColor:C.buy,downColor:C.sell,wickUpColor:C.buy,wickDownColor:C.sell});marks()}
+function themeChart(){renderTV();themeS();drTheme();if(!ch)return;const C=cc();ch.applyOptions({layout:{background:{type:'solid',color:C.bg},textColor:C.ink},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},rightPriceScale:{borderColor:C.line},timeScale:{borderColor:C.line}});cs.applyOptions({upColor:C.buy,downColor:C.sell,wickUpColor:C.buy,wickDownColor:C.sell});marks();if(window.TX)TX.theme()}
 
 function toSec(v){if(v==null)return null;if(typeof v==='number')return v>1e12?Math.floor(v/1000):v;const s=String(v).trim();const m=s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/);if(!m)return null;return Date.UTC(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0))/1000}
 function objBars(arr){const out=[];for(const v of arr){if(!v||typeof v!=='object')continue;const t=toSec(v.datetime),o=num(v.open),h=num(v.high),l=num(v.low),c=num(v.close);if([t,o,h,l,c].some(x=>x==null||!Number.isFinite(x)))continue;out.push({t,o,h:Math.max(h,o,c),l:Math.min(l,o,c),c})}out.sort((a,b)=>a.t-b.t);const r=[];for(const b of out){if(r.length&&r[r.length-1].t===b.t)r[r.length-1]=b;else r.push(b)}return r}
@@ -594,7 +594,7 @@ const tdToday=()=>{const o=LS.get('tdn');return o&&o.d===new Date().toLocaleDate
 function jobs(){
  const J=new Map(),add=(s,tf,ms,pri)=>{if(!s)return;const k=s+'|'+tf,o=J.get(k);if(!o)J.set(k,{s,tf,ms,pri});else{o.ms=Math.min(o.ms,ms);o.pri=Math.min(o.pri,pri)}};
  const s=tdSym();
- if(S.liveOn&&s)for(const tf of new Set([S.ctf,'M15','H1','H4']))add(s,tf,ivOf(tf),tf===S.ctf?0:2);
+ if(S.liveOn&&s){for(const tf of new Set([S.ctf,'M15','H1','H4']))add(s,tf,ivOf(tf),tf===S.ctf?0:2);add(s,'D1',36e5,3)}
  if(SC.on&&s){add(s,'M1',+$('srf').value||6e4,0);add(s,'M15',3e5,1)}
  for(const t of openTrades())if(t.tds)add(t.tds,t.mode==='scalp'?'M1':'M15',t.mode==='scalp'?6e4:12e4,1);
  if(SCAN.on)for(const k of scanList()){const s2=TD[k];add(s2,'M15',9e5,3);add(s2,'H1',36e5,3);add(s2,'H4',144e5,3)}
@@ -615,14 +615,14 @@ async function pump(){
   const bars=LAB.clean(objBars(Array.isArray(r.values)?r.values:[]),TFS[j.tf]||900,j.s);if(!bars.length)throw{code:'td',message:'Maʼlumot boʻsh keldi'};
   const k=j.s+'|'+j.tf;CACHE[k]={bars,at:Date.now(),s:j.s};delete POLL.err[k];
   if(j.s===tdSym()){
-   if(MAIN.includes(j.tf)){BARS[j.tf]=CACHE[k];if(S.liveOn)LS.set('live',1);if(j.tf===S.ctf&&S.tab==='grafik')plot();recompute()}
+   if(MAIN.includes(j.tf)){BARS[j.tf]=CACHE[k];if(S.liveOn)LS.set('live',1);if(j.tf===S.ctf&&S.tab==='grafik')plot();recompute();if(window.TX)TX.card()}
    if(j.tf==='M1'||j.tf==='M15')scalpRecompute();
   }else if(SCAN.on&&MAIN.includes(j.tf)){const k=tdKey(j.s);if(k&&scanList().includes(k))scanRecompute(k)}
   runTrades();
  }catch(e){tdErr(e,j)}
  finally{POLL.busy=false}
 }
-function clearChart(){if(cs){cs.setData([]);for(const p of pls)cs.removePriceLine(p);pls=[];prim.set({z:[],l:[]})}drawn=null}
+function clearChart(){if(cs){cs.setData([]);for(const p of pls)cs.removePriceLine(p);pls=[];prim.set({z:[],l:[]})}drawn=null;if(window.TX)TX.clear()}
 function startLive(){
  S.liveOn=true;POLL.stop=false;
  if(!KEY.get('td')){cmsg('Twelve Data kaliti kerak','Grafik uchun ⚙ Sozlamada bepul Twelve Data API kalitini kiriting.',true,'settings');renderLive();return}
@@ -640,7 +640,7 @@ function plot(){
  else{for(const d of data)if(d.time>=drawn.last)cs.update(d);drawn.last=Math.max(drawn.last,data[n-1].time)}
  $('cmsg').hidden=true;
  lst(`${B.s} · ${S.ctf} · narx ${f(data[n-1].close)} · yangilandi ${hm(B.at)} · ${srcName()}`);
- marks();
+ marks();if(window.TX)TX.plot();
 }
 const act=()=>{const A=S.A;return A&&A.src==='data'&&A.sym===sym()&&Date.now()-A.t<4*36e5&&A.dir!=='none'?A:S.auto};
 function marks(){
@@ -660,6 +660,7 @@ function marks(){
   pl((A.el+A.eh)/2,C.cob,tr('Kirish'));pl(A.sl,C.sell,'SL');if(A.t1!=null)pl(A.t1,C.buy,'TP1');if(A.t2!=null)pl(A.t2,C.buy,'TP2',2);
  }
  for(const t of openTrades().filter(t=>t.tds===tdSym())){pls.push(cs.createPriceLine({price:t.e,color:C.ink,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:tr('Savdo')}));pls.push(cs.createPriceLine({price:t.sl,color:C.sell,lineWidth:1,lineStyle:1,axisLabelVisible:true,title:tr('Savdo SL')}))}
+ if(window.TX)TX.lines(b,l,C);
  prim.set({z,l});
 }
 /* grafik qatlamlari (☰ Grafik): qaysi zonalar chiziladi */
@@ -1097,7 +1098,7 @@ async function btRun(){
   const main=kind==='intra'?d.M15:d.M1;if(!BT.busy)return;
   if(!main||main.length<400){btStop('Maʼlumot yetarli emas (kamida 400 ta sham kerak).');return}
   $('bts').textContent='Robot oʻtgan shamlarda qadam-baqadam yurmoqda…';
-  BT.w=new Worker('assets/bt.js?v=36');
+  BT.w=new Worker('assets/bt.js?v=37');
   BT.w.onmessage=e=>{const m=e.data||{};
    if(m.p!=null){$('btp').value=m.p;$('bts').textContent=`Hisoblanmoqda… ${Math.round(m.p*100)}%`;return}
    if(m.err){btStop('Backtest xatosi: '+str(m.err,160));return}
@@ -1676,7 +1677,7 @@ function showTab(t){
  $('gear').classList.toggle('on',t==='sozlama');$('t-ai').classList.toggle('on',t==='ai');if(t==='sozlama')$('gear').setAttribute('aria-current','page');else $('gear').removeAttribute('aria-current');
  scrollTo(0,0);
  if(t==='asosiy'){renderSetup();renderHome()}
- if(t==='grafik'){applyView();if(initChart()){drawn=null;plot()}startLive();renderLive()}
+ if(t==='grafik'){applyView();if(initChart()){drawn=null;plot()}startLive();renderLive();if(window.TX)TX.open()}
  if(t==='signallar')sgOpen();else sgStop();
  if(t==='strategiya'&&window.stratsOpen)stratsOpen();
  if(t==='skalping'){applyView();startScalp();if(initSChart()){sdrawn=null;plotScalp()}renderScalp()}
@@ -1746,7 +1747,7 @@ document.addEventListener('change',e=>{const id=e.target.id;
 });
 function riskChips(){const v=num($('risk').value);document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===v)))}
 document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{$('risk').value=b.dataset.r;riskChips();save();renderSig();renderMon();renderLive();renderScalp();renderSetup()}));
-$('tfs').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(!b||b.dataset.tf===S.ctf)return;S.ctf=b.dataset.tf;LS.set('ctf',S.ctf);tfBtns();drawn=null;if(BARS[S.ctf]&&BARS[S.ctf].s===tdSym())plot();else{if(cs){cs.setData([]);prim.set({z:[],l:[]})}cmsg('Grafik yuklanmoqda…',`${tdSym()||''} · ${S.ctf}`,false)}renderTV();pump()});
+$('tfs').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(!b||b.dataset.tf===S.ctf)return;S.ctf=b.dataset.tf;LS.set('ctf',S.ctf);tfBtns();drawn=null;if(BARS[S.ctf]&&BARS[S.ctf].s===tdSym())plot();else{if(cs){cs.setData([]);prim.set({z:[],l:[]})}if(window.TX)TX.clear();cmsg('Grafik yuklanmoqda…',`${tdSym()||''} · ${S.ctf}`,false)}renderTV();pump()});
 $('conn').addEventListener('click',()=>{if(S.connMode==='retry'){POLL.err={};POLL.stop=false;cmsg('Grafik yuklanmoqda…',tdSym()||'',false);pump()}else location.hash='sozlama'});
 $('ai2').addEventListener('click',()=>runAI('data'));
 $('stop2').addEventListener('click',()=>{if(ctl)ctl.abort()});
@@ -1908,7 +1909,7 @@ $('tgkv').addEventListener('click',()=>{const i=$('tgk'),sh=i.type==='password';
 $('tgwin').addEventListener('change',()=>LS.set('tgwin',$('tgwin').value));
 $('tgsc').addEventListener('change',()=>LS.set('tgsc',$('tgsc').value==='1'));
 $('tgbr').addEventListener('change',()=>LS.set('tgbr',$('tgbr').value));
-$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=36',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
+$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=37',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
 if($('tgcp'))$('tgcp').addEventListener('click',async()=>{
  const tg=$('tgk').value.trim();KEY.set('tg',tg);
  if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}
@@ -1968,6 +1969,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.cont
 layBtns();setInterval(liveTick,1000);
 addEventListener('langchange',()=>{if(ch){ch.timeScale().applyOptions({tickMarkFormatter:tick2});marks()}if(sch)sch.timeScale().applyOptions({tickMarkFormatter:tick2})});
 /* boshqa fayllar (today.js, draw.js …) uchun kichik oyna */
-window.APP={get SRV(){return SRV},accChip:x=>accChip(accFn()(x)),auCall,auErr,S,$,showTab,get AU(){return AU},chart:()=>({ch,cs,sym:tdSym(),bars:BARS[S.ctf],sec:TFS[S.ctf],tf:S.ctf}),marks:()=>marks()};
+window.APP={get SRV(){return SRV},accChip:x=>accChip(accFn()(x)),auCall,auErr,S,$,showTab,get AU(){return AU},chart:()=>({ch,cs,sym:tdSym(),bars:BARS[S.ctf],sec:TFS[S.ctf],tf:S.ctf}),marks:()=>marks(),bars:tf=>{const B=BARS[tf];return B&&B.s===tdSym()?B:null},sym:()=>sym(),act:()=>act()};
 start();
 })();

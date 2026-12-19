@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=36">
+<link rel="stylesheet" href="assets/style.css?v=37">
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -168,6 +168,10 @@
  <div class="seg vseg" id="gview" role="group" aria-label="Grafik koʻrinishi"><button data-v="robot" aria-pressed="true">Robot tahlili</button><button data-v="tv" aria-pressed="false">TradingView</button></div>
  <div id="gtools" class="gtools">
   <div class="chips lay" id="glay" role="group" aria-label="Grafik qatlamlari"><button type="button" data-l="set">Setap</button><button type="button" data-l="ob">OB</button><button type="button" data-l="fvg">FVG</button><button type="button" data-l="gz">Golden zone</button><button type="button" data-l="liq">Likvidlik</button><button type="button" data-l="st">Struktura</button><button type="button" data-l="pd">Premium / Discount</button></div>
+  <details class="gindw" id="gindw"><summary>Indikatorlar <b class="gindn" id="gindn"></b></summary>
+   <div class="chips lay gind" id="gind" role="group" aria-label="Indikator qatlamlari"><button type="button" data-i="e20" style="--ic:var(--i1)">EMA 20</button><button type="button" data-i="e50" style="--ic:var(--i2)">EMA 50</button><button type="button" data-i="e200" style="--ic:var(--i3)">EMA 200</button><button type="button" data-i="bb" style="--ic:var(--mute)">Bollinger</button><button type="button" data-i="st" style="--ic:linear-gradient(90deg,var(--buy) 50%,var(--sell) 50%)">Supertrend</button><button type="button" data-i="vwap" style="--ic:var(--i4)">VWAP</button><button type="button" data-i="don" style="--ic:var(--mute)">Donchian</button><button type="button" data-i="as" style="--ic:var(--cob)">Osiyo diapazoni</button></div>
+   <p id="gindh" class="mute ghint" hidden></p>
+  </details>
   <div class="dtools" id="gdraw" role="group" aria-label="Chizish asboblari"><button type="button" data-d="h" aria-pressed="false" title="Gorizontal chiziq">―</button><button type="button" data-d="t" aria-pressed="false" title="Trend chizigʻi">╱</button><button type="button" data-d="r" aria-pressed="false" title="Toʻrtburchak (zona)">▭</button><button type="button" data-d="f" aria-pressed="false" title="Fibonacci">Fib</button><button type="button" data-d="u" title="Oxirgi chizmani oʻchirish">↶</button><button type="button" data-d="x" title="Hamma chizmalarni oʻchirish">✕</button><button type="button" id="gfs" title="Toʻliq ekran">⛶</button></div>
   <p id="ghint" class="mute ghint" aria-live="polite"></p>
  </div>
@@ -175,6 +179,7 @@
  <iframe id="tvc" class="tvf" title="TradingView grafigi" hidden allow="clipboard-write; fullscreen"></iframe>
  <p id="tvnote" class="mute tvnote" hidden>Bu — TradingView’ning oʻz grafigi: chapda chizish asboblari, yuqorida taymfreym, indikatorlar va shamlar turi. Taymfreym roʻyxatiga ★ bilan oʻzingizga keraklilarini qoʻshing. Robot topgan zonalar (setap, OB, FVG, likvidlik) «Robot tahlili» koʻrinishida.</p>
  <p id="lst" class="lst" aria-live="polite"></p>
+ <section id="texnik" class="txc" aria-labelledby="txh" hidden></section>
  <div id="trades2" class="trades"></div>
  <div id="gsu" class="gsu" aria-live="polite"></div>
 </div>
@@ -427,6 +432,7 @@
     <div><label for="acct">Hisob</label><select id="acct"><option value="USD">Standart</option><option value="USC">Cent (USC)</option></select></div>
    </div>
    <div><label for="risk">Bitta savdoda risk, %</label><div class="g2"><input id="risk" type="number" inputmode="decimal" min="0" step="0.1" value="1"><div class="chips" role="group" aria-label="Tez risk tanlash"><button type="button" data-r="0.5">0.5%</button><button type="button" data-r="1">1%</button><button type="button" data-r="2">2%</button></div></div></div>
+   <p class="mute rsn">Kichik hisobda bitta stop ham sezilarli boʻladi. Real pulga oʻtishdan oldin demo hisobda kamida 30–50 ta savdoni kuzating va yoʻqotsangiz ham hayotingizga zarar qilmaydigan pul bilan savdo qiling. Hech bir tizim yoʻqotishsiz savdoni kafolatlamaydi.</p>
    <h4 class="sub">Kunlik himoya</h4>
    <div class="g3">
     <div><label for="dlim">Kunlik zarar limiti, %</label><input id="dlim" type="number" inputmode="decimal" min="0.5" step="0.5" value="3"></div>
@@ -606,17 +612,19 @@
 </dialog>
 <div id="toast" role="alert" hidden><div class="tb"><p id="ttm" class="ttm"></p><p id="tt"></p><p id="tts" class="tts" hidden></p></div><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=36"></script>
-<script defer src="assets/engine.js?v=36"></script>
-<script defer src="assets/scalp.js?v=36"></script>
-<script defer src="assets/config.js?v=36"></script>
-<script defer src="assets/lab.js?v=36"></script>
-<script src="assets/i18n-dict.js?v=36"></script>
-<script src="assets/i18n.js?v=36"></script>
-<script defer src="assets/app.js?v=36"></script>
-<script defer src="assets/shell.js?v=36"></script>
-<script defer src="assets/today.js?v=36"></script>
-<script defer src="assets/draw.js?v=36"></script>
-<script defer src="assets/strats.js?v=36"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=37"></script>
+<script defer src="assets/engine.js?v=37"></script>
+<script defer src="assets/scalp.js?v=37"></script>
+<script defer src="assets/config.js?v=37"></script>
+<script defer src="assets/lab.js?v=37"></script>
+<script src="assets/i18n-dict.js?v=37"></script>
+<script src="assets/i18n.js?v=37"></script>
+<script defer src="assets/ind.js?v=37"></script>
+<script defer src="assets/app.js?v=37"></script>
+<script defer src="assets/shell.js?v=37"></script>
+<script defer src="assets/today.js?v=37"></script>
+<script defer src="assets/draw.js?v=37"></script>
+<script defer src="assets/strats.js?v=37"></script>
+<script defer src="assets/tech.js?v=37"></script>
 </body>
 </html>

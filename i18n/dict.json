@@ -1,4 +1,16 @@
 {
+"%K < %D": [
+"%K < %D",
+"%K < %D"
+],
+"%K > %D": [
+"%K > %D",
+"%K > %D"
+],
+"%K ≈ %D": [
+"%K ≈ %D",
+"%K ≈ %D"
+],
 "(History) oynasini oching.": [
 "(History) window — open it.",
 "(History) — откройте окно."
@@ -371,6 +383,14 @@
 "Risk per trade, %",
 "Риск на сделку, %"
 ],
+"Bollinger": [
+"Bollinger",
+"Bollinger"
+],
+"Bollinger — bu taymfreymda tarix yetarli emas": [
+"Bollinger — not enough history on this timeframe",
+"Bollinger — на этом таймфрейме недостаточно истории"
+],
 "Boshqa": [
 "Other",
 "Другое"
@@ -554,6 +574,10 @@
 "Bu — TradingView’ning oʻz grafigi: chapda chizish asboblari, yuqorida taymfreym, indikatorlar va shamlar turi. Taymfreym roʻyxatiga ★ bilan oʻzingizga keraklilarini qoʻshing. Robot topgan zonalar (setap, {0}, {1}, likvidlik) «Robot tahlili» koʻrinishida.": [
 "This is TradingView’s own chart: drawing tools on the left, timeframe, indicators and chart type on top. Add the timeframes you need to the list with ★. The robot’s zones (setup, {0}, {1}, liquidity) are in the «Robot analysis» view.",
 "Это собственный график TradingView: слева инструменты рисования, сверху таймфрейм, индикаторы и тип свечей. Нужные таймфреймы добавьте в список через ★. Зоны робота (сетап, {0}, {1}, ликвидность) — в режиме «Анализ робота»."
+],
+"Bu — hozirgi holatning tavsifi, bashorat emas. Bir oiladagi indikatorlar bir xil narsani oʻlchaydi, shuning uchun «{0} ta oʻsish» {1} ta mustaqil tasdiq emas.": [
+"This describes the current state, not a forecast. Indicators in one family measure the same thing, so “{0} rising” is not {1} independent confirmations.",
+"Это описание текущего состояния, а не прогноз. Индикаторы одной группы измеряют одно и то же, поэтому «{0} растут» — это не {1} независимых подтверждений."
 ],
 "Buferda matn yoʻq — kalitni nusxalab keling.": [
 "Clipboard is empty — copy the key first.",
@@ -751,6 +775,10 @@
 "Day trade entry method",
 "Способ входа Day trade"
 ],
+"Day trade sinovi": [
+"Day trade test",
+"Тест Day trade"
+],
 "Day trade’da batafsil": [
 "Details in Day trade",
 "Подробно в Day trade"
@@ -763,6 +791,14 @@
 "Range",
 "Диапазон"
 ],
+"Diapazon quyi": [
+"Range low",
+"Диапазон: мин."
+],
+"Diapazon yuqori": [
+"Range high",
+"Диапазон: макс."
+],
 "Diapazon:": [
 "Range:",
 "Диапазон:"
@@ -774,6 +810,14 @@
 "Doimiy zarar qilgan strategiya yoʻq.": [
 "No consistently losing strategies.",
 "Нет стабильно убыточных стратегий."
+],
+"Donchian": [
+"Donchian",
+"Donchian"
+],
+"Donchian — bu taymfreymda tarix yetarli emas": [
+"Donchian — not enough history on this timeframe",
+"Donchian — на этом таймфрейме недостаточно истории"
 ],
 "Doska": [
 "Board",
@@ -846,6 +890,10 @@
 "Faqat zonadan": [
 "Zone only",
 "Только из зоны"
+],
+"Faqat {0} va undan kichik taymfreymda": [
+"Only on {0} and lower timeframes",
+"Только на {0} и младших таймфреймах"
 ],
 "Fayl oʻqilmadi:": [
 "Couldn't read the file:",
@@ -931,6 +979,10 @@
 "Fundamental direction agrees",
 "Фундаментальное направление совпадает"
 ],
+"Gap": [
+"Gap",
+"Гэп"
+],
 "Garmonik naqshlar": [
 "Harmonic patterns",
 "Гармонические паттерны"
@@ -998,6 +1050,14 @@
 "Ha": [
 "Yes",
 "Да"
+],
+"Haddan tashqari sotib olingan": [
+"Overbought",
+"Перекуплено"
+],
+"Haddan tashqari sotilgan": [
+"Oversold",
+"Перепродано"
 ],
 "Hafta kuni boʻyicha": [
 "By weekday",
@@ -1102,6 +1162,10 @@
 "Hisob, robot, Telegram, {0}": [
 "Account, robot, Telegram, {0}",
 "Аккаунт, робот, Telegram, {0}"
+],
+"Hisoblab boʻlmadi": [
+"Could not calculate",
+"Не удалось рассчитать"
 ],
 "Hisoblangan lot {0} dan kichik": [
 "The calculated lot is smaller than {0}",
@@ -1230,6 +1294,10 @@
 "Impuls kuchli: oxirgi {0} ta {1} shamdan {2} tasi {3} yopildi.": [
 "Strong impulse: {2} of the last {0} {1} candles closed {3}.",
 "Сильный импульс: {2} из последних {0} свечей {1} закрылись {3}."
+],
+"Indikator qatlamlari": [
+"Indicator layers",
+"Слои индикаторов"
 ],
 "Indikatorlar": [
 "Indicators",
@@ -1379,6 +1447,14 @@
 "Total result",
 "Итог"
 ],
+"Jamlanma natija": [
+"Cumulative result",
+"Накопленный результат"
+],
+"Jamlanma natija egri chizigʻi": [
+"Cumulative result curve",
+"Кривая накопленного результата"
+],
 "Jonli grafik, zonalar, TradingView": [
 "Live chart, zones, TradingView",
 "Живой график, зоны, TradingView"
@@ -1418,6 +1494,10 @@
 "Joylash": [
 "Paste",
 "Вставить"
+],
+"Joylashuv": [
+"Position",
+"Положение"
 ],
 "Juda koʻp soʻrov — keyinroq urinib koʻring": [
 "Too many requests — try again later",
@@ -1519,6 +1599,18 @@
 "Few trades",
 "Мало сделок"
 ],
+"Kanal oʻrtasida": [
+"Middle of the channel",
+"Середина канала"
+],
+"Kanalning quyi qismida": [
+"Lower part of the channel",
+"Нижняя часть канала"
+],
+"Kanalning yuqori qismida": [
+"Upper part of the channel",
+"Верхняя часть канала"
+],
 "Kartalar": [
 "Cards",
 "Карточки"
@@ -1586,6 +1678,10 @@
 "Keyinroq — Sozlamada yoqish mumkin.": [
 "Later — you can turn it on in Settings.",
 "Позже — можно включить в Настройках."
+],
+"Kichik hisobda bitta stop ham sezilarli boʻladi. Real pulga oʻtishdan oldin demo hisobda kamida {0}–{1} ta savdoni kuzating va yoʻqotsangiz ham hayotingizga zarar qilmaydigan pul bilan savdo qiling. Hech bir tizim yoʻqotishsiz savdoni kafolatlamaydi.": [
+"On a small account even a single stop is noticeable. Before moving to real money, watch at least {0}–{1} trades on a demo account, and trade only with money whose loss will not harm your life. No system guarantees trading without losses.",
+"На маленьком счёте даже один стоп ощутим. Прежде чем переходить на реальные деньги, понаблюдайте минимум {0}–{1} сделок на демо-счёте и торгуйте только теми деньгами, потеря которых не навредит вашей жизни. Ни одна система не гарантирует торговлю без потерь."
 ],
 "Kichik {0} da CHoCH / {1}": [
 "CHoCH / {1} on lower {0}",
@@ -1779,6 +1875,10 @@
 "Show",
 "Показать"
 ],
+"Koʻtarilish trendi": [
+"Uptrend",
+"Восходящий тренд"
+],
 "Kuchli": [
 "High",
 "Сильное"
@@ -1787,9 +1887,25 @@
 "Strong S/R level",
 "Сильный уровень S/R"
 ],
+"Kuchli pastda": [
+"Strongly low",
+"Сильно ниже нормы"
+],
+"Kuchli trend, +{0} > −{1}": [
+"Strong trend, +{0} > −{1}",
+"Сильный тренд, +{0} > −{1}"
+],
+"Kuchli trend, −{0} > +{1}": [
+"Strong trend, −{0} > +{1}",
+"Сильный тренд, −{0} > +{1}"
+],
 "Kuchli yangilikdan {0} daqiqa oldin va {1} daqiqa keyin robot yangi signal bermaydi — bu vaqtda savdo xavfli.": [
 "The robot gives no new signals {0} minutes before and {1} minutes after high-impact news — trading then is risky.",
 "Робот не даёт новых сигналов за {0} минут до и {1} минут после важной новости — торговать в это время рискованно."
+],
+"Kuchli yuqorida": [
+"Strongly high",
+"Сильно выше нормы"
 ],
 "Kun": [
 "Day",
@@ -2047,6 +2163,10 @@
 "Model:",
 "Модель:"
 ],
+"Momentum": [
+"Momentum",
+"Импульс"
+],
 "Monte Carlo pasayishi ({0})": [
 "Monte Carlo drawdown ({0})",
 "Просадка Монте-Карло ({0})"
@@ -2063,6 +2183,10 @@
 "Important news",
 "Важные новости"
 ],
+"Muvozanat": [
+"Balanced",
+"Баланс"
+],
 "Muvozanat: foydaning bir qismini olib, qolganini zararsiz ({0}) ushlash maʼqul.": [
 "Balance: better to take part of the profit and hold the rest risk-free ({0}).",
 "Баланс: лучше зафиксировать часть прибыли, а остаток держать без риска ({0})."
@@ -2074,6 +2198,34 @@
 "Narx": [
 "Price",
 "Цена"
+],
+"Narx < {0} < {1}": [
+"Price < {0} < {1}",
+"Цена < {0} < {1}"
+],
+"Narx > {0} > {1}": [
+"Price > {0} > {1}",
+"Цена > {0} > {1}"
+],
+"Narx bulut ichida": [
+"Price inside the cloud",
+"Цена внутри облака"
+],
+"Narx bulutdan past": [
+"Price below the cloud",
+"Цена ниже облака"
+],
+"Narx bulutdan past, Tenkan < Kijun": [
+"Price below the cloud, Tenkan < Kijun",
+"Цена ниже облака, Tenkan < Kijun"
+],
+"Narx bulutdan yuqori": [
+"Price above the cloud",
+"Цена выше облака"
+],
+"Narx bulutdan yuqori, Tenkan > Kijun": [
+"Price above the cloud, Tenkan > Kijun",
+"Цена выше облака, Tenkan > Kijun"
 ],
 "Narx diapazonning pastki qismida (discount): davom etishdan oldin pullback boʻlishi mumkin.": [
 "Price is in the lower part of the range (discount): a pullback may come before continuation.",
@@ -2186,6 +2338,18 @@
 "Narx {0} da. {1} da {2} CHoCH chiqsa — kiring (yoki limit {3}).": [
 "Price at {0}. If a {2} CHoCH forms on {1} — enter (or limit {3}).",
 "Цена на {0}. Если на {1} появится CHoCH {2} — входите (или лимит {3})."
+],
+"Narx {0} dan past": [
+"Price below {0}",
+"Цена ниже {0}"
+],
+"Narx {0} dan yuqori": [
+"Price above {0}",
+"Цена выше {0}"
+],
+"Narx {0} ga yaqin": [
+"Price near {0}",
+"Цена около {0}"
 ],
 "Narx {0}–{1} ({2}) ga qaytishini kuting. Limit order: {3} ({4}).": [
 "Wait for price to return to {0}–{1} ({2}). Limit order: {3} ({4}).",
@@ -2307,6 +2471,14 @@
 "Normal",
 "Норма"
 ],
+"Nuqtalar narx ostida": [
+"Dots below price",
+"Точки под ценой"
+],
+"Nuqtalar narx ustida": [
+"Dots above price",
+"Точки над ценой"
+],
 "Nusxa": [
 "Copy",
 "Копия"
@@ -2318,6 +2490,18 @@
 "Ogohlantirishlar": [
 "Alerts",
 "Уведомления"
+],
+"Oilalar kelishmayapti — holat aralash.": [
+"The families disagree — the picture is mixed.",
+"Группы расходятся — картина смешанная."
+],
+"Oilalarning koʻpi oʻsish tomonda, qarshisi yoʻq.": [
+"Most families point up, none against.",
+"Большинство групп указывает вверх, против нет."
+],
+"Oilalarning koʻpi tushish tomonda, qarshisi yoʻq.": [
+"Most families point down, none against.",
+"Большинство групп указывает вниз, против нет."
 ],
 "Oldinda qarshi zona: {0} {1} {2}–{3} — u yerda sekinlashishi mumkin.": [
 "Opposing zone ahead: {0} {1} {2}–{3} — price may slow down there.",
@@ -2346,6 +2530,14 @@
 "Osiyo": [
 "Asia",
 "Азия"
+],
+"Osiyo diapazoni": [
+"Asian range",
+"Азиатский диапазон"
+],
+"Osiyo diapazoni — faqat {0} va undan kichik taymfreymda": [
+"Asian range — only on {0} and lower timeframes",
+"Азиатский диапазон — только на {0} и младших таймфреймах"
 ],
 "Osiyo high": [
 "Asian high",
@@ -2382,6 +2574,10 @@
 "Oxirgi nishon ✓ · {0}": [
 "Final target ✓ · {0}",
 "Последняя цель ✓ · {0}"
+],
+"Oxirgi savdolar": [
+"Latest trades",
+"Последние сделки"
 ],
 "Oxirgi setap bekor boʻldi ({0} yoki {1} buzildi)": [
 "The last setup was cancelled ({0} or {1} was broken)",
@@ -2455,6 +2651,10 @@
 "Average",
 "Среднее"
 ],
+"Oʻrtacha atrofida": [
+"Around average",
+"Около среднего"
+],
 "Oʻrtacha natija": [
 "Average result",
 "Средний результат"
@@ -2467,9 +2667,25 @@
 "Medium — be careful",
 "Средний — будьте осторожны"
 ],
+"Oʻrtachadan past": [
+"Below average",
+"Ниже среднего"
+],
+"Oʻrtachadan yuqori": [
+"Above average",
+"Выше среднего"
+],
 "Oʻrtachaga qaytish": [
 "Mean reversion",
 "Возврат к среднему"
+],
+"Oʻrtada": [
+"Middle",
+"Середина"
+],
+"Oʻsish": [
+"Rising",
+"Рост"
 ],
 "Oʻtgan kunning tasodifiy joyi ochiladi — keyingi shamlarni bilmaysiz. {0} yoki {1} bosing, soʻng shamlarni birma-bir oching. Pul ishlatilmaydi.": [
 "A random spot from a past day opens — you don't know the next candles. Press {0} or {1}, then reveal candles one by one. No money is used.",
@@ -2490,6 +2706,18 @@
 "Oʻzbek": [
 "Oʻzbek",
 "Oʻzbek"
+],
+"Oʻzgaruvchanlik oddiy": [
+"Normal volatility",
+"Обычная волатильность"
+],
+"Oʻzgaruvchanlik past": [
+"Low volatility",
+"Низкая волатильность"
+],
+"Oʻzgaruvchanlik yuqori": [
+"High volatility",
+"Высокая волатильность"
 ],
 "Parol": [
 "Password",
@@ -2631,6 +2859,18 @@
 "Extra signals · for information, no score",
 "Доп. признаки · для справки, баллов не дают"
 ],
+"Quyi chiziqdan tashqarida": [
+"Outside the lower band",
+"За нижней полосой"
+],
+"Quyi yarmida": [
+"Lower half",
+"Нижняя половина"
+],
+"Quyi zonada": [
+"In the lower zone",
+"В нижней зоне"
+],
 "R:R kamida {0}": [
 "R:R at least {0}",
 "R:R не меньше {0}"
@@ -2663,6 +2903,10 @@
 "Pairs the robot watches",
 "Пары, которые отслеживает робот"
 ],
+"Robot setapi": [
+"Robot setup",
+"Сетап робота"
+],
 "Robot tahlili": [
 "Robot analysis",
 "Анализ робота"
@@ -2694,6 +2938,10 @@
 "Robotni oʻtgan shamlarda sinash: har sham yopilganda u nimani koʻrgan boʻlsa, xuddi shuni qiladi. Natija oʻtmish haqida — kelajakni kafolatlamaydi. Spred hisobga olingan (skalpda — sozlamadagi, day trade da — instrumentning odatiy spredi); komissiya, sirpanish va yangilik filtri hisobga olinmagan.": [
 "Test the robot on past candles: at each candle close it does exactly what it would have done then. The result describes the past — it doesn't guarantee the future. Spread is included (in scalping — from settings, in day trading — the instrument's typical spread); commission, slippage and the news filter are not included.",
 "Проверка робота на прошлых свечах: на закрытии каждой свечи он делает ровно то, что сделал бы тогда. Результат относится к прошлому и не гарантирует будущее. Спред учтён (в скальпе — из настроек, в дейтрейде — типичный спред инструмента); комиссия, проскальзывание и новостной фильтр не учтены."
+],
+"Robotning {0}-yil iyul–dekabrdagi {1} ta Day trade va {2} ta skalp savdosida kirish paytidagi kelishuv {3} ehtimolini ishonchli oshirmadi (koʻp sinov nazorati bilan tekshirildi), shuning uchun ballga qoʻshilmaydi.": [
+"In the robot’s {1} Day trades and {2} scalp trades from July–December {0}, indicator agreement at entry did not reliably raise the {3} probability (checked with multiple-testing control), so it is not added to the score.",
+"В {1} Day trade и {2} скальп-сделках робота за июль–декабрь {0} года согласие индикаторов на входе надёжно не повышало вероятность {3} (проверено с контролем множественных тестов), поэтому в балл оно не добавляется."
 ],
 "Rostdanmi? Yana bosing": [
 "Sure? Press again",
@@ -2975,6 +3223,26 @@
 "Signal and lot",
 "Сигнал и лот"
 ],
+"Signaldan past, kuchaymoqda": [
+"Below signal, strengthening",
+"Ниже сигнальной, усиливается"
+],
+"Signaldan past, susaymoqda": [
+"Below signal, weakening",
+"Ниже сигнальной, ослабевает"
+],
+"Signaldan yuqori, kuchaymoqda": [
+"Above signal, strengthening",
+"Выше сигнальной, усиливается"
+],
+"Signaldan yuqori, susaymoqda": [
+"Above signal, weakening",
+"Выше сигнальной, ослабевает"
+],
+"Signalga teng": [
+"At the signal line",
+"На уровне сигнальной"
+],
 "Signallar": [
 "Signals",
 "Сигналы"
@@ -2998,6 +3266,10 @@
 "Sinab boʻlmadi": [
 "Not testable",
 "Не проверить"
+],
+"Sinov": [
+"Lab test",
+"Лаб. тест"
 ],
 "Sinxronlandi: {0} · har oʻzgarishda va har {1} daqiqada.": [
 "Synced: {0} · on every change and every {1} min.",
@@ -3106,6 +3378,10 @@
 "Skrinshot yuklash": [
 "Upload screenshot",
 "Загрузить скриншот"
+],
+"Sotuvchi bosimi": [
+"Selling pressure",
+"Давление продавцов"
 ],
 "Sozlama": [
 "Settings",
@@ -3231,6 +3507,14 @@
 "Structure broke the other way — don't re-enter in this direction, wait for a new setup.",
 "Структура сломалась в обратную сторону — не входите повторно в этом направлении, ждите новый сетап."
 ],
+"Supertrend": [
+"Supertrend",
+"Supertrend"
+],
+"Supertrend — bu taymfreymda tarix yetarli emas": [
+"Supertrend — not enough history on this timeframe",
+"Supertrend — на этом таймфрейме недостаточно истории"
+],
 "Tahlil qilish": [
 "Analyze",
 "Анализировать"
@@ -3351,9 +3635,21 @@
 "In Telegram:",
 "В Telegram:"
 ],
+"Tenkan < Kijun": [
+"Tenkan < Kijun",
+"Tenkan < Kijun"
+],
+"Tenkan > Kijun": [
+"Tenkan > Kijun",
+"Tenkan > Kijun"
+],
 "Teskari setaplarni oʻtkazib yuboring.": [
 "Skip setups in the opposite direction.",
 "Пропускайте сетапы в обратную сторону."
+],
+"Texnik oʻqish": [
+"Technical reading",
+"Технический обзор"
 ],
 "Tez risk tanlash": [
 "Quick risk choice",
@@ -3399,6 +3695,10 @@
 "Trend continuation ({0}), not a reversal",
 "Продолжение тренда ({0}), а не разворот"
 ],
+"Trend zaif": [
+"Weak trend",
+"Слабый тренд"
+],
 "Trend:": [
 "Trend:",
 "Тренд:"
@@ -3414,6 +3714,14 @@
 "Turi boʻyicha": [
 "By type",
 "По типу"
+],
+"Tushish": [
+"Falling",
+"Падение"
+],
+"Tushish trendi": [
+"Downtrend",
+"Нисходящий тренд"
 ],
 "Tuzilma:": [
 "Structure:",
@@ -3451,6 +3759,14 @@
 "Twelve Data: unlimited · the rest (crypto) use Twelve Data, at most {0}",
 "Twelve Data: без лимита · остальные (крипта) через Twelve Data, не более {0}"
 ],
+"Uchala oila ham oʻsish tomonda.": [
+"All three families point up.",
+"Все три группы указывают вверх."
+],
+"Uchala oila ham tushish tomonda.": [
+"All three families point down.",
+"Все три группы указывают вниз."
+],
 "Ulangan.": [
 "Connected.",
 "Подключено."
@@ -3480,8 +3796,8 @@
 "Время"
 ],
 "Vaqt tugadi": [
-"Time ran out",
-"Время вышло"
+"Time out",
+"По времени"
 ],
 "Vaqt tugadi — yopildi · {0}": [
 "Time limit — closed · {0}",
@@ -3506,6 +3822,10 @@
 "Xabarlar": [
 "Notifications",
 "Сообщения"
+],
+"Xaridor bosimi": [
+"Buying pressure",
+"Давление покупателей"
 ],
 "Xavf": [
 "Risk",
@@ -3607,6 +3927,10 @@
 "On",
 "Вкл"
 ],
+"Yopilish": [
+"Closed by",
+"Закрыто по"
+],
 "Yopish": [
 "Close",
 "Закрыть"
@@ -3678,6 +4002,18 @@
 "Yuqori": [
 "High",
 "Высокий"
+],
+"Yuqori chiziqdan tashqarida": [
+"Outside the upper band",
+"За верхней полосой"
+],
+"Yuqori yarmida": [
+"Upper half",
+"Верхняя половина"
+],
+"Yuqori zonada": [
+"In the upper zone",
+"В верхней зоне"
 ],
 "Yuqoridagi roʻyxatdan": [
 "From the list above, choose",
@@ -3851,6 +4187,10 @@
 "and copy the key.",
 "и скопируйте ключ."
 ],
+"bu taymfreymda tarix yetarli emas": [
+"not enough history on this timeframe",
+"на этом таймфрейме недостаточно истории"
+],
 "bugun": [
 "today",
 "сегодня"
@@ -3950,6 +4290,10 @@
 "faqat hozir koʻrinadi": [
 "shown only now",
 "показывается только сейчас"
+],
+"faqat {0} va undan kichik taymfreymda": [
+"only on {0} and lower timeframes",
+"только на {0} и младших таймфреймах"
 ],
 "fev": [
 "Feb",
@@ -4167,6 +4511,10 @@
 "data:",
 "данные:"
 ],
+"mos": [
+"aligned",
+"совпадает"
+],
 "muhim darajalar": [
 "key levels",
 "ключевые уровни"
@@ -4198,6 +4546,10 @@
 "narx {0} ({1}) dan yuqorida": [
 "price above {0} ({1})",
 "цена выше {0} ({1})"
+],
+"neytral": [
+"neutral",
+"нейтрально"
 ],
 "ni bosing va kalitni nusxalang.": [
 "below and copy the key.",
@@ -4319,6 +4671,10 @@
 "psychological level",
 "психологический уровень"
 ],
+"qarshi": [
+"opposed",
+"против"
+],
 "qayta kiring.": [
 "sign in again.",
 "войдите снова."
@@ -4398,6 +4754,10 @@
 "sinaldi": [
 "tested",
 "проверено"
+],
+"siqilish": [
+"squeeze",
+"сжатие"
 ],
 "skaner oʻchiq": [
 "scanner off",
@@ -4811,6 +5171,10 @@
 "{0} rate",
 "Курс {0}"
 ],
+"{0} lar aralash": [
+"{0} are mixed",
+"{0} смешаны"
+],
 "{0} lot": [
 "{0} lot",
 "{0} лот"
@@ -4899,6 +5263,14 @@
 "if a {0} candle closes above {1}",
 "если свеча {0} закроется выше {1}"
 ],
+"{0} shamlik quyi chegarada": [
+"At the {0}-candle low",
+"На минимуме за {0} свечей"
+],
+"{0} shamlik yuqori chegarada": [
+"At the {0}-candle high",
+"На максимуме за {0} свечей"
+],
 "{0} soat oldin yangilandi": [
 "updated {0} h ago",
 "обновлено {0} ч назад"
@@ -4938,6 +5310,10 @@
 "{0} ta": [
 "{0}",
 "{0} шт."
+],
+"{0} ta oʻsish, {1} ta neytral, {2} ta tushish": [
+"{0} rising, {1} neutral, {2} falling",
+"{0} рост, {1} нейтрально, {2} падение"
 ],
 "{0} ta qurilma": [
 "{0} devices",
@@ -5083,6 +5459,10 @@
 "{0} {1} {2} · price {5} {3} ({4})",
 "{0} {1} {2} · цена {5} {3} ({4})"
 ],
+"{0} {1} — bu taymfreymda tarix yetarli emas": [
+"{0} {1} — not enough history on this timeframe",
+"{0} {1} — на этом таймфрейме недостаточно истории"
+],
 "{0} {1} — {2}": [
 "{0} {1} — {2}",
 "{0} {1} — {2}"
@@ -5098,6 +5478,10 @@
 "{0} {1}/{2} ({3}) va {4} {5} ({6}) mos": [
 "{0} {1}/{2} ({3}) and {4} {5} ({6}) agree",
 "{0} {1}/{2} ({3}) и {4} {5} ({6}) совпадают"
+],
+"{0} · Day trade sinovi: bu indikatorlarga asoslangan {1} ta strategiyadan {2} tasi isbotlangan, {3} tasi istiqbolli, {4} tasida ustunlik yoʻq.": [
+"{0} · Day trade test: of the {1} strategies built on these indicators, {2} proven, {3} promising, {4} with no edge.",
+"{0} · Тест Day trade: из {1} стратегий на этих индикаторах доказаны {2}, перспективны {3}, без преимущества {4}."
 ],
 "{0} · Twelve Data": [
 "{0} · Twelve Data",
@@ -5135,6 +5519,10 @@
 "{0} · {1} trades",
 "{0} · {1} сделок"
 ],
+"{0} · {1} · {2} ta indikator · oxirgi yopilgan sham": [
+"{0} · {1} · {2} indicators · last closed candle",
+"{0} · {1} · {2} индикаторов · последняя закрытая свеча"
+],
 "{0} – {1} · oʻrtasi {2}": [
 "{0} – {1} · middle {2}",
 "{0} – {1} · середина {2}"
@@ -5146,6 +5534,14 @@
 "{0} — Nasdaq": [
 "{0} — Nasdaq",
 "{0} — Nasdaq"
+],
+"{0} — bu taymfreymda tarix yetarli emas": [
+"{0} — not enough history on this timeframe",
+"{0} — на этом таймфрейме недостаточно истории"
+],
+"{0} — faqat {1} va undan kichik taymfreymda": [
+"{0} — only on {1} and lower timeframes",
+"{0} — только на {1} и младших таймфреймах"
 ],
 "{0} — kumush": [
 "{0} — silver",

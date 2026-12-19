@@ -18,6 +18,8 @@
  --warn:light-dark(#fff1cc,#2b2410);
  --wink:light-dark(#5c4100,#ffd889);
  --h:48px;--r:12px;--rc:16px;--pad:16px;
+ /* indikator chiziqlari (dataviz tekshiruvidan oʻtgan ketma-ketlik: toʻq sariq, koʻk, firuza, binafsha) */
+ --i1:light-dark(#f47230,#e76624);--i2:light-dark(#257de0,#338ced);--i3:light-dark(#00b894,#00a888);--i4:light-dark(#6a4ce2,#9887ef);
 }
 @media(min-width:900px){:root{--h:44px;--pad:20px}}
 *{box-sizing:border-box;min-width:0}
@@ -764,3 +766,54 @@ td .acp{margin-left:6px}
 .acxd dd.buy{color:var(--buy)}.acxd dd.sell{color:var(--sell)}
 .acxr small{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
 @media(min-width:760px){.acx{grid-template-columns:repeat(3,minmax(0,1fr))}.acxd{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}}
+
+/* ---------- Indikator qatlamlari va «Texnik oʻqish» kartasi (v37) ---------- */
+.gindw>summary{width:max-content;max-width:100%;min-height:40px;padding:0 14px;border-radius:99px;background:var(--zone);color:var(--ink);font-size:13px;gap:8px}
+.gindw>summary::after{margin:0 0 3px 2px}.gindw[open]>summary::after{margin:3px 0 0 2px}
+.gindw[open]>summary{margin-bottom:8px}
+.gindn{min-width:20px;padding:0 6px;border-radius:99px;background:var(--cob);color:#fff;font:700 12px/20px "Space Grotesk",Inter,sans-serif;text-align:center}.gindn:empty{display:none}
+.chips.gind button::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:var(--ic,var(--mute));box-shadow:0 0 0 1.5px color-mix(in srgb,var(--bg) 70%,transparent);vertical-align:-1px}
+.txc{display:grid;gap:12px;margin:14px 0 0;padding:14px;border:1px solid var(--line);border-radius:var(--rc);background:var(--bg)}
+.txhd{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 14px}.txhd p{margin-top:2px}
+.txseg{flex:0 0 auto}.txseg button{min-width:60px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:14px}
+.txseg button i{font-style:normal;font-size:10.5px}.txseg button i.up{color:var(--buy)}.txseg button i.dn{color:var(--sell)}.txseg button i.nu{color:var(--mute)}.txseg button[aria-pressed=true] i.up,.txseg button[aria-pressed=true] i.dn,.txseg button[aria-pressed=true] i.nu{color:#fff}
+.txsum{display:grid;gap:8px}
+.txbar{display:flex;gap:3px;height:12px}.txbar i{display:block;min-width:0;border-radius:99px}.txbar .b{background:var(--buy)}.txbar .z{background:var(--line)}.txbar .s{background:var(--sell)}.txbar i[style="flex:0"]{display:none}
+.txcnt{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--mute)}.txcnt b{margin-right:5px;font:700 22px/1.1 "Space Grotesk",Inter,sans-serif;color:var(--ink)}.txcnt b.up{color:var(--buy)}.txcnt b.dn{color:var(--sell)}
+.txvd{font-weight:600}.txvd.up{color:var(--buy)}.txvd.dn{color:var(--sell)}
+.txfam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.txfam>div{display:grid;gap:1px;padding:10px 10px 10px 12px;border-radius:12px;background:var(--zone);border-left:4px solid var(--line)}.txfam>div.up{border-left-color:var(--buy)}.txfam>div.dn{border-left-color:var(--sell)}
+.txfam b{font-size:13px;font-weight:600;color:var(--mute)}.txfam span{font-weight:700;font-size:15px;line-height:1.3}.txfam span i{font-style:normal;font-size:11px;margin-right:5px}.txfam small{font:600 13px/1.3 "Space Grotesk",Inter,sans-serif;color:var(--mute)}
+.txfam .up span{color:var(--buy)}.txfam .dn span{color:var(--sell)}
+.txsp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 12px;border-radius:12px;background:var(--zone);font-size:14px}.txsp b{font-weight:700}.txsf{display:inline-flex;gap:5px;align-items:center}.txsf i{font-style:normal;font-weight:700}.txsf i.up{color:var(--buy)}.txsf i.dn{color:var(--sell)}.txsf i.nu{color:var(--mute)}
+.txfl{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.txfh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 0 4px;font-size:13.5px}.txfh b{font-weight:700;font-size:14px}.txfh span{font-weight:600;color:var(--mute)}.txfh span i{font-style:normal;font-size:10.5px;margin-right:5px}.txfh .up{color:var(--buy)}.txfh .dn{color:var(--sell)}
+.txl{list-style:none;margin:0;padding:0}
+.txr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:start;padding:9px 0;border-top:1px solid var(--line)}
+.txn{display:grid;gap:1px}.txn>b{font-weight:600;font-size:15px}
+.txn small{display:flex;flex-wrap:wrap;gap:0 8px;font-size:13px;line-height:1.45;color:var(--mute)}.txn small .num{font-family:"Space Grotesk",Inter,sans-serif;color:var(--ink)}.txn small .num::before{content:"· ";color:var(--mute)}
+.txn .txe{font-size:12.5px}.txe.proven{color:var(--buy)}.txe.maybe{color:var(--link)}.txe.bad{color:var(--sell)}
+.txv{display:inline-flex;align-items:center;gap:5px;padding-top:2px;font-weight:700;font-size:14px;white-space:nowrap}.txv i{font-style:normal;font-size:10.5px}.txv.up{color:var(--buy)}.txv.dn{color:var(--sell)}.txv.nu,.txv.na{color:var(--mute)}
+.txr.na{opacity:.75}
+.txat{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:14px;color:var(--mute)}.txat b{color:var(--ink)}.txat .num{font-family:"Space Grotesk",Inter,sans-serif;color:var(--ink)}
+.txev{font-size:13.5px;padding:8px 12px;border-radius:12px;background:var(--zone);color:var(--mute)}.txev.on{background:color-mix(in srgb,var(--buy) 12%,var(--bg))}
+.txnote{font-size:13px;line-height:1.5}
+@media(min-width:760px){.txfl{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:18px}.txfam{max-width:560px}}
+
+/* v37: strategiya hisoboti — jamlanma natija egri chizigʻi va oxirgi savdolar */
+.steq{margin:0;display:grid;gap:4px;max-width:460px}
+.steq figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.steq figcaption b{font:600 16px/1.2 "Space Grotesk",Inter,sans-serif}
+.steq svg{display:block;width:100%;height:auto;overflow:visible}
+.steq .z{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}.steq .zt{fill:var(--mute);font:500 11px Inter,system-ui,sans-serif}
+.steq polyline{fill:none;stroke:var(--buy);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.steq circle{fill:var(--buy);stroke:var(--bg);stroke-width:2}
+.steq.dn polyline{stroke:var(--sell)}.steq.dn circle{fill:var(--sell)}
+.steqx{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.sttlw{display:grid;gap:4px}.sttlh{margin:6px 0 0;font-size:13px;font-weight:600;color:var(--mute)}
+.sttl{width:100%;border-collapse:collapse;font-size:13.5px}
+.sttl th{padding:4px 6px 4px 0;text-align:left;font-weight:500;font-size:12px;color:var(--mute);border-bottom:1px solid var(--line)}
+.sttl td{padding:6px 6px 6px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);white-space:nowrap}
+.sttl td:last-child,.sttl th:last-child{text-align:right;padding-right:0}
+.sttl .num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600}
+.rsn{margin:4px 0 0;font-size:13px;line-height:1.5;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--cob) 7%,transparent)}
