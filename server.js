@@ -1,6 +1,6 @@
 'use strict';
 // AI treyding tahlilchisi — 24/7 server (Railway). Sayt + kirish tizimi + Twelve Data keshi + robot + Telegram bot.
-const express = require('express'), path = require('path'), crypto = require('crypto');
+const express = require('express'), path = require('path'), crypto = require('crypto'), STRAT = require('./lib/strat'), STRATLAB = require('./lib/stratlab');
 const db = require('./lib/db'), S = require('./lib/sec'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), FEED = require('./lib/feed'), BITSTAMP = require('./lib/bitstamp'), TODAY = require('./lib/today');
 const ROOT = __dirname, PORT = +process.env.PORT || 8080;
 const log = (...a) => console.log(new Date().toISOString().slice(5, 19).replace('T', ' '), ...a);
@@ -31,7 +31,8 @@ async function main() {
     return rows.map(x => { const r = x.rec || {}, ft = x.feat || {}; return [x.id, x.src, x.dir, x.st, x.sc == null ? -1 : x.sc, f(r.e), f(r.sl), f(r.t1), f(r.t2), f(r.t3), f(ft.el), f(ft.eh)].join(' '); });
   }
   const feed = FEED.make({ log, syms: () => brain ? brain.LAB.TD : {}, seed: feedSeed, sigs: feedSigs });
-  const mk = MKT.make({ key: process.env.TD_KEY, daily: +process.env.TD_DAILY || 800, perMin: +process.env.TD_PER_MIN || 8, log, init: tdInit, oanda, crypto: process.env.CRYPTO === 'td' ? null : BITSTAMP.make(), feed,
+  const bits = process.env.CRYPTO === 'td' ? null : BITSTAMP.make();
+  const mk = MKT.make({ key: process.env.TD_KEY, daily: +process.env.TD_DAILY || 800, perMin: +process.env.TD_PER_MIN || 8, log, init: tdInit, oanda, crypto: bits, feed,
     onCount: v => { if (Date.now() - tdSave > 3e4 || v.n % 10 === 0) { tdSave = Date.now(); db.kvSet('td_budget', v).catch(() => {}); } } });
 
   // ---------- signal matnlari ----------
@@ -45,6 +46,7 @@ async function main() {
       r.st === 'open' ? `Kirish: <b>${fm(r.e, s)}</b> (hozirgi narx)` : `Kirish (limit): <b>${fm(r.e, s)}</b>${f && f.el != null ? ` · zona ${fm(f.el, s)}–${fm(f.eh, s)}` : ''}`,
       `SL <b>${fm(r.sl, s)}</b> · TP1 <b>${fm(r.t1, s)}</b>${r.t2 != null ? ` · TP2 ${fm(r.t2, s)}` : ''}${r.t3 != null ? ` · TP3 ${fm(r.t3, s)}` : ''}`,
       `${esc(r.model || '')}${f && f.ind ? ` · indikatorlar ${f.ind.n_ok}/${f.ind.n_all}` : ''}`,
+      f && f.st && ((f.st.a || []).length || (f.st.o || []).length) ? `Strategiyalar (tarixda isbotlangan): <b>${f.st.b > 0 ? '+' : f.st.b < 0 ? '−' : ''}${Math.abs(f.st.b)}</b> — ${[...(f.st.a || []).map(id => '✅ ' + esc(STRAT.CAT[id] ? STRAT.CAT[id].name : id)), ...(f.st.o || []).map(id => '❌ ' + esc(STRAT.CAT[id] ? STRAT.CAT[id].name : id))].join(', ')}` : '',
       f && f.news ? `⚠️ Yangilik xavfi: ${esc(f.news.cur)} ${esc(f.news.title)} (${f.news.m >= 0 ? f.news.m + ' daq keyin' : -f.news.m + ' daq oldin'}) — kirmaslik maʼqul` : '',
       f && f.usd ? `Dollar: EUR/USD ${f.usd.eur === 'up' ? 'oʻsmoqda (dollar zaif)' : 'tushmoqda (dollar kuchli)'} — ${f.usd.ok ? 'mos' : 'mos emas'}` : '',
       `${esc((f && f.ses) || '')} · #${id}`,
@@ -85,12 +87,15 @@ async function main() {
   { const w = await db.kvGet('watch'); if (Array.isArray(w) && w.length) watch.splice(0, watch.length, ...w); }
   brain = BRAIN.make({ db, mk, news, log, watch, scalp: process.env.SCALP !== '0', onNew, onResult, onFill, onDigest });
   const today = TODAY.make({ mk, news, db, LAB: brain.LAB, log, watch: () => watch });
+  // Strategiyalar laboratoriyasi: limitsiz manbadagi hamma instrumentlar + kuzatuvdagilar (Twelve Data hisobidan ham)
+  const strat = STRATLAB.make({ db, mk, oanda, crypto: bits, LAB: brain.LAB, log, list: () => Object.keys(brain.LAB.TD).filter(s => mk.free(brain.LAB.TD[s]) || watch.includes(s)) });
+  brain.setStrats(strat);
 
   async function mark(id, uid, m) {
     await db.q(`UPDATE signals SET marks = CASE WHEN $3='' THEN marks - $2 ELSE marks || jsonb_build_object($2::text, jsonb_build_object('m',$3::text,'at',$4::bigint)) END WHERE id=$1`, [id, String(uid), m, Date.now()]);
     return { in: 'Saqlandi: kirdim', no: 'Saqlandi: kirmadim', miss: 'Saqlandi: oʻtkazib yubordim', '': 'Belgi olib tashlandi' }[m];
   }
-  const sigOut = (x, uid) => { const r = x.rec, f = x.feat || {}; return { id: x.id, key: r.key, web: !!f.web, src: x.src, sym: x.sym, dir: x.dir, sc: x.sc, st: x.st, res: x.res, R: x.r, e: r.e, sl: r.sl, sl0: r.sl0, t1: r.t1, t2: r.t2, t3: r.t3, t: r.created, opened: r.opened, xt: r.xt, model: r.model, ses: f.ses || '', kz: r.kz, fl: r.fl || {}, ind: f.ind ? [f.ind.n_ok, f.ind.n_all] : null, mark: x.marks && x.marks[uid] ? x.marks[uid].m : '' }; };
+  const sigOut = (x, uid) => { const r = x.rec, f = x.feat || {}; return { id: x.id, key: r.key, web: !!f.web, src: x.src, sym: x.sym, dir: x.dir, sc: x.sc, st: x.st, res: x.res, R: x.r, e: r.e, sl: r.sl, sl0: r.sl0, t1: r.t1, t2: r.t2, t3: r.t3, t: r.created, opened: r.opened, xt: r.xt, model: r.model, ses: f.ses || '', kz: r.kz, fl: r.fl || {}, ind: f.ind ? [f.ind.n_ok, f.ind.n_all] : null, stb: f.st ? { b: f.st.b, a: f.st.a || [], o: f.st.o || [], m: f.st.m || [], sc0: f.st.sc0 } : null, mark: x.marks && x.marks[uid] ? x.marks[uid].m : '' }; };
   if (tg) {
     tg.H.kb = KB; tg.H.onMark = mark;
     const statTxt = async () => { const { sum } = await brain.stats(), a = sum.all, b = sum.byB;
@@ -125,6 +130,14 @@ async function main() {
     } },
     news: { need: 'full', fn: async () => ({ ok: true, events: news.upcoming(), err: news.st.err, at: news.st.at }) },
     today: { need: 'full', fn: async () => Object.assign({ ok: true }, await today.get()) },
+    // Strategiyalar sahifasi: hisobot (sym, rejim), hozirgi signallar, katalog (birinchi marta)
+    strats: { need: 'full', fn: async ({ b }) => {
+      const sym = String(b.sym || '').toUpperCase(), mode = b.mode === 's' ? 's' : 'd'; if (!brain.LAB.TD[sym]) return { ok: false, err: 'sym' };
+      const [rep, now, list] = await Promise.all([strat.get(sym, mode), strat.now(sym, mode).catch(() => null), strat.summary()]);
+      return { ok: true, sym, mode, rep, now, list, st: strat.status(), free: mk.free(brain.LAB.TD[sym]), cat: b.cat ? STRAT.catalog() : undefined };
+    } },
+    strat_bonus: { need: 'full', rl: ['sbn', 600, 36e5], fn: async ({ b }) => { const sym = String(b.sym || '').toUpperCase(), mode = b.mode === 's' ? 's' : 'd', dir = b.dir === 'sell' ? 'sell' : 'buy'; if (!brain.LAB.TD[sym]) return { ok: false, err: 'sym' }; return { ok: true, sb: await strat.bonusNow(sym, mode, dir) }; } },
+    strats_run: { need: 'owner', rl: ['srun', 12, 36e5], fn: async ({ b }) => { const sym = String(b.sym || '').toUpperCase(), mode = b.mode === 's' ? 's' : 'd'; if (!brain.LAB.TD[sym]) return { ok: false, err: 'sym' }; strat.queue(sym, mode); return { ok: true, st: strat.status() }; } },
     tg_unlink: { need: 'full', fn: async ({ u }) => { await db.q('DELETE FROM tg WHERE user_id=$1', [u.id]); return { ok: true }; } },
     // MT5 koʻprigi: kalit faqat bir marta koʻrsatiladi, bazada xeshi saqlanadi. Yangi kalit eskisini va ulangan EA ni darhol oʻchiradi.
     feed_key: { need: 'owner', rl: ['fk', 20, 36e5], fn: async ({ u, req }) => { const key = 'aitt_' + S.token(24); feedHash = S.sha('feed:' + key); await db.kvSet('feed_key', feedHash); feed.drop(); feedNew = Date.now(); FW.seen = false; await db.audit(u.id, 'feed_key', null, req.ip); return { ok: true, key }; } },
@@ -197,10 +210,11 @@ async function main() {
   const srv = app.listen(PORT, () => log(`Server ${PORT}-portda ishga tushdi · kuzatuv: ${watch.join(', ')} · maʼlumot: MT5 koʻprigi (${feedHash ? 'kalit bor, EA kutilmoqda' : 'kalit yoʻq — saytda yarating'}) → ${oanda ? 'OANDA (' + (process.env.OANDA_ENV || 'practice') + ')' : 'Twelve Data'} · kripto: ${process.env.CRYPTO === 'td' ? 'Twelve Data' : 'Bitstamp'} · Twelve Data: ${process.env.TD_KEY ? 'bor' : "yoʻq"} · Telegram: ${tg ? 'bor' : "yoʻq (TG_TOKEN qoʻshing)"}`));
   if (tg) tg.start().catch(e => log('tg:', e.message));
   if (process.env.ROBOT !== '0') brain.start();
+  if (process.env.STRATS !== '0') strat.start(+process.env.STRATS_DELAY || 90e3);
   setInterval(() => db.q("DELETE FROM sessions WHERE expires_at < now(); DELETE FROM invites WHERE expires_at < now() - interval '30 days'; DELETE FROM kv WHERE k LIKE 'tgc:%' AND updated_at < now() - interval '1 day'").catch(() => {}), 36e5).unref();
   const bye = () => { log('toʻxtatilmoqda…'); brain.stop(); if (tg) tg.stop(); srv.close(() => db.end().then(() => process.exit(0))); setTimeout(() => process.exit(0), 5e3).unref(); };
   process.on('SIGTERM', bye); process.on('SIGINT', bye);
-  return { app, srv, brain, mk, tg, auth, feed, fw };
+  return { app, srv, brain, mk, tg, auth, feed, fw, strat };
 }
 if (require.main === module) main().catch(e => { console.error('Ishga tushmadi:', e.message || e); process.exit(1); });
 module.exports = { main };

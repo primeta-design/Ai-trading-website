@@ -82,6 +82,14 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## Strategiyalar laboratoriyasi (v29)
+Roʻyxatdagi 248 ta strategiyaning har biri yo alohida qoida (173 ta detektor), yo boshqasining aynan oʻzi (masalan, *Break and Retest* = *Retest Trading*), yo nega sinab boʻlmasligi yozilgan (yangiliklar arxivi yoʻq, birja savdo oqimi kerak, martingale xavfli va h.k.).
+- Server har kuni har bir instrument uchun uzun tarix oladi (OANDA: 40 000 tagacha sham, Bitstamp ham) va ikki rejimda sinaydi: **day trade (M15)** va **skalping (M5)**. Hisob alohida oqimda (`worker_threads`) — sayt sekinlashmaydi.
+- Bir xil qoida: keyingi sham ochilishida kirish (zona strategiyalarida — limit), SL strategiyaniki yoki 1.5 ATR, TP 2R (oʻrtachaga qaytishda — oʻrtacha), vaqt chegarasi 12 soat / 3 soat, spred ayriladi. Kelajakka qaramaydi: har qaror faqat oʻsha shamgacha boʻlgan maʼlumotdan.
+- **Isbotlangan**: ≥30 savdo, oʻrtacha ≥ +0.05R, PF ≥ 1.15, tarixning ikkala yarmida ham musbat va Benjamini–Hochberg (q = 10%) testidan oʻtgan. Faqat shular robot baliga qoʻshiladi: bir yoʻnalishda +5, qarshi −5, bir vaqtda kiradigan (bogʻliq) guruhdan bittasi, jami ±10. Kirish usuli (bozor/limit) avvalgidek tasdiqlangan v2 bal boʻyicha.
+- Sahifa: ☰ → **Strategiyalar**. Telegram xabarida «Strategiyalar (tarixda isbotlangan)» qatori.
+- `STRATS=0` — laboratoriyani oʻchirish; `STRATS_DELAY` — birinchi ishga tushish kechikishi (ms, standart 90 000).
+
 ## Kripto: Bitstamp (v25)
 
 BTC/USD va ETH/USD shamlari Bitstamp’ning ochiq API’sidan olinadi: kalit kerak emas, limit amalda yoʻq, narx TradingView’dagi `BITSTAMP:BTCUSD` bilan bir xil. OANDA (forex, metall) + Bitstamp (kripto) bilan Twelve Data kerak emas — `TD_KEY` endi ixtiyoriy zaxira. Kriptoni yana Twelve Data’dan olish kerak boʻlsa: `CRYPTO=td`.

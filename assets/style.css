@@ -540,3 +540,44 @@ body.gfull{overflow:hidden}
 body.gfull #v-grafik #chart{position:fixed;inset:0;z-index:50;height:auto;border-radius:0;border:0}
 body.gfull #v-grafik .gtools{position:fixed;z-index:51;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));margin:0;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--line)}
 @media(min-width:900px){#v-grafik #chart{height:clamp(460px,72vh,820px)}}
+
+/* ---------- Strategiyalar ---------- */
+.stp{display:grid;gap:16px}
+.stctl{display:grid;gap:12px}@media(min-width:700px){.stctl{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
+.sth{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stk{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--zone)}
+.stk b{font:700 26px/1.1 "Space Grotesk",Inter,sans-serif}.stk span{font-size:13px;color:var(--mute)}
+.stk.on{background:color-mix(in srgb,var(--buy) 14%,var(--bg))}.stk.on b{color:var(--buy)}
+.stnote{margin:0;font-size:14.5px}
+.sbd{display:inline-flex;align-items:center;padding:1px 8px;border-radius:99px;font:600 12px/1.6 Inter,sans-serif;white-space:nowrap;background:var(--zone);color:var(--mute)}
+.sbd.proven{background:color-mix(in srgb,var(--buy) 16%,transparent);color:var(--buy)}
+.sbd.maybe{background:var(--zone2);color:var(--link)}
+.sbd.bad{background:color-mix(in srgb,var(--sell) 14%,transparent);color:var(--sell)}
+.stnow{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.stnow li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.stnow li.proven{border-color:color-mix(in srgb,var(--buy) 45%,var(--line))}
+.stnow li b{font-weight:600}.stnow li small{margin-left:auto}
+.stnow .up,.stnow .dn{font-size:13px}
+.stmore>summary{font-size:14px;color:var(--mute);min-height:40px}
+.stl{display:grid;gap:8px}
+.sti{border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.sti.proven{border-color:color-mix(in srgb,var(--buy) 45%,var(--line))}
+.sti>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "b v";gap:4px 10px;align-items:center;padding:10px 0;min-height:56px}
+.sti>summary::after{display:none}
+.stn{grid-area:n;display:grid}.stn b{font-weight:600;line-height:1.3}.stn small{font-size:12.5px;color:var(--mute)}
+.sti>summary .sbd{grid-area:b;justify-self:start}
+.stv{grid-area:v;display:grid;justify-items:end}.stv .num{font:700 17px/1.2 "Space Grotesk",Inter,sans-serif}.stv small{font-size:12.5px;color:var(--mute)}
+.stv .up{color:var(--buy)}.stv .dn{color:var(--sell)}
+.stx{display:grid;gap:8px;padding:0 0 12px}
+.stdl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:0}
+.stdl div{display:grid;align-content:start}.stdl dt{font-size:12.5px;color:var(--mute)}.stdl dd{margin:0;font:600 14px/1.4 "Space Grotesk",Inter,sans-serif}
+.stfam{margin:10px 0 4px;font-size:15px}
+.stcat{list-style:none;margin:0;padding:0}
+.stcat li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.stcat li>span:first-child{flex:1 1 12em}
+.stcat li small{font-size:12.5px}.stcat li .num{font-family:"Space Grotesk",Inter,sans-serif;color:var(--mute)}
+.stcat li.nax small{flex:1 1 100%}
+.stexp p{margin:0 0 10px;font-size:14.5px}
+.sttab td,.sttab th{padding:6px 8px;vertical-align:middle}
+.stgo{min-height:36px;padding:4px 12px;font-weight:500;background:var(--zone);border-radius:10px;font-size:14px}
+.stgo.on{background:var(--cob);color:#fff}.stgo b{font-weight:700}
