@@ -136,7 +136,14 @@ function mkRec(o){
  return{sv:2,id:Math.floor(o.t).toString(36)+Math.random().toString(36).slice(2,6),key:o.key,src:o.src,sym:o.sym,tds:o.tds||null,dir:o.dir,
   e:o.e,sl0:o.sl,sl:o.sl,t1:o.t1,t2:o.t2==null?null:o.t2,t3:o.t3==null?null:o.t3,sc:o.sc==null?null:o.sc,scm:o.sc==null?null:o.sc,
   model:o.model||'',dp:o.dp==null?2:o.dp,t:o.t,created:o.t,opened:mk?o.t:null,ses:sesKey(o.t),kz:!!o.kz,mode,st:mk?'open':'pending',
-  fl:{},part:0,real:0,R:null,res:null,lt:0};
+  sp:o.sp>0?+o.sp:null,fl:{},part:0,real:0,R:null,res:null,lt:0};
+}
+/* Spred xarajati (R da): savdo yopilganda bir marta ayirib qoʻyiladi. Eski backtest va jurnal spredni hisobga olmagan edi —
+   skalpda u stopning 5–25% ini tashkil qiladi va «+0.10R» ni deyarli 0 ga aylantiradi. */
+function chargeCost(rec){
+ if(!rec||rec.st!=='closed'||rec.R==null||rec.cs!=null)return;
+ const R0=Math.abs(rec.e-rec.sl0),sp=rec.sp>0?+rec.sp:((INS[rec.sym]||{}).sp||0);
+ if(R0>0&&sp>0){const c=sp/R0;rec.cs=Math.round(c*1000)/1000;rec.R=Math.round((rec.R-c)*100)/100}else rec.cs=0;
 }
 function advance(rec,bars,o){
  if(!rec||rec.st==='closed'||!bars||bars.length<2)return false;
@@ -151,20 +158,28 @@ function advance(rec,bars,o){
   const s=rec.dir==='buy'?1:-1,R0=Math.abs(rec.e-rec.sl0),R=rec.real+(1-rec.part)*(r.price-rec.e)*s/R0;
   rec.st='closed';rec.R=Math.round(R*100)/100;rec.res='time';rec.exit=r.price;rec.xt=o.now}
  if(rec.res==='skip')rec.R=null;
+ chargeCost(rec);
  return true;
 }
 const bucket=r=>r.sv!==2?'eski':r.scm==null?'—':r.scm>=90?'90+':r.scm>=75?'75–89':r.scm>=60?'60–74':'60 dan past';
+/* Tasodifiy kirishda TP1 ga yetish ehtimoli: narx tasodifiy yursa, −1R ga tegmasdan oldin +a R ga yetish ehtimoli 1/(1+a);
+   +b R da stop kirishga surilsa (b<a) — b/((1+b)·a). Haqiqiy TP1 shu chegaradan qanchalik yuqori boʻlsa, afzallik shunchalik katta. */
+const rand1=r=>{const R0=Math.abs(r.e-r.sl0),a=r.t1!=null&&R0>0?Math.abs(r.t1-r.e)/R0:0;if(!(a>0))return null;const b=r.be!=null?+r.be:(r.mode==='scalp'?1.5:1);return b>0&&b<a?b/((1+b)*a):1/(1+a)};
+const erfc=x=>{const z=Math.abs(x),t=1/(1+.5*z),y=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));return x>=0?y:2-y};
+const pOne=t=>.5*erfc(t/Math.SQRT2);   /* bir tomonlama p: natija tasodifan shunchalik yaxshi chiqish ehtimoli */
 function aggr(a){
  const d=a.filter(r=>r.st==='closed'&&r.R!=null),w=d.filter(r=>(r.fl&&r.fl.tp1)||r.res==='tp2').length,sum=d.reduce((s,r)=>s+r.R,0);
+ const m=d.length?sum/d.length:0,sd=d.length>1?Math.sqrt(d.reduce((s,r)=>s+(r.R-m)**2,0)/(d.length-1)):0,t=sd>0?m/(sd/Math.sqrt(d.length)):null;
+ const bs=d.map(rand1).filter(x=>x!=null),base=bs.length?bs.reduce((s,x)=>s+x,0)/bs.length:null;
  return{n:a.length,done:d.length,miss:a.filter(r=>r.res==='skip'||r.res==='exp').length,open:a.filter(r=>r.st!=='closed').length,
-  win:d.length?w/d.length:null,avg:d.length?sum/d.length:null,sum,plus:d.filter(r=>r.R>.05).length,minus:d.filter(r=>r.R<-.05).length,
+  win:d.length?w/d.length:null,base,t,p:t==null?null:pOne(t),avg:d.length?sum/d.length:null,sum,plus:d.filter(r=>r.R>.05).length,minus:d.filter(r=>r.R<-.05).length,
   ent:a.filter(r=>r.opened).length,pend:a.filter(r=>r.st==='pending').length,live:a.filter(r=>r.st==='open').length,skip:a.filter(r=>r.res==='skip').length,exp:a.filter(r=>r.res==='exp').length,nod:a.filter(r=>r.res==='nodata').length};
 }
 function summary(recs){
  const all=(recs||[]).filter(Boolean),grp=fn=>{const m={};for(const r of all){const k=fn(r);(m[k]=m[k]||[]).push(r)}const o={};for(const k in m)o[k]=aggr(m[k]);return o};
  const seq=all.filter(r=>r.st==='closed'&&r.R!=null).sort((a,b)=>(a.xt||0)-(b.xt||0));
- let eq=0,pk=0,dd=0;const curve=[];for(const r of seq){eq+=r.R;pk=Math.max(pk,eq);dd=Math.max(dd,pk-eq);curve.push([r.xt,+eq.toFixed(2)])}
- return{all:aggr(all),dd:+dd.toFixed(2),curve,byB:grp(bucket),byS:grp(r=>r.ses||'x'),bySrc:grp(r=>r.src),byModel:grp(r=>(r.model||'—').replace(/\s*\+\s*/g,' + '))};
+ let eq=0,pk=0,dd=0,run=0,streak=0,cs=0;const curve=[];for(const r of seq){eq+=r.R;pk=Math.max(pk,eq);dd=Math.max(dd,pk-eq);curve.push([r.xt,+eq.toFixed(2)]);if(r.R<-.05){run++;streak=Math.max(streak,run)}else run=0;cs+=r.cs||0}
+ return{all:aggr(all),dd:+dd.toFixed(2),streak,cs:+cs.toFixed(2),curve,byB:grp(bucket),byS:grp(r=>r.ses||'x'),bySrc:grp(r=>r.src),byModel:grp(r=>(r.model||'—').replace(/\s*\+\s*/g,' + '))};
 }
 
 /* ---------- backtest: oʻtgan shamlarda qadam-baqadam yurish ---------- */
@@ -209,7 +224,7 @@ function walkScalp(o){
   if(r&&r.dir!=='none'&&r.e!=null&&(r.state==='go'||r.state==='pending')&&r.choch&&r.fib&&!scalpOff(new Date(now-1),o.crypto)){
    const key=r.dir+'|'+r.fib.t0+'|'+r.choch.t2;
    if(!byKey.has(key)){const mk=r.state==='go',e=mk?r.price:r.e;
-    if((e-r.sl)*(r.dir==='buy'?1:-1)>0){const rec=mkRec({src:'scalp',key,sym:o.sym,dir:r.dir,e,market:mk,sl:r.sl,t1:r.t1,t2:r.t2,t3:r.t3,sc:r.score,t:now-1,model:r.model,dp:o.dp,kz:kz.kz});recs.push(rec);byKey.set(key,rec)}}
+    if((e-r.sl)*(r.dir==='buy'?1:-1)>0){const rec=mkRec({src:'scalp',key,sym:o.sym,dir:r.dir,e,market:mk,sl:r.sl,t1:r.t1,t2:r.t2,t3:r.t3,sc:r.score,t:now-1,model:r.model,dp:o.dp,kz:kz.kz,sp:spr});recs.push(rec);byKey.set(key,rec)}}
   }
   const live=recs.filter(x=>x.st!=='closed');
   if(live.length){const b=tail(m1,400),sb=X.agg(m1,5);for(const x of live)advance(x,b,{tf:60,sb,stf:'M5',now})}

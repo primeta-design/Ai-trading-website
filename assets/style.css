@@ -730,4 +730,10 @@ table.sgbt th,table.sgbt td{padding:5px 6px;font-size:13.5px}
 .chips.lay>button{flex:0 0 auto}
 @media(min-width:900px){.gtools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}.gtools .ghint{flex-basis:100%;margin:0}}
 .tvnote{margin:8px 2px 0;font-size:13.5px}
-.sv2 table{margin:6px 0 8px}.sv2 table th[scope=row]{font-weight:500;font-size:13.5px}.sv2 table td{white-space:nowrap}
+.sv2 table{margin:6px 0 8px;width:100%}.sv2 table th[scope=row]{font-weight:500;font-size:13.5px}.sv2 table td{white-space:normal;line-height:1.25}.sv2 table td small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+
+/* Backtest/jurnal: natijani toʻgʻri oʻqish */
+.rdg{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:var(--rc);background:var(--bg)}
+.rdg h3{font-size:15px;margin:0 0 6px}
+.rdg ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.rdg li{font-size:14px;line-height:1.45}

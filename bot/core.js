@@ -26,7 +26,7 @@ function run(E,raw){
  const sym=()=>L.TD[S.ov.sym]?S.ov.sym:L.TD[C.sym]?C.sym:'XAUUSD';
  const syms=()=>{const a=[sym()];for(const k of(C.syms||[]))if(L.TD[k]&&a.indexOf(k)<0)a.push(k);return a.slice(0,3)};
  const bal=()=>+S.ov.bal>0?+S.ov.bal:+C.bal||0,rk=()=>+S.ov.risk>0?+S.ov.risk:+C.risk||1,srk=()=>+S.ov.srisk>0?+S.ov.srisk:+C.srisk||rk();
- const thr=()=>+C.thr||90,sthr=()=>+C.sthr||75,usc=C.acct==='USC';
+ const thr=()=>+C.thr||90,sthr=()=>Math.min(80,+C.sthr||75),usc=C.acct==='USC';
  const fm=(v,k)=>L.fmtN(v,(L.INS[k]||{dp:2}).dp);
  const money=v=>(v<0?'−':'')+(usc?'':'$')+Math.abs(v).toFixed(2)+(usc?' USC':'');
  let tzf=null;try{tzf=new Intl.DateTimeFormat('en-GB',{timeZone:C.tz||'UTC',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})}catch(e){tzf=null}

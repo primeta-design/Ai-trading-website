@@ -23,6 +23,8 @@
   const [k,vals]=tpl(t);if(!vals.length)return null;v=D[k];if(!v)return null;
   return pick(v).replace(/\{(\d+)\}/g,(m,i)=>loc(vals[+i]==null?'':vals[+i]));
  }
+ const PL=' + ';   // «M1 sweep + M5 CHoCH impulsi + Fib OTE» kabi birikmalar: butunicha topilmasa, boʻlaklab tarjima qilinadi
+ function lookP(t){const x=look(t);if(x!=null||t.indexOf(PL)<0)return x;const a=t.split(PL),b=a.map(look);return b.some(z=>z!=null)?b.map((z,i)=>z==null?a[i]:z).join(PL):null}
  const miss=new Map();
  function tr(src){
   if(lang==='uz')return null;
@@ -30,7 +32,7 @@
   let r=look(t);
   if(r==null){
    const parts=t.split(SEP);
-   if(parts.length>1){let any=false;const out=parts.map((p,i)=>{if(i%2)return p;const x=look(p);if(x!=null){any=true;return x}if(p&&LETTER.test(p.replace(TOK,''))&&miss.size<3000)miss.set(tpl(p)[0],p);return p});if(any)r=out.join('')}
+   if(parts.length>1){let any=false;const out=parts.map((p,i)=>{if(i%2)return p;const x=lookP(p);if(x!=null){any=true;return x}if(p&&LETTER.test(p.replace(TOK,''))&&miss.size<3000)miss.set(tpl(p)[0],p);return p});if(any)r=out.join('')} else r=lookP(t);
   }
   if(r==null){if(miss.size<3000)miss.set(tpl(t)[0],t);return null}
   const lead=/^\s*/.exec(src)[0],tail=/\s*$/.exec(src)[0];return lead+r+tail;

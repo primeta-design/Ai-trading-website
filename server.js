@@ -75,7 +75,7 @@ async function main() {
     if (!tg || !tg.me()) return;
     const msgs = [];
     for (const c of await chats()) {   // saytdagi «Ogohlantirishlar» chegarasi boʻyicha: intraday — thr, skalp — sthr
-      const lim = rec.src === 'scalp' ? +c.p.sthr : +c.p.thr; if ((rec.sc || 0) < lim) continue;
+      const lim = rec.src === 'scalp' ? Math.min(80, +c.p.sthr) : +c.p.thr; if ((rec.sc || 0) < lim) continue;
       const r = await tg.send(c.c, sigText(id, rec, feat, c.l, c.v, c.p) + '\n' + stLine(rec, c.l), KB(id, '', c.l)); if (r && r.ok) msgs.push({ c: c.c, m: r.result.message_id });
     }
     if (msgs.length) await db.q('UPDATE signals SET msgs=$2 WHERE id=$1', [id, JSON.stringify(msgs)]);
@@ -143,7 +143,7 @@ async function main() {
         return r.map(x => { const o = sigOut(x, link.user_id); return `#${o.id} ${o.dir === 'buy' ? '🟢' : '🔴'} ${o.sym} · ${T(l, 'score')} ${o.sc == null ? '—' : o.sc} · ${sgState(o, l)}`; }).join('\n'); },
       '/stat': ({ lang }) => statTxt(lang),
       '/bal': async ({ link, args, lang: l }) => { const v = Math.round(+args[0]); if (!(v >= 0 && v <= 100) || args[0] == null) { const p = await prefsOf(link.user_id); return T(l, 'thrAsk', p.thr, p.sthr); } await setPref(link.user_id, { thr: v }); return T(l, 'thrSet', v); },
-      '/skalp': async ({ link, args, lang: l }) => { const v = Math.round(+args[0]); if (!(v >= 0 && v <= 100) || args[0] == null) { const p = await prefsOf(link.user_id); return T(l, 'thrAsk', p.thr, p.sthr); } await setPref(link.user_id, { sthr: v }); return T(l, 'sthrSet', v); },
+      '/skalp': async ({ link, args, lang: l }) => { const v0 = Math.round(+args[0]); if (!(v0 >= 0 && v0 <= 100) || args[0] == null) { const p = await prefsOf(link.user_id); return T(l, 'thrAsk', p.thr, p.sthr); } const v = Math.min(80, v0); await setPref(link.user_id, { sthr: v }); return T(l, 'sthrSet', v); },   // skalp bali 80 dan oshmaydi
       '/til': async ({ link, args, lang: l }) => { const v = String(args[0] || '').toLowerCase().slice(0, 2); if (!['uz', 'en', 'ru'].includes(v)) return T(l, 'langAsk'); await setPref(link.user_id, { lang: v }); return T(v, 'langSet'); },
       '/strategiya': async ({ args, lang: l }) => {
         const sym = String(args[0] || watch[0] || 'XAUUSD').toUpperCase().replace(/[^A-Z]/g, ''); if (!brain.LAB.TD[sym]) return T(l, 'strBad');
@@ -162,7 +162,7 @@ async function main() {
     report: { need: 'full', rl: ['rep', 900, 36e5], fn: async ({ b, u }) => brain.report(b, u.id) },
     prefs: { need: 'full', fn: async ({ b, u }) => {   // Telegram uchun: chegara, til, lot va bekor xabarlari
       const c = (v, lo, d) => Number.isFinite(+v) ? Math.max(lo, Math.min(100, Math.round(+v))) : d, p = {};
-      if (b.thr != null) p.thr = c(b.thr, 0, 90); if (b.sthr != null) p.sthr = c(b.sthr, 0, 75); if (['uz', 'en', 'ru'].includes(b.lang)) p.lang = b.lang;
+      if (b.thr != null) p.thr = c(b.thr, 0, 90); if (b.sthr != null) p.sthr = Math.min(80, c(b.sthr, 0, 75)); if (['uz', 'en', 'ru'].includes(b.lang)) p.lang = b.lang;
       if (typeof b.lot === 'boolean') p.lot = b.lot; if (typeof b.cx === 'boolean') p.cx = b.cx;
       await db.q("UPDATE users SET prefs = prefs || $2::jsonb WHERE id=$1", [u.id, JSON.stringify(p)]); return { ok: true, prefs: Object.assign({}, u.prefs || {}, p) }; } },
     mark: { need: 'full', rl: ['mark', 300, 36e5], fn: async ({ b, u }) => { const m = ['in', 'no', 'miss', ''].includes(b.m) ? b.m : null; if (m == null) return { ok: false, err: 'bad' }; await mark(+b.id, u.id, m); return { ok: true }; } },

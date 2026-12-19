@@ -5,9 +5,13 @@
 'use strict';
 const X=window.SMC;
 const FIB=[0,.5,.618,.705,.79,1,-.27,-.618];
-/* Ball omillari. Sweep va OB/FVG — maʼlumot uchun (0 ball): 3 ta tarixiy sinovda (XAUUSD Sen, Okt–Dek, EURUSD Noy–Dek M1)
-   ular natijani yaxshilamagan, aksincha «koʻproq ICT tasdigʻi → yuqori bal → yomonroq savdo» boʻlgan. */
-const W=[['bias','M15 trendi bilan bir tomonda',15],['ote','Fibonacci OTE (0.618–0.79) ga qaytdi',15],['choch','M1 da CHoCH tasdigʻi',20],['sweep','Likvidlik olindi (sweep)',0],['zone','OTE ichida M5 FVG yoki OB',0],['ema','EMA 9/21 (M1) va EMA 50 (M5) mos',8],['kz','Kill zone vaqti',10],['round','Zonada yumaloq daraja',5],['rr','TP1 gacha R:R kamida 1:1.5',5]];
+/* Ball omillari (v3). Skalp 4 ta tarixiy sinovda (XAUUSD Iyul–Sen, Sen, Okt–Dek; EURUSD Noy–Dek; jami 358 savdo) xarajatlardan (spred) keyin ≈0R berdi:
+   hech bir koʻrsatkich (bias, kill zone, sweep, OB/FVG, yumaloq daraja, R:R) uchta davrda barqaror foyda bermadi — koʻpi bilan oʻzgarib turdi.
+   Faqat 3 ta shart tarixiy sinovda barqaror boʻldi va endi hal qiluvchi: EMA mos kelishi, qaytish 0.886 dan chuqur emasligi, spred xarajati ≤12% R.
+   Shu uchtadan biri yoʻq boʻlsa setap «weak» boʻladi (yozilmaydi, xabar yuborilmaydi). Ball — shartlar toʻlaligi, EHTIMOL EMAS: hammasi bajarilsa ham 80 dan oshmaydi,
+   chunki «katta namunada isbotlangan afzallik» (20 ball) hozircha yoʻq. Qolgan belgilar (bias, kill zone, sweep, OB/FVG, daraja, R:R) maʼlumot uchun, ball bermaydi. */
+const DEEP=.886,COST=.12;
+const W=[['ote','Fibonacci OTE (0.618–0.79) ga qaytdi',16],['choch','M1 da CHoCH tasdigʻi',16],['ema','EMA 9/21 (M1) va EMA 50 (M5) mos',16],['dp','Qaytish 0.886 dan chuqur emas',16],['cost','Spred xarajati stopning 12% idan kam',16],['proof','Katta tarixiy namunada isbotlangan afzallik',20],['bias','M15 trendi bilan bir tomonda',0],['sweep','Likvidlik olindi (sweep)',0],['zone','OTE ichida M5 FVG yoki OB',0],['kz','Kill zone vaqti',0],['round','Zonada yumaloq daraja',0],['rr','TP1 gacha R:R kamida 1:1.5',0]];
 
 function ema(b,n){const k=2/(n+1),o=new Array(b.length);let v=null;for(let i=0;i<b.length;i++){v=v==null?b[i].c:v+k*(b[i].c-v);o[i]=v}return o}
 function agg(b,m){const s=m*60,o=[];for(const x of b){const t=Math.floor(x.t/s)*s,L=o[o.length-1];if(L&&L.t===t){if(x.h>L.h)L.h=x.h;if(x.l<L.l)L.l=x.l;L.c=x.c}else o.push({t,o:x.o,h:x.h,l:x.l,c:x.c})}return o}
@@ -27,7 +31,7 @@ function fin(out,o){
  let tot=0,sc=0;for(const[k,,w]of W){tot+=w;if(out.checks[k]&&out.checks[k].ok)sc+=w}
  sc=Math.round(sc/tot*100);
  const spr=Math.max(0,+o.spread||0);
- if(spr&&out.R&&spr/out.R>.25){sc=Math.min(sc,60);out.warn.push(`Spred stopning ${Math.round(spr/out.R*100)}% ini tashkil qiladi — bu skalp uchun qimmat.`)}
+ if(spr&&out.R&&spr/out.R>COST){sc=Math.min(sc,60);out.warn.push(`Spred stopning ${Math.round(spr/out.R*100)}% ini tashkil qiladi — bu skalp uchun qimmat (tarixda xarajat butun foydani yeb qoʻygan).`)}
  const nw=o.news;if(nw&&nw.m!=null&&nw.m>=-5&&nw.m<=15){sc=Math.min(sc,50);out.warn.push(`${nw.cur||''} ${nw.title||'Muhim yangilik'} — ${nw.m>=0?nw.m+' daqiqadan keyin':'hozirgina chiqdi'}. Yangilik atrofida kirmang.`.trim())}
  if(out.state==='late')sc=Math.min(sc,60);
  out.score=sc;return out;
@@ -48,6 +52,7 @@ function build(M1,M15,o){
  const out={src:'scalp',price,dir:'none',state:'none',m15:X.bname(S15.tr),m5:X.bname(S5.tr),checks:{},fib:null,zone:null,rz:null,sweep:null,choch:null,e:null,sl:null,t1:null,t2:null,t3:null,tl:[],R:null,plan:'',model:'',trigger:'',inval:'',wait:'',warn:[],liq,A1,A5,ema50:e50[n5-1]};
  const ck=(ok,note)=>({ok:!!ok,note:note||''});
  out.checks.kz=ck(o.kz,o.kzLabel);
+ out.checks.proof=ck(false,'Hozircha yoʻq: skalp tarixiy sinovlarda spreddan keyin ≈0R berdi. Shu sababli ball 80 dan oshmaydi.');
  const dir=S5.tr||S15.tr;
  if(!dir){out.wait='M15 va M5 da aniq yoʻnalish yoʻq — BOS yoki CHoCH kutilmoqda.';return fin(out,o)}
  const up=dir>0,sg=dir,w=up?'yuqoriga':'pastga';
@@ -120,12 +125,17 @@ function build(M1,M15,o){
  out.state=ce?(d>1?'late':d>.3?'pending':'go'):tap>=0?'zone':'wait';
  const age=Math.round((M1[n1-1].t+60-M5[ih].t)/60),fr=o.fresh!=null?+o.fresh:30;out.age=age;
  if(fr>0&&age>fr&&out.state!=='late'){out.state='stale'}
+ /* v3 sifat shartlari: tasdiq bor, lekin shu uchtadan biri bajarilmasa — «weak» (tarixda bunday skalplar foyda bermagan) */
+ out.checks.dp=ck(depth<DEEP,`Qaytish ${pc}% (0.886 dan chuqur boʻlsa impuls zaiflashgan)`);
+ const cs=spr>0?spr/Rr:0;out.checks.cost=ck(cs<=COST,spr>0?`Spred ${f(spr)} = stopning ${Math.round(cs*100)}% i`:'Spred berilmagan');
+ if(out.state==='go'||out.state==='pending'){const why=[];if(!emaOk)why.push('EMA mos emas');if(depth>=DEEP)why.push('qaytish juda chuqur');if(cs>COST)why.push('spred qimmat');if(why.length){out.state='weak';out.weak=why}}
  out.model=[out.sweep?(out.sweep.lab==='M1'?'M1 sweep':out.sweep.lab+' sweep'):'',`M5 ${ev.type} impulsi`,'Fib OTE',ce?'M1 '+ce.type:''].filter(Boolean).join(' + ');
  out.trigger=out.state==='wait'?`Narx ${f(zl)}–${f(zh)} (OTE) ga qaytishini kuting. Limit order: ${f(E)} (0.705).`
   :out.state==='zone'?`Narx OTE da. M1 da ${w} CHoCH chiqsa — kiring (yoki limit ${f(E)}).`
   :out.state==='go'?`Tasdiq bor: hozir ${f(E)} atrofida kiring${out.rz&&E!==price?` (M1 ${out.rz.k} ${f(out.rz.lo)}–${f(out.rz.hi)})`:' (bozor narxida)'}.`
   :out.state==='pending'?`Tasdiq bor, lekin narx kirishdan ${d.toFixed(1)}R uzoqlashdi: ${f(E)} ga ${up?'buy':'sell'} limit qoʻying${out.rz?` (M1 ${out.rz.k})`:''}. Quvmang.`
   :out.state==='stale'?`Impuls eskirdi: ${age} daqiqa oʻtdi (30 dan koʻp). Kech kirishlar tarixda yomon ishlagan — yangi M5 impulsini kuting.`
+  :out.state==='weak'?`Sifat past: ${(out.weak||[]).join(', ')}. Bunday skalplar tarixda foyda bermagan — oʻtkazib yuboring, yangi setapni kuting.`
   :`Kech: narx kirishdan ${d.toFixed(1)}R uzoqlashdi — quvmang, keyingi qaytishni kuting.`;
  out.inval=`${f(x0)} (Fib 1.0) dan ${up?'past':'yuqori'}da yopilsa — setap bekor.`;
  if(depth>.886&&!ce)out.warn.push('Qaytish juda chuqur (0.886 dan oshdi) — impuls zaiflashgan boʻlishi mumkin.');
