@@ -4623,6 +4623,10 @@
 "last entry",
 "последний вход"
 ],
+"oxirgi kirish {0} {1}": [
+"last sign-in {0} {1}",
+"последний вход {0} {1}"
+],
 "oxirgi shamda": [
 "on the last candle",
 "на последней свече"
@@ -4858,6 +4862,10 @@
 "yangilandi {0}": [
 "updated {0}",
 "обновлено {0}"
+],
+"yangilangan {0} {1}": [
+"updated {0} {1}",
+"обновлено {0} {1}"
 ],
 "yoki shu yerga tashlang, joylang": [
 "or drop / paste it here",
@@ -5394,6 +5402,10 @@
 "{0} yoʻq": [
 "No {0}",
 "Нет {0}"
+],
+"{0} {1}": [
+"{0} {1}",
+"{0} {1}"
 ],
 "{0} {1} (olingan)": [
 "{0} {1} (taken)",
