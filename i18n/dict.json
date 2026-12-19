@@ -7,6 +7,14 @@
 "(Report) →",
 "(Report) →"
 ],
+"(darhol)": [
+"(at market)",
+"(по рынку)"
+],
+"(darhol) · {0}": [
+"(at market) · {0}",
+"(по рынку) · {0}"
+],
 "(raqam prognozdan past)": [
 "(number below forecast)",
 "(цифра ниже прогноза)"
@@ -618,6 +626,10 @@
 "Day trade’da batafsil": [
 "Details in Day trade",
 "Подробно в Day trade"
+],
+"Day · bal {0}": [
+"Day · score {0}",
+"Day · балл {0}"
 ],
 "Diapazon": [
 "Range",
@@ -3038,6 +3050,10 @@
 "Xavfli — hisobni yoʻqotish ehtimoli katta, ishlatilmaydi": [
 "Dangerous — high chance of blowing the account, not used",
 "Опасно — высокий риск слить счёт, не используется"
+],
+"Yana {0} ta — «Signallar tahlili»da.": [
+"{0} more — in «Signal analysis».",
+"Ещё {0} — в «Анализе сигналов»."
 ],
 "Yangi kalit yaratsangiz": [
 "If you create a new key",

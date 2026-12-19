@@ -41,7 +41,7 @@
  }
  function ideaHTML(i){
   const z=i.mk?null:i.el&&i.eh?`${fx(i.el,i.dp)}–${fx(i.eh,i.dp)}`:fx(i.e,i.dp);
-  return `<li class="idea"><a href="#signallar"><b translate="no">${i.sym} <span class="${i.dir==='buy'?'up':'dn'}">${String(i.dir).toUpperCase()}</span></b><span>${i.src==='scalp'?'Skalp':'Intraday'} · bal ${i.sc==null?'—':i.sc}</span><span class="mute">${z?`Zona <span translate="no">${z}</span>`:`Kirish <span translate="no">${fx(i.e,i.dp)}</span> (darhol)`} · SL <span translate="no">${fx(i.sl,i.dp)}</span> · TP1 <span translate="no">${fx(i.t1,i.dp)}</span></span><span class="pill ${i.st==='open'?'pb':''}">${i.st==='open'?'Faol — savdo ochiq':'Narx kutilmoqda'}</span></a></li>`;
+  return `<li class="idea"><a href="#signallar"><b class="ids" translate="no">${i.sym} <span class="${i.dir==='buy'?'up':'dn'}">${String(i.dir).toUpperCase()}</span></b><span class="idt mute">${i.src==='scalp'?'Skalp':'Day'} · bal ${i.sc==null?'—':i.sc}</span><span class="pill ${i.st==='open'?'pb':''}">${i.st==='open'?'Faol':'Kutilmoqda'}</span><span class="idl2 mute">${z?`Zona <span translate="no">${z}</span>`:`Kirish <span translate="no">${fx(i.e,i.dp)}</span> (darhol)`} · SL <span translate="no">${fx(i.sl,i.dp)}</span> · TP1 <span translate="no">${fx(i.t1,i.dp)}</span></span></a></li>`;
  }
  function render(){
   const box=el('today');if(!box)return;
@@ -52,7 +52,7 @@
   box.innerHTML=`<section class="card tnow"><div class="fh"><h3>Hozir</h3><span class="pill">${esc(d.ses?d.ses.label:'')}</span></div>${nx}<p class="mute">Kuchli yangilikdan 60 daqiqa oldin va 30 daqiqa keyin robot yangi signal bermaydi — bu vaqtda savdo xavfli.</p>${d.newsErr?`<p class="mute">${esc(d.newsErr)}</p>`:''}</section>
   <section class="card"><div class="fh"><h3>Yangiliklar va ssenariylar</h3><span class="mute">${evs.length} ta</span></div>${evs.length?`<ul class="evl">${evs.map(evHTML).join('')}</ul>`:'<p class="mute">Bugun va ertaga muhim yangilik yoʻq.</p>'}<p class="mute">Ssenariy — yangilik qaysi tomonga itarishi mumkinligi. Bozor baʼzan teskari reaksiya beradi: chiqqandan keyin narx tasdiqlashini kuting.</p></section>
   <section class="card"><div class="fh"><h3>Instrumentlar: kun yoʻnalishi</h3><span class="mute">bosing — Day trade’da ochiladi</span></div>${d.bias.length?`<div class="bhd" aria-hidden="true"><span>Juftlik</span><span>Narx</span><span>Kun</span><span>Trend</span><span>Diapazon</span><span>Yoʻnalish</span></div><ul class="bil">${d.bias.map(biasHTML).join('')}</ul>`:'<p class="mute">Maʼlumot kutilmoqda.</p>'}<p class="mute">Yoʻnalish — H4 va H1 dagi EMA 20/50 trendi bir xil boʻlsa BUY yoki SELL, boʻlmasa «aralash». Bu kirish signali emas: kirishni robot setapi va bali beradi.</p></section>
-  <section class="card"><div class="fh"><h3>Gʻoyalar: robotning faol setaplari</h3><a href="#signallar" class="mute">Hammasi</a></div>${d.ideas.length?`<ul class="idl">${d.ideas.slice(0,8).map(ideaHTML).join('')}</ul>`:'<p class="mute">Hozir faol setap yoʻq. Robot topishi bilan shu yerda va Telegramda chiqadi.</p>'}</section>`;
+  <section class="card"><div class="fh"><h3>Gʻoyalar: robotning faol setaplari</h3><a href="#signallar" class="mute">Hammasi</a></div>${d.ideas.length?`<ul class="idl">${d.ideas.slice(0,5).map(ideaHTML).join('')}</ul>${d.ideas.length>5?`<p class="mute">Yana ${d.ideas.length-5} ta — «Signallar tahlili»da.</p>`:''}`:'<p class="mute">Hozir faol setap yoʻq. Robot topishi bilan shu yerda va Telegramda chiqadi.</p>'}</section>`;
  }
  async function load(){
   if(T.busy||!A().SRV)return;T.busy=true;
