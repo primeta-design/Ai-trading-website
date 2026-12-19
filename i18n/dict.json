@@ -1503,6 +1503,10 @@
 "{0} on your computer sends candles to the server: no request limit, prices exactly from your broker. It also draws the server's setups on the {1} chart. It doesn't trade. If the computer is off, the robot switches to Twelve Data on its own.",
 "{0} на компьютере отправляет свечи на сервер: без лимита запросов, цены именно вашего брокера. Также рисует сетапы сервера на графике {1}. Не торгует. Если компьютер выключен, робот сам переходит на Twelve Data."
 ],
+"Kompyuterdagi {0} shamlarni serverga yuboradi: soʻrov limiti yoʻq, narx aynan brokeringizniki. Server topgan setaplarni {1} grafigida ham chizadi. Savdo qilmaydi. Kompyuter oʻchsa, robot oʻzi asosiy manbaga ({2} yoki Twelve Data) qaytadi.": [
+"{0} on your computer sends candles to the server: no request limit, prices exactly from your broker. It also draws the server's setups on the {1} chart. It doesn't trade. If the computer is off, the robot switches back to the main source ({2} or Twelve Data) on its own.",
+"{0} на компьютере отправляет свечи на сервер: без лимита запросов, цены именно вашего брокера. Также рисует сетапы сервера на графике {1}. Не торгует. Если компьютер выключен, робот сам возвращается к основному источнику ({2} или Twelve Data)."
+],
 "Kompyuterga": [
 "Install on your computer",
 "Установите на компьютер"
@@ -3318,6 +3322,10 @@
 "bozor narxida": [
 "at market price",
 "по рыночной цене"
+],
+"bozor yopiq": [
+"market closed",
+"рынок закрыт"
 ],
 "boʻlimida kalit yarating.": [
 "— create a key in this section.",

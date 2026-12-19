@@ -1069,10 +1069,10 @@ function renderScanSrv(el){
  $('sctog').hidden=true;$('scpill').textContent='Server 24/7';$('scpill').className='pill on';
  el.innerHTML=ks.map(k=>{let A=null,sc=null,stx,dir='none';
   if(k===main){A=S.auto&&S.auto.sym===k?S.auto:null;const R=A&&A.dir!=='none'?score(calcA(A),A):null;sc=R?R.sc:null;dir=A?A.dir:'none';
-   stx=!A?(S.liveOn?'maʼlumot kutilmoqda':'kuzatuv oʻchiq'):A.dir==='none'?'setap yoʻq':recShut(A)?'yopildi: '+recTxt(A.rec):A.state==='mkt'?(A.mkw==='in'?'narx zonada — kirish':'darhol kirish (bal ≥75)'):A.state==='in'?'narx zonada':A.state==='deep'?'zonadan oʻtib ketdi':'zonaga qaytishi kutilmoqda'}
+   stx=!A?(LAB.sessAt(new Date(),!!(INS[k]||{}).c).closed?'bozor yopiq':S.liveOn?'maʼlumot kutilmoqda':'kuzatuv oʻchiq'):A.dir==='none'?'setap yoʻq':recShut(A)?'yopildi: '+recTxt(A.rec):A.state==='mkt'?(A.mkw==='in'?'narx zonada — kirish':'darhol kirish (bal ≥75)'):A.state==='in'?'narx zonada':A.state==='deep'?'zonadan oʻtib ketdi':'zonaga qaytishi kutilmoqda'}
   else{const x=SGL.act.filter(y=>y.sym===k&&y.src==='intra').sort((a,b)=>b.id-a.id)[0],ls=eg&&eg.last?eg.last[k]:null;
    if(x){dir=x.dir;sc=x.sc;stx=x.st==='open'?(x.mk?'darhol kirildi — savdo ochiq':'savdo ochiq'):'zonaga qaytishi kutilmoqda'+sgLeft(x)}
-   else stx=!ls?'maʼlumot kutilmoqda':ls.dir&&ls.dir!=='none'?'yoʻnalish bor, setap shartlari toʻliq emas':'setap yoʻq'}
+   else stx=LAB.sessAt(new Date(),!!(INS[k]||{}).c).closed?'bozor yopiq':!ls?'maʼlumot kutilmoqda':ls.dir&&ls.dir!=='none'?'yoʻnalish bor, setap shartlari toʻliq emas':'setap yoʻq'}
   const has=dir==='buy'||dir==='sell';
   return `<li><button type="button" class="scrow" data-scsym="${k}"><b translate="no">${k}${k===main?'<small class="mute"> ochiq</small>':''}</b><span class="${has?dir:'mute'}">${has?D(dir):'—'}</span><span class="scsc${sc!=null&&sc>=thr?' hi':''}">${sc==null?'—':sc}</span><span class="mute">${esc(stx)}</span></button></li>`}).join('');
  $('scnote').textContent=eg?`Server ${w.length} ta juftlikni 24/7 kuzatadi (yangilanish har 2 daqiqada). Qatorni bossangiz — shu juftlik yuqorida ochiladi. Roʻyxat ⚙ Sozlamada.`:'Server holati yuklanmoqda…';
@@ -1887,7 +1887,7 @@ function start(){
  renderStart();renderAll();tick();setInterval(tick,3e4);
  const ro=new ResizeObserver(()=>draw());ro.observe($('map'));
  srvUI();aiBtns();showTab(location.hash.slice(1));renderLog();setInterval(tstat,1e4);
- if(SRV){$('logcard').hidden=true;$('plan').hidden=true;/* serverda kun rejasi — «Bugun» kartalari *//* serverda hamma xabar va setap «Signallar tahlili»da */setInterval(()=>{if(AU.tok&&S.tab!=='signallar')sgLoad(true)},12e4);setTimeout(()=>{if(AU.tok){sgLoad(true);newsLoad()}},4e3);setInterval(newsLoad,30*6e4)}
+ if(SRV){$('logcard').hidden=true;$('plan').hidden=true;/* serverda kun rejasi — «Bugun» kartalari *//* serverda hamma xabar va setap «Signallar tahlili»da */setInterval(()=>{if(AU.tok&&S.tab!=='signallar')sgLoad(true)},12e4);{const sg0=n=>{if(AU.tok){sgLoad(true);newsLoad()}else if(n<8)setTimeout(()=>sg0(n+1),1500)};setTimeout(()=>sg0(0),1200)}setInterval(newsLoad,30*6e4)}
  if(AU.api&&!AU.tok)auShow(true);else bootRobots();
  if(AU.tok){syncNow();auCall('me').then(r=>{if(r&&r.ok){AU.role=r.role;AU.totp=!!r.totp;_lsSet('auth',{tok:AU.tok,email:r.email,role:r.role,totp:AU.totp});renderAcct();renderUsers()}else if(r&&r.err==='auth')auLost(AUE.auth)}).catch(()=>{})}
  setInterval(()=>{if(AU.tok&&!document.hidden)syncNow()},5*6e4);

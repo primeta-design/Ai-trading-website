@@ -501,7 +501,7 @@ li.inf{opacity:.75}
 .ev.done{opacity:.86}
 .evh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
 .evh time{font:700 15px/1 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
-.cur{padding:2px 8px;border-radius:6px;background:var(--zone2);font-weight:700;font-size:12px}
+.evh .cur{padding:2px 8px;border-radius:6px;background:var(--zone2);font-weight:700;font-size:12px}
 .imp{padding:2px 8px;border-radius:99px;background:var(--zone);font-size:12px;font-weight:600}
 .imp.hi{background:color-mix(in srgb,var(--sell) 18%,transparent);color:var(--sell)}
 .evt{font-weight:600}
@@ -683,7 +683,7 @@ table.sgbt th,table.sgbt td{padding:5px 6px;font-size:13.5px}
 .sgs{font-size:13.5px}.sgtab td.sgs{white-space:normal;min-width:120px;max-width:190px;line-height:1.3}.sgs.wait{color:var(--wink)}.sgs.live{color:var(--link);font-weight:600}.sgs.cancel{color:var(--mute)}
 .sgms{width:auto;height:32px;padding:0 6px;font-size:13px;border-radius:8px;max-width:150px}
 .sgtab tr.sgd td{background:var(--zone);padding:10px 14px 12px 44px;white-space:normal}
-.sgdx{display:grid;gap:10px 28px}
+.sgdx{display:grid;gap:10px 28px;align-items:start}
 @media(min-width:900px){.sgtab .sgdx{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
 .sgdi{display:grid;gap:6px;align-content:start}.sgdi p{margin:0;font-size:14px}
 .sgwhy{padding:8px 10px;border-left:3px solid var(--cob);background:var(--bg);border-radius:0 8px 8px 0}
@@ -723,3 +723,5 @@ table.sgbt th,table.sgbt td{padding:5px 6px;font-size:13.5px}
 .chkg.wsel button:disabled{opacity:.75;cursor:default}
 #enseg button{white-space:normal;line-height:1.25}
 .sgsum .h3 small{margin-left:6px}
+/* Skaner: kompyuterda ikki ustun, ixcham qatorlar */
+@media(min-width:900px){.sclist{grid-template-columns:repeat(2,minmax(0,1fr))}.scrow{min-height:46px;padding:6px 12px}}
