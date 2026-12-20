@@ -115,6 +115,10 @@
 "Accuracy",
 "Точность"
 ],
+"Aniqlik {0} dan yuqori boʻlishi mumkin: {1} ni stopdan {2} masofaga qoʻysangiz, narx unga ≈{3} hollarda yetadi. Lekin shunda har gʻalaba kichik, har zarar katta — zararsiz boʻlish uchun ≈{4} kerak. Natija: har savdoga {5}. Yaqin {6} foizni oshiradi, foydani emas.": [
+"Accuracy above {0} is possible: if you put {1} at {2} from the stop, price reaches it in ≈{3} of cases. But then every win is small and every loss is big — break-even needs ≈{4}. Result: {5} per trade. A close {6} raises the percentage, not the profit.",
+"Точность выше {0} возможна: если поставить {1} на расстоянии {2} от стопа, цена доходит до него в ≈{3} случаев. Но тогда каждый выигрыш маленький, а каждый убыток большой — для безубыточности нужно ≈{4}. Итог: {5} на сделку. Близкий {6} повышает процент, а не прибыль."
+],
 "Aniqlik: shu turdagi setaplarning tarixiy {0} ulushi": [
 "Accuracy: share of such setups that historically reached {0}",
 "Точность: доля таких сетапов, исторически дошедших до {0}"
@@ -511,6 +515,14 @@
 "This instrument hasn't been analyzed",
 "Этот инструмент не анализировался"
 ],
+"Bu instrument uchun tarixiy sinov yoʻq — ustunlik isbotlanmagan.": [
+"There is no historical test for this instrument — no edge is proven.",
+"Для этого инструмента нет исторической проверки — преимущество не доказано."
+],
+"Bu instrument uchun tarixiy sinov yoʻq: foiz faqat tasodifiy bazadan hisoblangan. Robotning jonli savdolari yigʻilgani sari aniqlashadi.": [
+"There is no historical test for this instrument: the percentage comes only from the random-entry baseline. It becomes more precise as the robot’s live trades accumulate.",
+"Для этого инструмента нет исторической проверки: процент рассчитан только от базы случайного входа. Он станет точнее по мере накопления живых сделок робота."
+],
 "Bu instrumentni Twelve Data bermaydi. Oltin, forex yoki kriptoni tanlang.": [
 "Twelve Data doesn't provide this instrument. Choose gold, forex or crypto.",
 "Twelve Data не даёт этот инструмент. Выберите золото, форекс или крипту."
@@ -762,6 +774,10 @@
 "Davr": [
 "Period",
 "Период"
+],
+"Davr: {0} — {1}; shu davrda {2} {3} ga tushgan. {4}–{5} ta strategiyadan hech biri statistik sinovdan oʻtmadi (koʻp sinovga tuzatish bilan). Natija kelajakda boshqacha boʻlishi mumkin, moliyaviy maslahat emas. Foizga emas, oʻrtacha natijaga (R) qarang; kamida {6} ta savdoda barqaror musbat boʻlmaguncha demo hisobda kuzating.": [
+"Period: {0} — {1}; during it {2} fell {3}. None of {4}–{5} strategies passed the statistical test (with the correction for many tests). The result may differ in the future; this is not financial advice. Look at the average result (R), not the percentage; watch on a demo account until it is steadily positive over at least {6} trades.",
+"Период: {0} — {1}; за это время {2} упал на {3}. Ни одна из {4}–{5} стратегий не прошла статистическую проверку (с поправкой на множественные тесты). В будущем результат может быть другим; это не финансовый совет. Смотрите на средний результат (R), а не на процент; наблюдайте на демо-счёте, пока он не станет стабильно положительным минимум на {6} сделках."
 ],
 "Day": [
 "Day",
@@ -1046,6 +1062,10 @@
 "Guruh": [
 "Group",
 "Группа"
+],
+"Guruhlar instrument va kirish turi (bozor narxida yoki zonaga limit) boʻyicha ajratilgan. «Zararsiz» — oʻrtacha natija nolga teng boʻlishi uchun {0} ga yetishi kerak boʻlgan ulush: tarixdagi urish undan past boʻlsa, har savdo oʻrtacha zarar beradi. Tarixiy sinovi yoʻq instrumentda foiz faqat tasodifiy bazadan hisoblanadi.": [
+"Groups are split by instrument and entry type (at market price or limit at the zone). “Break-even” is the share of {0} hits needed for the average result to be zero: if the historical hit rate is below it, every trade loses on average. For an instrument with no historical test, the percentage comes only from the random-entry baseline.",
+"Группы разделены по инструменту и типу входа (по рынку или лимит на зону). «Безубыточность» — доля достижений {0}, при которой средний результат равен нулю: если историческая доля ниже, каждая сделка в среднем убыточна. Для инструмента без исторической проверки процент считается только от базы случайного входа."
 ],
 "Gʻoyalar: robotning faol setaplari": [
 "Ideas: the robot's active setups",
@@ -1442,6 +1462,10 @@
 "Jadval": [
 "Table",
 "Таблица"
+],
+"Jadval {0}–{1} ta mashhur strategiyaning ({2}, indikator, breakout) oʻrtachasi: har biri {3} da, har {4} masofasida alohida sinalgan, spreddan keyin. «{5} masofasi» — stopga nisbatan (R), «Yetadi» — narx stopdan oldin {6} ga yetgan ulush, «Zararsiz uchun kerak» — shu {7} da oʻrtacha natija nolga teng boʻlishi uchun kerak boʻlgan ulush. Hech bir masofada natija musbat emas, eng yaqin {8} esa eng yomoni: spred kichik daromadni yeb qoʻyadi.": [
+"The table is the average of {0}–{1} popular strategies ({2}, indicators, breakouts): each was tested on {3} at every {4} distance separately, after spread. “{5} distance” is relative to the stop (R), “Reached” is the share of trades where price hit {6} before the stop, “Needed to break even” is the share required for the average result at that {7} to be zero. At no distance is the result positive, and the closest {8} is the worst: the spread eats a small profit.",
+"Таблица — среднее по {0}–{1} популярным стратегиям ({2}, индикаторы, пробои): каждая проверена на {3} при каждом расстоянии {4} отдельно, после спреда. «Расстояние {5}» — относительно стопа (R), «Достигается» — доля сделок, где цена дошла до {6} раньше стопа, «Нужно для безубыточности» — доля, при которой средний результат на этом {7} равен нулю. Ни на одном расстоянии результат не положителен, а самый близкий {8} — худший: спред съедает маленькую прибыль."
 ],
 "Jami": [
 "Total",
@@ -2087,6 +2111,10 @@
 "Lot size is calculated from this.",
 "Лот рассчитывается по этим данным."
 ],
+"Manba: robotning oʻz kodi bilan oʻtgan shamlarda yurgizilgan sinov, spreddan keyin. Oltin ({0}, {1} — {2}), {3} va {4} ({5} — {6}), {7} ({8}-iyul — {9}). «{10}» — tarixda {11} ga yetgan ulush, «Zararsiz» — oʻrtacha natija nolga teng boʻlishi uchun {12} ga yetishi kerak boʻlgan ulush, «Oʻrtacha» — savdoga sof natija. Bozor narxida kirish — bal ≥{13} zonaga limit — bal {14} dan past. Sinov faqat oltinda ustunlik koʻrsatdi, qolganlarida yoʻq.": [
+"Source: a test run with the robot’s own code on past candles, after spread. Gold ({0}, {1} — {2}), {3} and {4} ({5} — {6}), {7} ({8} — {9}). “{10}” — the share that reached {11} historically, “Break-even” — the share of {12} hits needed for the average result to be zero, “Average” — net result per trade. Entry at market price — score ≥{13}, limit at the zone — score below {14}. The test showed an edge only on gold, not on the others.",
+"Источник: проверка кодом самого робота на прошедших свечах, после спреда. Золото ({0}, {1} — {2}), {3} и {4} ({5} — {6}), {7} ({8} — {9}). «{10}» — доля сделок, дошедших до {11} в истории, «Безубыточность» — доля достижений {12}, при которой средний результат равен нулю, «Среднее» — чистый результат на сделку. Вход по рынку — балл ≥{13}, лимит на зону — балл ниже {14}. Проверка показала преимущество только на золоте, на остальных — нет."
+],
 "Manba: {0}, {1}-yil {2} — {3}, spreddan keyin. «{4}» — tarixda {5} ga yetgan ulush, «Tasodifiy» — narx tasodifiy yursa shu setaplarda kutiladigan ulush.": [
 "Source: {0}, {2} — {3} {1}, after spread. “{4}” — the share that reached {5} historically, “Random” — the share expected for these setups if price moved randomly.",
 "Источник: {0}, {2} — {3} {1}, после спреда. «{4}» — доля, дошедшая до {5} в истории, «Случайный» — доля, ожидаемая для таких сетапов при случайном движении цены."
@@ -2430,6 +2458,10 @@
 "Navigator’dan": [
 "From the Navigator, drag",
 "Из Навигатора перетащите"
+],
+"Nega aniqlik {0} emas? {1} masofasi va natija": [
+"Why isn’t accuracy {0}? {1} distance and result",
+"Почему точность не {0}? Расстояние {1} и результат"
 ],
 "Nega aynan shu foiz?": [
 "Why this exact percentage?",
@@ -3003,6 +3035,10 @@
 "Trade SL",
 "SL сделки"
 ],
+"Savdo juda kam — xulosa qilib boʻlmaydi.": [
+"Too few trades — no conclusion can be drawn.",
+"Слишком мало сделок — выводы делать нельзя."
+],
 "Savdo ochilmadi (limit ishlamadi yoki bekor qilindi).": [
 "Trade didn't open (limit didn't fill or was cancelled).",
 "Сделка не открылась (лимит не исполнился или был отменён)."
@@ -3206,6 +3242,10 @@
 "Shu yerga joylang va saqlang.": [
 "Paste it here and save.",
 "Вставьте сюда и сохраните."
+],
+"Sifat filtri rad etgan: tarixda bunday setaplar zarar bergan.": [
+"Rejected by the quality filter: such setups lost money historically.",
+"Отклонён фильтром качества: такие сетапы в истории давали убыток."
 ],
 "Sifat filtri: {0} {1} {2}/{3} va {4} {5} {6} mos kelishi, qaytish {7} dan chuqur boʻlmasligi va spred stopning {8} idan oshmasligi kerak. Aks holda setap «Sifat past» deb belgilanadi va xabar yuborilmaydi.": [
 "Quality filter: {0} {1} {2}/{3} and {4} {5} {6} must agree, the pullback must not be deeper than {7}, and the spread must not exceed {8} of the stop. Otherwise the setup is marked “Low quality” and no alert is sent.",
@@ -3467,6 +3507,10 @@
 "Standard",
 "Стандартный"
 ],
+"Standartda Telegramga faqat tarixda ustunligi koʻringan (umidli yoki isbotlangan) signallar keladi. Qolganlari — noaniq va zaif — saytda saqlanadi. Yoqsangiz hammasi keladi, lekin «noaniq» yoki «zaif» belgisi bilan. Telegramda: /hammasi on yoki off.": [
+"By default Telegram only gets signals that showed an edge historically (promising or proven). The rest — unclear and weak — are kept on the site. If you turn this on, you get all of them, marked “unclear” or “weak”. In Telegram: /all on or off.",
+"По умолчанию в Telegram приходят только сигналы, у которых в истории было преимущество (перспективные или доказанные). Остальные — неясные и слабые — сохраняются на сайте. Если включить, придут все, с пометкой «неясно» или «слабо». В Telegram: /all on или off."
+],
 "Statistikani tozalash": [
 "Clear statistics",
 "Очистить статистику"
@@ -3555,17 +3599,41 @@
 "History",
 "История"
 ],
+"Tarixda bunday setaplar tasodifiy kirishdan {0} punkt past chiqqan ({1} savdo, spreddan keyin). Qoidalar shu maʼlumotda tanlangani uchun ustunlikning faqat {2} qismi hisobga olindi.": [
+"Historically such setups came out {0} points worse than random entry ({1} trades, after spread). Because the rules were chosen on this data, only {2} of the edge was counted.",
+"В истории такие сетапы оказались на {0} п.п. хуже случайного входа ({1} сделок, после спреда). Правила подбирались на этих данных, поэтому учтена только {2} часть преимущества."
+],
 "Tarixda bunday setaplar tasodifiy kirishdan {0} punkt past chiqqan ({1} savdo, {2}, spreddan keyin). Qoidalar shu maʼlumotda tanlangani uchun ustunlikning faqat {3} qismi hisobga olindi.": [
 "Historically, such setups came out {0} points below random entry ({1} trades, {2}, after spread). Because the rules were tuned on this data, only {3} of that gap is counted.",
 "В истории такие сетапы были на {0} п.п. хуже случайного входа ({1} сделок, {2}, после спреда). Правила подбирались на этих данных, поэтому учтено только {3} разрыва."
+],
+"Tarixda bunday setaplar tasodifiy kirishdan {0} punkt ustun chiqqan ({1} savdo, spreddan keyin). Qoidalar shu maʼlumotda tanlangani uchun ustunlikning faqat {2} qismi hisobga olindi.": [
+"Historically such setups came out {0} points better than random entry ({1} trades, after spread). Because the rules were chosen on this data, only {2} of the edge was counted.",
+"В истории такие сетапы оказались на {0} п.п. лучше случайного входа ({1} сделок, после спреда). Правила подбирались на этих данных, поэтому учтена только {2} часть преимущества."
 ],
 "Tarixda bunday setaplar tasodifiy kirishdan {0} punkt ustun chiqqan ({1} savdo, {2}, spreddan keyin). Qoidalar shu maʼlumotda tanlangani uchun ustunlikning faqat {3} qismi hisobga olindi.": [
 "Historically, such setups beat random entry by {0} points ({1} trades, {2}, after spread). Because the rules were tuned on this data, only {3} of that edge is counted.",
 "В истории такие сетапы превосходили случайный вход на {0} п.п. ({1} сделок, {2}, после спреда). Правила подбирались на этих данных, поэтому учтено только {3} преимущества."
 ],
+"Tarixda bunday setaplar zarar bergan — oʻtkazib yuborish tavsiya etiladi.": [
+"Such setups lost money historically — skipping them is recommended.",
+"Такие сетапы в истории давали убыток — рекомендуется пропускать."
+],
+"Tarixda foyda deyarli yoʻq — ustunlik isbotlanmagan.": [
+"Almost no profit historically — no edge is proven.",
+"В истории прибыли почти нет — преимущество не доказано."
+],
 "Tarixda ketma-ket eng koʻp {0} ta zarar boʻlgan. Kelajakda bundan uzunroq seriya ham boʻlishi mumkin.": [
 "The longest losing streak in the history was {0} trades in a row. A longer streak is possible in the future.",
 "Самая длинная серия убытков в истории — {0} подряд. В будущем возможна и более длинная."
+],
+"Tarixda kichik foyda bor, lekin hali isbotlanmagan.": [
+"A small profit historically, but not proven yet.",
+"В истории есть небольшая прибыль, но она пока не доказана."
+],
+"Tarixda tasodifdan ishonchli ustun.": [
+"Historically reliably better than chance.",
+"В истории надёжно лучше случайности."
 ],
 "Tarixda: {0} ga {1} yetgan, stopga {2} tekkan, {3} breakeven yoki vaqt tugashi bilan yopilgan. Oʻrtacha natija {4} har savdoga.": [
 "In history: {1} reached {0}, {2} hit the stop, {3} closed at breakeven or on timeout. Average result {4} per trade.",
@@ -3574,6 +3642,10 @@
 "Tarixda: {0} ga {1} yetgan, stopga {2} tekkan. Oʻrtacha natija {3} har savdoga.": [
 "In history: {1} reached {0}, {2} hit the stop. Average result {3} per trade.",
 "В истории: до {0} дошли {1}, стоп сработал у {2}. Средний результат — {3} на сделку."
+],
+"Tarixiy davrda bozor asosan pasaygan va sotuv setaplari yaxshiroq ishlagan — koʻtarilish davrida natija boshqacha boʻlishi mumkin.": [
+"In the historical period the market mostly fell and sell setups worked better — in a rising market the result may differ.",
+"В исторический период рынок в основном падал, и сетапы на продажу работали лучше — при росте рынка результат может быть другим."
 ],
 "Tarixiy sinov (spreddan keyin)": [
 "Historical test (after spread)",
@@ -3602,6 +3674,10 @@
 "Tasodifiy": [
 "Random",
 "Случайный"
+],
+"Tasodifiy kirishda ≈{0}": [
+"Random entry ≈{0}",
+"Случайный вход ≈{0}"
 ],
 "Tasodifiy kirishda ≈{0} · tarixda {1} savdoga · {2} savdo": [
 "Random entry ≈{0} · history {1} per trade · {2} trades",
@@ -3650,6 +3726,10 @@
 "Telegramda:": [
 "In Telegram:",
 "В Telegram:"
+],
+"Telegramga ustunligi isbotlanmagan signallarni ham yuborish": [
+"Also send signals with no proven edge to Telegram",
+"Присылать в Telegram и сигналы без доказанного преимущества"
 ],
 "Tenkan < Kijun": [
 "Tenkan < Kijun",
@@ -3939,6 +4019,10 @@
 "Good setup",
 "Хороший сетап"
 ],
+"Yetadi": [
+"Reached",
+"Достигается"
+],
 "Yomon chiqsa": [
 "If worse",
 "Если хуже"
@@ -4055,9 +4139,17 @@
 "Losing",
 "Убыточные"
 ],
+"Zararsiz": [
+"Break-even",
+"Безубыточность"
+],
 "Zararsiz ({0})": [
 "Breakeven ({0})",
 "Безубыток ({0})"
+],
+"Zararsiz uchun kerak": [
+"Needed to break even",
+"Нужно для безубыточности"
 ],
 "Zararsiz yopildi ({0})": [
 "Closed at breakeven ({0})",
@@ -4066,6 +4158,18 @@
 "Zararsiz yopildi ({0}) · {1}": [
 "Closed at breakeven ({0}) · {1}",
 "Закрыта в безубыток ({0}) · {1}"
+],
+"Zararsizlik chegarasi: oʻrtacha gʻalaba {0}, oʻrtacha zarar {1}, shuning uchun {2} ga kamida {3} yetish kerak. Tarixda {4} yetgan — chegaradan past.": [
+"Break-even point: average win {0}, average loss {1}, so {2} must be reached at least {3} of the time. Historically it was reached {4} — below the point.",
+"Порог безубыточности: средний выигрыш {0}, средний убыток {1}, поэтому {2} должен достигаться не реже чем в {3} случаев. В истории достигался в {4} — ниже порога."
+],
+"Zararsizlik chegarasi: oʻrtacha gʻalaba {0}, oʻrtacha zarar {1}, shuning uchun {2} ga kamida {3} yetish kerak. Tarixda {4} yetgan — chegaradan yuqori.": [
+"Break-even point: average win {0}, average loss {1}, so {2} must be reached at least {3} of the time. Historically it was reached {4} — above the point.",
+"Порог безубыточности: средний выигрыш {0}, средний убыток {1}, поэтому {2} должен достигаться не реже чем в {3} случаев. В истории достигался в {4} — выше порога."
+],
+"Zararsizlik chegarasi: oʻrtacha gʻalaba {0}, oʻrtacha zarar {1}, shuning uchun {2} ga kamida {3} yetish kerak. Tarixda {4} yetgan — chegaraga deyarli teng.": [
+"Break-even point: average win {0}, average loss {1}, so {2} must be reached at least {3} of the time. Historically it was reached {4} — almost exactly at the point.",
+"Порог безубыточности: средний выигрыш {0}, средний убыток {1}, поэтому {2} должен достигаться не реже чем в {3} случаев. В истории достигался в {4} — почти на пороге."
 ],
 "Zona": [
 "Zone",
@@ -4114,6 +4218,10 @@
 "Zonada {0} da CHoCH chiqsa — tasdiq: kirish {1} {2} yoki {3} dan, {4} qaytishning eng past (yuqori) nuqtasi ortida.": [
 "If a CHoCH forms on {0} in the zone — confirmation: entry {1} {2} or from {3}, {4} beyond the pullback's low (high).",
 "Если в зоне на {0} появится CHoCH — подтверждение: вход {1} {2} или от {3}, {4} за минимумом (максимумом) отката."
+],
+"Zonaga limit bilan kirishlar tarixda bozor narxidagi kirishdan yomonroq chiqqan.": [
+"Limit entries at the zone came out worse historically than entries at market price.",
+"Входы лимитным ордером на зону в истории оказались хуже входов по рынку."
 ],
 "Zonalar qanday ishladi": [
 "How the zones played out",
@@ -4318,6 +4426,10 @@
 "fev": [
 "Feb",
 "фев"
+],
+"filtr rad etgan": [
+"rejected by the filter",
+"отклонены фильтром"
 ],
 "ga qoʻying": [
 "— put it there",
@@ -4639,6 +4751,10 @@
 "not taken",
 "не снят"
 ],
+"oltin": [
+"gold",
+"золото"
+],
 "oxirgi kirish": [
 "last entry",
 "последний вход"
@@ -4771,6 +4887,10 @@
 "so the lot is {0}",
 "поэтому лот {0}"
 ],
+"sifat filtridan oʻtgan": [
+"passed the quality filter",
+"прошли фильтр качества"
+],
 "sinaladi: signal shamidan keyingi sham ochilishida kirish (zona strategiyalarida — oʻsha darajada limit), {0} strategiyaniki yoki {1} {2}, {3} {4} (oʻrtachaga qaytish strategiyalarida — oʻrtacha qiymat), spred va sirpanish ayriladi. Day trade savdosi {5} soat, skalping {6} soat ichida yopiladi.": [
 ": entry at the open of the candle after the signal (zone strategies — a limit at that level), {0} from the strategy or {1} {2}, {3} {4} (mean-reversion strategies — the mean), spread and slippage subtracted. Day trades close within {5} hours, scalps within {6} hours.",
 ": вход на открытии свечи после сигнала (в зонных стратегиях — лимит на этом уровне), {0} от стратегии или {1} {2}, {3} {4} (в стратегиях возврата к среднему — среднее значение), спред и проскальзывание вычитаются. Дневная сделка закрывается в течение {5} ч, скальпинг — {6} ч."
@@ -4806,6 +4926,14 @@
 "tahlil": [
 "analysis",
 "анализ"
+],
+"tarixda {0} savdoga": [
+"historically {0} per trade",
+"в истории {0} на сделку"
+],
+"tarixiy sinov yoʻq": [
+"no historical test",
+"нет исторической проверки"
 ],
 "tasdiq": [
 "confirmation",
@@ -4931,6 +5059,10 @@
 "weakened",
 "ослаб"
 ],
+"zararsiz boʻlish uchun ≈{0}": [
+"break-even needs ≈{0}",
+"для безубыточности нужно ≈{0}"
+],
 "zona": [
 "zone",
 "зона"
@@ -4938,6 +5070,10 @@
 "zona {0}–{1}": [
 "zone {0}–{1}",
 "зона {0}–{1}"
+],
+"zonaga limit": [
+"limit at the zone",
+"лимит на зону"
 ],
 "zonaga qaytishi kutilmoqda": [
 "waiting for a return to the zone",
@@ -5054,6 +5190,10 @@
 "{0} da pozitsiyaning yarmini yoping va {1} ni kirish narxiga (breakeven) suring, qolganini {2} gacha olib boring.": [
 "At {0} close half the position and move the {1} to the entry price (breakeven); run the rest to {2}.",
 "На {0} закройте половину позиции и переставьте {1} на цену входа (безубыток), остаток ведите до {2}."
+],
+"{0} da robot tarixiy sinovda zarar bergan. Robot qoidalari oltinda tanlangan.": [
+"The robot lost money on {0} in historical tests. The robot’s rules were chosen on gold.",
+"На {0} робот в исторической проверке давал убыток. Правила робота подбирались на золоте."
 ],
 "{0} da teskari {1} ({2}): foyda bor — qolganini yoping yoki {3} ni yaqinroq suring.": [
 "Opposite {1} on {0} ({2}): you're in profit — close the rest or tighten {3}.",
@@ -5178,6 +5318,10 @@
 "{0} kirishdan qanchalik uzoq boʻlsa, unga shunchalik kam yetiladi — bu oddiy geometriya. Day trade da {1} kirishdan {2} uzoqda, stop esa {3}; narx {4} ga yetsa, stop kirishga suriladi. Narx tasodifiy yursa ham {5} ga atigi ≈{6} yetadi, robot ≈{7} ga yetadi. Skalpda {8} ≤{9}, shuning uchun tasodifiy foiz ≈{10}. {11} ni yaqinroq qoʻysak yetish foizi oshadi (day trade da {12} da ≈{13}), lekin oʻrtacha foyda deyarli oʻzgarmaydi. Shuning uchun foizga emas, «Oʻrtacha natija» (R) va eng katta pasayishga qarang.": [
 "The farther {0} is from entry, the less often it is reached — simple geometry. In day trading {1} is {2} from entry while the stop is {3}; if price reaches {4}, the stop moves to entry. Even if price moved at random, only ≈{6} would reach {5}; the robot reaches it ≈{7} of the time. In scalping {8} is ≤{9}, so the random rate is ≈{10}. Placing {11} closer raises the hit rate (in day trading ≈{13} at {12}), but the average profit barely changes. So look at the “Average result” (R) and the maximum drawdown, not at the percentage.",
 "Чем дальше {0} от входа, тем реже он достигается — простая геометрия. В дейтрейде {1} находится в {2} от входа, а стоп — в {3}; если цена доходит до {4}, стоп переносится на вход. Даже при случайном движении цены {5} достигается лишь в ≈{6}, робот достигает его в ≈{7}. В скальпинге {8} ≤{9}, поэтому случайная доля ≈{10}. Если поставить {11} ближе, доля растёт (в дейтрейде ≈{13} при {12}), но средняя прибыль почти не меняется. Поэтому смотрите на «Средний результат» (R) и максимальную просадку, а не на процент."
+],
+"{0} kirishdan qanchalik uzoq boʻlsa, unga shunchalik kam yetiladi — bu oddiy geometriya. Day trade da {1} kirishdan {2} uzoqda, stop esa {3}; narx {4} ga yetsa, stop kirishga suriladi. Narx tasodifiy yursa ham {5} ga atigi ≈{6} yetadi, robot ≈{7} ga yetadi. Skalpda {8} ≤{9}, shuning uchun tasodifiy foiz ≈{10}. {11} ni yaqinroq qoʻysak yetish foizi oshadi (day trade da {12} da ≈{13}), lekin zararsizlik chegarasi tezroq oshadi va oʻrtacha natija yomonlashadi (Signallar sahifasidagi «Nega aniqlik {14} emas?» jadvaliga qarang). Shuning uchun foizga emas, «Oʻrtacha natija» (R) va eng katta pasayishga qarang.": [
+"The farther {0} is from entry, the less often it is reached — simple geometry. In day trading {1} is {2} from entry while the stop is {3}; if price reaches {4}, the stop moves to entry. Even if price moved at random, only ≈{6} would reach {5}; the robot reaches it ≈{7} of the time. In scalping {8} is ≤{9}, so the random rate is ≈{10}. Placing {11} closer raises the hit rate (in day trading ≈{13} at {12}), but the break-even point rises faster and the average result gets worse (see the “Why isn’t accuracy {14}?” table on the Signals page). So look at the “Average result” (R) and the maximum drawdown, not at the percentage.",
+"Чем дальше {0} от входа, тем реже он достигается — простая геометрия. В дейтрейде {1} находится в {2} от входа, а стоп — в {3}; если цена доходит до {4}, стоп переносится на вход. Даже при случайном движении цены {5} достигается лишь в ≈{6}, робот достигает его в ≈{7}. В скальпинге {8} ≤{9}, поэтому случайная доля ≈{10}. Если поставить {11} ближе, доля растёт (в дейтрейде ≈{13} при {12}), но порог безубыточности растёт быстрее, и средний результат ухудшается (см. таблицу «Почему точность не {14}?» на странице сигналов). Поэтому смотрите на «Средний результат» (R) и максимальную просадку, а не на процент."
 ],
 "{0} koʻprigi — limitsiz maʼlumot": [
 "{0} bridge — unlimited data",
@@ -5351,6 +5495,10 @@
 "of {0} trades",
 "из {0} сделок"
 ],
+"{0} ta strategiyaning oʻrtachasi": [
+"Average of {0} strategies",
+"Среднее по {0} стратегиям"
+],
 "{0} ta yopilgan savdo · oʻrtacha {1}{2}R{3}": [
 "{0} closed trades · average {1}{2}R{3}",
 "{0} закрытых сделок · в среднем {1}{2}R{3}"
@@ -5398,6 +5546,10 @@
 "{0} va {1} da aniq yoʻnalish yoʻq — {2} yoki CHoCH kutilmoqda.": [
 "No clear direction on {0} and {1} — waiting for {2} or CHoCH.",
 "На {0} и {1} нет чёткого направления — ждём {2} или CHoCH."
+],
+"{0} va {1} da robot tarixiy sinovda ustunlik koʻrsatmadi: oʻrtacha natija nolga yaqin. Robot qoidalari oltinda tanlangan.": [
+"The robot showed no edge on {0} and {1} in historical tests: the average result is close to zero. The robot’s rules were chosen on gold.",
+"На {0} и {1} робот не показал преимущества в исторической проверке: средний результат близок к нулю. Правила робота подбирались на золоте."
 ],
 "{0} va {1} da trend yoʻnalishi aniqlanadi.": [
 "Trend direction is set on {0} and {1}.",
@@ -5782,6 +5934,10 @@
 "↔ yon": [
 "↔ sideways",
 "↔ флэт"
+],
+"≈ {0} balans · har savdoda {1} risk bilan": [
+"≈ {0} of balance · at {1} risk per trade",
+"≈ {0} баланса · при риске {1} на сделку"
 ],
 "≈ {0} hafta ({1} sham)": [
 "≈ {0} weeks ({1} candles)",

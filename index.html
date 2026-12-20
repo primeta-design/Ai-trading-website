@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=39">
+<link rel="stylesheet" href="assets/style.css?v=40">
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -245,6 +245,7 @@
   <div class="sgh"><div><h2 id="hsg">Signallar tahlili</h2><p id="sgst" class="mute" aria-live="polite"></p></div><div class="seg sgview" id="sgview" role="group" aria-label="Koʻrinish"><button type="button" data-v="tab" aria-pressed="true">Jadval</button><button type="button" data-v="board" aria-pressed="false">Doska</button><button type="button" data-v="list" aria-pressed="false">Kartalar</button></div></div>
   <div id="sgoff" class="card" hidden><p style="margin:0">Signallar 24/7 serverda yigʻiladi. Sayt Railway serveridan ochilganda shu yerda har bir setap va uning natijasi koʻrinadi.</p></div>
   <div id="sgsum" class="card sgsum"></div>
+  <details class="card" id="tpwhy"><summary><span class="h3">Nega aniqlik 70% emas? TP masofasi va natija</span></summary><div id="tpbox"></div></details>
   <div class="sgbar" id="sgbar">
    <div class="seg sgseg" id="sgflt" role="group" aria-label="Holat boʻyicha"><button type="button" data-f="all" aria-pressed="true">Hammasi <span class="cnt" data-c="all"></span></button><button type="button" data-f="wait" aria-pressed="false">Kutish <span class="cnt" data-c="wait"></span></button><button type="button" data-f="live" aria-pressed="false">Faol <span class="cnt" data-c="live"></span></button><button type="button" data-f="done" aria-pressed="false">Natija <span class="cnt" data-c="done"></span></button><button type="button" data-f="cancel" aria-pressed="false">Bekor <span class="cnt" data-c="cancel"></span></button></div>
    <div class="sgsels">
@@ -398,10 +399,11 @@
   </div>
   <div id="btout"></div>
   <details class="card" id="btwhy"><summary><span class="h3">Nega TP1 ga yetish foizi 50% dan past?</span></summary>
-   <p class="mute" style="margin:8px 0">TP1 kirishdan qanchalik uzoq boʻlsa, unga shunchalik kam yetiladi — bu oddiy geometriya. Day trade da TP1 kirishdan 2R uzoqda, stop esa 1R; narx +1R ga yetsa, stop kirishga suriladi. Narx tasodifiy yursa ham TP1 ga atigi ≈25% yetadi, robot ≈30% ga yetadi. Skalpda TP1 ≤1.5R, shuning uchun tasodifiy foiz ≈40%. TP1 ni yaqinroq qoʻysak yetish foizi oshadi (day trade da 1.5R da ≈37%), lekin oʻrtacha foyda deyarli oʻzgarmaydi. Shuning uchun foizga emas, «Oʻrtacha natija» (R) va eng katta pasayishga qarang.</p>
+   <p class="mute" style="margin:8px 0">TP1 kirishdan qanchalik uzoq boʻlsa, unga shunchalik kam yetiladi — bu oddiy geometriya. Day trade da TP1 kirishdan 2R uzoqda, stop esa 1R; narx +1R ga yetsa, stop kirishga suriladi. Narx tasodifiy yursa ham TP1 ga atigi ≈25% yetadi, robot ≈30% ga yetadi. Skalpda TP1 ≤1.5R, shuning uchun tasodifiy foiz ≈40%. TP1 ni yaqinroq qoʻysak yetish foizi oshadi (day trade da 1.5R da ≈37%), lekin zararsizlik chegarasi tezroq oshadi va oʻrtacha natija yomonlashadi (Signallar sahifasidagi «Nega aniqlik 70% emas?» jadvaliga qarang). Shuning uchun foizga emas, «Oʻrtacha natija» (R) va eng katta pasayishga qarang.</p>
   </details>
   <details class="card" id="acwhy"><summary><span class="h3">«Aniqlik» belgisi qanday hisoblanadi?</span></summary>
    <p class="mute" style="margin:8px 0">Ball — strategiyalar bergan chek-roʻyxat, foiz emas. Aniqlik esa haqiqiy natijadan: shu turdagi setaplar tarixda TP1 ga stopdan oldin necha foiz yetgan. Har setapning TP1 masofasi boshqacha, shuning uchun avval tasodifiy kirishda shu masofada ehtimol hisoblanadi, soʻng tarixiy ustunlikning bir qismi qoʻshiladi. Robotning jonli savdolari qoʻshilgani sari jadval oʻzi yangilanadi.</p>
+   <p class="mute" style="margin:8px 0">Guruhlar instrument va kirish turi (bozor narxida yoki zonaga limit) boʻyicha ajratilgan. «Zararsiz» — oʻrtacha natija nolga teng boʻlishi uchun TP1 ga yetishi kerak boʻlgan ulush: tarixdagi urish undan past boʻlsa, har savdo oʻrtacha zarar beradi. Tarixiy sinovi yoʻq instrumentda foiz faqat tasodifiy bazadan hisoblanadi.</p>
    <div id="actab"></div>
   </details>
  </div>
@@ -464,6 +466,8 @@
    <div><label for="thr">Intraday robot xabari: <b id="thv">90</b> ball va undan yuqori</label><input id="thr" type="range" min="60" max="100" step="1" value="90"></div>
    <div><label for="sthr">Skalp «KIRISH» xabari: <b id="sthv">75</b> ball va undan yuqori</label><input id="sthr" type="range" min="50" max="80" step="1" value="75"></div>
    <label class="chk"><input id="snd" type="checkbox"> Ovozli ogohlantirish</label>
+   <label class="chk"><input id="tgall" type="checkbox"> Telegramga ustunligi isbotlanmagan signallarni ham yuborish</label>
+   <p class="mute">Standartda Telegramga faqat tarixda ustunligi koʻringan (umidli yoki isbotlangan) signallar keladi. Qolganlari — noaniq va zaif — saytda saqlanadi. Yoqsangiz hammasi keladi, lekin «noaniq» yoki «zaif» belgisi bilan. Telegramda: /hammasi on yoki off.</p>
    <div class="row"><button id="ntf">Telefon bildirishnomalarini yoqish</button><span id="ntfs" class="mute" aria-live="polite"></span></div>
    <p class="mute">Shu baldan yuqori setaplar Telegramga va telefonga xabar boʻlib keladi. Hamma setaplar baribir Signallar tabida saqlanadi.</p>
   </div>
@@ -614,20 +618,20 @@
 </dialog>
 <div id="toast" role="alert" hidden><div class="tb"><p id="ttm" class="ttm"></p><p id="tt"></p><p id="tts" class="tts" hidden></p></div><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=39"></script>
-<script defer src="assets/engine.js?v=39"></script>
-<script defer src="assets/scalp.js?v=39"></script>
-<script defer src="assets/config.js?v=39"></script>
-<script defer src="assets/lab.js?v=39"></script>
-<script defer src="assets/cd.js?v=39"></script>
-<script src="assets/i18n-dict.js?v=39"></script>
-<script src="assets/i18n.js?v=39"></script>
-<script defer src="assets/ind.js?v=39"></script>
-<script defer src="assets/app.js?v=39"></script>
-<script defer src="assets/shell.js?v=39"></script>
-<script defer src="assets/today.js?v=39"></script>
-<script defer src="assets/draw.js?v=39"></script>
-<script defer src="assets/strats.js?v=39"></script>
-<script defer src="assets/tech.js?v=39"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=40"></script>
+<script defer src="assets/engine.js?v=40"></script>
+<script defer src="assets/scalp.js?v=40"></script>
+<script defer src="assets/config.js?v=40"></script>
+<script defer src="assets/lab.js?v=40"></script>
+<script defer src="assets/cd.js?v=40"></script>
+<script src="assets/i18n-dict.js?v=40"></script>
+<script src="assets/i18n.js?v=40"></script>
+<script defer src="assets/ind.js?v=40"></script>
+<script defer src="assets/app.js?v=40"></script>
+<script defer src="assets/shell.js?v=40"></script>
+<script defer src="assets/today.js?v=40"></script>
+<script defer src="assets/draw.js?v=40"></script>
+<script defer src="assets/strats.js?v=40"></script>
+<script defer src="assets/tech.js?v=40"></script>
 </body>
 </html>

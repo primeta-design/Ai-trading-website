@@ -184,41 +184,61 @@ function summary(recs){
 
 /* ---------- Aniqlik: shu turdagi setaplar tarixda TP1 ga qanchalik yetgan ----------
    Ball — strategiyalar chek-roʻyxati, foiz emas. Aniqlik — haqiqiy natijadan: setap stopga tegmasdan TP1 ga yetish ehtimoli.
-   Manba: XAUUSD, 2026-yil 8-iyul … 18-dekabr, sayt robotining oʻz kodi bilan yurgizilgan tarixiy sinov, spreddan keyin.
+   Manba: sayt robotining oʻz kodi bilan yurgizilgan tarixiy sinov (spreddan keyin). Har guruh alohida, chunki robotning qoidalari
+   oltinda tanlangan va boshqa instrumentlarda ustunlik koʻrinmadi (v40):
+     swing:gold — XAUUSD M15, 2026-yil 18-may … 18-dekabr (304 savdo);  swing:crypto — BTCUSD + ETHUSD M15, 26-may … 20-dekabr (829 savdo);
+     swing:fx — EURUSD M15, 15-iyul … 19-dekabr (242 savdo);  scalp / weak — XAUUSD M1 (v35 / v34).
+     Kirish turi: mkt — bozor narxida (bal ≥75), lim — zonaga limit (bal <75): limit bilan kirishlar hamma instrumentda zarar berdi.
    n — kirilgan savdolar, h — TP1 ga yetgani, s — stopga tekkani, R — jami sof R, Q — R² yigʻindisi,
-   B — tasodifiy kirishda TP1 ga yetish ehtimollari yigʻindisi (har setapning oʻz geometriyasi boʻyicha).
-   scalp — sifat filtridan oʻtgan skalp (v35); weak — filtr rad etgan skalp (v34 da kirilgan); swing — Day trade (M15). */
+   B — tasodifiy kirishda TP1 ga yetish ehtimollari yigʻindisi (har setapning oʻz geometriyasi boʻyicha),
+   Rw / Rl — TP1 ga yetgan / yetmagan savdolarning R yigʻindisi (zararsizlik chegarasi shulardan hisoblanadi). */
 const PRIOR={
- scalp:{n:128,h:63,s:64,R:16.58,Q:202.87,B:57.66},
- weak:{n:175,h:69,s:106,R:-15.93,Q:288.61,B:74.58},
- swing:{n:208,h:63,s:98,R:29.7,Q:382.71,B:55.22}
+ scalp:{n:128,h:63,s:64,R:16.58,Q:202.87,B:57.66,Rw:88.05,Rl:-71.47},
+ weak:{n:175,h:69,s:106,R:-15.93,Q:288.61,B:74.58,Rw:103.27,Rl:-119.2},
+ 'swing:gold:mkt':{n:244,h:70,s:108,R:40.18,Q:437.99,B:61.26,Rw:147.23,Rl:-107.05},
+ 'swing:gold:lim':{n:60,h:20,s:33,R:-3.28,Q:94.37,B:19.79,Rw:30.68,Rl:-33.96},
+ 'swing:crypto:mkt':{n:640,h:159,s:313,R:7.3,Q:1082.62,B:160.16,Rw:330.06,Rl:-322.76},
+ 'swing:crypto:lim':{n:189,h:54,s:117,R:-49.83,Q:287.98,B:63.26,Rw:81.18,Rl:-131.01},
+ 'swing:fx:mkt':{n:192,h:43,s:95,R:-14.01,Q:304.83,B:48.67,Rw:86.22,Rl:-100.23},
+ 'swing:fx:lim':{n:50,h:14,s:23,R:-9.2,Q:66.89,B:15.88,Rw:19.8,Rl:-29}
 };
 const accWin=r=>!!((r.fl&&r.fl.tp1)||r.res==='tp2');
+/* sinf: oltin, kripto (BTC/ETH), fx (faqat EUR/USD) — shularda tarixiy sinov bor. Qolgan instrumentlar har biri alohida sinf:
+   ularda tarixiy sinov yoʻq, aniqlik faqat tasodifiy bazadan va robotning jonli savdolaridan hisoblanadi. */
+const accCls=sym=>sym==null||sym==='XAUUSD'?'gold':sym==='EURUSD'?'fx':INS[sym]&&INS[sym].c?'crypto':String(sym);
+const accKey=(mode,cls,mkt)=>mode==='scalp'?(cls==='gold'?'scalp':'scalp:'+cls):'swing:'+cls+':'+(mkt===false?'lim':'mkt');
 /* live — robot yozuvlari (faqat spreddan keyingi, ya'ni cs bor yopilganlari): tarixiy sinovga qoʻshilib, belgi oʻzi yangilanib boradi.
-   Qaytaradi: sig → natija. sig = {e, sl, t1, mode:'scalp'|'swing', weak?}. Natija: p — aniqlik (0..1), lo/hi — taxminiy oraliq, rand — tasodifiy kirishda
-   shu geometriyada ehtimol, edge — tarixiy ustunlik, avg — oʻrtacha sof R, pv — natija tasodif boʻlish ehtimoli, g — daraja (A isbotlangan, B umidli, C noaniq, D zarar). */
+   Qaytaradi: sig → natija. sig = {e, sl, t1, mode:'scalp'|'swing', sym?, mkt?, weak?}. Natija: p — aniqlik (0..1), lo/hi — taxminiy oraliq (tarixiy sinov boʻlmasa null),
+   rand — tasodifiy kirishda shu geometriyada ehtimol, edge — tarixiy ustunlik, avg — oʻrtacha sof R, pv — natija tasodif boʻlish ehtimoli,
+   be — zararsizlik chegarasi (shu guruhda TP1 ga yetish ulushi qanchadan oshsa oʻrtacha natija musbat), W / L — oʻrtacha gʻalaba / zarar (R),
+   g — daraja (A isbotlangan, B umidli, C noaniq, D zarar), k — guruh kaliti, cls — instrument sinfi. */
 function accMk(live){
  const P={};for(const k in PRIOR)P[k]=Object.assign({},PRIOR[k],{ln:0});
+ const ZERO=()=>({n:0,h:0,s:0,R:0,Q:0,B:0,Rw:0,Rl:0,ln:0});
  for(const r of live||[]){
   if(!r||r.st!=='closed'||r.R==null||!r.opened||r.cs==null||r.res==='nodata')continue;
-  const x=P[r.mode==='scalp'?'scalp':'swing'],b=rand1(r);if(b==null)continue;
-  x.n++;x.h+=accWin(r)?1:0;x.s+=r.res==='sl'&&!accWin(r)?1:0;x.R+=r.R;x.Q+=r.R*r.R;x.B+=b;x.ln++;
+  const k=accKey(r.mode==='scalp'?'scalp':'swing',accCls(r.sym),r.opened===r.created),b=rand1(r);if(b==null)continue;
+  const x=P[k]||(P[k]=ZERO()),w=accWin(r);
+  x.n++;x.h+=w?1:0;x.s+=r.res==='sl'&&!w?1:0;x.R+=r.R;x.Q+=r.R*r.R;x.B+=b;if(w)x.Rw+=r.R;else x.Rl+=r.R;x.ln++;
  }
- /* daraja: A — 100+ savdoda tasodifdan ishonchli ustun (p<5%) va foyda bor; B — foyda bor, lekin hali isbotlanmagan; C — foyda ≈0 yoki savdo kam; D — zarar */
- const stat=g=>{const x=P[g],n=x.n,avg=x.R/n,sd=n>1?Math.sqrt(Math.max(0,(x.Q-n*avg*avg)/(n-1))):0,t=sd>0?avg/(sd/Math.sqrt(n)):0,pv=pOne(t);
-  return{n,avg,t,pv,g:g==='weak'?'D':n<30?'C':avg<-.05?'D':avg>.05?(n>=100&&pv<.05?'A':'B'):'C'}};
+ /* daraja: A — 150+ savdoda tasodifdan ishonchli ustun (p<0.5%: qoidalar shu maʼlumotda tanlangani uchun qattiq chegara) va foyda bor;
+    B — foyda bor, lekin hali isbotlanmagan; C — foyda ≈0 yoki savdo kam (<30); D — zarar */
+ const stat=k=>{const x=P[k]||ZERO(),n=x.n,avg=n?x.R/n:0,sd=n>1?Math.sqrt(Math.max(0,(x.Q-n*avg*avg)/(n-1))):0,t=sd>0?avg/(sd/Math.sqrt(n)):0,pv=n?pOne(t):1;
+  return{n,avg,t,pv,g:k==='weak'?'D':n<30?'C':avg<-.05?'D':avg>.05?(n>=150&&pv<.005?'A':'B'):'C'}};
+ const bev=x=>{if(!(x.h>0&&x.n>x.h))return{be:null,W:null,L:null};const W=x.Rw/x.h,L=-x.Rl/(x.n-x.h);return W>0&&L>0?{be:L/(W+L),W,L}:{be:null,W:null,L:null}};
  const f=sig=>{
   if(!sig||!(sig.e>0)||!(sig.t1>0)||!(sig.sl>0)||sig.e===sig.sl)return null;
-  const g=sig.weak?'weak':sig.mode==='scalp'?'scalp':'swing',x=P[g],n=x.n,hn=PRIOR[g].n;
-  const b0=rand1({e:sig.e,sl0:sig.sl,t1:sig.t1,be:sig.be,mode:g==='swing'?'swing':'scalp'});
-  const bp=x.B/n,ph=x.h/n,edge=ph-bp,w=n/(n+hn);
+  const cls=accCls(sig.sym),mode=sig.mode==='scalp'?'scalp':'swing',k=sig.weak?'weak':accKey(mode,cls,sig.mkt),x=P[k]||ZERO(),n=x.n,hn=(PRIOR[k]||{n:0}).n;
+  const b0=rand1({e:sig.e,sl0:sig.sl,t1:sig.t1,be:sig.be,mode:mode==='swing'?'swing':'scalp'}),a=Math.abs(sig.t1-sig.e)/Math.abs(sig.e-sig.sl),st=stat(k);
+  if(!n){const p=Math.min(.95,Math.max(.03,b0!=null?b0:.3));return{p,lo:null,hi:null,n:0,hn:0,ln:0,a,rand:p,edge:0,avg:0,t:0,pv:1,g:'C',grp:k,k,cls,w:0,ph:0,ps:0,be:null,W:null,L:null}}
+  const bp=x.B/n,ph=x.h/n,edge=ph-bp,w=n/(n+Math.max(hn,100));
   /* tasodifiy baza (bu setapning TP1 masofasi) + tarixiy ustunlikning bir qismi: qoidalar shu maʼlumotda tanlangani uchun boshida yarmi,
      jonli savdolar qoʻshilgani sari ulush oshadi */
-  const p=Math.min(.95,Math.max(.03,(b0!=null?b0:bp)+w*edge)),se=Math.sqrt(ph*(1-ph)/n),st=stat(g);
-  return{p,lo:Math.max(0,p-1.96*se),hi:Math.min(1,p+1.96*se),n,hn,ln:x.ln,a:Math.abs(sig.t1-sig.e)/Math.abs(sig.e-sig.sl),rand:b0!=null?b0:bp,edge,avg:st.avg,t:st.t,pv:st.pv,g:st.g,grp:g,w,ph,ps:x.s/n};
+  const p=Math.min(.95,Math.max(.03,(b0!=null?b0:bp)+w*edge)),se=Math.sqrt(ph*(1-ph)/n),bv=bev(x);
+  return{p,lo:Math.max(0,p-1.96*se),hi:Math.min(1,p+1.96*se),n,hn,ln:x.ln,a,rand:b0!=null?b0:bp,edge,avg:st.avg,t:st.t,pv:st.pv,g:st.g,grp:k,k,cls,w,ph,ps:x.s/n,be:bv.be,W:bv.W,L:bv.L};
  };
- /* jadval uchun: har guruhning umumiy koʻrsatkichlari */
- f.pool=()=>Object.keys(P).map(k=>Object.assign({k,ln:P[k].ln,ph:P[k].h/P[k].n,ps:P[k].s/P[k].n,base:P[k].B/P[k].n},stat(k)));
+ /* jadval uchun: har guruhning umumiy koʻrsatkichlari (tarixiy sinovi borlar + jonli savdo toʻplagan guruhlar) */
+ f.pool=()=>Object.keys(P).filter(k=>P[k].n>0).map(k=>{const x=P[k],bv=bev(x);return Object.assign({k,ln:x.ln,ph:x.h/x.n,ps:x.s/x.n,base:x.B/x.n,be:bv.be,W:bv.W,L:bv.L},stat(k))});
  return f;
 }
 
@@ -273,5 +293,5 @@ function walkScalp(o){
  return recs;
 }
 
-G.LAB={INS,TD,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,vplOf,mkRec,advance,summary,bucket,accMk,PRIOR,walkIntra,walkScalp,scalpOff};
+G.LAB={INS,TD,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,vplOf,mkRec,advance,summary,bucket,accMk,accCls,PRIOR,walkIntra,walkScalp,scalpOff};
 })(typeof window!=='undefined'?window:typeof self!=='undefined'?self:globalThis);

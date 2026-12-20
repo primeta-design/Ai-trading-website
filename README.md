@@ -82,6 +82,46 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## Qisqa TP bilan «70%+ aniqlik»: tarixiy sinov va isbotlanmagan signallar (v40)
+Savol: TP ni yaqin (20–50 pips) qoʻysak, aniqlik 70% dan oshadimi va foyda keladimi? Buni real shamlarda, spreddan keyin sinadik. **Qisqa javob: 70% dan yuqori urish mumkin, lekin foyda emas — yaqin TP eng yomon natija beradi.**
+
+**1) TP masofasi ↔ urish ↔ natija** (110–118 ta mashhur strategiyaning oʻrtachasi — SMC/ICT, indikator, breakout; M15; har strategiya har TP masofasida alohida sinaldi; `research/tpstudy.json`). XAUUSD, 18-may — 18-dek 2026, 117 strategiya:
+
+| TP (stopga nisbatan) | TP ga yetgan | Zararsiz uchun kerak | Oʻrtacha natija |
+| --- | --- | --- | --- |
+| 0.3R (≈20 pips) | 72.0% | 79.8% | −0.10R |
+| 0.5R | 63.4% | 68.9% | −0.08R |
+| 1R | 48.1% | 50.8% | −0.05R |
+| 2R | 30.3% | 31.7% | −0.04R |
+| 3R | 20.7% | 21.2% | −0.02R |
+
+TP yaqinlashgan sari urish foizi oshadi, lekin **zararsizlik chegarasi tezroq oshadi**: har gʻalaba kichrayadi (+0.26R), har zarar deyarli oʻsha (−1.03R), spred esa kichik daromadning katta qismini yeydi. Realdagi urish foizi har masofada tasodifiy yurishdagidan 2–5 punkt past chiqdi. BTCUSD (−0.31R … −0.23R), ETHUSD (−0.23R … −0.14R) va EURUSD (−0.33R … −0.26R) da (0.3R … 3R) natija yanada yomon, chunki spred stopga nisbatan katta. Sayt: Signallar sahifasi → «Nega aniqlik 70% emas? TP masofasi va natija» (instrument tanlanadi).
+
+**2) Strategiyalar laboratoriyasi.** TP = 0.3R, 0.5R, 0.75R, 1R, 1.5R, 2R da 138–147 ta strategiya, 4 instrument (XAUUSD, BTCUSD, ETHUSD, EURUSD), Benjamini–Hochberg tuzatishi (q = 10%): **birorta strategiya ham statistik sinovdan oʻtmadi** (na bitta instrumentda, na jamlanganda), va hamma instrumentda birdan musbat strategiya ham yoʻq. Yaxshi koʻringanlari (ayiq bayroq, Donchian breakout, NY ochilishi) sotuv tomoniga bogʻliq: sinov davrida hamma instrument tushgan (oltin −19%, BTC −38%, ETH −25%, EURUSD −6%).
+
+**3) Robotning oʻz dvigateli** (`LAB.walkIntra`, M15, shamma-sham yurish, spreddan keyin):
+
+| Instrument | Davr | Savdo | Oʻrtacha | Jami | Eng katta pasayish |
+| --- | --- | --- | --- | --- | --- |
+| XAUUSD | 18-may — 18-dek | 304 | +0.12R | +36.9R | −16.5R |
+| BTCUSD | 26-may — 20-dek | 436 | −0.02R | −9.3R | −57.5R |
+| ETHUSD | 26-may — 20-dek | 393 | −0.08R | −33.2R | −71.9R |
+| EURUSD | 15-iyul — 19-dek | 242 | −0.10R | −23.2R | −34.4R |
+
+Kirish turi boʻyicha: **bozor narxida** (bal ≥75) — oltin +0.165R (TP1 ga 28.7%, tasodifiy 25.1%, p = 0.027), kripto +0.011R, EURUSD −0.073R; **zonaga limit** (bal <75) — oltin −0.055R, kripto −0.264R (t = −3.0), EURUSD −0.184R. Ball ham silliq ishlamaydi: 90+ guruhi 75–89 dan yaxshi emas (oltin +0.02R vs +0.22R, BTC −0.09R vs +0.09R). Xulosa: robotning kichik ustunligi faqat **oltin + bozor narxida kirish** da koʻrindi va u hali isbotlanmagan; BTC/ETH/EURUSD da ustunlik yoʻq, limit kirishlar hamma joyda zarar.
+
+**Nima oʻzgardi (v40):**
+- **Aniqlik guruhlari** (`assets/lab.js → PRIOR`, `accMk`): endi instrument sinfi (oltin / BTC+ETH / EURUSD / boshqa) va kirish turi (bozor / limit) boʻyicha 8 guruh; tarixiy sinovi yoʻq instrument (masalan GBPUSD) faqat tasodifiy bazani koʻrsatadi (daraja C, oraliq yoʻq) va jonli savdolari yigʻilgani sari oʻz guruhini yaratadi.
+- **Zararsizlik chegarasi:** `be = L / (W + L)` (W, L — oʻrtacha gʻalaba va zarar, R da). Kartada «zararsiz boʻlish uchun ≈23%» koʻrinadi; «Nega aynan shu foiz?» da tarixdagi urish bilan solishtiriladi. Qisqa hukm: «Tarixda kichik foyda bor, lekin hali isbotlanmagan» / «ustunlik isbotlanmagan» / «oʻtkazib yuborish tavsiya etiladi».
+- **A darajasi qattiqlashdi:** 150+ savdo va p < 0.005 (oldin 100+ va p < 0.05). Hozir hech bir guruh A emas.
+- **Telegram (server va Apps Script bot):** standartda faqat daraja A/B signallar yuboriladi. C (noaniq) va D (zaif) saytda saqlanadi; birinchi marta bir martalik izoh keladi. Hammasini olish: saytda Sozlama → «Ogohlantirishlar» → «Telegramga ustunligi isbotlanmagan signallarni ham yuborish» yoki Telegramda `/hammasi on` (`/all on`). Hozirgi standartda faqat oltin (bozor narxida) signallari yetib keladi.
+- **Jami natija balansning % ida:** Signallar sahifasida «−3.23R» yonida «≈ −3.2% balans · har savdoda 1% risk bilan».
+- **Aniqlik jadvali** (Jurnal → Backtest) hamma guruhni, zararsizlik chegarasi va oʻrtacha natija bilan koʻrsatadi.
+
+**Halol cheklovlar:** (1) bitta bozor rejimi — sinov davrida hamma instrument tushgan; koʻtarilish davrida natija boshqacha boʻlishi mumkin. (2) davr qisqa: 5–7 oy (EURUSD uchun 5 oy). (3) Oltin qoidalari shu maʼlumotda tanlangan (in-sample), +0.165R tashqi namunada tasdiqlanmagan. (4) Spred `INS`/`COST` dagi odatiy qiymatlar; haqiqiy broker spredi, sirpanish, komissiya farq qiladi. (5) M15 shamida SL va TP bir shamda tegsa, SL birinchi hisoblanadi (konservativ). (6) Robotning sayt ishga tushgandan beri jonli savdolari tarixiy sinov davri bilan qisman ustma-ust tushadi — ular `accMk` ga qoʻshiladi (bir necha oʻnlab savdo, taʼsiri kichik). Moliyaviy maslahat emas, kafolat emas; avval demo hisobda kuzating.
+
+**Qayta hisoblash** (`research/`): shamlar repoga kiritilmagan (Twelve Data); `research/data/` ga `[vaqt, open, high, low, close]` massivi koʻrinishida qoʻying (`m15H/m15L/h1L/h4L.json` — oltin, `td_BTC/td_ETH/td_EUR.json`) yoki `DATA=papka` bering. `node research/tp_study.js` (TP jadvali), `node research/lab_scan.js` (BH tekshiruvi), `node research/walk.js XAUUSD` (robot yurishi), `node research/groups.js` (`PRIOR` guruhlari → `groups.json`), `node research/summary.js BTCUSD`.
+
 ## Sham yopilishigacha sanoq, Bid/Ask va soat (v39)
 TradingView hisobingizdagi grafikda narx tagida «sham yopilishigacha» vaqt har soniyada yuradi. Bizda ham:
 - **«Robot tahlili» grafiklarida (Grafik va Skalping)** oxirgi narx yorligʻi tagida `MM:SS` (soatlarda `H:MM:SS`) sanoq, **har soniyada** va **tanlangan taymfreymga qarab** (M1 … D1; Skalpingda M1/M5). Sanoq faqat qurilma soatidan hisoblanadi (serverga soʻrov yoʻq): `yopilish = oxirgi sham vaqti + (necha sham oʻtgani + 1) × taymfreym`. Rangi sham yoʻnalishiga qarab (yashil/qizil), matn rangi kontrastga qarab. Bozor yopiq boʻlsa yoki maʼlumot eskirgan boʻlsa (oxirgi sham yoshi taymfreym + kechikish chegarasidan oshsa: M1 90 s, M5/M15 150 s, H1 630 s, H4 1830 s, D1 3630 s) sanoq yashirinadi — notoʻgʻri raqam koʻrsatmaydi. Kod: `assets/cd.js` (`left`, `fmt`, `Prim`).
@@ -122,10 +162,10 @@ Vela Quant chatidagi qoida: Osiyo diapazoni 00:00–08:00 London; 08:00–12:00 
 ## «Aniqlik» belgisi — ball yonida setapning tarixiy TP1 ehtimoli (v36)
 **Ball oʻzgarmadi** — u strategiyalar bergan chek-roʻyxat bali. Uning yoniga alohida belgi qoʻyildi: **Aniqlik ≈X%** va daraja (A/B/C/D). Bu «90–95% yutaman» degan va'da **emas**: shu turdagi setaplar tarixda TP1 ga stopdan oldin necha foiz yetgan — shu.
 - **Qanday hisoblanadi** (`assets/lab.js → accMk`): `p = tasodifiy yurish ehtimoli(shu setapning oʻz geometriyasi) + w × ustunlik`. Birinchi qism — TP1 stopdan necha R uzoqda boʻlsa, narx tasodifiy yursa ham shuncha foiz yetadi (skalpda 0.9R / 1.3R / 1.5R → 55% / 46% / 42%; day trade 2R → ≈27%). Ikkinchi qism — tarixda robot shu tasodifiy darajadan qancha ustun chiqqani. Qoidalar shu maʼlumotda tanlangani uchun ustunlikning faqat `w` ulushi olinadi (boshida 50%, jonli savdolar qoʻshilgan sari oshadi: `w = n/(n+n₀)`). Oraliq: `p ± 1.96·√(p(1−p)/n)`.
-- **Boshlangʻich tarix (`PRIOR`)**, XAUUSD, 8-iyul — 18-dek 2026, spreddan keyin, robotning oʻz kodi bilan: skalp (v35 qoidalari) 128 savdo, TP1 ga 49.2% (tasodifiy 45.0%), oʻrtacha +0.13R, p = 0.12; sifat filtri rad etgan skalplar 175 savdo, 39.4% (tasodifiy 42.6%), −0.09R; day trade (M15) 208 savdo, 30.3% (tasodifiy 26.6%), +0.14R, t = 1.52.
-- **Daraja:** A «isbotlangan» (100+ savdo va p < 0.05, oʻrtacha > +0.05R), B «umidli» (foyda bor, lekin tasodifdan ishonchli ajralmagan), C «noaniq» (savdo < 30 yoki foyda ≈ 0), D «zaif» (oʻrtacha < −0.05R yoki sifat filtri rad etgan). Hozir: skalp B, day trade B, rad etilgan skalp D (≈38%).
+- **Boshlangʻich tarix (`PRIOR`)**, spreddan keyin, robotning oʻz kodi bilan. v36 da faqat XAUUSD (8-iyul — 18-dek 2026): skalp (v35 qoidalari) 128 savdo, TP1 ga 49.2% (tasodifiy 45.0%), oʻrtacha +0.13R, p = 0.12; sifat filtri rad etgan skalplar 175 savdo, 39.4% (tasodifiy 42.6%), −0.09R. v40 da day trade guruhi sakkizga boʻlindi (pastda).
+- **Daraja:** A «isbotlangan» (150+ savdo va p < 0.005, oʻrtacha > +0.05R — v40 da 100+/0.05 dan qattiqlashtirildi: qoidalar shu maʼlumotda tanlangan), B «umidli» (foyda bor, lekin tasodifdan ishonchli ajralmagan), C «noaniq» (savdo < 30 yoki foyda ≈ 0), D «zaif» (oʻrtacha < −0.05R yoki sifat filtri rad etgan). Guruhlar v40 dan instrument sinfi va kirish turi boʻyicha ajratilgan (pastdagi v40 boʻlimi).
 - **Oʻz-oʻzidan yangilanadi:** robotning yopilgan va spred hisoblangan (`cs`) jonli savdolari havzaga qoʻshiladi (sayt: `RS.recs` yoki `SGL.recs`; server: `brain.stats()`, 5 daqiqa kesh). Darajalar shu bilan toʻgʻrilanadi.
-- **Qayerda koʻrinadi:** Skalping va Day trade kartalari (katta blok va «Nega aynan shu foiz?» tushuntirishi), Signallar roʻyxati va kartalari (chip), Bugun «gʻoyalar», brauzer ogohlantirishlari, Telegram va Apps Script bot xabarlari («🎯 Aniqlik ≈X% · daraja B …»), Jurnal → Backtest da «Aniqlik belgisi qanday hisoblanadi?» jadvali. XAUUSD dan boshqa instrumentda tushuntirishda «foiz taxminiy» deb yoziladi (tarixiy ustunlik faqat oltinda sinalgan).
+- **Qayerda koʻrinadi:** Skalping va Day trade kartalari (katta blok va «Nega aynan shu foiz?» tushuntirishi), Signallar roʻyxati va kartalari (chip), Bugun «gʻoyalar», brauzer ogohlantirishlari, Telegram va Apps Script bot xabarlari («🎯 Aniqlik ≈X% · daraja B …»), Jurnal → Backtest da «Aniqlik belgisi qanday hisoblanadi?» jadvali. Tarixiy sinovi yoʻq instrumentlarda (masalan GBPUSD) foiz faqat tasodifiy bazadan hisoblanadi, oraliq koʻrsatilmaydi va daraja C boʻladi.
 - **Halol cheklovlar:** namuna kichik va qoidalar shu maʼlumotda tanlangan (in-sample), shuning uchun raqam kafolat emas; B daraja «hali isbotlanmagan» degani. Kafolat va moliyaviy maslahat emas.
 - Kod: `assets/lab.js` (`PRIOR`, `accMk`), `assets/app.js` (`accBlock`, `accChip`, `renderAc`), `lib/botlang.js` (`acc*`), `server.js` (`accLine`), `bot/core.js` (`acL`).
 
@@ -258,6 +298,7 @@ Server nima qiladi: TOPGFLEET kabi kirish (parol, 5 xato → 15 daqiqa blok, Aut
 | `mt5/AITT_Feed.mq5` | MT5 koʻprigi: shamlarni serverga yuboradi, setaplarni chizadi (savdo qilmaydi) |
 | `lib/feed.js` | Server tomoni: MT5 shamlari, vaqtni UTC ga oʻtkazish, toʻliq tarix va uzilishni tiklash |
 | `mt5/AITT_Signals.mq5` | Eski MT5 signal koʻrsatkichi (Apps Script rejimi) |
+| `research/` | v40 tadqiqoti: TP masofasi jadvali (`tpstudy.json`), laboratoriya tekshiruvi, robot yurishi, `PRIOR` guruhlari (`groups.json`) va ularni qayta hisoblash skriptlari |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Ilova sifatida oʻrnatish va oflayn ochilish |
 | `assets/vendor/` | TradingView Lightweight Charts™ 4.2.0 (Apache-2.0) |
 

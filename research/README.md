@@ -1,0 +1,37 @@
+# research/ — qisqa TP va «aniqlik» tadqiqoti (v40)
+
+Savol: TP ni yaqin qoʻysak (20–50 pips), aniqlik 70% dan oshadimi va foyda keladimi? Qoidalar bitta maʼlumotda tanlanib, oʻsha maʼlumotda baholanmasligi uchun hamma narsa shamma-sham, spreddan keyin sinaldi.
+
+Natijalar va xulosa — asosiy `README.md` dagi «Qisqa TP bilan 70%+ aniqlik» boʻlimida. Bu papkada ularni qayta hisoblash uchun skriptlar bor.
+
+## Maʼlumot
+Shamlar repoga kiritilmagan (Twelve Data). `research/data/` ga yoki `DATA=/yoʻl` bilan quyidagi JSON fayllarni qoʻying — har biri `[[vaqt_sek, open, high, low, close], …]`:
+
+| Fayl | Mazmun | Davr (2026) |
+| --- | --- | --- |
+| `m15H.json`, `m15L.json` | XAUUSD M15 (ikki boʻlak, birlashtiriladi) | 18-may — 18-dek |
+| `h1L.json`, `h4L.json` | XAUUSD H1, H4 | shu davr |
+| `td_BTC.json`, `td_ETH.json` | BTC/USD, ETH/USD M15 | 26-may — 20-dek |
+| `td_EUR.json` | EUR/USD M15 | 15-iyul — 19-dek |
+
+Hafta oxiridagi tekis shamlar `LAB.clean` bilan olib tashlanadi. Narx oʻzgarishi shu davrda: oltin −19%, BTC −38%, ETH −25%, EURUSD −6% (hammasi tushgan — natijalarni baholashda hisobga oling).
+
+## Skriptlar
+| Skript | Nima qiladi |
+| --- | --- |
+| `tp_study.js` | Har TP masofasida (0.3R … 3R) hamma `rr` ga sezgir strategiyalarning savdolarini jamlaydi: TP ga yetish, zararsizlik chegarasi, sof natija → `tpstudy.json` |
+| `lab_scan.js` | 4 instrument × strategiyalar × TP masofasi; Benjamini–Hochberg (q = 10%) va jamlangan tekshiruv → `DATA/lab_scan_summary.json` |
+| `walk.js SYM` | Robotning oʻz kodi (`LAB.walkIntra`) bilan shamma-sham yurish → `DATA/walk_SYM.json` (savdolar roʻyxati) |
+| `summary.js SYM,…` | Yurish natijasi: ball, yoʻnalish, kirish turi, oylar boʻyicha |
+| `groups.js` | Yurish natijasidan `assets/lab.js → PRIOR` dalil guruhlari (n, h, s, R, Q, B, Rw, Rl) → `groups.json` |
+
+`groups.json` dagi sakkiz guruh `assets/lab.js` dagi `PRIOR` bilan bir xil boʻlishi kerak (`scalp` va `weak` — v35/v34 tadqiqotidan, bu yerda qayta hisoblanmaydi).
+
+## Metod (qisqacha)
+- **Kirish:** keyingi shamning ochilishida; **SL** — strategiyaning oʻz SL i yoki 1.5×ATR; **TP** — `rr` × xavf; vaqt chegarasi 48 sham; bir shamda ikkalasiga tegsa **SL birinchi** (konservativ).
+- **Xarajat:** XAUUSD 0.4, EURUSD 0.00014, kripto `narx × 0.0006` (har savdoga, R ga aylantiriladi).
+- **«Yetadi»** — narx stopdan oldin TP ga yetgan savdolar ulushi. **«Zararsiz uchun kerak»** — oʻrtacha natija nolga teng boʻlishi uchun shu ulush: `L / (W + L)`, W — gʻalabadagi oʻrtacha R, L — zarardagi oʻrtacha |R|.
+- **Statistik tekshiruv:** t-statistika, bir tomonlama p; koʻp strategiya sinalgani uchun Benjamini–Hochberg (q = 10%).
+
+## Cheklovlar
+Bitta bozor rejimi (hamma instrument tushgan), 5–7 oy, oltin qoidalari shu maʼlumotda tanlangan (in-sample), spred oʻrtacha qiymat, M15 ichidagi tartib nomaʼlum (SL birinchi deb olingan). Bu — kelajak haqida va'da emas, moliyaviy maslahat emas.
