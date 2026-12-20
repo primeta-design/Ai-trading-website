@@ -120,6 +120,7 @@ details[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 .rib s{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1.5px var(--cob)}
 .rlab{display:flex;justify-content:space-between;margin-top:4px;font-size:11px;opacity:.72;font-variant-numeric:tabular-nums}
 #kzn{margin-top:6px;font-size:13px;opacity:.9}
+#kzr:not(:empty)+#kzx:not(:empty)::before{content:" · "}
 
 /* ---------- chap menyu: har qanday ekranda ☰ tugmasi bilan ochiladi ---------- */
 .menu{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}

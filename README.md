@@ -72,7 +72,7 @@ Bot foydalanuvchining oʻz Google hisobida, **Google Apps Script**ʼda har daqiq
 
 Buyruqlar: `/holat`, `/reja`, `/kirdim` (oxirgi signalni kuzatish), `/yopdim`, `/savdolar`, `/balans 1500`, `/risk 1`, `/instrument EURUSD`, `/pauza`, `/davom`.
 
-Bot kill zone atrofida (yoki tanlansa, ish kuni davomida) ishlaydi va kuniga 400 tadan koʻp Twelve Data soʻrovi yubormaydi. Bal fundamental va yangilik filtrisiz — faqat texnik shartlardan.
+Apps Script boti kill zone atrofida (yoki tanlansa, ish kuni davomida) ishlaydi va kuniga 400 tadan koʻp Twelve Data soʻrovi yubormaydi (Railway serveri esa hamma sessiyada ishlaydi — v42). Bal fundamental va yangilik filtrisiz — faqat texnik shartlardan.
 
 ## MT5 koʻrsatkichi
 
@@ -81,6 +81,15 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 ## Maxfiylik
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
+
+## Robot hamma sessiyada ishlaydi (v42)
+Talab: «hamma sessiyada, bozor ochilishidan yopilgunigacha ishlasin». Jonli bazada tekshirildi (18–19 dekabr): serverning **5 ta** skalp signalining hammasi kill zone ichida (juma 02:00–03:37 NY) yaratilgan; qolgan 13 tasi saytdan (brauzer ochiq paytda) kelgan. Sabab: v34 da «server skalpida kill zone talabi olib tashlandi» deyilgan edi, lekin `lib/brain.js` aylanishining tashqi sharti `scalp && se.kz` qolib ketgan edi — skalp faqat kill zone + Silver Bullet oynalarida (sutkaning ≈8 soati) ishlardi. BTC/ETH uchun esa dam olish kunlari ham oʻchiq edi (kill zone forex soati boʻyicha hisoblanardi). Kunlik (Day trade) tahlil avvaldan bozor ochiq paytda ishlagan.
+- **Skalp endi har daqiqada, bozor ochiq HAR QANDAY vaqtda:** Osiyo, London, New York va oraliq soatlar; BTC/ETH — 24/7. Skalp v2 ning tarixiy sinovi sessiya cheklovisiz oʻtkazilgan va kill zone natijani yaxshilamagan — endi server ham shunday ishlaydi. Faqat Twelve Data limitiga bogʻliq (OANDA/MT5/Bitstamp yoʻq) birinchi juftlik eski tartibda, kill zone atrofida qoladi — limit tugamasin.
+- **Eskirgan maʼlumotda yangi setap yoʻq:** oxirgi yopilgan M1 sham 5 daqiqadan (kunlik tahlilda M15 sham 40 daqiqadan) eski boʻlsa, yangi signal yozilmaydi — hafta ochilishi, kunlik tanaffus (17:00–18:00 NY) va uzilishda eski narxdan kirish chiqmasin. Ochiq signallar baribir kuzatiladi. **Spred kengayganda ham** (joriy bid/ask odatiy spredning 3 baravaridan oshsa — hafta ochilishi, kunlik tanaffus, yangilik) yangi skalp yozilmaydi; narx olinmasa toʻsmaydi. Jonli OANDA demo spredi hozir odatiydan 2–10 barobar tor (oltin 0.13–0.32, odatiy 0.25), shuning uchun oddiy paytda bu qoida ishlamaydi.
+- **Qoidalar va ball oʻzgarmadi.** Juma NY 15:00 dan keyin yangi skalp ochilmaydi (hafta yopilishidan oldin) — oʻz oʻrnida. Yangilik filtri ham. Har signal qaysi sessiyada (Osiyo/London/New York/boshqa vaqt) tugʻilgani yozib boriladi: «Sessiya boʻyicha» jadvali qaysi soatlar yaxshi yoki yomonligini koʻrsatadi — kamida 30–50 ta yopilgan savdodan keyin ishonchli.
+- **Sarlavhada:** «Robot hamma sessiyada kuzatadi» (hafta oxirida «Forex va oltin yopiq · BTC/ETH 24/7 kuzatiladi», juma kechqurun «yangi skalp ochilmaydi»). «Signal tahlili» satrida «skalp tekshiruvi 17:08» — serverning oxirgi aylanishi (`/api/rpc signals → eng.sc`).
+- **Eskirgan xato belgisi:** «⚠️ OANDA: HTTP 520» kabi vaqtinchalik xatolar 30 daqiqadan keyin koʻrinmaydi. Xato har juftlik va har aylanish (kunlik / skalp) boʻyicha alohida eslab qolinadi: oʻsha juftlik keyingi safar muvaffaqiyatli oʻtsa oʻchadi, boshqa juftlikning muvaffaqiyati uni yashirmaydi. Token xatosi (401) tuzatilmaguncha turadi.
+- Testlar: yangi `t_allses` (86 tekshiruv: 10 ta ochiq va 4 ta yopiq vaqt, Twelve Data limiti, xatolar, ularning juftlik boʻyicha tiklanishi va eskirishi, 299/301 va 2390/2410 soniya chegaralari, spred 2.9×/3.1×); `sw.js` `aitt-v42`.
 
 ## Sanoq izohi tuzatildi va yopiq bozorda «ochilishiga» vaqti (v41)
 Savol: «TradingView ongidagi sham yopilishigacha vaqt koʻrinmayapti — u hamma forex uchun edi, faqat oltinga qolmaganmi?» Tekshiruv:
@@ -264,7 +273,7 @@ Server (`server.js`, `lib/`) saytni ham beradi, shuning uchun Railway manzili as
 6. Eski Apps Script botida `toxtatish` funksiyasini ishga tushiring (bitta token bilan ikki bot ishlay olmaydi).
 7. Saytda ⚙ Sozlama → Telegram → **Botni ulash**.
 
-Server nima qiladi: TOPGFLEET kabi kirish (parol, 5 xato → 15 daqiqa blok, Authenticator + tiklash kodlari, faqat taklif havolasi bilan), Twelve Data keshi (kalit faqat serverda), har 15 daqiqada tahlil, kill zone'da M1 skalp, har signalni bazaga yozib natijasini kuzatish, Telegramga setap + «Kirdim / Kirmadim / Oʻtkazib yubordim» tugmalari, natija va kunlik xulosa, `/stat` — bal boʻyicha natija.
+Server nima qiladi: TOPGFLEET kabi kirish (parol, 5 xato → 15 daqiqa blok, Authenticator + tiklash kodlari, faqat taklif havolasi bilan), Twelve Data keshi (kalit faqat serverda), har 15 daqiqada kunlik tahlil, har daqiqada M1 skalp (bozor ochiq HAR QANDAY vaqtda — Osiyo, London, New York va oraliq soatlar; BTC/ETH 24/7), har signalni bazaga yozib natijasini kuzatish, Telegramga setap + «Kirdim / Kirmadim / Oʻtkazib yubordim» tugmalari, natija va kunlik xulosa, `/stat` — bal boʻyicha natija.
 
 ## Robot qoidalari (v12)
 

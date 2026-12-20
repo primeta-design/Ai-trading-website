@@ -395,7 +395,18 @@ function ribbon(d){
  const fr=(d-d0)/864e5;el.lastElementChild.style.left=(fr*100).toFixed(2)+'%';
  el.setAttribute('aria-label','Bugungi savdo sessiyalari (mahalliy vaqt): '+RIB.segs.map(g=>`${RIBL[g.k]} ${hm(d0.getTime()+g.a*9e5)}–${hm(d0.getTime()+g.b*9e5)}`).join(', '));
 }
-function tick(){const d=new Date(),s=sess(d);ribbon(d);$('now').textContent=hm(d);$('kz').textContent=s.label;$('kz').className='kz'+(s.kz?' on':'');$('kzn').textContent=s.closed||!s.next?'':`Keyingi: ${s.next.n} — ${hm(s.next.at)} · New York ${s.ny}`;renderSig();renderFund();renderMon();renderLive();checkAlerts();checkLive();runTrades();SC.kzPrev=s.kz;renderScalp();renderTrades();renderHome();renderDay();renderPlan()}
+/* Sarlavhadagi izoh: serverdagi robot haqiqatan ishlayotgan boʻlsa (holat 2 daqiqada bir yangilanadi) — qachon kuzatishi + keyingi kill zone.
+   Robot hamma sessiyada (Osiyo, London, New York, oraliq soatlar) ishlaydi; forex/oltin faqat bozor yopiq paytda dam oladi, BTC/ETH 24/7.
+   Skalp aylanishi 15 daqiqadan koʻp yangilanmasa — robot javob bermayapti, shuni koʻrsatamiz. */
+function kznSet(s){
+ let lead='',nx=s.closed||!s.next?'':`Keyingi: ${s.next.n} — ${hm(s.next.at)} · New York ${s.ny}`;
+ const e=SRV&&SGL.eng;
+ if(e&&e.ticks>0){const now=new Date(),fxc=LAB.sessAt(now,false).closed,hb=e.sc&&e.sc.at;
+  lead=hb&&Date.now()-hb>9e5?`Robot javob bermayapti — oxirgi tekshiruv ${hm(hb)}`:fxc?'Forex va oltin yopiq · BTC/ETH 24/7 kuzatiladi':LAB.scalpOff(now,false)?'Hafta yopilishiga oz qoldi — yangi skalp ochilmaydi, kunlik tahlil ishlaydi':'Robot hamma sessiyada kuzatadi';
+  if(fxc)nx=''}
+ const r=$('kzr'),x=$('kzx');if(r.textContent!==lead)r.textContent=lead;if(x.textContent!==nx)x.textContent=nx;
+}
+function tick(){const d=new Date(),s=sess(d);ribbon(d);$('now').textContent=hm(d);$('kz').textContent=s.label;$('kz').className='kz'+(s.kz?' on':'');kznSet(s);renderSig();renderFund();renderMon();renderLive();checkAlerts();checkLive();runTrades();SC.kzPrev=s.kz;renderScalp();renderTrades();renderHome();renderDay();renderPlan()}
 
 /* ---------- Claude uchun promptlar ---------- */
 const INTRO='You are a strict institutional price-action analyst. Methods: Smart Money Concepts (market structure, BOS, CHoCH, order blocks, breaker blocks, fair value gaps, liquidity: equal highs/lows, BSL/SSL, inducement, sweeps), ICT (premium/discount, OTE 62-79%, displacement, market structure shift, kill zones, silver bullet), classic support/resistance (SNR, S/R flips) and CRT (candle range theory: a higher-timeframe candle\'s range, a sweep of its high or low that closes back inside, targeting the opposite end).';
@@ -1153,7 +1164,7 @@ async function btRun(){
   const main=kind==='intra'?d.M15:d.M1;if(!BT.busy)return;
   if(!main||main.length<400){btStop('Maʼlumot yetarli emas (kamida 400 ta sham kerak).');return}
   $('bts').textContent='Robot oʻtgan shamlarda qadam-baqadam yurmoqda…';
-  BT.w=new Worker('assets/bt.js?v=41');
+  BT.w=new Worker('assets/bt.js?v=42');
   BT.w.onmessage=e=>{const m=e.data||{};
    if(m.p!=null){$('btp').value=m.p;$('bts').textContent=`Hisoblanmoqda… ${Math.round(m.p*100)}%`;return}
    if(m.err){btStop('Backtest xatosi: '+str(m.err,160));return}
@@ -1523,7 +1534,7 @@ async function sgLoad(quiet){
  if(!SRV||!AU.tok||SGL.busy)return;SGL.busy=true;if(!quiet)$('sgst').textContent='Yangilanmoqda…';
  const bg=quiet&&S.tab!=='signallar',flt=!bg&&!!(+SGL.per||SGL.s!=='all'||SGL.sym);   // filtr faqat Signallar sahifasida; fon yuklashi doim toʻliq roʻyxat
  try{const r=await auCall('signals',flt?{n:SGL.n||150,per:+SGL.per||0,src:SGL.s==='all'?'':SGL.s,sym:SGL.sym||''}:{n:bg?150:(SGL.n||150)});if(!r.ok)throw r;
-  SGL.act=r.act||[];SGL.eng=r.eng;SGL.at=Date.now();if(!flt)SGL.pool=r.list;
+  SGL.act=r.act||[];SGL.eng=r.eng;SGL.at=Date.now();kznSet(sess());if(!flt)SGL.pool=r.list;
   if(!bg){SGL.list=r.list;SGL.total=r.total||r.list.length;SGL.sum=r.sum}
   if(S.auto){recLink(S.auto,sym());renderLive();renderHome();renderPlan()}renderScalp();renderScan();renderScanCfg();renderEntryCfg();
   if(r.prefs){if(typeof r.prefs.lot==='boolean')$('tglot').checked=r.prefs.lot;if(typeof r.prefs.cx==='boolean')$('tgcx').checked=r.prefs.cx;$('tgall').checked=r.prefs.all===true;if(+r.prefs.thr!==+$('thr').value||+r.prefs.sthr!==+$('sthr').value||r.prefs.lang!==(window.I18N?I18N.lang:'uz'))prefsPush()}
@@ -1538,7 +1549,7 @@ function sgFilt(L){const f=SGL.f;return f==='all'?L:L.filter(x=>sgK(x)===f)}
 function sgView(){if(!matchMedia('(min-width:700px)').matches)return'list';return SGL.v||(matchMedia('(min-width:900px)').matches?'tab':'list')}   /* telefonda faqat kartalar — holat filtri bilan */
 function renderSignals(){
  const L=SGL.list,su=SGL.sum,eg=SGL.eng;
- if(eg&&eg.provider)SRCN=eg.provider.name;$('sgst').textContent=eg?`${eg.ses?eg.ses.label:''} · maʼlumot: ${eg.provider?(eg.provider.name==='MT5'?'MT5'+(eg.provider.acct?' ('+eg.provider.acct+')':''):eg.provider.name):'Twelve Data'} · kuzatuvda ${(eg.watch||[]).length} ta juftlik · yangilandi ${hm(SGL.at)}${eg.err?' · ⚠️ '+eg.err:''}${eg.provider&&eg.provider.err?' · ⚠️ '+eg.provider.err:''}`:'';
+ if(eg&&eg.provider)SRCN=eg.provider.name;$('sgst').textContent=eg?`${eg.ses?eg.ses.label:''} · maʼlumot: ${eg.provider?(eg.provider.name==='MT5'?'MT5'+(eg.provider.acct?' ('+eg.provider.acct+')':''):eg.provider.name):'Twelve Data'} · kuzatuvda ${(eg.watch||[]).length} ta juftlik${eg.sc&&eg.sc.at?` · skalp tekshiruvi ${hm(eg.sc.at)}`:''} · yangilandi ${hm(SGL.at)}${eg.err?' · ⚠️ '+eg.err:''}${eg.provider&&eg.provider.err?' · ⚠️ '+eg.provider.err:''}`:'';
  /* instrument tanlovi: kuzatuvdagilar + roʻyxatda uchraganlar */
  {const sel=$('sgsym'),have=new Set([...(eg&&eg.watch||[]),...L.map(x=>x.sym),...(SGL.sym?[SGL.sym]:[])]),ks=[...have].filter(k=>TD[k]).sort(),cur=[...sel.options].slice(1).map(o=>o.value).join();
   if(cur!==ks.join()){sel.innerHTML='<option value="">Barcha juftlik</option>'+ks.map(k=>`<option value="${k}" translate="no">${k}</option>`).join('')}sel.value=SGL.sym||''}
@@ -1967,7 +1978,7 @@ $('tgkv').addEventListener('click',()=>{const i=$('tgk'),sh=i.type==='password';
 $('tgwin').addEventListener('change',()=>LS.set('tgwin',$('tgwin').value));
 $('tgsc').addEventListener('change',()=>LS.set('tgsc',$('tgsc').value==='1'));
 $('tgbr').addEventListener('change',()=>LS.set('tgbr',$('tgbr').value));
-$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=41',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
+$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=42',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
 if($('tgcp'))$('tgcp').addEventListener('click',async()=>{
  const tg=$('tgk').value.trim();KEY.set('tg',tg);
  if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}

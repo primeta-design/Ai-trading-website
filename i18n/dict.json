@@ -963,6 +963,10 @@
 "File → Open Data Folder → {0} → Experts",
 "File → Open Data Folder → {0} → Experts"
 ],
+"Forex va oltin yopiq · BTC/ETH 24/7 kuzatiladi": [
+"Forex and gold closed · BTC/ETH watched 24/7",
+"Forex и золото закрыты · BTC/ETH отслеживаются 24/7"
+],
 "ForexFactory taqvimi": [
 "ForexFactory calendar",
 "Календарь ForexFactory"
@@ -1086,6 +1090,10 @@
 "Hafta kuni boʻyicha": [
 "By weekday",
 "По дню недели"
+],
+"Hafta yopilishiga oz qoldi — yangi skalp ochilmaydi, kunlik tahlil ishlaydi": [
+"The week is about to close — no new scalps, day-trade analysis keeps running",
+"Неделя скоро закроется — новые скальпы не открываются, дневной анализ работает"
 ],
 "Hajm": [
 "Volume",
@@ -2938,6 +2946,14 @@
 "Robot darajalari bilan": [
 "With robot levels",
 "С уровнями робота"
+],
+"Robot hamma sessiyada kuzatadi": [
+"The robot watches in every session",
+"Робот следит во всех сессиях"
+],
+"Robot javob bermayapti — oxirgi tekshiruv {0}": [
+"The robot is not responding — last check {0}",
+"Робот не отвечает — последняя проверка {0}"
 ],
 "Robot kuzatadigan juftliklar": [
 "Pairs the robot watches",
@@ -4902,6 +4918,10 @@
 "siqilish": [
 "squeeze",
 "сжатие"
+],
+"skalp tekshiruvi {0}": [
+"scalp checked {0}",
+"скальп проверен {0}"
 ],
 "skaner oʻchiq": [
 "scanner off",
