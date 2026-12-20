@@ -2,8 +2,9 @@
    Soat bilan hisoblanadi (serverdan soʻralmaydi): oxirgi shamning ochilish vaqtidan keyingi sham chegarasigacha.
    Bozor yopiq (dam olish kuni, tanaffus) boʻlsa — yangi sham kelmayapti — sanoq koʻrinmaydi.
    Grafik: Lightweight Charts v4.2 primitivi (priceAxisViews — kutubxonaning oʻz narx yorliqlari qatori, SL/TP yorliqlari bilan birga joylashadi).
-   TradingView’ning bepul vidjeti sanoqni koʻrsatmaydi (sinab koʻrilgan),
-   shuning uchun u koʻrinishda — grafik tagida barcha taymfreymlar uchun shu sanoq chiqadi. */
+   TradingView vidjetida sanoqni foydalanuvchining oʻzi yoqadi (grafik pastki-oʻng burchagidagi ⚙ → Labels → Countdown to bar close),
+   lekin vidjet buni har yuklanganda unutadi va uni URL, overrides yoki enabled_features bilan oldindan yoqib boʻlmaydi (ikkala vidjetda ham sinab koʻrilgan),
+   shuning uchun u koʻrinishda — grafik tagida barcha taymfreymlar uchun shu sanoq (va bozor yopiq boʻlsa, ochilishigacha vaqt) chiqadi. */
 (function (G) {
   'use strict';
   const SEC = { M1: 60, M5: 300, M15: 900, H1: 3600, H4: 14400, D1: 86400 };
@@ -71,6 +72,12 @@
     const o = nyParts(nowMs), wd = new Date(Date.UTC(o.year, o.month - 1, o.day)).getUTCDay();
     return wd === 6 || (wd === 5 && o.hour >= 17) || (wd === 0 && o.hour < 17);
   }
+  // forex/metall/indeks yopiq boʻlsa — keyingi ochilish vaqti (yakshanba 17:00 NY, UTC ms); ochiq boʻlsa null
+  function fxOpenAt(nowMs) {
+    if (!fxClosed(nowMs)) return null;
+    const o = nyParts(nowMs), wd = new Date(Date.UTC(o.year, o.month - 1, o.day)).getUTCDay();
+    return ny17(nowMs, wd === 6 ? 1 : wd === 5 ? 2 : 0);
+  }
   function utc(nowMs) {
     const m = -new Date(nowMs).getTimezoneOffset(), a = Math.abs(m);
     return 'UTC' + (m < 0 ? '−' : '+') + Math.floor(a / 60) + (a % 60 ? ':' + pad(a % 60) : '');
@@ -126,7 +133,7 @@
 
   /* ---------- DOM: «barcha taymfreymlar» qatori (TradingView koʻrinishi uchun) va grafik burchagidagi soat ---------- */
   function mkStrip(el, o) {
-    const v = el.querySelector('.cdv'), k = el.querySelector('.cdk'), x = el.querySelector('.cdx');
+    const v = el.querySelector('.cdv'), k = el.querySelector('.cdk'), x = el.querySelector('.cdx'), op = el.querySelector('.cdo'), lb = el.querySelector('.cdl');
     const items = (o.tfs || Object.keys(SEC)).map(tf => {
       const w = document.createElement('span'), b = document.createElement('b'), i = document.createElement('i');
       w.className = 'cdc'; b.textContent = tf; i.textContent = '--:--'; w.append(b, i); v.append(w); return { tf, i, last: '' };
@@ -135,7 +142,8 @@
       el, render(now) {
         if (el.hidden || !el.offsetParent) return;
         const cr = !!(o.crypto && o.crypto()), closed = !cr && fxClosed(now);
-        if (x) x.hidden = !closed; v.hidden = closed;
+        if (x) x.hidden = !closed; v.hidden = closed; if (lb) lb.hidden = closed;
+        if (closed && op) { const e = fxOpenAt(now), s = e == null ? '' : fmt(e - now); if (s !== op.textContent) op.textContent = s; }
         if (!closed) for (const it of items) { const e = gridEnd(now, it.tf, cr), s = e == null ? '' : fmt(e - now); if (s !== it.last) { it.last = s; it.i.textContent = s; } }
         if (k) { const s = hms(now) + ' ' + utc(now); if (s !== k.textContent) k.textContent = s; }
       }
@@ -170,7 +178,7 @@
   if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (!document.hidden && timer) { clearTimeout(timer); frame(); } });
 
   G.CD = {
-    SEC, GRACE, left, fmt, ink, rgb, gridEnd, fxClosed, utc, hms, nyOff, ny17, dayStart, dayEnd,
+    SEC, GRACE, left, fmt, ink, rgb, gridEnd, fxClosed, fxOpenAt, utc, hms, nyOff, ny17, dayStart, dayEnd,
     // series ga sanoqni ulaydi. info() — {t, o, c, sec, grace} (oxirgi sham) yoki null (koʻrsatilmasin)
     attach(series, info) { if (!series || !series.attachPrimitive) return null; const p = new Prim(info); series.attachPrimitive(p); return p; },
     colors(up, down) { if (up) COL.up = up; if (down) COL.down = down; for (const p of PR) p.kick(); },

@@ -565,6 +565,7 @@ li.inf{opacity:.75}
 .cdc i{font:600 13px/1.2 "Space Grotesk",Inter,sans-serif;font-style:normal;color:var(--ink)}
 .cdk{margin-left:auto;font:500 12px/1.2 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cdn{flex-basis:100%;margin:0;font-size:12.5px;color:var(--mute)}
+.cdo{font:600 13px/1.2 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
 @keyframes gl{50%{opacity:.25}}
 body.gfull{overflow:hidden}
 body.gfull #v-grafik #chart{position:fixed;inset:0;z-index:50;height:auto;border-radius:0;border:0}

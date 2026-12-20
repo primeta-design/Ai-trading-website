@@ -483,9 +483,9 @@
 "Market closed (weekend) · data: Twelve Data · updated {0}",
 "Рынок закрыт (выходные) · данные: Twelve Data · обновлено {0}"
 ],
-"Bozor yopiq — dam olish kunlari": [
-"Market closed — weekend",
-"Рынок закрыт — выходные"
+"Bozor yopiq — ochilishiga": [
+"Market closed — opens in",
+"Рынок закрыт — до открытия"
 ],
 "Bozor yopiq — yangi setap bozor ochilganda": [
 "Market closed — new setups when it opens",
@@ -3779,9 +3779,9 @@
 "TradingView chart",
 "График TradingView"
 ],
-"TradingView vidjeti sanoqni oʻzi koʻrsatmaydi — u «Robot tahlili» grafigida narx tagida chiqadi.": [
-"The TradingView widget can’t show the candle timer itself — it appears under the price on the «Robot analysis» chart.",
-"Виджет TradingView сам не показывает таймер свечи — он выводится под ценой на графике «Анализ робота»."
+"TradingViewʼning oʻz sanogʻi ham bor: ⚙ (grafik pastki-oʻngida) → Labels → Countdown to bar close. Vidjet buni har yuklanganda unutadi, shuning uchun sanoq bu yerda ham koʻrsatiladi. «Robot tahlili» grafigida u narx tagida oʻzi chiqadi.": [
+"TradingView has its own countdown too: ⚙ (bottom-right of the chart) → Labels → Countdown to bar close. The widget forgets it on every reload, so the countdown is shown here as well. On the “Robot analysis” chart it appears under the price by itself.",
+"У TradingView есть и свой обратный отсчёт: ⚙ (справа внизу графика) → Метки → Обратный отсчёт до закрытия бара. Виджет забывает это при каждой загрузке, поэтому отсчёт показан и здесь. На графике «Анализ робота» он сам появляется под ценой."
 ],
 "Trend": [
 "Trend",

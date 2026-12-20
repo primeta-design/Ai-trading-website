@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=40">
+<link rel="stylesheet" href="assets/style.css?v=41">
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -177,7 +177,7 @@
  </div>
  <div id="chart"><div id="clg" class="clg" translate="no"></div><span id="glive" class="glive" hidden>jonli</span><div id="gba" class="gba" hidden title="Spred (Ask − Bid)"><span class="bb" translate="no">Bid <b></b></span><span class="bs" translate="no"></span><span class="ba" translate="no">Ask <b></b></span></div><div id="gclk" class="cdclk" title="Qurilma vaqti" aria-hidden="true"><b translate="no"></b><i translate="no"></i></div><div id="cmsg"><div><p id="cmt">Grafik yuklanmoqda…</p><p id="cmd" class="mute"></p><button id="conn" class="p" hidden>Sozlamani ochish</button></div></div></div>
  <iframe id="tvc" class="tvf" title="TradingView grafigi" hidden allow="clipboard-write; fullscreen"></iframe>
- <div id="tvcd" class="cdstrip" hidden><span class="cdl">Sham yopilishigacha</span><span class="cdv" translate="no"></span><span class="cdx" hidden>Bozor yopiq — dam olish kunlari</span><span class="cdk" translate="no"></span><p class="cdn">TradingView vidjeti sanoqni oʻzi koʻrsatmaydi — u «Robot tahlili» grafigida narx tagida chiqadi.</p></div>
+ <div id="tvcd" class="cdstrip" hidden><span class="cdl">Sham yopilishigacha</span><span class="cdv" translate="no"></span><span class="cdx" hidden><span>Bozor yopiq — ochilishiga</span> <b class="cdo" translate="no"></b></span><span class="cdk" translate="no"></span><p class="cdn">TradingViewʼning oʻz sanogʻi ham bor: ⚙ (grafik pastki-oʻngida) → Labels → Countdown to bar close. Vidjet buni har yuklanganda unutadi, shuning uchun sanoq bu yerda ham koʻrsatiladi. «Robot tahlili» grafigida u narx tagida oʻzi chiqadi.</p></div>
  <p id="tvnote" class="mute tvnote" hidden>Bu — TradingView’ning oʻz grafigi: chapda chizish asboblari, yuqorida taymfreym, indikatorlar va shamlar turi. Taymfreym roʻyxatiga ★ bilan oʻzingizga keraklilarini qoʻshing. Robot topgan zonalar (setap, OB, FVG, likvidlik) «Robot tahlili» koʻrinishida.</p>
  <p id="lst" class="lst" aria-live="polite"></p>
  <section id="texnik" class="txc" aria-labelledby="txh" hidden></section>
@@ -197,7 +197,7 @@
  <div class="seg vseg" id="sview" role="group" aria-label="Grafik koʻrinishi"><button data-v="robot" aria-pressed="true">Robot tahlili</button><button data-v="tv" aria-pressed="false">TradingView</button></div>
  <div id="schart"><div id="sba" class="gba" hidden title="Spred (Ask − Bid)"><span class="bb" translate="no">Bid <b></b></span><span class="bs" translate="no"></span><span class="ba" translate="no">Ask <b></b></span></div><div id="sclk" class="cdclk" title="Qurilma vaqti" aria-hidden="true"><b translate="no"></b><i translate="no"></i></div><div id="smsg"><div><p id="smt">Skalping grafigi</p><p id="smd" class="mute"></p><button id="sconn" class="p" hidden>Sozlamani ochish</button></div></div></div>
  <iframe id="stv" class="tvf" title="TradingView grafigi" hidden allow="clipboard-write; fullscreen"></iframe>
- <div id="stvcd" class="cdstrip" hidden><span class="cdl">Sham yopilishigacha</span><span class="cdv" translate="no"></span><span class="cdx" hidden>Bozor yopiq — dam olish kunlari</span><span class="cdk" translate="no"></span><p class="cdn">TradingView vidjeti sanoqni oʻzi koʻrsatmaydi — u «Robot tahlili» grafigida narx tagida chiqadi.</p></div>
+ <div id="stvcd" class="cdstrip" hidden><span class="cdl">Sham yopilishigacha</span><span class="cdv" translate="no"></span><span class="cdx" hidden><span>Bozor yopiq — ochilishiga</span> <b class="cdo" translate="no"></b></span><span class="cdk" translate="no"></span><p class="cdn">TradingViewʼning oʻz sanogʻi ham bor: ⚙ (grafik pastki-oʻngida) → Labels → Countdown to bar close. Vidjet buni har yuklanganda unutadi, shuning uchun sanoq bu yerda ham koʻrsatiladi. «Robot tahlili» grafigida u narx tagida oʻzi chiqadi.</p></div>
  <p id="stvnote" class="mute tvnote" hidden>Bu — TradingView’ning oʻz grafigi (chizish asboblari chapda). Robot zonalari «Robot tahlili» koʻrinishida.</p>
  <p id="slst" class="lst" aria-live="polite"></p>
  <div class="srow"><button id="stog" class="sm">Kuzatuvni toʻxtatish</button><span id="sstat" class="mute"></span></div>
@@ -618,20 +618,20 @@
 </dialog>
 <div id="toast" role="alert" hidden><div class="tb"><p id="ttm" class="ttm"></p><p id="tt"></p><p id="tts" class="tts" hidden></p></div><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=40"></script>
-<script defer src="assets/engine.js?v=40"></script>
-<script defer src="assets/scalp.js?v=40"></script>
-<script defer src="assets/config.js?v=40"></script>
-<script defer src="assets/lab.js?v=40"></script>
-<script defer src="assets/cd.js?v=40"></script>
-<script src="assets/i18n-dict.js?v=40"></script>
-<script src="assets/i18n.js?v=40"></script>
-<script defer src="assets/ind.js?v=40"></script>
-<script defer src="assets/app.js?v=40"></script>
-<script defer src="assets/shell.js?v=40"></script>
-<script defer src="assets/today.js?v=40"></script>
-<script defer src="assets/draw.js?v=40"></script>
-<script defer src="assets/strats.js?v=40"></script>
-<script defer src="assets/tech.js?v=40"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=41"></script>
+<script defer src="assets/engine.js?v=41"></script>
+<script defer src="assets/scalp.js?v=41"></script>
+<script defer src="assets/config.js?v=41"></script>
+<script defer src="assets/lab.js?v=41"></script>
+<script defer src="assets/cd.js?v=41"></script>
+<script src="assets/i18n-dict.js?v=41"></script>
+<script src="assets/i18n.js?v=41"></script>
+<script defer src="assets/ind.js?v=41"></script>
+<script defer src="assets/app.js?v=41"></script>
+<script defer src="assets/shell.js?v=41"></script>
+<script defer src="assets/today.js?v=41"></script>
+<script defer src="assets/draw.js?v=41"></script>
+<script defer src="assets/strats.js?v=41"></script>
+<script defer src="assets/tech.js?v=41"></script>
 </body>
 </html>
