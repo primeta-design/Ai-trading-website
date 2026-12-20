@@ -232,7 +232,7 @@ async function main() {
     const u = await auth.session(req, res); if (!u || u.kind !== 'full') return res.status(401).json({ ok: false });
     if (!auth.limit('tick:' + u.id, 300, 60e3)) return res.status(429).json({ ok: false });
     const s = String(req.query.s || '').slice(0, 20); if (!Object.values(brain.LAB.TD).includes(s)) return res.status(400).json({ ok: false });
-    const v = await mk.tick(s); res.json(v ? { ok: true, p: v.p, t: v.t, src: v.src } : { ok: false });
+    const v = await mk.tick(s); res.json(v ? { ok: true, p: v.p, t: v.t, src: v.src, b: v.b, a: v.a } : { ok: false });
   }));
   // MT5 EA → server (sessiya emas, kalit bilan). Javob ham oddiy matn — MQL5 da oʻqish oson.
   const keyOk = k => { if (!feedHash || !k || k.length > 200) return false; const a = Buffer.from(S.sha('feed:' + k)), b = Buffer.from(String(feedHash)); return a.length === b.length && crypto.timingSafeEqual(a, b); };

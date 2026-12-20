@@ -82,6 +82,17 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## Sham yopilishigacha sanoq, Bid/Ask va soat (v39)
+TradingView hisobingizdagi grafikda narx tagida «sham yopilishigacha» vaqt har soniyada yuradi. Bizda ham:
+- **«Robot tahlili» grafiklarida (Grafik va Skalping)** oxirgi narx yorligʻi tagida `MM:SS` (soatlarda `H:MM:SS`) sanoq, **har soniyada** va **tanlangan taymfreymga qarab** (M1 … D1; Skalpingda M1/M5). Sanoq faqat qurilma soatidan hisoblanadi (serverga soʻrov yoʻq): `yopilish = oxirgi sham vaqti + (necha sham oʻtgani + 1) × taymfreym`. Rangi sham yoʻnalishiga qarab (yashil/qizil), matn rangi kontrastga qarab. Bozor yopiq boʻlsa yoki maʼlumot eskirgan boʻlsa (oxirgi sham yoshi taymfreym + kechikish chegarasidan oshsa: M1 90 s, M5/M15 150 s, H1 630 s, H4 1830 s, D1 3630 s) sanoq yashirinadi — notoʻgʻri raqam koʻrsatmaydi. Kod: `assets/cd.js` (`left`, `fmt`, `Prim`).
+- **TradingView koʻrinishida** vidjet sanoqni oʻzi koʻrsatmaydi (sinab koʻrildi: yangi `embed-widget` va eski `widgetembed` ikkalasi ham `showCountdown` ni eʼtiborsiz qoldiradi; ota-sahifa vidjetning taymfreymini ham bila olmaydi). Shuning uchun grafik tagida **barcha taymfreymlar uchun sanoq qatori** (M1, M5, M15, H1, H4, D1) va soniyali soat + UTC farqi chiqadi. Forex/metall/indeks uchun H4 va kunlik chegara NY 17:00 ga bogʻlangan (yozgi/qishki vaqtga mos, `Intl` orqali), kripto uchun UTC; juma 17:00 NY dan yakshanba 17:00 NY gacha «Bozor yopiq». Robot grafiklari esa oʻz shamlari (OANDA: UTC 00:00 dan) bilan hisoblaydi.
+- **Grafik burchagidagi soat:** oʻq va vaqt shkalasi kesishgan joyda qurilma vaqti (soniyali) va UTC farqi (TradingView dagi `04:36:18 UTC+5` kabi).
+- **Bid / Ask / spred:** grafik chap-yuqorisida (Skalpingda ham). Manba: OANDA S5 sham (`price=MBA`) yoki Bitstamp ticker; MT5 manbasida boʻlmasa yashirinadi. Faqat koʻrsatish uchun — savdo tugmasi emas. Server: `/api/tick` endi `b`, `a` ni ham qaytaradi (`lib/oanda.js`, `lib/bitstamp.js`).
+- **Yorliqlar ustma-ust tushishi tuzatildi.** Kutubxona (LWC 4.2) yorliqlarni yuqori va pastki yarim guruhga ajratib suradi: markaz chizigʻida oxirgi narx va TP1 yorligʻi bir-birini yopib qoʻyardi; primitiv yorliqlarning siljitilgan joyi ham har chizishda yoʻqolardi (sanoq yorligʻi SL/TP ustiga chiqib ketardi); balandligi har xil yorliqlar (17 va 21 px) orasidagi masofa notoʻgʻri edi. **`assets/vendor/lightweight-charts.standalone.production.js` da 3 ta kichik oʻzgartirish** (Apache-2.0 4(b): fayl boshidagi izohda sanalgan) — kutubxonani yangilasangiz qayta qoʻllash kerak.
+- **Boshqa tuzatishlar:** (1) Skalping M5 da jonli narx M1 shamini M5 grafikka qoʻshardi (vaqti M5 ga toʻgʻri kelmaydigan «yetim» sham) — endi M5 sham M1 lardan yigʻiladi. (2) Boshqa qurilmadan sinxronlanganda «TradingView/Robot» koʻrinishi oʻzgarsa, tugmalar va grafik yangilanmasdi (tugma javob bermay qolardi). (3) Grafik izohi (`O H L C`) endi «jonli» belgisi tagida qolmaydi; oʻq kengligi (`minimumWidth: 72`) sanoq yorligʻi bilan sakramaydi.
+- **Cheklov:** sanoq faqat qurilma soatiga tayanadi (soat notoʻgʻri boʻlsa u ham notoʻgʻri; oʻrtacha kechikish ≈ 0.5 s, soniya chegarasiga tekislangan). Kunlik shamlarda yozgi/qishki vaqt oʻtgan kuni TradingView koʻrinishidagi qator 1 soat farq qilmaydi (`Intl` hisoblaydi), lekin boshqa brokerning kunlik chegarasi boshqacha boʻlishi mumkin.
+- Testlar: `t_cd` (87 tekshiruv: format, davrlar, NY 17:00 va yozgi/qishki vaqt oʻtishlari, yil davomidagi xossa testi, hafta oxiri), `t_tick_ba` (12: bid/ask), `t_feed` (+2: `/api/tick` bid/ask).
+
 ## Vela (LuxAlgo) bilan taqqoslash va «Texnik oʻqish» (v37)
 Vela — grafik platforma (800+ indikator, chizish asboblari, replay, paper trading va Quant: AI strategiya yozib backtest qiladi). Uning «Technical reading» qismi 5 ta tekshiruvning (trend, RSI, MACD, ATR, balans) umumiy xulosasi — tarixda sinalmagan. Bu saytda esa har bir indikator laboratoriyadagi oʻz strategiyalarining natijasi bilan yonma-yon koʻrsatiladi.
 
@@ -239,6 +250,7 @@ Server nima qiladi: TOPGFLEET kabi kirish (parol, 5 xato → 15 daqiqa blok, Aut
 | `assets/lab.js` | Umumiy modul: instrumentlar, sessiyalar, bal, lot, robot statistikasi, backtest |
 | `assets/ind.js`, `assets/tech.js` | 13 indikator hisobi (laboratoriya bilan bir xil formulalar), «Texnik oʻqish» kartasi va grafik qatlamlari |
 | `assets/bt.js` | Backtest fon oqimi (Web Worker) |
+| `assets/cd.js` | Sham yopilishigacha sanoq (grafik yorligʻi va TradingView koʻrinishi qatori), burchakdagi soat |
 | `bot/core.js`, `bot/gas.js` | Telegram bot yadrosi va Google Apps Script ulanishi |
 | `bot/auth.js` | Kirish serveri: email kodi, Authenticator, taklif, sinxron (Apps Script Web app) |
 | `assets/config.js` | Kirish serveri manzili |

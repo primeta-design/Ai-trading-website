@@ -556,13 +556,14 @@ function initChart(){
  if(ch)return true;
  if(!window.LightweightCharts){cmsg('Grafik kutubxonasi yuklanmadi','Sahifani yangilang.',false);return false}
  const C=cc();
- ch=LightweightCharts.createChart($('chart'),{autoSize:true,layout:{background:{type:'solid',color:C.bg},textColor:C.ink,fontFamily:'Inter, system-ui, sans-serif'},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},rightPriceScale:{borderColor:C.line},timeScale:{borderColor:C.line,timeVisible:true,secondsVisible:false,rightOffset:6,tickMarkFormatter:tick2},localization:{timeFormatter:t=>dt(t*1000),priceFormatter:p=>f(p)},crosshair:{mode:0}});
+ ch=LightweightCharts.createChart($('chart'),{autoSize:true,layout:{background:{type:'solid',color:C.bg},textColor:C.ink,fontFamily:'Inter, system-ui, sans-serif'},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},rightPriceScale:{borderColor:C.line,minimumWidth:72},timeScale:{borderColor:C.line,timeVisible:true,secondsVisible:false,rightOffset:6,tickMarkFormatter:tick2},localization:{timeFormatter:t=>dt(t*1000),priceFormatter:p=>f(p)},crosshair:{mode:0}});
  cs=ch.addCandlestickSeries({upColor:C.buy,downColor:C.sell,borderVisible:false,wickUpColor:C.buy,wickDownColor:C.sell});
  if(cs.attachPrimitive)cs.attachPrimitive(prim);
+ if(window.CD){CD.colors(C.buy,C.sell);CD.attach(cs,cdInfoG);CD.clock($('gclk'),()=>ch)}
  ch.subscribeCrosshairMove(p=>legend(p));
  return true;
 }
-function themeChart(){renderTV();themeS();drTheme();if(!ch)return;const C=cc();ch.applyOptions({layout:{background:{type:'solid',color:C.bg},textColor:C.ink},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},rightPriceScale:{borderColor:C.line},timeScale:{borderColor:C.line}});cs.applyOptions({upColor:C.buy,downColor:C.sell,wickUpColor:C.buy,wickDownColor:C.sell});marks();if(window.TX)TX.theme()}
+function themeChart(){renderTV();themeS();drTheme();if(!ch)return;const C=cc();ch.applyOptions({layout:{background:{type:'solid',color:C.bg},textColor:C.ink},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},rightPriceScale:{borderColor:C.line},timeScale:{borderColor:C.line}});cs.applyOptions({upColor:C.buy,downColor:C.sell,wickUpColor:C.buy,wickDownColor:C.sell});if(window.CD)CD.colors(C.buy,C.sell);marks();if(window.TX)TX.theme()}
 
 function toSec(v){if(v==null)return null;if(typeof v==='number')return v>1e12?Math.floor(v/1000):v;const s=String(v).trim();const m=s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/);if(!m)return null;return Date.UTC(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0))/1000}
 function objBars(arr){const out=[];for(const v of arr){if(!v||typeof v!=='object')continue;const t=toSec(v.datetime),o=num(v.open),h=num(v.high),l=num(v.low),c=num(v.close);if([t,o,h,l,c].some(x=>x==null||!Number.isFinite(x)))continue;out.push({t,o,h:Math.max(h,o,c),l:Math.min(l,o,c),c})}out.sort((a,b)=>a.t-b.t);const r=[];for(const b of out){if(r.length&&r[r.length-1].t===b.t)r[r.length-1]=b;else r.push(b)}return r}
@@ -681,18 +682,31 @@ function gzPd(b,P,St,C,z,l,Y){
    z.push({t:t0,top:hi,bottom:eq,fill:rgba(C.sell,.06),ink:C.sell,lab:tr('Premium')});z.push({t:t0,top:eq,bottom:lo,fill:rgba(C.buy,.06),ink:C.buy,lab:tr('Discount')});
    l.push({t1:t0,t2:null,p:eq,c:C.mute,w:1,dash:[3,3],lab:tr('Equilibrium'),la:1})}}}
 }
+/* sham yopilishigacha sanoq (assets/cd.js): oxirgi shamning ochilish vaqti, ochilish va joriy narxi. Grafik hozir shu maʼlumotni chizgan boʻlsa */
+const lastAgg=(bs,sec)=>{const L=bs[bs.length-1],t=Math.floor(L.t/sec)*sec;let i=bs.length-1,h=L.h,l=L.l;while(i>0&&bs[i-1].t>=t){i--;if(bs[i].h>h)h=bs[i].h;if(bs[i].l<l)l=bs[i].l}return{t,o:bs[i].o,h,l,c:L.c}};
+function cdInfoG(){const B=BARS[S.ctf];if(!B||!B.bars||!B.bars.length||!drawn||drawn.key!==B.s+'|'+S.ctf)return null;const z=B.bars[B.bars.length-1];return{t:z.t,o:z.o,c:z.c,sec:TFS[S.ctf],grace:CD.GRACE[S.ctf]}}
+function cdInfoS(){const s=tdSym(),m=s&&CACHE[s+'|M1'];if(!m||!m.bars||!m.bars.length||!sdrawn||sdrawn.key!==s+'|'+SC.tf)return null;const m5=SC.tf==='M5',z=m5?lastAgg(m.bars,300):m.bars[m.bars.length-1];return{t:z.t,o:z.o,c:z.c,sec:m5?300:60,grace:CD.GRACE[SC.tf]}}
 /* jonli narx: har soniyada /api/tick → oxirgi sham yangilanadi (OANDA, Bitstamp, MT5 boʻlsa) */
-const LT={busy:false,ok:0,miss:0};
+const LT={busy:false,ok:0,miss:0},BAK={};
+/* Bid / Ask / spred (OANDA va Bitstamp beradi; MT5 manbasida boʻlmasa yashirinadi) */
+function bidAsk(j,g,sk){
+ const ok=!!j&&isFinite(j.b)&&isFinite(j.a)&&j.b>0&&j.a>=j.b;
+ for(const[id,on]of[['gba',g],['sba',sk]]){const el=$(id);if(!el)continue;
+  if(!ok||!on){if(!el.hidden)el.hidden=true;BAK[id]='';continue}
+  const s=f(j.b)+'|'+f(j.a-j.b)+'|'+f(j.a);if(BAK[id]!==s){BAK[id]=s;el.querySelector('.bb b').textContent=f(j.b);el.querySelector('.bs').textContent=f(j.a-j.b);el.querySelector('.ba b').textContent=f(j.a)}
+  if(el.hidden)el.hidden=false}
+}
 async function liveTick(){
- if(LT.busy||!SRV||document.hidden)return;const g=S.tab==='grafik'&&S.view.g!=='tv'&&cs&&drawn,sk=S.tab==='skalping'&&S.view.s!=='tv'&&scs&&sdrawn;if(!g&&!sk){$('glive').hidden=true;return}
+ if(LT.busy||!SRV||document.hidden)return;const g=S.tab==='grafik'&&S.view.g!=='tv'&&cs&&drawn,sk=S.tab==='skalping'&&S.view.s!=='tv'&&scs&&sdrawn;if(!g&&!sk){$('glive').hidden=true;bidAsk(null);return}
  const s=tdSym();if(!s)return;if(LT.miss>=5&&Date.now()-LT.ok<6e4)return;LT.busy=true;
  try{const r=await fetch('/api/tick?s='+encodeURIComponent(s),{cache:'no-store',credentials:'same-origin'}),j=r.ok?await r.json():null;
-  if(!j||!j.ok||!isFinite(j.p)){LT.miss++;if(LT.miss>=5)LT.ok=Date.now();$('glive').hidden=true;return}LT.miss=0;
-  const ap=(B,sec,ser)=>{if(!B||B.s!==s||!B.bars||!B.bars.length)return null;const bs=B.bars,last=bs[bs.length-1],t=Math.floor(j.t/1000/sec)*sec;if(t<last.t)return null;
+  if(!j||!j.ok||!isFinite(j.p)){LT.miss++;if(LT.miss>=5)LT.ok=Date.now();$('glive').hidden=true;bidAsk(null);return}LT.miss=0;bidAsk(j,g,sk);
+  const ap=(B,sec)=>{if(!B||B.s!==s||!B.bars||!B.bars.length)return null;const bs=B.bars,last=bs[bs.length-1],t=Math.floor(j.t/1000/sec)*sec;if(t<last.t)return null;
    if(t===last.t){last.c=j.p;if(j.p>last.h)last.h=j.p;if(j.p<last.l)last.l=j.p}else bs.push({t,o:last.c,h:Math.max(last.c,j.p),l:Math.min(last.c,j.p),c:j.p});
-   const z=bs[bs.length-1];ser.update({time:z.t,open:z.o,high:z.h,low:z.l,close:z.c});return z};
-  if(g){const z=ap(BARS[S.ctf],TFS[S.ctf],cs);if(z){drawn.last=Math.max(drawn.last,z.t);$('glive').hidden=false;legend(null)}}
-  if(sk){const B=CACHE[s+'|M1'];if(B)ap(B,60,scs)}
+   return bs[bs.length-1]};
+  const up=(ser,z)=>ser.update({time:z.t,open:z.o,high:z.h,low:z.l,close:z.c});
+  if(g){const z=ap(BARS[S.ctf],TFS[S.ctf]);if(z){up(cs,z);drawn.last=Math.max(drawn.last,z.t);$('glive').hidden=false;legend(null)}}
+  if(sk){const B=CACHE[s+'|M1'],z=B&&ap(B,60);if(z){const b=SC.tf==='M5'?lastAgg(B.bars,300):z;up(scs,b);sdrawn.last=Math.max(sdrawn.last,b.t)}}
  }catch(e){LT.miss++}finally{LT.busy=false}
 }
 function legend(p){const el=$('clg');if(!el||!cs)return;const B=BARS[S.ctf];if(!B||!B.bars||!B.bars.length){el.textContent='';return}
@@ -773,11 +787,12 @@ function checkScalp(){
 function initSChart(){
  if(sch)return true;if(!window.LightweightCharts)return false;
  const C=cc();
- sch=LightweightCharts.createChart($('schart'),{autoSize:true,layout:{background:{type:'solid',color:C.bg},textColor:C.ink,fontFamily:'Inter, system-ui, sans-serif'},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},rightPriceScale:{borderColor:C.line},timeScale:{borderColor:C.line,timeVisible:true,secondsVisible:false,rightOffset:6,tickMarkFormatter:tick2},localization:{timeFormatter:t=>dt(t*1000),priceFormatter:p=>f(p)},crosshair:{mode:0}});
+ sch=LightweightCharts.createChart($('schart'),{autoSize:true,layout:{background:{type:'solid',color:C.bg},textColor:C.ink,fontFamily:'Inter, system-ui, sans-serif'},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},rightPriceScale:{borderColor:C.line,minimumWidth:72},timeScale:{borderColor:C.line,timeVisible:true,secondsVisible:false,rightOffset:6,tickMarkFormatter:tick2},localization:{timeFormatter:t=>dt(t*1000),priceFormatter:p=>f(p)},crosshair:{mode:0}});
  scs=sch.addCandlestickSeries({upColor:C.buy,downColor:C.sell,borderVisible:false,wickUpColor:C.buy,wickDownColor:C.sell});
  const lo={lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false};
  se9=sch.addLineSeries(Object.assign({color:C.cob},lo));se21=sch.addLineSeries(Object.assign({color:C.mute},lo));
  if(scs.attachPrimitive)scs.attachPrimitive(prim2);
+ if(window.CD){CD.colors(C.buy,C.sell);CD.attach(scs,cdInfoS);CD.clock($('sclk'),()=>sch)}
  return true;
 }
 function themeS(){if(!sch)return;const C=cc();sch.applyOptions({layout:{background:{type:'solid',color:C.bg},textColor:C.ink},grid:{vertLines:{color:C.grid},horzLines:{color:C.grid}},rightPriceScale:{borderColor:C.line},timeScale:{borderColor:C.line}});scs.applyOptions({upColor:C.buy,downColor:C.sell,wickUpColor:C.buy,wickDownColor:C.sell});se9.applyOptions({color:C.cob});se21.applyOptions({color:C.mute});smarks()}
@@ -948,7 +963,7 @@ function renderTV(){
  }
 }
 function viewBtns(){for(const[seg,k]of[['gview','g'],['sview','s']])for(const b of $(seg).children)b.setAttribute('aria-pressed',String(b.dataset.v===S.view[k]))}
-function applyView(){const g=S.view.g==='tv',v=S.view.s==='tv';$('chart').hidden=g;$('tvc').hidden=!g;$('gtools').hidden=g;$('tvnote').hidden=!g;$('schart').hidden=v;$('stv').hidden=!v;$('stvnote').hidden=!v;viewBtns();renderTV()}
+function applyView(){const g=S.view.g==='tv',v=S.view.s==='tv';$('chart').hidden=g;$('tvc').hidden=!g;$('gtools').hidden=g;$('tvnote').hidden=!g;$('schart').hidden=v;$('stv').hidden=!v;$('stvnote').hidden=!v;$('tvcd').hidden=!g;$('stvcd').hidden=!v;viewBtns();renderTV();if(window.CD)CD.now()}
 
 /* ---------- umumiy: foiz, R, kun ---------- */
 const pct=v=>v==null||!Number.isFinite(v)?'—':Math.round(v*100)+'%';
@@ -1099,7 +1114,7 @@ async function btRun(){
   const main=kind==='intra'?d.M15:d.M1;if(!BT.busy)return;
   if(!main||main.length<400){btStop('Maʼlumot yetarli emas (kamida 400 ta sham kerak).');return}
   $('bts').textContent='Robot oʻtgan shamlarda qadam-baqadam yurmoqda…';
-  BT.w=new Worker('assets/bt.js?v=38');
+  BT.w=new Worker('assets/bt.js?v=39');
   BT.w.onmessage=e=>{const m=e.data||{};
    if(m.p!=null){$('btp').value=m.p;$('bts').textContent=`Hisoblanmoqda… ${Math.round(m.p*100)}%`;return}
    if(m.err){btStop('Backtest xatosi: '+str(m.err,160));return}
@@ -1602,7 +1617,8 @@ function syncApply(R){
   if(R.A&&(!S.A||S.A.sample||(R.A.t||0)>(S.A.t||0))){S.A=R.A;_lsSet('A',S.A);aNew=true}
   if(R.F&&(!S.F||(R.F.t||0)>(S.F.t||0))){S.F=R.F;_lsSet('F',S.F)}
  }finally{AU.merging=false}
- if(reSet){setVals(LS.get('v'));scanLoad();riskChips();S.view={g:LS.get('vg')==='tv'?'tv':'robot',s:LS.get('vs')==='tv'?'tv':'robot'};$('syk').checked=LS.get('syk')!==false}
+ if(reSet){setVals(LS.get('v'));scanLoad();riskChips();const v0=S.view;S.view={g:LS.get('vg')==='tv'?'tv':'robot',s:LS.get('vs')==='tv'?'tv':'robot'};$('syk').checked=LS.get('syk')!==false;
+  if(v0.g!==S.view.g||v0.s!==S.view.s){applyView();if(v0.g==='tv'&&S.view.g==='robot'){drawn=null;plot()}if(v0.s==='tv'&&S.view.s==='robot'){sdrawn=null;plotScalp()}}}
  onSym(false);if($('sym').value!==sym0){renderTV();if(S.liveOn)startLive();scSym()}
  if(aNew&&S.A&&S.A.sym===sym())applyA();
  renderAll();renderTG();renderScanCfg();renderKeys();if(S.tab==='jurnal')showJV(S.jv);
@@ -1910,7 +1926,7 @@ $('tgkv').addEventListener('click',()=>{const i=$('tgk'),sh=i.type==='password';
 $('tgwin').addEventListener('change',()=>LS.set('tgwin',$('tgwin').value));
 $('tgsc').addEventListener('change',()=>LS.set('tgsc',$('tgsc').value==='1'));
 $('tgbr').addEventListener('change',()=>LS.set('tgbr',$('tgbr').value));
-$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=38',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
+$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=39',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
 if($('tgcp'))$('tgcp').addEventListener('click',async()=>{
  const tg=$('tgk').value.trim();KEY.set('tg',tg);
  if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}
@@ -1968,8 +1984,9 @@ $('glay').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!
 $('gfs').addEventListener('click',()=>{const on=document.body.classList.toggle('gfull');$('gfs').setAttribute('aria-pressed',String(on));if(ch)setTimeout(()=>ch.timeScale().scrollToRealTime(),60)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('gfull')){document.body.classList.remove('gfull');$('gfs').setAttribute('aria-pressed','false')}});
 layBtns();setInterval(liveTick,1000);
+if(window.CD){const cr=()=>!!ins().c;CD.strip($('tvcd'),{tfs:['M1','M5','M15','H1','H4','D1'],crypto:cr});CD.strip($('stvcd'),{tfs:['M1','M5','M15','H1','H4'],crypto:cr})}
 addEventListener('langchange',()=>{if(ch){ch.timeScale().applyOptions({tickMarkFormatter:tick2});marks()}if(sch)sch.timeScale().applyOptions({tickMarkFormatter:tick2})});
 /* boshqa fayllar (today.js, draw.js …) uchun kichik oyna */
-window.APP={get SRV(){return SRV},accChip:x=>accChip(accFn()(x)),auCall,auErr,S,$,showTab,get AU(){return AU},chart:()=>({ch,cs,sym:tdSym(),bars:BARS[S.ctf],sec:TFS[S.ctf],tf:S.ctf}),marks:()=>marks(),bars:tf=>{const B=BARS[tf];return B&&B.s===tdSym()?B:null},sym:()=>sym(),act:()=>act()};
+window.APP={get SRV(){return SRV},accChip:x=>accChip(accFn()(x)),auCall,auErr,S,$,showTab,get AU(){return AU},chart:()=>({ch,cs,sym:tdSym(),bars:BARS[S.ctf],sec:TFS[S.ctf],tf:S.ctf}),schart:()=>({sch,scs,tf:SC.tf,drawn:sdrawn}),marks:()=>marks(),bars:tf=>{const B=BARS[tf];return B&&B.s===tdSym()?B:null},sym:()=>sym(),act:()=>act()};
 start();
 })();

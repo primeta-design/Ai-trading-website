@@ -546,6 +546,25 @@ li.inf{opacity:.75}
 .clg b{color:var(--ink);margin-right:6px}.clg span{color:var(--ink);margin-right:4px}.clg .up{color:var(--buy)}.clg .dn{color:var(--sell)}
 .glive{position:absolute;z-index:3;top:6px;right:62px;display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--buy) 16%,transparent);color:var(--buy);font:600 11px/1.6 Inter,sans-serif;pointer-events:none}
 .glive::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--buy);animation:gl 1.6s ease-in-out infinite}
+#chart:has(#glive:not([hidden])) .clg{right:136px}
+.gba{position:absolute;z-index:3;top:28px;left:8px;display:flex;align-items:stretch;gap:4px;pointer-events:none;font:600 11.5px/1 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.gba[hidden]{display:none}
+.gba span{display:inline-flex;align-items:center;padding:5px 7px;border-radius:6px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 86%,transparent)}
+.gba b{font-weight:700;color:var(--ink);margin-left:4px}
+.gba .bb{color:var(--sell)}.gba .ba{color:var(--buy)}
+.gba .bs{padding:5px 5px;color:var(--mute);font-weight:500;border-color:transparent;background:none}
+#schart .gba{top:6px}
+/* sham yopilishigacha sanoq (cd.js): grafik burchagidagi soat va TradingView ostidagi qator */
+.cdclk{position:absolute;z-index:3;right:0;bottom:0;width:64px;height:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;font:600 10.5px/1.15 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cdclk i{font-style:normal;font-weight:500;font-size:9px;color:var(--mute)}
+.cdstrip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:8px 2px 0;font-size:13px;color:var(--mute)}
+.cdl{font-weight:600;color:var(--ink)}
+.cdv{display:flex;flex-wrap:wrap;gap:6px}
+.cdc{display:inline-flex;align-items:baseline;gap:6px;padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:var(--bg);font-variant-numeric:tabular-nums}
+.cdc b{font-weight:600;font-size:12px;color:var(--mute)}
+.cdc i{font:600 13px/1.2 "Space Grotesk",Inter,sans-serif;font-style:normal;color:var(--ink)}
+.cdk{margin-left:auto;font:500 12px/1.2 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cdn{flex-basis:100%;margin:0;font-size:12.5px;color:var(--mute)}
 @keyframes gl{50%{opacity:.25}}
 body.gfull{overflow:hidden}
 body.gfull #v-grafik #chart{position:fixed;inset:0;z-index:50;height:auto;border-radius:0;border:0}

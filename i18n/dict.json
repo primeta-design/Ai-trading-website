@@ -479,6 +479,10 @@
 "Market closed (weekend) · data: Twelve Data · updated {0}",
 "Рынок закрыт (выходные) · данные: Twelve Data · обновлено {0}"
 ],
+"Bozor yopiq — dam olish kunlari": [
+"Market closed — weekend",
+"Рынок закрыт — выходные"
+],
 "Bozor yopiq — yangi setap bozor ochilganda": [
 "Market closed — new setups when it opens",
 "Рынок закрыт — новые сетапы после открытия"
@@ -2859,6 +2863,10 @@
 "Extra signals · for information, no score",
 "Доп. признаки · для справки, баллов не дают"
 ],
+"Qurilma vaqti": [
+"Device time",
+"Время устройства"
+],
 "Quyi chiziqdan tashqarida": [
 "Outside the lower band",
 "За нижней полосой"
@@ -3187,6 +3195,10 @@
 "Setups",
 "Сетапы"
 ],
+"Sham yopilishigacha": [
+"Time to candle close",
+"До закрытия свечи"
+],
 "Shu baldan yuqori setaplar Telegramga va telefonga xabar boʻlib keladi. Hamma setaplar baribir Signallar tabida saqlanadi.": [
 "Setups at or above this score come to Telegram and your phone. All setups are still saved on the Signals page.",
 "Сетапы с этим баллом и выше приходят в Telegram и на телефон. Все сетапы всё равно сохраняются на странице «Сигналы»."
@@ -3414,6 +3426,10 @@
 "Spred (Ask va Bid farqi) stopga qoʻshiladi, lot shunga qarab kamayadi.": [
 "The spread (Ask–Bid difference) is added to the stop; the lot is reduced accordingly.",
 "Спред (разница Ask и Bid) добавляется к стопу, лот уменьшается соответственно."
+],
+"Spred (Ask − Bid)": [
+"Spread (Ask − Bid)",
+"Спред (Ask − Bid)"
 ],
 "Spred (narxda)": [
 "Spread (in price)",
@@ -3682,6 +3698,10 @@
 "TradingView grafigi": [
 "TradingView chart",
 "График TradingView"
+],
+"TradingView vidjeti sanoqni oʻzi koʻrsatmaydi — u «Robot tahlili» grafigida narx tagida chiqadi.": [
+"The TradingView widget can’t show the candle timer itself — it appears under the price on the «Robot analysis» chart.",
+"Виджет TradingView сам не показывает таймер свечи — он выводится под ценой на графике «Анализ робота»."
 ],
 "Trend": [
 "Trend",
