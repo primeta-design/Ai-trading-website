@@ -607,6 +607,14 @@
 "This signal was created in an older version — the reasons were not saved.",
 "Этот сигнал создан в старой версии — причины не сохранены."
 ],
+"Bu signal oldingi versiyada yozilgan: darajalar signal yozilgan paytdagi shamlardan qayta hisoblangan, shart izohlari saqlanmagan.": [
+"This signal was created in an earlier version: the levels were recalculated from the candles at the time the signal was created; the condition notes were not saved.",
+"Этот сигнал создан в прежней версии: уровни пересчитаны по свечам на момент создания сигнала, пояснения к условиям не сохранены."
+],
+"Bu signal oldingi versiyada yozilgan: sabablar signal yozilgan paytdagi shamlardan qayta hisoblangan.": [
+"This signal was created in an earlier version: the reasons were recalculated from the candles at the time the signal was created.",
+"Этот сигнал создан в прежней версии: причины пересчитаны по свечам на момент создания сигнала."
+],
 "Bu signalda daraja maʼlumoti saqlanmagan.": [
 "No level data was saved for this signal.",
 "Для этого сигнала данные об уровнях не сохранены."

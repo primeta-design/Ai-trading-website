@@ -1,6 +1,6 @@
 /* Service worker: avval tarmoqdan oladi (doim yangi versiya), internet boʻlmasa keshdan ochadi va bildirishnomani bosganda saytni ochadi. API soʻrovlari keshlanmaydi. */
-const V='aitt-v45';
-const ASSETS=['./','./index.html','./assets/style.css?v=45','./assets/app.js?v=45','./assets/config.js?v=45','./assets/lab.js?v=45','./assets/ind.js?v=45','./assets/tech.js?v=45','./assets/bt.js?v=45','./assets/engine.js?v=45','./assets/levels.js?v=45','./assets/scalp.js?v=45','./assets/i18n-dict.js?v=45','./assets/i18n.js?v=45','./assets/shell.js?v=45','./assets/today.js?v=45','./assets/draw.js?v=45','./assets/strats.js?v=45','./assets/cd.js?v=45','./assets/vendor/lightweight-charts.standalone.production.js?v=45','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
+const V='aitt-v46';
+const ASSETS=['./','./index.html','./assets/style.css?v=46','./assets/app.js?v=46','./assets/config.js?v=46','./assets/lab.js?v=46','./assets/ind.js?v=46','./assets/tech.js?v=46','./assets/bt.js?v=46','./assets/engine.js?v=46','./assets/levels.js?v=46','./assets/scalp.js?v=46','./assets/i18n-dict.js?v=46','./assets/i18n.js?v=46','./assets/shell.js?v=46','./assets/today.js?v=46','./assets/draw.js?v=46','./assets/strats.js?v=46','./assets/cd.js?v=46','./assets/vendor/lightweight-charts.standalone.production.js?v=46','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
