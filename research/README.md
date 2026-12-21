@@ -58,3 +58,5 @@ Natijalar — asosiy `README.md` dagi «Signal kam va ishonchsiz — nega?» bo�
 | `levels/freq.js` | Takrorsiz setap soni (haftasiga) va natija, bal boʻyicha |
 Cheklov: bitta instrument (oltin) va bitta oʻsish davri; «qaytish» 1 ATR mezonida; koʻp sinashda tasodifiy «topilmalar» chiqadi — shuning uchun tasdiqlanmagan hech narsa signalga ball qoʻshmaydi.
 
+## Oltin harakati: «yashirin algoritm» bormi? (v47)
+Papka: `research/gold/` — vaqt qonuniyati («kechasi uzun», Osiyo/London/NY bloklari, 15 daqiqalik slotlar, volatillik soati), 10 ta oldindan belgilangan gipoteza, Judas, breakout, momentum, hafta oxiri gap, FOMC, kunlik trend va robot setaplari — hammasi spreddan keyin, train/val/final boʻyicha. Natijalar va qayta hisoblash — `research/gold/README.md`; sayt kartasi — `assets/goldrep.js`.

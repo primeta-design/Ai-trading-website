@@ -1,3 +1,5 @@
 node_modules/
 .env
 *.log
+research/gold/out/*.pkl
+__pycache__/

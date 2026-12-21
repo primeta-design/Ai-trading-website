@@ -83,6 +83,19 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## Oltin harakati: «yashirin algoritm» bormi? (v47)
+Savol: oltin grafigini kimdir yoki nimadir harakatlantiradi — shu «algoritm»ni topib, aniq ishlaydigan strategiya qurish mumkinmi? Dunyo manbalari (World Gold Council, CFTC, NY Fed, DOJ, akademik ishlar) oʻrganildi va 6.9 yillik oltin tarixida (M15, 2020-01 … 2026-12) 13 ta gʻoya spreddan keyin, oldindan belgilangan davrlarda (train 2020–23, val 2024, final 2025–26) sinaldi.
+
+**Halol natija: yashirin, har safar ishlaydigan algoritm topilmadi — hech bir gʻoya isbotlanmadi.**
+- **Narxni nima harakatlantiradi:** WGC modeliga koʻra makro omillar (iqtisodiy oʻsish, xavf, foiz va dollar, momentum) ≈70% ni tushuntiradi, ≈30% — tushuntirilmaydi; markaziy banklar va Osiyo talabi, AQSh soatlarida ETF/fyuchers sotuvi; fyuchers hajmining ≈80% i avtomatik; stop-buyurtmalar yaxlit narxlarda toʻplanadi; spoofing sudlangan va noqonuniy.
+- **Bashorat qilinadigan yagona narsa — harakat soati:** 08:00–11:00 NY da 15 daqiqalik harakat 16:00 dagidan ≈2.5 barobar katta; FOMC ning birinchi 15 daqiqasida ≈5.6 barobar. Yoʻnalish esa oldindan aytib boʻlmaydi.
+- **Kichik ustunlik (isbotlanmagan): «kechasi uzun»** — NY yopilishidan 08:00 gacha oltin oʻrtacha +5.8 bp (≈$1.76/unsiya) oʻsgan; spred ($0.4) dan keyin **+4.0 bp** (t=2.1), 7 yilning 5 tasida plyus, davrlar boʻyicha +0.8 / +6.6 / +8.6; yillik 5% swap bilan +2.1 bp (t=1.1); **soʻnggi 63 kechada −4.4 bp**. Osiyo seansi — shu effektning ustma-ust koʻrinishi.
+- **Ishlamadi:** Fibonachchi/SNR/yaxlit narx (v45), robotning Day setaplari (+0.003R, BUY +0.05R / SELL −0.06R — bu trend, signal emas), 92 ta 15 daqiqalik slot (barqaror, lekin ≈$0.2–0.4 — spreddan oshmaydi), Judas/stop-hunt FADE (har savdoga −0.19…−0.42R, 0/7 yil), diapazon breakout, 36 sozlamali momentum (t>2 — 0 ta), seansdan seansga davom, FOMC yoʻnalishi, yopiq bozor sakrashi (yoʻqolgan).
+- **Isbotlanmagan:** hafta oxiri gap yopilishi (87 hodisa, +7.6 bp, t=1.4); kunlik Donchian 100/50 (yiliga +11%, maks. pasayish −21%, lekin **6.9 yilda 4 ta savdo**).
+- **Nima qoʻshildi:** Strategiyalar sahifasida «Oltin harakati: yashirin algoritm bormi?» kartasi (`assets/goldrep.js`, maʼlumot — `assets/goldrep-data.js`; uch tilda). **Robot, ball va signal qoidalari oʻzgarmadi** — yangi signal yaratilmadi: topilgan effekt spred/swapdan keyin yetarli emas.
+- **Tadqiqot kodi:** `research/gold/` (`time_of_day.py`, `rules.py`, `robot.py`, `make_card.py`; natijalar `out/*.json`; tafsilot — `research/gold/README.md`). Test: `node research/gold_test.js` (18 tekshiruv: maʼlumot butunligi, karta, har bir matn en/ru da).
+- Bu moliyaviy maslahat emas. Oʻtmishdagi natija kelajakni kafolatlamaydi.
+
 ## «Signal kam va ishonchsiz — nega?» va Fibonachchi / SNR reaksiya tadqiqoti (v45)
 Savol: signal juda kam va ishonchsiz; narx Fibonachchi (0→1 oyoqda 0.618 dan qaytish, 1.272 / 1.618 / 2.618 uzaytmalarda reaksiya), SNR zonalari va yaxlit narxda reaksiya bersa va shu «sabablar» tasdiq boʻlsa, aniqlik oshadimi? Sayt ^ tugmasi ichida nechta sabab va qaysilari ekanini koʻrsatsin.
 
@@ -355,6 +368,7 @@ Server nima qiladi: TOPGFLEET kabi kirish (parol, 5 xato → 15 daqiqa blok, Aut
 | `assets/app.js` | Ilova mantiqi: maʼlumot, grafik, lot, Claude, jurnal |
 | `assets/engine.js` | SMC/ICT avto-tahlil dvigateli |
 | `assets/scalp.js` | Skalping dvigateli, ochiq savdoni boshqarish va «keyin nima boʻladi» tahlili |
+| `assets/goldrep.js`, `assets/goldrep-data.js` | Strategiyalar sahifasidagi «Oltin harakati: yashirin algoritm bormi?» kartasi va uning maʼlumoti (`research/gold/make_card.py` yasaydi) (v47) |
 | `assets/levels.js` | Daraja xaritasi (Fib qaytish/uzaytma, swing, yaxlit narx, kecha/hafta), signal sabablari va darajalarning tarixiy reaksiya jadvali (v45) |
 | `assets/lab.js` | Umumiy modul: instrumentlar, sessiyalar, bal, lot, robot statistikasi, backtest |
 | `assets/ind.js`, `assets/tech.js` | 13 indikator hisobi (laboratoriya bilan bir xil formulalar), «Texnik oʻqish» kartasi va grafik qatlamlari |

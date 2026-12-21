@@ -900,3 +900,30 @@ table.tpt td.sell{color:var(--sell)}table.tpt td.buy{color:var(--buy)}
 .lvfam{margin:0 0 2px;font-size:13px}.lvfam b{color:var(--ink);font-variant-numeric:tabular-nums}
 .lvl>span{font-weight:600}.lvl>span+span::before{content:" + ";font-weight:400;color:var(--mute)}.lvl small{margin-left:4px}
 .sgwc{margin:0 0 2px;font-size:13px}
+
+/* ---------- Oltin harakati kartasi (v47) ---------- */
+#goldrep>summary{min-height:44px}
+.gdsum{display:grid;gap:2px;min-width:0;flex:1 1 auto}
+.gdsum small{font-weight:400;font-size:13px;line-height:1.35}
+.gd{display:grid;gap:12px;margin-top:12px;font-size:14.5px;font-weight:400;line-height:1.5;letter-spacing:0}
+.gd p{margin:0}
+.gd .gdl{font-size:16px;font-weight:600;line-height:1.4}
+.gd .gdh{margin:8px 0 0;font:600 15px/1.3 Inter,sans-serif}
+.gd .num{font-family:"Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.gd table.st th,.gd table.st td{padding:7px 4px}
+.gd table.st thead th{font-size:12.5px;line-height:1.25;vertical-align:bottom;font-weight:500;color:var(--mute)}
+.gd table.st thead th:first-child{width:40%}
+.gd table.st td{white-space:nowrap}
+.gd .stk{min-width:0}.gd .stk span{font-size:12.5px;overflow-wrap:anywhere;hyphens:auto}
+.gdv{width:100%;height:auto;display:block}
+.gdc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.gdc div{display:grid;gap:2px;padding:8px;border-radius:10px;background:var(--zone)}
+.gdc div{align-content:space-between;min-width:0}
+.gdc span{font-size:12px;color:var(--mute);overflow-wrap:anywhere}.gdc b{font:700 16px/1.2 "Space Grotesk",Inter,sans-serif}
+.gdi{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.gdi li{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.gdih{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}
+.gdih b{font-weight:600;line-height:1.3}
+.gdi p{font-size:13.5px}
+.gds{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:14px}
+.gds a{display:block;min-height:36px;padding:8px 0;color:var(--link)}
