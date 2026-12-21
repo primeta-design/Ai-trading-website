@@ -21,6 +21,13 @@ wk = S.gapdays >= 3
 R['overnight']['on08_wk'] = summ(S.on08[wk] - S.cost[wk], S.index[wk]); R['overnight']['on08_tf'] = summ(S.on08[~wk] - S.cost[~wk], S.index[~wk])
 show('on08 dushanba seansi (hafta oxiri)', R['overnight']['on08_wk']); show('on08 sesh-juma', R['overnight']['on08_tf'])
 R['on08_usd'] = round(float((S.n8 - S.prev_close).mean()), 2)
+# Rollover (17:00 NY) dan OʻTMAYDIGAN variant: 18:00 ochilishida (a0) yoki ochilishdan 30 daqiqa keyin (a30) kirib, 08:00 da chiqish — swap yechilmaydi.
+R['night18'] = {}
+for k, a in (('a0', 'a0'), ('a30', 'a30')):
+    g = L(S.n8, S[a]); r_g = summ(g, S.index); r_n = summ(g - S.cost, S.index)
+    R['night18'][k] = dict(gross=r_g['mean'], gross_t=r_g['t'], net=r_n['mean'], net_t=r_n['t'], sd=r_g['sd'], usd=round(float((S.n8 - S[a]).mean()), 2),
+                           train=r_n['train']['mean'], val=r_n['val']['mean'], final=r_n['final']['mean'], ypos=r_n['ypos'], ytot=r_n['ytot'])
+    show('on08 rollover siz (%s -> 08:00) spreddan keyin' % a, r_n)
 rc = S.iloc[-63:]; rn = summ(rc.on08 - rc.cost, rc.index)
 R['recent'] = dict(n=int(len(rc)), from_=str(rc.index[0].date()), to=str(rc.index[-1].date()), net=rn['mean'], hit=round(float((rc.on08 > 0).mean()), 3), net_hit=round(float(((rc.on08 - rc.cost) > 0).mean()), 3))
 print('oxirgi 63 seans (kechasi, spreddan keyin):', R['recent'], ' oʻrtacha $/unsiya (spredsiz):', R['on08_usd'])

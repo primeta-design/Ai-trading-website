@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=47">
+<link rel="stylesheet" href="assets/style.css?v=48">
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -127,6 +127,7 @@
    <div id="ac2" class="acb" hidden></div>
    <p class="big"><span id="ld2">—</span><span id="lot2">–</span><small>lot</small></p>
    <dl id="lv2" class="lvls"></dl>
+   <dl id="cx2" class="lvls"></dl>
    <div class="acts"><button id="take2" class="p hide-off" disabled>Savdoga kirdim</button><button id="ai2">Claude tahlili</button><button id="stop2" hidden>Toʻxtatish</button><button id="use2" class="hide-off" disabled>Lot hisobiga</button><button id="open2" hidden>Lot hisobini ochish</button></div>
    <button class="q sm" data-tadd="1" style="justify-self:start">+ Savdo qoʻshish</button>
    <p id="ais" class="mute" aria-live="polite">Claude shu shamlar maʼlumotini va grafik rasmini koʻrib, avto-tahlilni qayta tekshiradi (Claude API kaliti kerak).</p>
@@ -214,6 +215,7 @@
    <div id="ac3" class="acb" hidden></div>
    <p class="big"><span id="ld3">—</span><span id="lot3">–</span><small>lot</small></p>
    <dl id="lv3" class="lvls c5"></dl>
+   <dl id="cx3" class="lvls"></dl>
    <p id="cm3" class="mute"></p>
    <div class="acts"><button id="stake" class="p hide-off" disabled>Savdoga kirdim</button></div>
    <button class="q sm" data-tadd="1" style="justify-self:start">+ Savdo qoʻshish</button>
@@ -463,14 +465,25 @@
     <p class="mute" style="margin-top:8px">Lot balans va riskdan hisoblanadi. Brokeringizda kontrakt hajmi boshqacha boʻlsa, «Kontrakt sozlamalari»da oʻzgartiring.</p>
    </details>
   </div>
+  <div class="card" id="costcard">
+   <h3>Broker xarajatlari</h3>
+   <div class="g2">
+    <div><label for="sspr">Spred (narxda)</label><input id="sspr" type="number" inputmode="decimal" min="0" step="any" placeholder="masalan 0.20"></div>
+    <div><label for="cmm">Komissiya, lot boshiga (bir tomonga)</label><input id="cmm" type="number" inputmode="decimal" min="0" step="any" placeholder="masalan 3.5"></div>
+    <div><label for="swl">Swap long, lot boshiga kechasiga</label><input id="swl" type="number" inputmode="decimal" step="any" placeholder="masalan −60"></div>
+    <div><label for="sws">Swap short, lot boshiga kechasiga</label><input id="sws" type="number" inputmode="decimal" step="any" placeholder="masalan 5"></div>
+    <div><label for="swn">Pozitsiyani ushlab turish</label><select id="swn"><option value="0">Shu kun ichida yopiladi</option><option value="1">1 ta rollover</option><option value="2">2 ta rollover</option><option value="3">3 ta rollover</option><option value="5">5 ta rollover (hafta)</option></select></div>
+    <div><label for="swd">Uch baravar swap kuni</label><select id="swd"><option value="wed">Chorshanba</option><option value="fri">Juma</option><option value="none">Yoʻq</option></select></div>
+   </div>
+   <p class="mute">Spred — Ask va Bid farqi (narxda); boʻsh boʻlsa instrumentning odatiy spredi olinadi (oltin ≈ 0.25). Komissiya va swapni brokeringizdan oling: MT5 da Market Watch → XAUUSD → oʻng tugma → Specification. Hisob valyutasida kiriting; swapda MT5 belgisi: minus — toʻlov, plyus — tushum. Rollover NY 17:00 da deb hisoblanadi, hafta oxiri rollover yoʻq. Boʻsh maydon — 0.</p>
+  </div>
   <div class="card">
    <h3>Skalping</h3>
    <div class="g2">
     <div><label for="srisk">Skalpda risk, %</label><input id="srisk" type="number" inputmode="decimal" min="0" step="0.1" value="1"></div>
-    <div><label for="sspr">Spred (narxda)</label><input id="sspr" type="number" inputmode="decimal" min="0" step="any" placeholder="masalan 0.20"></div>
     <div><label for="slev">Leverage</label><select id="slev"><option value="100">1:100</option><option value="200">1:200</option><option value="500" selected>1:500</option><option value="1000">1:1000</option><option value="2000">1:2000</option></select></div>
    </div>
-   <p class="mute">Spred (Ask va Bid farqi) stopga qoʻshiladi, lot shunga qarab kamayadi.</p>
+   <p class="mute">Skalpda spred («Broker xarajatlari»dagi) stopga qoʻshiladi, lot shunga qarab kamayadi.</p>
   </div>
   <h3 class="ssec" id="zs2">Xabarlar</h3>
   <div class="card">
@@ -630,23 +643,23 @@
 </dialog>
 <div id="toast" role="alert" hidden><div class="tb"><p id="ttm" class="ttm"></p><p id="tt"></p><p id="tts" class="tts" hidden></p></div><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=47"></script>
-<script defer src="assets/engine.js?v=47"></script>
-<script defer src="assets/levels.js?v=47"></script>
-<script defer src="assets/scalp.js?v=47"></script>
-<script defer src="assets/config.js?v=47"></script>
-<script defer src="assets/lab.js?v=47"></script>
-<script defer src="assets/cd.js?v=47"></script>
-<script src="assets/i18n-dict.js?v=47"></script>
-<script src="assets/i18n.js?v=47"></script>
-<script defer src="assets/ind.js?v=47"></script>
-<script defer src="assets/app.js?v=47"></script>
-<script defer src="assets/shell.js?v=47"></script>
-<script defer src="assets/today.js?v=47"></script>
-<script defer src="assets/draw.js?v=47"></script>
-<script defer src="assets/strats.js?v=47"></script>
-<script defer src="assets/goldrep-data.js?v=47"></script>
-<script defer src="assets/goldrep.js?v=47"></script>
-<script defer src="assets/tech.js?v=47"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=48"></script>
+<script defer src="assets/engine.js?v=48"></script>
+<script defer src="assets/levels.js?v=48"></script>
+<script defer src="assets/scalp.js?v=48"></script>
+<script defer src="assets/config.js?v=48"></script>
+<script defer src="assets/lab.js?v=48"></script>
+<script defer src="assets/cd.js?v=48"></script>
+<script src="assets/i18n-dict.js?v=48"></script>
+<script src="assets/i18n.js?v=48"></script>
+<script defer src="assets/ind.js?v=48"></script>
+<script defer src="assets/app.js?v=48"></script>
+<script defer src="assets/shell.js?v=48"></script>
+<script defer src="assets/today.js?v=48"></script>
+<script defer src="assets/draw.js?v=48"></script>
+<script defer src="assets/strats.js?v=48"></script>
+<script defer src="assets/goldrep-data.js?v=48"></script>
+<script defer src="assets/goldrep.js?v=48"></script>
+<script defer src="assets/tech.js?v=48"></script>
 </body>
 </html>

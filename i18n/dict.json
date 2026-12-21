@@ -387,6 +387,10 @@
 "Strategies that enter at the same time are merged into one group: {0} similar signals are not {1}× the confidence, so only one per group counts in the score.",
 "Стратегии с одновременным входом объединяются в группу: {0} похожих сигналов — не в {1} раз больше уверенности, поэтому в балле учитывается одна из группы."
 ],
+"Bir vaqtda tushuntiradi (R²)": [
+"Explains at the same time (R²)",
+"Объясняет в тот же момент (R²)"
+],
 "Birinchi kirish kodi (Railway → Deployments → Logs)": [
 "First sign-in code (Railway → Deployments → Logs)",
 "Код первого входа (Railway → Deployments → Logs)"
@@ -406,6 +410,10 @@
 "Birja savdo oqimi (bid/ask delta) kerak — forexda markaziy hajm yoʻq": [
 "Needs exchange order flow (bid/ask delta) — forex has no central volume",
 "Нужен биржевой поток ордеров (bid/ask дельта) — у форекса нет центрального объёма"
+],
+"Bitta kechaning odatdagi tebranishi ±{0} ({1} lot, {2}σ) — oʻrtacha ustunlikdan ≈{3} barobar katta. Sof ustunlikni ishonchli ({4}σ) tasdiqlash uchun ≈{5} kecha (≈{6} yil) kerak: {7}–{8} oylik demo hisob natijani isbotlay olmaydi.": [
+"A single night typically swings ±{0} ({1} lot, {2}σ) — ≈{3} times larger than the average edge. Confirming the net edge reliably ({4}σ) takes ≈{5} nights (≈{6} years): a demo account of {7}–{8} months cannot prove the result.",
+"Типичное колебание одной ночи ±{0} ({1} лот, {2}σ) — примерно в {3} раз больше среднего преимущества. Чтобы надёжно ({4}σ) подтвердить чистое преимущество, нужно ≈{5} ночей (≈{6} лет): демо-счёт на {7}–{8} месяца результат не докажет."
 ],
 "Bitta savdoda risk": [
 "Risk per trade",
@@ -530,6 +538,10 @@
 "Brauzer yopiq boʻlsa ham xabar kelishi uchun shu darajalarni {0} yoki TradingView alertiga kiriting.": [
 "To get alerts even when the browser is closed, enter these levels in {0} or a TradingView alert.",
 "Чтобы получать уведомления при закрытом браузере, введите эти уровни в {0} или в алерт TradingView."
+],
+"Broker xarajatlari": [
+"Broker costs",
+"Расходы брокера"
 ],
 "Brokeringizda kontrakt hajmi boshqacha boʻlsa": [
 "If your broker's contract size is different",
@@ -767,6 +779,10 @@
 "Drawing tools",
 "Инструменты рисования"
 ],
+"Chorshanba": [
+"Wednesday",
+"Среда"
+],
 "Claude Haiku {0} — eng arzon": [
 "Claude Haiku {0} — cheapest",
 "Claude Haiku {0} — самый дешёвый"
@@ -918,6 +934,14 @@
 "Doimiy zarar qilgan strategiya yoʻq.": [
 "No consistently losing strategies.",
 "Нет стабильно убыточных стратегий."
+],
+"Dollar, real foiz, obligatsiya va fond bozori {0} yillik kunlik maʼlumotda oltin harakatining ≈{1} ini shu kunning oʻzida tushuntiradi. Lekin bugungi omillar ertangi harakatni oldindan aytib bera olmaydi.": [
+"Over {0} years of daily data, the dollar, real yields, bonds and the stock market explain ≈{1} of gold’s movement on the same day. But today’s drivers cannot predict tomorrow’s move.",
+"На {0} годах дневных данных доллар, реальная доходность, облигации и фондовый рынок объясняют ≈{1} движения золота в тот же день. Но сегодняшние факторы не предсказывают завтрашнее движение."
+],
+"Dollar, real foiz, obligatsiya, xavf → ertangi oltin": [
+"Dollar, real yield, bonds, risk → tomorrow’s gold",
+"Доллар, реальная доходность, облигации, риск → золото завтра"
 ],
 "Donchian": [
 "Donchian",
@@ -1215,6 +1239,10 @@
 "The week is about to close — no new scalps, day-trade analysis keeps running",
 "Неделя скоро закроется — новые скальпы не открываются, дневной анализ работает"
 ],
+"Haftalik": [
+"Weekly",
+"Недельный"
+],
 "Haftasiga": [
 "Per week",
 "В неделю"
@@ -1302,6 +1330,10 @@
 "Haqiqiy {0}": [
 "Actual {0}",
 "Факт {0}"
+],
+"Har bir omil {0} oʻssa, oltin kunlik oʻrtacha: dollar ({1}) {2} (t={3}), real foiz obligatsiyalari ({4}) {5} (t={6}), obligatsiya ({7}) {8}, fond bozori ({9}) {10}. Faqat dollar va real foiz ishonchli.": [
+"When a driver rises {0}, gold’s average daily move is: dollar ({1}) {2} (t={3}), real-yield bonds ({4}) {5} (t={6}), bonds ({7}) {8}, stocks ({9}) {10}. Only the dollar and real yields are reliable.",
+"Когда фактор растёт на {0}, среднее дневное движение золота: доллар ({1}) {2} (t={3}), облигации с реальной доходностью ({4}) {5} (t={6}), облигации ({7}) {8}, акции ({9}) {10}. Надёжны только доллар и реальная доходность."
 ],
 "Har bir savdodan spred ayirilgan. Oʻrtacha natija {0} (oldin {1}), eng katta pasayish {2} (oldin {3}). «Nazorat» — qoidalar tanlanganda ishlatilmagan davr. Qoidalar qolgan maʼlumotning katta qismida tanlangan, shuning uchun jami natija haqiqatdagidan chiroyliroq koʻrinadi. Nazorat davrida {4} ({5} savdo) — bu hali tasodifdan ajralmaydi. Kafolat emas: avval demo hisobda sinang; natijalar «Signallar tahlili»da yigʻilib boradi.": [
 "The spread is deducted from every trade. Average result {0} (before: {1}), maximum drawdown {2} (before: {3}). “Control” is the period that was not used when the rules were chosen. The rules were tuned on most of the remaining data, so the total looks better than reality. In the control period {4} ({5} trades) — that is not yet distinguishable from chance. Not a guarantee: try it on a demo account first; results build up in «Signal analysis».",
@@ -1647,6 +1679,10 @@
 "Cumulative result curve",
 "Кривая накопленного результата"
 ],
+"Javob boʻsh keldi": [
+"The response came back empty",
+"Ответ пришёл пустым"
+],
 "Jonli grafik, zonalar, TradingView": [
 "Live chart, zones, TradingView",
 "Живой график, зоны, TradingView"
@@ -1710,6 +1746,10 @@
 "Juftlik instrumentining tarixi yoʻq": [
 "No history for the paired instrument",
 "Нет истории парного инструмента"
+],
+"Juma": [
+"Friday",
+"Пятница"
 ],
 "Juma emas": [
 "Not Friday",
@@ -1882,6 +1922,10 @@
 "Keyin nima boʻladi": [
 "What happens next",
 "Что дальше"
+],
+"Keyingi davrni bashorat (R²)": [
+"Predicts the next period (R²)",
+"Прогноз следующего периода (R²)"
 ],
 "Keyingi kuchli yangilik:": [
 "Next high-impact news:",
@@ -2107,6 +2151,14 @@
 "Type the code manually:",
 "Введите код вручную:"
 ],
+"Komissiya": [
+"Commission",
+"Комиссия"
+],
+"Komissiya, lot boshiga (bir tomonga)": [
+"Commission per lot (per side)",
+"Комиссия за лот (за одну сторону)"
+],
 "Kompyuterdagi {0} shamlarni serverga yuboradi: soʻrov limiti yoʻq, narx aynan brokeringizniki. Server topgan setaplarni {1} grafigida ham chizadi. Savdo qilmaydi. Kompyuter oʻchsa, robot oʻzi Twelve Data’ga qaytadi.": [
 "{0} on your computer sends candles to the server: no request limit, prices exactly from your broker. It also draws the server's setups on the {1} chart. It doesn't trade. If the computer is off, the robot switches to Twelve Data on its own.",
 "{0} на компьютере отправляет свечи на сервер: без лимита запросов, цены именно вашего брокера. Также рисует сетапы сервера на графике {1}. Не торгует. Если компьютер выключен, робот сам переходит на Twelve Data."
@@ -2199,6 +2251,10 @@
 "Max trades per day",
 "Макс. сделок в день"
 ],
+"Kunlik": [
+"Daily",
+"Дневной"
+],
 "Kunlik himoya": [
 "Daily protection",
 "Дневная защита"
@@ -2206,6 +2262,10 @@
 "Kunlik trend (Donchian {0}/{1} faqat uzun)": [
 "Daily trend (Donchian {0}/{1} long only)",
 "Дневной тренд (Donchian {0}/{1} только лонг)"
+],
+"Kunlik trend filtri ({0}, faqat uzun)": [
+"Daily trend filter ({0}, long only)",
+"Дневной трендовый фильтр ({0}, только лонг)"
 ],
 "Kunlik zarar limiti, %": [
 "Daily loss limit, %",
@@ -2375,6 +2435,14 @@
 "Lot size is calculated from this.",
 "Лот рассчитывается по этим данным."
 ],
+"Makro omillar: bir vaqtda tushuntiradi, ertangi harakatni bashorat qilmaydi": [
+"Macro drivers: they explain the move at the same time, but don’t predict tomorrow’s",
+"Макрофакторы: объясняют движение в тот же момент, но не предсказывают завтрашнее"
+],
+"Makro: Twelve Data kunlik yopilishlari (oltin, {0}, {1}, {2}, {3}), {4}–{5} yillar. Davrlar oldindan belgilangan: {6} gacha, {7}–{8} {9} dan.": [
+"Macro: Twelve Data daily closes (gold, {0}, {1}, {2}, {3}), {4}–{5}. Periods fixed in advance: up to {6}, {7}–{8} {9} onward.",
+"Макро: дневные закрытия Twelve Data (золото, {0}, {1}, {2}, {3}), {4}–{5} годы. Периоды заданы заранее: до {6}, {7}–{8} {9} и далее."
+],
 "Manba: robotning oʻz kodi bilan oʻtgan shamlarda yurgizilgan sinov, spreddan keyin. Oltin ({0}, {1} — {2}), {3} va {4} ({5} — {6}), {7} ({8}-iyul — {9}). «{10}» — tarixda {11} ga yetgan ulush, «Zararsiz» — oʻrtacha natija nolga teng boʻlishi uchun {12} ga yetishi kerak boʻlgan ulush, «Oʻrtacha» — savdoga sof natija. Bozor narxida kirish — bal ≥{13} zonaga limit — bal {14} dan past. Sinov faqat oltinda ustunlik koʻrsatdi, qolganlarida yoʻq.": [
 "Source: a test run with the robot’s own code on past candles, after spread. Gold ({0}, {1} — {2}), {3} and {4} ({5} — {6}), {7} ({8} — {9}). “{10}” — the share that reached {11} historically, “Break-even” — the share of {12} hits needed for the average result to be zero, “Average” — net result per trade. Entry at market price — score ≥{13}, limit at the zone — score below {14}. The test showed an edge only on gold, not on the others.",
 "Источник: проверка кодом самого робота на прошедших свечах, после спреда. Золото ({0}, {1} — {2}), {3} и {4} ({5} — {6}), {7} ({8} — {9}). «{10}» — доля сделок, дошедших до {11} в истории, «Безубыточность» — доля достижений {12}, при которой средний результат равен нулю, «Среднее» — чистый результат на сделку. Вход по рынку — балл ≥{13}, лимит на зону — балл ниже {14}. Проверка показала преимущество только на золоте, на остальных — нет."
@@ -2410,6 +2478,10 @@
 "Maydonni bosib turing va «Joylash» ni tanlang.": [
 "Press and hold the field and choose \"Paste\".",
 "Нажмите и удерживайте поле, выберите «Вставить»."
+],
+"Maʼlumot boʻsh keldi": [
+"The data came back empty",
+"Данные пришли пустыми"
 ],
 "Maʼlumot kelmadi": [
 "No data received",
@@ -2474,6 +2546,10 @@
 "Monte Carlo pasayishi ({0})": [
 "Monte Carlo drawdown ({0})",
 "Просадка Монте-Карло ({0})"
+],
+"Mos boʻlsa {0}, mos boʻlmasa {1} (farq {2}, t={3}; oylar boʻyicha t={4}). Davrlar boʻyicha farq ({5}–{6} {7} {8}–{9}): {10} / {11} / {12} — birinchi davrda yoʻq, shuning uchun barqaror emas.": [
+"When it agrees {0}, when it doesn’t {1} (difference {2}, t={3}; by month t={4}). Difference by period ({5}–{6} {7} {8}–{9}): {10} / {11} / {12} — absent in the first period, so not stable.",
+"Если совпадает — {0}, если нет — {1} (разница {2}, t={3}; по месяцам t={4}). Разница по периодам ({5}–{6} {7} {8}–{9}): {10} / {11} / {12} — в первом периоде её нет, поэтому она нестабильна."
 ],
 "Muhim darajalar": [
 "Key levels",
@@ -2879,6 +2955,10 @@
 "Previous {0}K",
 "Пред. {0}K"
 ],
+"Oltin dollar va foiz bilan izohlanganidan koʻp yoki kam yurganda, ertasi kuni qaytishi yoki davom etishi aniqlanmadi: korrelyatsiya {0} (t={1}).": [
+"When gold moved more or less than the dollar and yields explain, no reversal or continuation the next day was found: correlation {0} (t={1}).",
+"Когда золото двигалось больше или меньше, чем объясняют доллар и доходности, ни возврата, ни продолжения на следующий день не обнаружено: корреляция {0} (t={1})."
+],
 "Oltin harakati: yashirin algoritm bormi?": [
 "Gold price action: is there a hidden algorithm?",
 "Движение золота: есть ли скрытый алгоритм?"
@@ -2887,9 +2967,17 @@
 "Gold, Day trade, {0} years of history, without duplicates: ≈{1} setups per week, of which price reaches the entry level in ≈{2}. Score ≥{3} — instantly at market, {4}–{5} and below — a limit order into the zone ({7} of {6} fill).",
 "Золото, Day trade, история {0} лет, без дублей: ≈{1} сетапов в неделю, из них цена доходит до уровня входа примерно в {2}. Балл ≥{3} — сразу по рынку, {4}–{5} и ниже — лимитный ордер в зону (срабатывает {7} из {6})."
 ],
+"Omillar izohlamagan harakat ertasi qaytadimi": [
+"Does the move the drivers didn’t explain reverse the next day?",
+"Возвращается ли на следующий день движение, которое факторы не объяснили?"
+],
 "Opsion maʼlumoti yoʻq": [
 "No options data",
 "Нет данных по опционам"
+],
+"Oraliq": [
+"Period",
+"Интервал"
 ],
 "Order block zonasi": [
 "Order block zone",
@@ -2959,6 +3047,10 @@
 "Final target ✓ {0}: close the whole trade. Result {1}.",
 "Последняя цель ✓ {0}: закройте сделку полностью. Результат {1}."
 ],
+"Oxirgi maʼlumot koʻrsatilmoqda.": [
+"Showing the last data.",
+"Показаны последние данные."
+],
 "Oxirgi nishon ✓": [
 "Final target ✓",
 "Последняя цель ✓"
@@ -3010,6 +3102,10 @@
 "Oxirgi {0} ta yopilgan shamda hech bir strategiya signal bermadi.": [
 "No strategy signalled in the last {0} closed candles.",
 "Ни одна стратегия не дала сигнал за последние {0} закрытые свечи."
+],
+"Oylik": [
+"Monthly",
+"Месячный"
 ],
 "Oʻchiq": [
 "Off",
@@ -3154,6 +3250,10 @@
 "Pochtangizga kelgan kod": [
 "Code from your inbox",
 "Код из письма"
+],
+"Pozitsiyani ushlab turish": [
+"Holding the position",
+"Удержание позиции"
 ],
 "Premium": [
 "Premium",
@@ -3319,6 +3419,10 @@
 "Risk",
 "Риск"
 ],
+"Risk balansning {0} idan yuqori.": [
+"Risk is above {0} of the balance.",
+"Риск выше {0} баланса."
+],
 "Robot": [
 "Robot",
 "Робот"
@@ -3350,6 +3454,14 @@
 "Robot setapi": [
 "Robot setup",
 "Сетап робота"
+],
+"Robot setaplari va dollar trendi": [
+"Robot setups and the dollar trend",
+"Сетапы робота и тренд доллара"
+],
+"Robot setaplari va real foiz trendi ({0})": [
+"Robot setups and the real-yield trend ({0})",
+"Сетапы робота и тренд реальной доходности ({0})"
 ],
 "Robot tahlili": [
 "Robot analysis",
@@ -3410,6 +3522,10 @@
 "Roʻyxatni sayt egasi oʻzgartiradi.": [
 "The site owner changes this list.",
 "Список меняет владелец сайта."
+],
+"R² — omillar harakatning necha foizini tushuntirishi. Ikkinchi ustun faqat oʻtmish maʼlumotiga tayanib, kelajakni koʻrmasdan hisoblangan: manfiy son — oddiy oʻrtachadan ham yomon. Shu sabab omillar ballga qoʻshilmadi.": [
+"R² is the share of the movement the drivers explain. The second column is computed out of sample: a negative number means worse than a plain average. That is why the drivers were not added to the score.",
+"R² — доля движения, которую объясняют факторы. Второй столбец посчитан вне выборки: отрицательное число — хуже обычного среднего. Поэтому факторы не добавлены в балл."
 ],
 "S {0}": [
 "S {0}",
@@ -3675,6 +3791,10 @@
 "Setups at or above this score come to Telegram and your phone. All setups are still saved on the Signals page.",
 "Сетапы с этим баллом и выше приходят в Telegram и на телефон. Все сетапы всё равно сохраняются на странице «Сигналы»."
 ],
+"Shu kun ichida yopiladi": [
+"Closed the same day",
+"Закрывается в тот же день"
+],
 "Shu yerga joylang va saqlang.": [
 "Paste it here and save.",
 "Вставьте сюда и сохраните."
@@ -3799,6 +3919,10 @@
 "You:",
 "Вы:"
 ],
+"Sizning xarajatlaringizda oʻrtacha natija nolga yetmaydi: bu qoida sizda zarar keltiradi.": [
+"With your costs the average result doesn’t reach zero: this rule loses money for you.",
+"С вашими расходами средний результат не доходит до нуля: это правило у вас приносит убыток."
+],
 "Skalp": [
 "Scalp",
 "Скальп"
@@ -3843,6 +3967,10 @@
 "Scalp risk, %",
 "Риск в скальпе, %"
 ],
+"Skalpda spred («Broker xarajatlari»dagi) stopga qoʻshiladi, lot shunga qarab kamayadi.": [
+"In scalping, the spread (from “Broker costs”) is added to the stop, so the lot shrinks accordingly.",
+"В скальпинге спред (из «Расходов брокера») добавляется к стопу, поэтому лот соответственно уменьшается."
+],
 "Skalping": [
 "Scalping",
 "Скальпинг"
@@ -3878,6 +4006,10 @@
 "Skrinshot yuklash": [
 "Upload screenshot",
 "Загрузить скриншот"
+],
+"Sof, oʻrtacha": [
+"Net, average",
+"Чистая, в среднем"
 ],
 "Sotuvchi bosimi": [
 "Selling pressure",
@@ -3919,6 +4051,10 @@
 "Last {0} quarters: green — gold rose overnight, red — fell.",
 "Последние {0} кварталов: зелёный — золото ночью выросло, красный — упало."
 ],
+"Spred": [
+"Spread",
+"Спред"
+],
 "Spred (Ask va Bid farqi) stopga qoʻshiladi, lot shunga qarab kamayadi.": [
 "The spread (Ask–Bid difference) is added to the stop; the lot is reduced accordingly.",
 "Спред (разница Ask и Bid) добавляется к стопу, лот уменьшается соответственно."
@@ -3958,6 +4094,10 @@
 "Spred {0} = stopning {1} i": [
 "Spread {0} = {1} of the stop",
 "Спред {0} = {1} стопа"
+],
+"Spred — Ask va Bid farqi (narxda); boʻsh boʻlsa instrumentning odatiy spredi olinadi (oltin ≈ {0}). Komissiya va swapni brokeringizdan oling: {1} da Market Watch → {2} → oʻng tugma → Specification. Hisob valyutasida kiriting; swapda {3} belgisi: minus — toʻlov, plyus — tushum. Rollover {4} {5} da deb hisoblanadi, hafta oxiri rollover yoʻq. Boʻsh maydon — {6}": [
+"Spread — the difference between Ask and Bid (in price); if empty, the instrument’s typical spread is used (gold ≈ {0}). Get commission and swap from your broker: in {1}, Market Watch → {2} → right-click → Specification. Enter them in the account currency; swap uses the {3} sign: minus — you pay, plus — you receive. Rollover is counted at {4} {5}; there is no rollover on weekends. An empty field means {6}",
+"Спред — разница между Ask и Bid (в цене); если пусто, берётся обычный спред инструмента (золото ≈ {0}). Комиссию и своп возьмите у брокера: в {1} Market Watch → {2} → правая кнопка → Specification. Вводите в валюте счёта; знак свопа как в {3}: минус — вы платите, плюс — вы получаете. Ролловер считается в {4} {5}, в выходные ролловера нет. Пустое поле — {6}"
 ],
 "Spreddan keyin {0} bp (t={1}); {2} yilning {3} tasida plyus. Swap ayirilsa yana kamayadi.": [
 "After the spread {0} bp (t={1}); positive in {3} of {2} years. It shrinks further after the swap.",
@@ -4047,6 +4187,34 @@
 "Supertrend — not enough history on this timeframe",
 "Supertrend — на этом таймфрейме недостаточно истории"
 ],
+"Swap": [
+"Swap",
+"Своп"
+],
+"Swap long, lot boshiga kechasiga": [
+"Swap long, per lot per night",
+"Своп long, за лот за ночь"
+],
+"Swap short, lot boshiga kechasiga": [
+"Swap short, per lot per night",
+"Своп short, за лот за ночь"
+],
+"Swap yechilmasligi uchun {0} ({1}) rollover dan oʻtmaslik kerak: {2} ochilishida kirib, {3} da chiqish. Tarixda bu variantda yalpi {4}/unsiya (t={5}), spreddan keyin t={6} Ochilishdan {7} daqiqa keyin kirilsa yalpi {8}/unsiya, spreddan keyin t={9} ustunlik deyarli yoʻqoladi. Sizning xarajatlaringizda sof: {10} va {11} ({12} lot). Ochilish soatida spred kengayadi.": [
+"To avoid the swap, do not cross the {0} ({1}) rollover: enter at the {2} open and exit at {3}. Historically this variant had a gross {4}/oz (t={5}); after the spread, t={6} Entering {7} minutes after the open gives a gross {8}/oz; after the spread, t={9} the edge nearly disappears. With your costs the net is {10} and {11} ({12} lot). The spread widens around the open.",
+"Чтобы своп не списывался, не пересекайте ролловер {0} ({1}): входите на открытии {2}, выходите в {3}. Исторически у этого варианта валовой результат {4}/унцию (t={5}), после спреда t={6} Вход через {7} минут после открытия: валовой {8}/унцию, после спреда t={9} преимущество почти исчезает. С вашими расходами чистый результат: {10} и {11} ({12} лот). В час открытия спред расширяется."
+],
+"Swap {0} marta yechiladi (uch baravar kun hisobga olingan)": [
+"Swap is charged {0}× (triple day included)",
+"Своп списывается {0}× (учтён тройной день)"
+],
+"Swap {0} marta yechiladi (uch baravar kun hisobga olingan).": [
+"Swap is charged {0}× (triple day included).",
+"Своп списывается {0}× (учтён тройной день)."
+],
+"Swap {0} marta yechiladi (uch baravar kun hisobga olingan). Xarajat {1} yalpi foydasining {2} ini yeydi — {3} yaqin boʻlsa savdo oʻzini oqlamaydi.": [
+"Swap is charged {0}× (triple day included). The cost eats {2} of the {1} gross profit — if {3} is close, the trade does not pay off.",
+"Своп списывается {0}× (учтён тройной день). Расходы съедают {2} валовой прибыли {1} — если {3} близко, сделка не окупается."
+],
 "Swing": [
 "Swing",
 "Swing"
@@ -4086,6 +4254,10 @@
 "Takror": [
 "Duplicate",
 "Дубль"
+],
+"Tanlangan instrument {0}: bu hisob {1} uchun, shuning uchun standart xarajatlar olindi.": [
+"The selected instrument is {0}: this calculation is for {1}, so default costs were used.",
+"Выбран инструмент {0}: этот расчёт для {1}, поэтому взяты стандартные расходы."
 ],
 "Tarix": [
 "History",
@@ -4367,6 +4539,10 @@
 "Twelve Data: unlimited · the rest (crypto) use Twelve Data, at most {0}",
 "Twelve Data: без лимита · остальные (крипта) через Twelve Data, не более {0}"
 ],
+"Uch baravar swap kuni": [
+"Triple-swap day",
+"День тройного свопа"
+],
 "Uchala oila ham oʻsish tomonda.": [
 "All three families point up.",
 "Все три группы указывают вверх."
@@ -4439,6 +4615,22 @@
 "Notifications",
 "Сообщения"
 ],
+"Xarajat (jami)": [
+"Cost (total)",
+"Расходы (всего)"
+],
+"Xarajat {0} yalpi foydasining {1} ini yeydi": [
+"The cost eats {1} of the {0} gross profit",
+"Расходы съедают {1} валовой прибыли {0}"
+],
+"Xarajat {0} yalpi foydasining {1} ini yeydi — {2} yaqin boʻlsa savdo oʻzini oqlamaydi.": [
+"The cost eats {1} of the {0} gross profit — if {2} is close, the trade does not pay off.",
+"Расходы съедают {1} валовой прибыли {0} — если {2} близко, сделка не окупается."
+],
+"Xarajatlaringiz bilan: {0} lot, bir kecha": [
+"With your costs: {0} lot, one night",
+"С вашими расходами: {0} лот, одна ночь"
+],
 "Xaridor bosimi": [
 "Buying pressure",
 "Давление покупателей"
@@ -4458,6 +4650,10 @@
 "Yagona barqaror qonuniyat — vaqt": [
 "The only stable pattern — time",
 "Единственная устойчивая закономерность — время"
+],
+"Yalpi": [
+"Gross",
+"Валовая"
 ],
 "Yana {0} ta — «Signallar tahlili»da.": [
 "{0} more — in «Signal analysis».",
@@ -4542,6 +4738,10 @@
 "Yaqin kunlarda kuchli yangilik yoʻq.": [
 "No high-impact news in the coming days.",
 "В ближайшие дни важных новостей нет."
+],
+"Yashirin, har safar ishlaydigan algoritm topilmadi. {0} ta gʻoya spreddan keyin sinaldi (kun ichi — {1} yillik, kunlik — {2} yillik tarix): hech biri isbotlanmadi. Ikkita kichik ustunlik bor: kechasi (Osiyo seansi) va kunlik trend filtri — ikkinchisi foydani emas, pasayishni kamaytiradi.": [
+"No hidden algorithm that works every time was found. {0} ideas were tested after the spread (intraday — {1} years, daily — {2} years of history): none was proven. There are two small edges: overnight (the Asian session) and a daily trend filter — the second reduces the drawdown, it does not add profit.",
+"Скрытый алгоритм, который работает каждый раз, не найден. Проверено идей: {0} (после спреда; внутридневные — история {1} лет, дневные — {2} лет): ни одна не доказана. Есть два небольших преимущества: ночь (азиатская сессия) и дневной трендовый фильтр — второй снижает просадку, а не добавляет прибыль."
 ],
 "Yashirin, har safar ishlaydigan algoritm topilmadi. {0} yillik oltin tarixida {1} ta gʻoya spreddan keyin sinaldi: hech biri isbotlanmadi, faqat bitta kichik vaqt ustunligi bor (kechasi, Osiyo seansi).": [
 "No hidden algorithm that works every time was found. {1} ideas were tested on {0} years of gold history after the spread: none was proven; there is only one small time advantage (overnight, the Asian session).",
@@ -4711,6 +4911,10 @@
 "Breakeven ({0})",
 "Безубыток ({0})"
 ],
+"Zararsiz swap": [
+"Break-even swap",
+"Безубыточный своп"
+],
 "Zararsiz uchun kerak": [
 "Needed to break even",
 "Нужно для безубыточности"
@@ -4723,6 +4927,10 @@
 "Closed at breakeven ({0}) · {1}",
 "Закрыта в безубыток ({0}) · {1}"
 ],
+"Zararsizlik chegarasi ({0})": [
+"Break-even rate ({0})",
+"Порог безубыточности ({0})"
+],
 "Zararsizlik chegarasi: oʻrtacha gʻalaba {0}, oʻrtacha zarar {1}, shuning uchun {2} ga kamida {3} yetish kerak. Tarixda {4} yetgan — chegaradan past.": [
 "Break-even point: average win {0}, average loss {1}, so {2} must be reached at least {3} of the time. Historically it was reached {4} — below the point.",
 "Порог безубыточности: средний выигрыш {0}, средний убыток {1}, поэтому {2} должен достигаться не реже чем в {3} случаев. В истории достигался в {4} — ниже порога."
@@ -4734,6 +4942,10 @@
 "Zararsizlik chegarasi: oʻrtacha gʻalaba {0}, oʻrtacha zarar {1}, shuning uchun {2} ga kamida {3} yetish kerak. Tarixda {4} yetgan — chegaraga deyarli teng.": [
 "Break-even point: average win {0}, average loss {1}, so {2} must be reached at least {3} of the time. Historically it was reached {4} — almost exactly at the point.",
 "Порог безубыточности: средний выигрыш {0}, средний убыток {1}, поэтому {2} должен достигаться не реже чем в {3} случаев. В истории достигался в {4} — почти на пороге."
+],
+"Zararsizlik narxi": [
+"Break-even price",
+"Цена безубыточности"
 ],
 "Zona": [
 "Zone",
@@ -5871,6 +6083,10 @@
 "closing half at {0} gives {1}",
 "закрыв половину на {0}, получите {1}"
 ],
+"{0} da yoʻqotish": [
+"Loss at {0}",
+"Убыток при {0}"
+],
 "{0} da yuqoriga CHoCH kutilmoqda": [
 "Waiting for an upward CHoCH on {0}",
 "Ждём CHoCH вверх на {0}"
@@ -6023,6 +6239,10 @@
 "{0} lot",
 "{0} лот"
 ],
+"{0} lot = {1} unsiya; spred {2} komissiya {3} (ikki tomonga), swap {4} (bir kechaga oʻrtacha, uch baravar kun hisobga olingan). Qiymatlar «Sozlamalar → Savdo va risk → Broker xarajatlari» dan olinadi; kiritilmagan boʻlsa spred {5} (standart), komissiya va swap {6} deb olinadi.": [
+"{0} lot = {1} oz; spread {2} commission {3} (both sides), swap {4} (average per night, triple day included). Values come from “Settings → Trading & risk → Broker costs”; if empty, the spread is {5} (default), and commission and swap are taken as {6}.",
+"{0} лот = {1} унций; спред {2} комиссия {3} (за обе стороны), своп {4} (в среднем за ночь, с учётом тройного дня). Значения берутся из «Настройки → Торговля и риск → Расходы брокера»; если не заполнено, спред {5} (по умолчанию), а комиссия и своп считаются равными {6}."
+],
 "{0} lot hajmi": [
 "{0} lot size",
 "Размер лота {0}"
@@ -6054,6 +6274,10 @@
 "{0} ming ta setap, oʻrtacha {1} (t={2}). {3} {4}, {5} {6}: bu signal ustunligi emas, oltinning oʻsish trendi.": [
 "{0} thousand setups, average {1} (t={2}). {3} {4}, {5} {6}: this is not a signal edge, it is gold’s uptrend.",
 "{0} тыс. сетапов, в среднем {1} (t={2}). {3} {4}, {5} {6}: это не преимущество сигнала, а восходящий тренд золота."
+],
+"{0} ming ta setap: dollar trendi setap yoʻnalishiga mos boʻlsa {1}, mos boʻlmasa {2} (farq {3}, t={4}) — dollar omili ballga qoʻshilmadi.": [
+"{0} thousand setups: {1} when the dollar trend agrees with the setup direction, {2} when it doesn’t (difference {3}, t={4}) — the dollar factor was not added to the score.",
+"{0} тыс. сетапов: {1}, когда тренд доллара совпадает с направлением сетапа, и {2}, когда нет (разница {3}, t={4}) — фактор доллара в балл не добавлен."
 ],
 "{0} ming ta tegish: narx darajadan qaytishi {1}, tasodifiy chiziqda {2} — spreddan keyin ustunlik yoʻq.": [
 "{0} thousand touches: price bounced off the level {1} of the time, {2} on a random line — no edge after the spread.",
@@ -6155,6 +6379,10 @@
 "in {0} h",
 "через {0} ч"
 ],
+"{0} sof foyda": [
+"{0} net profit",
+"Чистая прибыль {0}"
+],
 "{0} stopi bilan": [
 "with a {0} stop",
 "со стопом {0}"
@@ -6187,6 +6415,10 @@
 "{0} hypotheses (including first half-hour → last half-hour): none is stable after the spread.",
 "{0} гипотез (включая первые полчаса → последние полчаса): после спреда ни одна не устойчива."
 ],
+"{0} ta gʻoya sinaldi: yashirin algoritm topilmadi": [
+"{0} ideas tested: no hidden algorithm found",
+"Проверено идей: {0}; скрытый алгоритм не найден"
+],
 "{0} ta gʻoya {1} yillik tarixda sinaldi: yashirin algoritm topilmadi": [
 "{0} ideas tested on {1} years of history: no hidden algorithm found",
 "Проверено идей: {0}; история {1} лет — скрытый алгоритм не найден"
@@ -6198,6 +6430,14 @@
 "{0} ta qurilma": [
 "{0} devices",
 "{0} устр."
+],
+"{0} ta rollover": [
+"Rollovers: {0}",
+"Ролловеров: {0}"
+],
+"{0} ta rollover (hafta)": [
+"Rollovers: {0} (a week)",
+"Ролловеров: {0} (неделя)"
 ],
 "{0} ta savdodan": [
 "of {0} trades",
@@ -6299,9 +6539,21 @@
 "{0}-digit code",
 "{0}-значный код"
 ],
+"{0} yaqin boʻlsa savdo oʻzini oqlamaydi.": [
+"if {0} is close, the trade does not pay off.",
+"если {0} близко, сделка не окупается."
+],
 "{0} yigʻilish: {1}–{2} da harakat {3} bp (odatda {4} bp), lekin keyingi yoʻnalish tasodifiy (|t|≤{5}).": [
 "{0} meetings: the move at {1}–{2} is {3} bp (usually {4} bp), but the direction afterwards is random (|t|≤{5}).",
 "Заседаний: {0}; движение в {1}–{2} — {3} б.п. (обычно {4} б.п.), но дальнейшее направление случайно (|t|≤{5})."
+],
+"{0} yilda yiliga {1} (ushlab turishda {2}), eng katta pasayish {3} ({4}); Sharpe {5} ({6}). Daromadni emas, pasayishni kamaytiradi: {7} ta kirish/chiqish. Swap hisobga olinmagan.": [
+"Over {0} years: {1} a year (buy and hold {2}), maximum drawdown {3} ({4}); Sharpe {5} ({6}). It reduces the drawdown, it does not add return: {7} entries/exits. Swap is not included.",
+"За {0} лет: {1} в год (при удержании {2}), максимальная просадка {3} ({4}); Sharpe {5} ({6}). Снижает просадку, а не добавляет доходность: входов и выходов — {7}. Своп не учтён."
+],
+"{0} yillik kunlik maʼlumot: ertangi daromadni bashorat qilish R² {1} (faqat oʻtmish maʼlumoti bilan), yoʻnalishni topish {2} (z={3}); spreddan keyin savdo {4} bp/kun (t={5}).": [
+"{0} years of daily data: predicting tomorrow’s return gives R² {1} (out of sample), direction hit rate {2} (z={3}); trading it after the spread gives {4} bp/day (t={5}).",
+"{0} лет дневных данных: прогноз завтрашней доходности даёт R² {1} (вне выборки), угадывание направления {2} (z={3}); торговля после спреда: {4} б.п./день (t={5})."
 ],
 "{0} yoki TradingViewʼda alert qoʻyish": [
 "{0} or set an alert on TradingView",

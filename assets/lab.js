@@ -126,6 +126,31 @@ function lotCore(E,SL,T1,T2,o){
  if(T2!=null){r.rr2=(T2-r.E)*s/r.dist;r.p2=(T2-r.E)*s*lot*vpl}
  return r;
 }
+/* ---------- aniq xarajat hisobi (v48) ----------
+   Daraja narxlari (kirish, SL, TP) — grafikdagi oʻrta narx. Spred — aylanma xarajat: savdo natijasidan bir marta ayiriladi (tarixiy sinovlar ham shunday).
+   Komissiya — har tomonga (ochish va yopish) lot boshiga; swap — rollover (NY 17:00) uchun lot boshiga, MT5 belgisi bilan: minus = toʻlov, plyus = tushum.
+   Hafta oxiri (shanba, yakshanba) rollover yoʻq; uch baravar kun (odatda chorshanba) 3 marta yechiladi. */
+const SWD={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+function swapUnits(d,nights,triple){
+ nights=Math.max(0,Math.floor(+nights)||0);if(!nights)return 0;
+ const p=nyAt(d);if(!p||SWD[p.wd]==null)return nights;
+ const tr=triple==='fri'?5:triple==='none'?-1:3,off=p.t>=1020?1:0;let u=0,left=nights;
+ for(let k=off;left>0&&k<off+40;k++){const w=(SWD[p.wd]+k)%7;if(w===0||w===6)continue;u+=w===tr?3:1;left--}
+ return u;
+}
+/* c — lotCore natijasi (ok, dir, E, SL, T1, T2, dist, lot, vpl). Qaytaradi: pul xarajatlari (hisob valyutasida), zararsizlik narxi, sof foyda va R:R, kerakli urish foizi. */
+function costCalc(c,o){
+ if(!c||!c.ok||!(c.lot>0)||!(c.vpl>0))return{ok:false};
+ o=o||{};const spr=Math.max(0,+o.spr||0),comm=Math.max(0,+o.comm||0),units=swapUnits(o.now||new Date(),o.nights,o.triple);
+ const s=c.dir==='buy'?1:-1,sw=+(s>0?o.swl:o.sws)||0,vlot=c.lot*c.vpl;
+ const spread=spr*vlot,commission=2*comm*c.lot,swap=sw*units*c.lot,cost=spread+commission-swap;     // swap<0 — toʻlov (xarajat), swap>0 — tushum
+ const gross=c.dist*vlot,loss=gross+cost,be=c.E+s*(spr+(commission-swap)/vlot);
+ const side=T=>T==null||!Number.isFinite(+T)?null:(T-c.E)*s*vlot;
+ const g1=side(c.T1),g2=side(c.T2),n1=g1==null?null:g1-cost,n2=g2==null?null:g2-cost;
+ return{ok:true,vlot,spread,commission,swap,units,cost,costR:gross>0?cost/gross:null,loss,gross,be,
+  g1,g2,n1,n2,rr1:n1!=null?n1/loss:null,rr2:n2!=null?n2/loss:null,
+  pbe1:n1!=null&&n1>0?loss/(loss+n1):null,pbe2:n2!=null&&n2>0?loss/(loss+n2):null,share1:g1>0?cost/g1:null};
+}
 /* 1 lotning 1 narx birligidagi qiymati (USD) — kurs kerak boʻlmagan juftliklar uchun */
 function vplOf(key,price){const I=INS[key];if(!I)return null;if(I.q==='USD')return I.cs;if(I.base&&price>0)return I.cs/price;return null}
 
@@ -323,5 +348,5 @@ function walkScalp(o){
  return recs;
 }
 
-G.LAB={INS,TD,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,vplOf,mkRec,advance,summary,bucket,accMk,accCls,PRIOR,walkIntra,walkScalp,scalpOff,dupMark,badRec,counted};
+G.LAB={INS,TD,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,swapUnits,costCalc,vplOf,mkRec,advance,summary,bucket,accMk,accCls,PRIOR,walkIntra,walkScalp,scalpOff,dupMark,badRec,counted};
 })(typeof window!=='undefined'?window:typeof self!=='undefined'?self:globalThis);

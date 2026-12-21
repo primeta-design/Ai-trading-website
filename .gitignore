@@ -3,3 +3,5 @@ node_modules/
 *.log
 research/gold/out/*.pkl
 __pycache__/
+research/macro/data/
+research/macro/out/*.pkl
