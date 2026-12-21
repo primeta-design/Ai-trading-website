@@ -26,7 +26,8 @@ async function main() {
   let brain = null, feedHash = await db.kvGet('feed_key'), feedNew = 0;
   const feedSeed = () => { const w = watch.slice(); if (w.some(x => /^XA[UG]/.test(x))) w.push('EURUSD'); return w; };   // oltin uchun dollar kuchi ham kerak
   async function feedSigs(base) {   // EA grafikda chizadigan faol setaplar
-    const rows = (await db.q("SELECT id,src,dir,sc,st,rec,feat FROM signals WHERE sym=$1 AND st<>'closed' ORDER BY created_at DESC LIMIT 6", [base])).rows;
+    const rows0 = (await db.q("SELECT id,src,dir,sc,st,rec,feat FROM signals WHERE sym=$1 AND st<>'closed' ORDER BY created_at DESC LIMIT 12", [base])).rows;
+    const dd = brain ? brain.LAB.dupMark(rows0.map(x => x.rec)) : new Set(), rows = rows0.filter(x => !dd.has(x.rec) && !(brain && brain.LAB.badRec(x.rec))).slice(0, 6);   // takror va mantiqsiz setaplar grafikda chizilmaydi
     const dp = INS(base).dp, f = v => v == null || !Number.isFinite(+v) || +v <= 0 ? '0' : (+v).toFixed(dp);
     return rows.map(x => { const r = x.rec || {}, ft = x.feat || {}; return [x.id, x.src, x.dir, x.st, x.sc == null ? -1 : x.sc, f(r.e), f(r.sl), f(r.t1), f(r.t2), f(r.t3), f(ft.el), f(ft.eh)].join(' '); });
   }
@@ -52,7 +53,7 @@ async function main() {
   let ACC = { at: 0, f: null };
   async function accPool() {
     if (!brain || (ACC.f && Date.now() - ACC.at < 3e5)) return;
-    try { const { rows } = await brain.stats(); ACC = { at: Date.now(), f: brain.LAB.accMk(rows.map(x => x.rec)) }; }
+    try { const { rows } = await brain.stats(); ACC = { at: Date.now(), f: brain.LAB.accMk(rows.filter(x => !x.dup && !x.bad).map(x => x.rec)) }; }
     catch (e) { ACC.at = Date.now() - 24e4; if (!ACC.f) ACC.f = brain.LAB.accMk([]); }
   }
   const accOf = r => { const f = ACC.f || (brain ? brain.LAB.accMk([]) : null); return f ? f({ e: r.e, sl: r.sl0 != null ? r.sl0 : r.sl, t1: r.t1, mode: r.src === 'scalp' ? 'scalp' : 'swing', sym: r.sym, mkt: r.opened != null && r.opened === r.created }) : null; };
@@ -84,6 +85,10 @@ async function main() {
     const rows = (await db.q("SELECT t.chat_id, u.id AS uid, u.prefs, d.data->'set'->'v'->'v' AS v FROM tg t JOIN users u ON u.id=t.user_id LEFT JOIN docs d ON d.user_id=u.id")).rows;
     return rows.map(x => { const p = Object.assign({ thr: 90, sthr: 75, lot: true, cx: true, all: false }, x.prefs || {}); return { c: String(x.chat_id), uid: x.uid, p, l: BL.lang(p.lang), v: x.v && typeof x.v === 'object' ? x.v : null }; });
   }
+  // v44: shu chatga shu instrument/manba/yoʻnalishda allaqachon yuborilgan va hali yopilmagan signal bormi (foydalanuvchi «Kirmadim» deb belgilamagan boʻlsa).
+  // Boʻlsa yangisi takror: yuborilmaydi — bir yoʻnalishda xavf ikki-uch baravar yigʻilmasin. Yuborilmagan (chegaradan past) signal yangisini toʻsmaydi.
+  const holds = async (id, rec, c) => (await db.q("SELECT 1 FROM signals WHERE sym=$1 AND src=$2 AND dir=$3 AND st<>'closed' AND id<>$4 AND msgs @> $5::jsonb AND coalesce(marks->($6::text)->>'m','') <> 'miss' LIMIT 1",
+    [rec.sym, rec.src, rec.dir, id, JSON.stringify([{ c: c.c }]), String(c.uid)])).rows.length > 0;
   async function onNew({ id, rec, feat }) {
     if (!tg || !tg.me()) return;
     await accPool();
@@ -95,6 +100,7 @@ async function main() {
         if (!c.p.hn) { c.p.hn = true; await db.q('UPDATE users SET prefs = prefs || $2::jsonb WHERE id=$1', [c.uid, JSON.stringify({ hn: true })]); await tg.send(c.c, T(c.l, 'held')); }
         continue;
       }
+      if (await holds(id, rec, c)) continue;
       const r = await tg.send(c.c, sigText(id, rec, feat, c.l, c.v, c.p) + '\n' + stLine(rec, c.l), KB(id, '', c.l)); if (r && r.ok) msgs.push({ c: c.c, m: r.result.message_id });
     }
     if (msgs.length) await db.q('UPDATE signals SET msgs=$2 WHERE id=$1', [id, JSON.stringify(msgs)]);
@@ -124,8 +130,8 @@ async function main() {
   }
   async function onDigest() {
     if (!tg || !tg.me()) return;
-    const day = (await db.q("SELECT count(*) n, count(*) FILTER (WHERE (rec->>'opened') IS NOT NULL) f, coalesce(sum(r),0) s FROM signals WHERE created_at > now()-interval '24 hours'")).rows[0];
-    const { sum } = await brain.stats(), b = sum.byB;
+    const { rows, sum } = await brain.stats(), b = sum.byB, since = Date.now() - 864e5, d24 = rows.filter(x => !x.dup && !x.bad && +new Date(x.created_at) >= since);
+    const day = { n: d24.length, f: d24.filter(x => x.rec.opened != null).length, s: d24.reduce((a, x) => a + (+x.r || 0), 0) };
     for (const c of await chats()) {
       const l = c.l, line = k => b[k] && b[k].done ? T(l, 'digRow', k, b[k].done, Math.round(b[k].win * 100), rfm(b[k].sum)) : null;
       await tg.send(c.c, [T(l, 'digest', day.n, day.f, rfm(+day.s)), T(l, 'digest2', sum.all.done, rfm(sum.all.sum), sum.dd), ...['90+', '75–89', '60–74', '60 dan past'].map(line).filter(Boolean)].join('\n'));
@@ -143,7 +149,7 @@ async function main() {
     await db.q(`UPDATE signals SET marks = CASE WHEN $3='' THEN marks - $2 ELSE marks || jsonb_build_object($2::text, jsonb_build_object('m',$3::text,'at',$4::bigint)) END WHERE id=$1`, [id, String(uid), m, Date.now()]);
     return T(l, { in: 'mkIn', no: 'mkNo', miss: 'mkMiss', '': 'mkOff' }[m]);
   }
-  const sigOut = (x, uid) => { const r = x.rec, f = x.feat || {}; return { id: x.id, key: r.key, web: !!f.web, src: x.src, sym: x.sym, dir: x.dir, sc: x.sc, st: x.st, res: x.res, R: x.r, e: r.e, sl: r.sl, sl0: r.sl0, t1: r.t1, t2: r.t2, t3: r.t3, t: r.created, opened: r.opened, xt: r.xt, exit: r.exit, mk: r.opened != null && r.opened === r.created, em: f.em || null, el: f.el != null ? f.el : null, eh: f.eh != null ? f.eh : null, model: r.model, ses: f.ses || '', kz: r.kz, fl: r.fl || {}, ind: f.ind ? [f.ind.n_ok, f.ind.n_all] : null, stb: f.st ? { b: f.st.b, a: f.st.a || [], o: f.st.o || [], m: f.st.m || [], sc0: f.st.sc0, nm: Object.fromEntries([...(f.st.a || []), ...(f.st.o || [])].map(id => [id, STRAT.CAT[id] ? STRAT.CAT[id].name : id])) } : null, mark: x.marks && x.marks[uid] ? x.marks[uid].m : '' }; };
+  const sigOut = (x, uid) => { const r = x.rec, f = x.feat || {}; return { id: x.id, key: r.key, web: !!f.web, src: x.src, sym: x.sym, dir: x.dir, sc: x.sc, st: x.st, res: x.res, R: x.r, e: r.e, sl: r.sl, sl0: r.sl0, t1: r.t1, t2: r.t2, t3: r.t3, t: r.created, opened: r.opened, xt: r.xt, exit: r.exit, mk: r.opened != null && r.opened === r.created, em: f.em || null, el: f.el != null ? f.el : null, eh: f.eh != null ? f.eh : null, model: r.model, ses: f.ses || '', kz: r.kz, fl: r.fl || {}, ind: f.ind ? [f.ind.n_ok, f.ind.n_all] : null, stb: f.st ? { b: f.st.b, a: f.st.a || [], o: f.st.o || [], m: f.st.m || [], sc0: f.st.sc0, nm: Object.fromEntries([...(f.st.a || []), ...(f.st.o || [])].map(id => [id, STRAT.CAT[id] ? STRAT.CAT[id].name : id])) } : null, mark: x.marks && x.marks[uid] ? x.marks[uid].m : '', dup: !!x.dup, bad: !!x.bad }; };
   if (tg) {
     tg.H.kb = KB; tg.H.onMark = mark;
     const prefsOf = async uid => Object.assign({ thr: 90, sthr: 75 }, ((await db.q('SELECT prefs FROM users WHERE id=$1', [uid])).rows[0] || {}).prefs || {});
@@ -160,7 +166,7 @@ async function main() {
           pv.name === 'MT5' ? T(l, 'srcMt5', esc(pv.acct || 'broker'), b.used, b.daily) : pv.name === 'OANDA' ? T(l, 'srcOanda') + (pv.err ? ' ⚠️ ' + esc(pv.err) : '') + (pv.crypto ? T(l, 'srcCrypto') + (pv.cerr ? ' ⚠️ ' + esc(pv.cerr) : '') : '') : T(l, 'srcTd', b.used, b.daily) + (feedHash ? T(l, 'mt5Off') : ''),
           s.sc ? (() => { const a = Math.max(0, Math.round((Date.now() - s.sc.at) / 1000)); return a < 120 ? T(l, 'scanS', a, s.sc.ok, s.sc.n) : T(l, 'scanM', Math.round(a / 60), s.sc.ok, s.sc.n); })() : '',   // skalp har daqiqada, bozor ochiq HAR QANDAY vaqtda — oxirgi aylanish
           s.err ? '⚠️ ' + esc(s.err) : ''].filter(Boolean).join('\n'); },
-      '/signallar': async ({ link, lang: l }) => { const r = (await db.q('SELECT * FROM signals ORDER BY created_at DESC LIMIT 5')).rows; if (!r.length) return T(l, 'noSig');
+      '/signallar': async ({ link, lang: l }) => { const r = (await brain.stats()).rows.filter(x => !x.dup && !x.bad).slice(0, 5); if (!r.length) return T(l, 'noSig');
         return r.map(x => { const o = sigOut(x, link.user_id); return `#${o.id} ${o.dir === 'buy' ? '🟢' : '🔴'} ${o.sym} · ${T(l, 'score')} ${o.sc == null ? '—' : o.sc} · ${sgState(o, l)}`; }).join('\n'); },
       '/stat': ({ lang }) => statTxt(lang),
       '/bal': async ({ link, args, lang: l }) => { const v = Math.round(+args[0]); if (!(v >= 0 && v <= 100) || args[0] == null) { const p = await prefsOf(link.user_id); return T(l, 'thrAsk', p.thr, p.sthr); } await setPref(link.user_id, { thr: v }); return T(l, 'thrSet', v); },
@@ -182,7 +188,7 @@ async function main() {
   const ACT = Object.assign({}, auth.ACT, {
     signals: { need: 'full', fn: async ({ b, u }) => { const per = [7, 30].includes(+b.per) ? +b.per : 0, src = ['intra', 'scalp'].includes(b.src) ? b.src : '', sym = brain.LAB.TD[String(b.sym || '').toUpperCase()] ? String(b.sym).toUpperCase() : '';
       const { rows, act, sum } = await brain.stats({ per, src, sym }), n = Math.max(20, Math.min(500, +b.n || 150)); return { ok: true, list: rows.slice(0, n).map(x => sigOut(x, u.id)), act: act.slice(0, 60).map(x => sigOut(x, u.id)), total: rows.length, sum, eng: brain.status(), prefs: u.prefs || {} }; } },
-    recs: { need: 'full', fn: async () => { const { rows } = await brain.stats(); return { ok: true, recs: rows.map(x => Object.assign({}, x.rec, { sid: x.id })) }; } },
+    recs: { need: 'full', fn: async () => { const { rows } = await brain.stats(); return { ok: true, recs: rows.map(x => Object.assign({}, x.rec, { sid: x.id, dup: x.dup ? 1 : undefined, bad: x.bad ? 1 : undefined })) }; } },
     report: { need: 'full', rl: ['rep', 900, 36e5], fn: async ({ b, u }) => brain.report(b, u.id) },
     prefs: { need: 'full', fn: async ({ b, u }) => {   // Telegram uchun: chegara, til, lot va bekor xabarlari
       const c = (v, lo, d) => Number.isFinite(+v) ? Math.max(lo, Math.min(100, Math.round(+v))) : d, p = {};

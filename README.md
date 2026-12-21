@@ -82,6 +82,22 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## «79 ta signalning koʻpchiligi SL boʻldi — nega?» tahlili va tuzatishlar (v44)
+Savol: jonli jurnaldagi 79–80 ta signalning koʻpi «yutqazdi». Har bir yozuv **haqiqiy M1 shamlar** (Twelve Data, 18–21 dekabr) bilan qayta tekshirildi.
+- **Hisob xatosi yoʻq.** Barcha SL tegishlari shamlarda haqiqatan boʻlgan (yozuv 12 soniya – 16 daqiqa kechikib yopilgan); «kirilmadi» deb belgilanganlari ham shamlarga mos. Natija: 46 ta signal limit zonasiga narx qaytmay tugagan (zarar ham, foyda ham yoʻq — avval «Bekor» deb koʻrsatilib, yutqazgandek taassurot berardi), 34 tasi savdoga aylangan, 21 ta yopilgan natijadan **5 ta TP1, 16 ta SL** (−9.45R, oʻrtacha −0.45R).
+- **TP1 ga yetish 23.8% — 6.9 yillik tarixiy sinovdagi bilan aynan bir xil** (oltin bozor kirishi: 23.8%). Yaʼni signallar «buzilmagan»: strategiyaning oʻzi 2R maqsadga ≈4 dan 1 marta yetadi va tarixda ustunligi isbotlanmagan (v43). Hech bir sozlash hamma signalni yutuq qila olmaydi.
+- **Takrorlar yutqazishni bir necha baravar koʻpaytirib koʻrsatgan.** 80 ta signalning **25 tasi** shu instrument va yoʻnalishda oldingi signal hali ochiq (yoki kutilayotgan) paytda yozilgan (bir xil bozor harakatining nusxasi); ularning 10 tasi natijaga yetgan (−6.09R). Mustaqil hisob: **11 ta natija — 3 yutuq, 8 SL, −3.36R (oʻrtacha −0.31R)** — 21 ta emas.
+- **Mantiqsiz yozuv:** #15 EURUSD skalp (kirish 1.07, SL 1.27, TP1 0.77) buzuq maʼlumotdan chiqqan.
+- **Skalp:** 20 ta skalpning 14 tasi brauzerdan kelgan edi (server skalpi v42 gacha faqat kill zone da ishlagan); ulardan atigi 1 tasi savdoga aylangan, qolganlarida narx zonaga qaytmagan. Serverning 6 ta skalpidan 2 tasi kirgan va ikkalasi SL — 3 savdo hech narsani isbotlamaydi.
+- **Tuzatildi (v44):**
+  - `LAB.dupMark` / `LAB.badRec` / `LAB.counted`: takror signal **saqlanadi va kuzatiladi**, lekin statistika, aniqlik (`accMk`), kunlik hisobot va strategiya jadvaliga kirmaydi; mantiqsiz darajali signal (SL 0 yoki juda uzoq, TP1 masofasi 0.15R dan kichik / 8R dan katta) endi yozilmaydi (`rad: mantiqsiz darajalar` logi).
+  - **Telegram:** shu chatga shu instrument/manba/yoʻnalishda allaqachon yuborilgan va hali yopilmagan signal boʻlsa, yangisi yuborilmaydi (bir yoʻnalishda xavf yigʻilmasin). «Kirmadim» belgisi toʻsiqni oladi; yuborilmagan (chegaradan past) signal yangisini toʻsmaydi.
+  - **Brauzer** server kuzatadigan juftlik uchun skalpni yozmaydi (shakllanayotgan sham bilan hisoblash backtestda sinalmagan; server yopilgan shamlarda, hamma sessiyada kuzatadi).
+  - **Sayt:** «Bekor» → «Kirilmadi» (narx kelmadi — zarar emas); «Nega koʻpchiligi muvaffaqiyatsiz?» kartasi (jonli hisoblangan sabablar, tarixiy kutilma bilan solishtirish, takrorsiz natija); takrorlar «Takror» belgisi bilan, «Koʻrsatish/Yashirish» tugmasi orqali; instrument filtri standart XAUUSD va eslab qolinadi.
+- **Sinalib, qabul qilinmadi:** «hafta oxiridan oldin savdoni yopish» qoidasi. 6.9 yilda hafta oxirini ushlab yotgan 238 savdo: ushlab turilgani oʻrtacha +0.424R, hafta oxirida yopilgani +0.362R (farq −0.062R, t −1.19) — foyda bermaydi, qoʻshilmadi. Tarixiy yurishda takror signalning oʻrtacha natijasi mustaqildan farq qilmaydi (−0.012R va +0.019R) — takrorlar foydani emas, faqat tasavvurni buzadi. Seshanba kirishlari −0.087R (t −2.08) chiqdi, lekin bu koʻp tekshiruvdan tasodifan kutiladigan natija — qoida qilinmadi.
+- **Halol xulosa:** v44 signallarni yutuqli qilmaydi — u hisobni **toʻgʻri va tushunarli** qiladi (takror va «kirilmadi» yutqazish emas). Strategiyaning haqiqiy sifatini koʻrish uchun **kamida 100–150 ta mustaqil yopilgan savdo** kerak (hozir 11). Telegram daraja C/D (oltin day trade, kripto, forex) ni `/hammasi on` bermaguncha yubormaydi.
+- Test: `node research/dup_test.js [jurnal.psv]`.
+
 ## Oltin: 6.9 yillik halol tekshiruv va tuzatishlar (v43)
 Savol: oltinda kun ichida (day trade) va skalpda hamma narsani sinab, eng aniq signallarni qoldirish mumkinmi? Shu uchun robot va strategiyalar laboratoriyasi **2020-yanvar — 2026-dekabr** (6.9 yil, ≈163 ming M15 sham) tarixida qayta yurgizildi. Robot qoidalari 2026-may — dekabr maʼlumotida tanlangan edi, shuning uchun undan oldingi davr qoidalar uchun **begona**, yaʼni halol sinov.
 - **Maʼlumot:** Twelve Data M15 (2020-01-24 dan), H1/H4 shu M15 dan yigʻilgan. TD vaqti Sidney vaqtida keladi — UTC ga oʻtkazildi (yozgi/qishki vaqt bilan; eski UTC fayllar bilan farq 0). Hafta oxiri va kunlik tanaffus `LAB.clean` bilan olib tashlanadi. Skalp uchun M1: 8 ta alohida ≈2 haftalik oyna (2023-mart … 2026-iyun).
@@ -328,7 +344,7 @@ Server nima qiladi: TOPGFLEET kabi kirish (parol, 5 xato → 15 daqiqa blok, Aut
 | `mt5/AITT_Feed.mq5` | MT5 koʻprigi: shamlarni serverga yuboradi, setaplarni chizadi (savdo qilmaydi) |
 | `lib/feed.js` | Server tomoni: MT5 shamlari, vaqtni UTC ga oʻtkazish, toʻliq tarix va uzilishni tiklash |
 | `mt5/AITT_Signals.mq5` | Eski MT5 signal koʻrsatkichi (Apps Script rejimi) |
-| `research/` | v40 tadqiqoti: TP masofasi jadvali (`tpstudy.json`), laboratoriya tekshiruvi, robot yurishi, `PRIOR` guruhlari (`groups.json`) va ularni qayta hisoblash skriptlari |
+| `research/` | v40 tadqiqoti: TP masofasi jadvali (`tpstudy.json`), laboratoriya tekshiruvi, robot yurishi, `PRIOR` guruhlari (`groups.json`) va ularni qayta hisoblash skriptlari; v44: `dup_test.js` (takror/mantiqsiz signal qoidalari testi) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Ilova sifatida oʻrnatish va oflayn ochilish |
 | `assets/vendor/` | TradingView Lightweight Charts™ 4.2.0 (Apache-2.0) |
 

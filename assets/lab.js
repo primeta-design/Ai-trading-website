@@ -175,6 +175,34 @@ function aggr(a){
   win:d.length?w/d.length:null,base,t,p:t==null?null:pOne(t),avg:d.length?sum/d.length:null,sum,plus:d.filter(r=>r.R>.05).length,minus:d.filter(r=>r.R<-.05).length,
   ent:a.filter(r=>r.opened).length,pend:a.filter(r=>r.st==='pending').length,live:a.filter(r=>r.st==='open').length,skip:a.filter(r=>r.res==='skip').length,exp:a.filter(r=>r.res==='exp').length,nod:a.filter(r=>r.res==='nodata').length};
 }
+/* ---------- Takroriy va mantiqsiz signallar (v44) ----------
+   Takror: shu instrument, manba (kun ichi / skalp) va yoʻnalishda oldingi MUSTAQIL signal hali faol (kutilmoqda yoki ochiq) boʻlgan
+   paytda yozilgan signal. Bu yangi gʻoya emas — xuddi shu xavfni ikkinchi marta olish: bir harakatda hammasi birga SL boʻladi va bitta
+   voqea statistikada bir necha marta sanaladi (jonli jurnal, 3.5 kun: ochilgan 34 savdoning 17 tasi shunday edi; 21 ta natijadan 10 tasi takror — mustaqil natija 11 ta).
+   Takrorlar yoʻqolmaydi, kuzatiladi; lekin hisobga, aniqlikka, qoʻngʻiroqqa va Telegramga kirmaydi. `r.dup` — yozilgan paytdagi belgi (barqaror).
+   Natija — Set (yozuv obyektlari boʻyicha), kirish tartibiga bogʻliq emas. */
+function dupMark(recs){
+ const out=new Set(),act=new Map(),L=(recs||[]).filter(r=>r&&r.sym&&r.dir).slice().sort((a,b)=>(a.created||a.t||0)-(b.created||b.t||0));
+ for(const r of L){
+  const k=r.sym+'|'+(r.src||'')+'|'+r.dir,t=r.created||r.t||0;
+  if(r.dup||(act.get(k)||0)>t){out.add(r);continue}
+  act.set(k,r.st==='closed'?(r.xt||t):Infinity);
+ }
+ return out;
+}
+/* Mantiqsiz darajalar: stop narxdan juda uzoq yoki maqsad masofasi nomaʼqul. Sabab — buzuq sham maʼlumoti yoki oltinga moslangan qoida boshqa
+   instrumentga tushishi (jonli jurnal: EUR/USD skalp, kirish 1.0725, SL 1.2729, TP1 0.7718). Bunday setap yozilmaydi; eskilari hisobdan chiqariladi. */
+function badRec(r){
+ if(!r||!(+r.e>0))return false;
+ const sl=r.sl0!=null?+r.sl0:+r.sl;if(!(sl>0))return false;
+ const R0=Math.abs(r.e-sl),c=!!(INS[r.sym]||{}).c,sc=r.src==='scalp'||r.mode==='scalp';
+ if(!(R0>0))return true;
+ if(R0/r.e>(sc?(c?.03:.012):(c?.12:.06)))return true;
+ if(r.t1!=null){const a=Math.abs(r.t1-r.e)/R0;if(!(a>=.15&&a<=8))return true}
+ return false;
+}
+/* Hisobga olinadigan yozuvlar: takror ham, mantiqsiz ham emas. dp — oldindan hisoblangan dupMark (ixtiyoriy). */
+const counted=(recs,dp)=>{const D=dp||dupMark(recs);return(recs||[]).filter(r=>r&&!D.has(r)&&!badRec(r))};
 function summary(recs){
  const all=(recs||[]).filter(Boolean),grp=fn=>{const m={};for(const r of all){const k=fn(r);(m[k]=m[k]||[]).push(r)}const o={};for(const k in m)o[k]=aggr(m[k]);return o};
  const seq=all.filter(r=>r.st==='closed'&&r.R!=null).sort((a,b)=>(a.xt||0)-(b.xt||0));
@@ -295,5 +323,5 @@ function walkScalp(o){
  return recs;
 }
 
-G.LAB={INS,TD,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,vplOf,mkRec,advance,summary,bucket,accMk,accCls,PRIOR,walkIntra,walkScalp,scalpOff};
+G.LAB={INS,TD,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,vplOf,mkRec,advance,summary,bucket,accMk,accCls,PRIOR,walkIntra,walkScalp,scalpOff,dupMark,badRec,counted};
 })(typeof window!=='undefined'?window:typeof self!=='undefined'?self:globalThis);

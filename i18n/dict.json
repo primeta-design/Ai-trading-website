@@ -515,6 +515,18 @@
 "This instrument hasn't been tested yet.",
 "Этот инструмент ещё не проверен."
 ],
+"Bu instrument jonli grafikda yoʻq": [
+"This instrument is not available on the live chart",
+"Этого инструмента нет на живом графике"
+],
+"Bu instrument skalpingda yoʻq": [
+"This instrument is not available in Scalping",
+"Этого инструмента нет в скальпинге"
+],
+"Bu instrument skalpingda yoʻq: Twelve Data indekslarni bermaydi.": [
+"This instrument is not available in Scalping: Twelve Data does not provide indices.",
+"Этого инструмента нет в скальпинге: Twelve Data не даёт индексы."
+],
 "Bu instrument tahlil qilinmagan": [
 "This instrument hasn't been analyzed",
 "Этот инструмент не анализировался"
@@ -766,6 +778,10 @@
 "Darajalar": [
 "Levels",
 "Уровни"
+],
+"Darajalar tahlildan keyin shu yerda chiziladi": [
+"Levels will be drawn here after the analysis",
+"Уровни появятся здесь после анализа"
 ],
 "Darhol (bal ≥{0}) — tavsiya": [
 "At market (score ≥{0}) — recommended",
@@ -1166,6 +1182,18 @@
 "Hammasi": [
 "All",
 "Все"
+],
+"Haqiqiy natija tarixiy kutilmadan past — bu davrning tasodifi yoki xato boʻlishi mumkin; yopilgan savdolar koʻpayguncha kuzating.": [
+"The actual result is below the historical expectation — it may be chance in this period or a defect; keep watching until more trades close.",
+"Фактический результат ниже исторически ожидаемого — это может быть случайность периода или ошибка; наблюдайте, пока не закроется больше сделок."
+],
+"Haqiqiy natija tarixiy kutilmadan yuqori — kam savdo, hali ishonchli emas.": [
+"The actual result is above the historical expectation — few trades, not reliable yet.",
+"Фактический результат выше исторически ожидаемого — мало сделок, пока ненадёжно."
+],
+"Haqiqiy natija tarixiy kutilmaga yaqin (farq tasodif doirasida): sabab xato emas — strategiyaning oʻz xususiyati.": [
+"The actual result is close to the historical expectation (the difference is within chance): the cause is not a bug but a property of the strategy.",
+"Фактический результат близок к исторически ожидаемому (разница в пределах случайности): причина не в ошибке, а в свойстве стратегии."
 ],
 "Haqiqiy {0}": [
 "Actual {0}",
@@ -1755,6 +1783,34 @@
 "Entered",
 "С входом"
 ],
+"Kirilmadi": [
+"Unfilled",
+"Не вошли"
+],
+"Kirilmadi — kirmasdan {0} ga ketdi": [
+"Unfilled — went to {0} without entering",
+"Не вошли — ушла к {0}, не войдя"
+],
+"Kirilmadi — maʼlumot yetmadi": [
+"Unfilled — not enough data",
+"Не вошли — не хватило данных"
+],
+"Kirilmadi — narx kelmadi": [
+"Unfilled — price never came",
+"Не вошли — цена не пришла"
+],
+"Kirilmadi — narx kelmadi, muddat tugadi": [
+"Unfilled — price never came, expired",
+"Не вошли — цена не пришла, срок истёк"
+],
+"Kirilmadi — narx kirmasdan {0} ga ketdi": [
+"Unfilled — price went to {0} without entering",
+"Не вошли — цена ушла к {0}, не войдя"
+],
+"Kirilmadi — narx qaytmasdan {0} ga ketdi": [
+"Unfilled — price went to {0} without returning",
+"Не вошли — цена ушла к {0} без возврата"
+],
 "Kirilmagan": [
 "Not entered",
 "Без входа"
@@ -2291,6 +2347,10 @@
 "Price reached the entry — trade active",
 "Цена дошла до входа — сделка активна"
 ],
+"Narx kirish darajasiga qaytmadi — limit order ishlamadi. Zarar emas.": [
+"Price never returned to the entry level — the limit order did not trigger. Not a loss.",
+"Цена не вернулась к уровню входа — лимитный ордер не сработал. Это не убыток."
+],
 "Narx kirish zonasida — kichik {0} da tasdiq kuting.": [
 "Price is in the entry zone — wait for confirmation on lower {0}.",
 "Цена в зоне входа — ждите подтверждения на младшем {0}."
@@ -2482,6 +2542,10 @@
 "Nega aynan shu foiz?": [
 "Why this exact percentage?",
 "Почему именно этот процент?"
+],
+"Nega koʻpchiligi muvaffaqiyatsiz?": [
+"Why did most of them fail?",
+"Почему большинство сигналов не сработало?"
 ],
 "Nega zona emas:": [
 "Why not the zone:",
@@ -3267,6 +3331,10 @@
 "Paste it here and save.",
 "Вставьте сюда и сохраните."
 ],
+"Shu yoʻnalishda ochiq savdo bor paytda yozilgan — hisobga olinmaydi": [
+"Created while a trade in the same direction was open — not counted",
+"Создан при открытой сделке в том же направлении — не учитывается"
+],
 "Sifat filtri rad etgan: tarixda bunday setaplar zarar bergan.": [
 "Rejected by the quality filter: such setups lost money historically.",
 "Отклонён фильтром качества: такие сетапы в истории давали убыток."
@@ -3298,6 +3366,10 @@
 "Signal va lot": [
 "Signal and lot",
 "Сигнал и лот"
+],
+"Signal — qaror yordamchisi, kafolat emas. Natijaga {0}+ yopilgan savdodan keyin ishoning (hozir: {1}).": [
+"A signal is a decision aid, not a guarantee. Trust the result only after {0}+ closed trades (now: {1}).",
+"Сигнал — помощник в решении, а не гарантия. Доверяйте результату после {0}+ закрытых сделок (сейчас: {1})."
 ],
 "Signaldan past, kuchaymoqda": [
 "Below signal, strengthening",
@@ -3619,6 +3691,10 @@
 "Invite",
 "Пригласить"
 ],
+"Takror": [
+"Duplicate",
+"Дубль"
+],
 "Tarix": [
 "History",
 "История"
@@ -3863,6 +3939,10 @@
 "At most {0} pairs on the Twelve Data quota.",
 "Не больше {0} пар за счёт Twelve Data."
 ],
+"Twelve Data indekslarni bermaydi. Yuqoridagi «TradingView» koʻrinishida koʻring.": [
+"Twelve Data does not provide indices. View it in the “TradingView” mode above.",
+"Twelve Data не даёт индексы. Смотрите во вкладке «TradingView» выше."
+],
 "Twelve Data kaliti": [
 "Twelve Data key",
 "Ключ Twelve Data"
@@ -4043,6 +4123,10 @@
 "No high-impact news in the coming days.",
 "В ближайшие дни важных новостей нет."
 ],
+"Yashirish": [
+"Hide",
+"Скрыть"
+],
 "Yaxshi setap": [
 "Good setup",
 "Хороший сетап"
@@ -4058,6 +4142,10 @@
 "Yoniq": [
 "On",
 "Вкл"
+],
+"Yopilgan {0} savdo: {1} tasi foydada, {2} tasi {3} ({4}). {5} ga yetish: haqiqatda {6}, tarixiy sinovda shunday setaplar uchun ≈{7}.": [
+"Closed trades: {0} — in profit: {1}, hit {3}: {2} ({4}). Reaching {5}: actually {6}; historically ≈{7} for setups like these.",
+"Закрыто сделок: {0} — в плюсе: {1}, по {3}: {2} ({4}). Достижение {5}: фактически {6}, по истории для таких сетапов ≈{7}."
 ],
 "Yopilish": [
 "Closed by",
@@ -5527,9 +5615,29 @@
 "of {0} trades",
 "из {0} сделок"
 ],
+"{0} ta signal takror: shu yoʻnalishda ochiq savdo bor paytda yozilgan, shuning uchun bir harakatda birga {1} boʻlgan. Takrorlarsiz: {2} savdo, {3} yutuq, {4} {5} ({6}).": [
+"Duplicate signals: {0}. Created while a trade in the same direction was open, so they hit {1} together in one move. Without duplicates — trades: {2}, wins: {3}, hit {5}: {4} ({6}).",
+"Дублей: {0}. Созданы при открытой сделке в том же направлении, поэтому в одном движении они вместе выбили {1}. Без дублей — сделок: {2}, прибыльных: {3}, по {5}: {4} ({6})."
+],
+"{0} ta signalda darajalar mantiqsiz edi (maʼlumot xatosi): hisobdan chiqarildi.": [
+"Signals with illogical levels (a data error) excluded from the count: {0}.",
+"Исключено из подсчёта сигналов с нелогичными уровнями (ошибка данных): {0}."
+],
+"{0} ta signalning {1} tasi savdoga aylangan. {2} tasida narx kirish darajasiga qaytmadi — limit order ishlamadi: zarar ham, foyda ham yoʻq.": [
+"Signals: {0}; entered as trades: {1}. Never entered: {2} — the price did not return to the entry level, so the limit order did not trigger (no loss, no gain).",
+"Сигналов: {0}; стали сделками: {1}. Не вошли: {2} — цена не вернулась к уровню входа, лимитный ордер не сработал (ни убытка, ни прибыли)."
+],
 "{0} ta strategiyaning oʻrtachasi": [
 "Average of {0} strategies",
 "Среднее по {0} стратегиям"
+],
+"{0} ta takroriy signal koʻrsatilgan: shu yoʻnalishda ochiq savdo bor paytda yozilgan, hisobga olinmaydi.": [
+"Duplicate signals shown: {0}. Created while a trade in the same direction was open, not counted.",
+"Показано дублей: {0}. Созданы при открытой сделке в том же направлении, не учитываются."
+],
+"{0} ta takroriy signal yashirilgan: shu yoʻnalishda ochiq savdo bor paytda yozilgan, hisobga olinmaydi.": [
+"Duplicate signals hidden: {0}. Created while a trade in the same direction was open, not counted.",
+"Скрыто дублей: {0}. Созданы при открытой сделке в том же направлении, не учитываются."
 ],
 "{0} ta yopilgan savdo · oʻrtacha {1}{2}R{3}": [
 "{0} closed trades · average {1}{2}R{3}",
