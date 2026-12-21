@@ -186,17 +186,19 @@ function summary(recs){
    Ball — strategiyalar chek-roʻyxati, foiz emas. Aniqlik — haqiqiy natijadan: setap stopga tegmasdan TP1 ga yetish ehtimoli.
    Manba: sayt robotining oʻz kodi bilan yurgizilgan tarixiy sinov (spreddan keyin). Har guruh alohida, chunki robotning qoidalari
    oltinda tanlangan va boshqa instrumentlarda ustunlik koʻrinmadi (v40):
-     swing:gold — XAUUSD M15, 2026-yil 18-may … 18-dekabr (304 savdo);  swing:crypto — BTCUSD + ETHUSD M15, 26-may … 20-dekabr (829 savdo);
-     swing:fx — EURUSD M15, 15-iyul … 19-dekabr (242 savdo);  scalp / weak — XAUUSD M1 (v35 / v34).
-     Kirish turi: mkt — bozor narxida (bal ≥75), lim — zonaga limit (bal <75): limit bilan kirishlar hamma instrumentda zarar berdi.
+     swing:gold — XAUUSD M15, 2020-yanvar … 2026-dekabr, 6.9 yil (3 569 savdo; v43: 304 savdoli 2026 namunasi oʻrniga — u qoidalar tanlangan davr edi);
+     swing:crypto — BTCUSD + ETHUSD M15, 26-may … 20-dekabr (829 savdo);  swing:fx — EURUSD M15, 15-iyul … 19-dekabr (242 savdo);
+     scalp — XAUUSD M1, qoidalar tanlanmagan 8 ta alohida ~2 haftalik oyna (2023-mart … 2026-iyun, 75 savdo; limit kirishda buy uchun narx
+     kirishdan spred qadar pastga tushishi sharti bilan, ya'ni ask tegishi); weak — XAUUSD M1 (v34).
+     Kirish turi: mkt — bozor narxida (bal ≥75), lim — zonaga limit (bal <75): kripto va fx da limit bilan kirishlar zarar berdi, oltinda ikkalasi ≈0.
    n — kirilgan savdolar, h — TP1 ga yetgani, s — stopga tekkani, R — jami sof R, Q — R² yigʻindisi,
    B — tasodifiy kirishda TP1 ga yetish ehtimollari yigʻindisi (har setapning oʻz geometriyasi boʻyicha),
    Rw / Rl — TP1 ga yetgan / yetmagan savdolarning R yigʻindisi (zararsizlik chegarasi shulardan hisoblanadi). */
 const PRIOR={
- scalp:{n:128,h:63,s:64,R:16.58,Q:202.87,B:57.66,Rw:88.05,Rl:-71.47},
+ scalp:{n:75,h:42,s:31,R:10.37,Q:94.49,B:35.81,Rw:43.24,Rl:-32.87},
  weak:{n:175,h:69,s:106,R:-15.93,Q:288.61,B:74.58,Rw:103.27,Rl:-119.2},
- 'swing:gold:mkt':{n:244,h:70,s:108,R:40.18,Q:437.99,B:61.26,Rw:147.23,Rl:-107.05},
- 'swing:gold:lim':{n:60,h:20,s:33,R:-3.28,Q:94.37,B:19.79,Rw:30.68,Rl:-33.96},
+ 'swing:gold:mkt':{n:2899,h:689,s:1374,R:24.5,Q:4594.06,B:726.54,Rw:1402.74,Rl:-1378.24},
+ 'swing:gold:lim':{n:670,h:230,s:339,R:-13.09,Q:1060.32,B:221.93,Rw:356.44,Rl:-369.53},
  'swing:crypto:mkt':{n:640,h:159,s:313,R:7.3,Q:1082.62,B:160.16,Rw:330.06,Rl:-322.76},
  'swing:crypto:lim':{n:189,h:54,s:117,R:-49.83,Q:287.98,B:63.26,Rw:81.18,Rl:-131.01},
  'swing:fx:mkt':{n:192,h:43,s:95,R:-14.01,Q:304.83,B:48.67,Rw:86.22,Rl:-100.23},

@@ -35,3 +35,13 @@ Hafta oxiridagi tekis shamlar `LAB.clean` bilan olib tashlanadi. Narx oʻzgarish
 
 ## Cheklovlar
 Bitta bozor rejimi (hamma instrument tushgan), 5–7 oy, oltin qoidalari shu maʼlumotda tanlangan (in-sample), spred oʻrtacha qiymat, M15 ichidagi tartib nomaʼlum (SL birinchi deb olingan). Bu — kelajak haqida va'da emas, moliyaviy maslahat emas.
+
+## 6.9 yillik oltin tekshiruvi (v43)
+Natijalar — asosiy `README.md` dagi «Oltin: 6.9 yillik halol tekshiruv» boʻlimida. Skriptlar:
+| Skript | Nima qiladi |
+| --- | --- |
+| `walk_gold.js` | Robotning kun ichi dvigatelini (`LAB.walkIntra`) tarixda yurgizadi. Kirish: `M15.json`, `H1.json`, `H4.json` (UTC). `DATA=/yoʻl node research/walk_gold.js chiqish.json [boshlanish] [tugash]` (6.9 yil ≈ 6–7 daqiqa) |
+| `walk_scalp.js` | Skalp dvigatelini (`LAB.walkScalp`) M1 oynada yurgizadi (`m1.json` + `M15.json`) |
+| `mkprior.js` | Yurish fayllaridan `PRIOR` raqamlarini hisoblaydi (spreddan keyin; limit buy uchun ask tegishi sharti) |
+| `audit_lookahead.js` | Detektorlarni oldinga qarashga tekshiradi (sintetik qator, 3 soniya): kelajakni buzish va kirish shami yopilishini surish |
+Twelve Data vaqt belgisi Sidney vaqtida keladi (`Australia/Sydney`); UTC ga oʻtkazib saqlang.

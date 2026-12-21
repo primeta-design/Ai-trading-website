@@ -287,6 +287,10 @@
 "Details: {0} {1}",
 "Подробнее: {0} {1}"
 ],
+"Begona oynalar: qoidalar tanlanmagan 8 ta ≈2 haftalik M1 oyna (2023-mart — 2026-iyun), 75 savdo: TP1 ga 56% yetgan, oʻrtacha +0.14R (limit buy uchun narx kirishdan spred qadar pastga tushganda hisobga olingan). Bu ijobiy, lekin tasodifdan hali ajralmaydi: oyna boʻyicha 95% oraliq −0.15 … +0.38R. Daraja B — «isbotlanmagan».": [
+"Unseen windows: 8 M1 windows of about 2 weeks each (March 2023 — June 2026) that the rules were not tuned on, 75 trades: TP1 was reached 56% of the time, average +0.14R (a limit buy counts only if price fell below the entry by at least the spread). That is positive but still not distinguishable from chance: 95% interval across windows −0.15 … +0.38R. Grade B — \"not proven\".",
+"Невидимые окна: 8 окон M1 по ≈2 недели (март 2023 — июнь 2026), на которых правила не подбирались, 75 сделок: TP1 достигнут в 56%, в среднем +0.14R (лимитный buy учитывается, только если цена опустилась ниже входа не менее чем на спред). Это плюс, но от случайности пока не отличить: 95% интервал по окнам −0.15 … +0.38R. Уровень B — «не доказано»."
+],
 "Bekor": [
 "Cancelled",
 "Отменён"
@@ -2231,6 +2235,10 @@
 "Balance: better to take part of the profit and hold the rest risk-free ({0}).",
 "Баланс: лучше зафиксировать часть прибыли, а остаток держать без риска ({0})."
 ],
+"Namuna cheklangan (savdolar va davrlar kam): bozor rejimi oʻzgarsa natija boshqacha boʻlishi mumkin.": [
+"The sample is limited (few trades and periods): results may differ if the market regime changes.",
+"Выборка ограничена (мало сделок и периодов): при смене рыночного режима результат может быть другим."
+],
 "Namuna: raqamlar oʻylab topilgan, savdo uchun emas. Grafik tabidagi robotdan foydalaning yoki skrinshot yuklang.": [
 "Sample: the numbers are made up, not for trading. Use the robot on the Chart page or upload a screenshot.",
 "Пример: цифры выдуманы, не для торговли. Используйте робота на странице «График» или загрузите скриншот."
@@ -3930,6 +3938,10 @@
 "Web app manzili": [
 "Web app URL",
 "Адрес Web app"
+],
+"XAUUSD 8 ta begona oyna": [
+"XAUUSD: 8 unseen windows",
+"XAUUSD: 8 невидимых окон"
 ],
 "Xabarda lot hajmini koʻrsatish (balans va risk boʻyicha)": [
 "Show lot size in messages (from balance and risk)",
