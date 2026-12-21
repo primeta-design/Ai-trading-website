@@ -85,9 +85,9 @@ async function main() {
     const rows = (await db.q("SELECT t.chat_id, u.id AS uid, u.prefs, d.data->'set'->'v'->'v' AS v FROM tg t JOIN users u ON u.id=t.user_id LEFT JOIN docs d ON d.user_id=u.id")).rows;
     return rows.map(x => { const p = Object.assign({ thr: 90, sthr: 75, lot: true, cx: true, all: false }, x.prefs || {}); return { c: String(x.chat_id), uid: x.uid, p, l: BL.lang(p.lang), v: x.v && typeof x.v === 'object' ? x.v : null }; });
   }
-  // v44: shu chatga shu instrument/manba/yoʻnalishda allaqachon yuborilgan va hali yopilmagan signal bormi (foydalanuvchi «Kirmadim» deb belgilamagan boʻlsa).
+  // v44: shu chatga shu instrument/manba/yoʻnalishda allaqachon yuborilgan va hali yopilmagan signal bormi (foydalanuvchi «Kirmadim» yoki «Oʻtkazib yubordim» deb belgilamagan boʻlsa).
   // Boʻlsa yangisi takror: yuborilmaydi — bir yoʻnalishda xavf ikki-uch baravar yigʻilmasin. Yuborilmagan (chegaradan past) signal yangisini toʻsmaydi.
-  const holds = async (id, rec, c) => (await db.q("SELECT 1 FROM signals WHERE sym=$1 AND src=$2 AND dir=$3 AND st<>'closed' AND id<>$4 AND msgs @> $5::jsonb AND coalesce(marks->($6::text)->>'m','') <> 'miss' LIMIT 1",
+  const holds = async (id, rec, c) => (await db.q("SELECT 1 FROM signals WHERE sym=$1 AND src=$2 AND dir=$3 AND st<>'closed' AND id<>$4 AND msgs @> $5::jsonb AND coalesce(marks->($6::text)->>'m','') NOT IN ('no','miss') LIMIT 1",
     [rec.sym, rec.src, rec.dir, id, JSON.stringify([{ c: c.c }]), String(c.uid)])).rows.length > 0;
   async function onNew({ id, rec, feat }) {
     if (!tg || !tg.me()) return;
