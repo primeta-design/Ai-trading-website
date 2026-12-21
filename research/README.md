@@ -45,3 +45,16 @@ Natijalar — asosiy `README.md` dagi «Oltin: 6.9 yillik halol tekshiruv» boʻ
 | `mkprior.js` | Yurish fayllaridan `PRIOR` raqamlarini hisoblaydi (spreddan keyin; limit buy uchun ask tegishi sharti) |
 | `audit_lookahead.js` | Detektorlarni oldinga qarashga tekshiradi (sintetik qator, 3 soniya): kelajakni buzish va kirish shami yopilishini surish |
 Twelve Data vaqt belgisi Sidney vaqtida keladi (`Australia/Sydney`); UTC ga oʻtkazib saqlang.
+
+## Daraja reaksiyasi: Fibonachchi / SNR / yaxlit narx (v45)
+Natijalar — asosiy `README.md` dagi «Signal kam va ishonchsiz — nega?» boʻlimida. Maʼlumot: `M15.json`, `H1.json`, `H4.json` (`[t,o,h,l,c]`, UTC soniya, oltin 2020-01-24 … 2026-12-18; repoda yoʻq — katta). Hamma skript `DATA=/yoʻl` oladi, chiqish `OUT` (standart `DATA/out`; `ev.bin` ≈90 MB — repoga qoʻshmang).
+| Skript | Nima qiladi |
+| --- | --- |
+| `levels_test.js` | `assets/levels.js` testi: sintetik qatorlar (oyoqlar, Fib/uzaytma tegilgan-tegilmagan, zonalar, `reasons`, oldinga qaramaslik) + `node research/levels_test.js /yoʻl/gold6` bilan haqiqiy maʼlumot (42 tekshiruv) |
+| `levels/events.js` | 608 344 «birinchi tegish» hodisasi: qaytdi/oʻtib ketdi, reaksiya hajmi, 8 xil SL/TP natijasi; `ev.bin` yozadi (≈1 daqiqa) |
+| `levels/stat.js` | `ev.bin` dan jadval (`assets/levels.js` dagi `STAT`): daraja turi boʻyicha qaytish ulushi, kun boʻyicha klaster bootstrap 95% oraligʻi, tasodifiy chiziq nazorati |
+| `levels/oos.js` | 3 616 (guruh × SL/TP) kombinatsiya: <2024 da tanlab, 2024–2026-05 va undan keyin tekshirish (koʻp sinash tasodifini koʻrsatadi) |
+| `levels/setups.js`, `levels/setups_ana.js` | Tarixiy Day setaplar (`walk_gold.js` chiqishi) uchun kirishdagi daraja belgilari va ularning natijaga taʼsiri (TP1 %, oʻrtacha R, 3 davr) |
+| `levels/freq.js` | Takrorsiz setap soni (haftasiga) va natija, bal boʻyicha |
+Cheklov: bitta instrument (oltin) va bitta oʻsish davri; «qaytish» 1 ATR mezonida; koʻp sinashda tasodifiy «topilmalar» chiqadi — shuning uchun tasdiqlanmagan hech narsa signalga ball qoʻshmaydi.
+

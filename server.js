@@ -188,6 +188,10 @@ async function main() {
   const ACT = Object.assign({}, auth.ACT, {
     signals: { need: 'full', fn: async ({ b, u }) => { const per = [7, 30].includes(+b.per) ? +b.per : 0, src = ['intra', 'scalp'].includes(b.src) ? b.src : '', sym = brain.LAB.TD[String(b.sym || '').toUpperCase()] ? String(b.sym).toUpperCase() : '';
       const { rows, act, sum } = await brain.stats({ per, src, sym }), n = Math.max(20, Math.min(500, +b.n || 150)); return { ok: true, list: rows.slice(0, n).map(x => sigOut(x, u.id)), act: act.slice(0, 60).map(x => sigOut(x, u.id)), total: rows.length, sum, eng: brain.status(), prefs: u.prefs || {} }; } },
+    // v45: signal sabablari (^ tugmasi ochilganda): shartlar izohi + kirish atrofidagi va TP1 yoʻlidagi darajalar. Roʻyxat yengil qoladi, bu alohida olinadi.
+    why: { need: 'full', rl: ['why', 240, 6e4], fn: async ({ b }) => { const id = Math.floor(+b.id); if (!(id > 0 && id < 2e9)) return { ok: false, err: 'bad' };
+      const r = (await db.q('SELECT src,sc,feat FROM signals WHERE id=$1', [id])).rows[0]; if (!r) return { ok: false, err: 'none' }; const f = r.feat || {};
+      return { ok: true, id, src: r.src, sc: r.sc, ck: f.ck || null, why: f.why || null }; } },
     recs: { need: 'full', fn: async () => { const { rows } = await brain.stats(); return { ok: true, recs: rows.map(x => Object.assign({}, x.rec, { sid: x.id, dup: x.dup ? 1 : undefined, bad: x.bad ? 1 : undefined })) }; } },
     report: { need: 'full', rl: ['rep', 900, 36e5], fn: async ({ b, u }) => brain.report(b, u.id) },
     prefs: { need: 'full', fn: async ({ b, u }) => {   // Telegram uchun: chegara, til, lot va bekor xabarlari

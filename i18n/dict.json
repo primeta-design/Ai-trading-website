@@ -131,6 +131,14 @@
 "Mixed — no clear direction",
 "Смешанно — нет чёткого направления"
 ],
+"Asia H {0} olinib, narx qaytdi": [
+"Asia H {0} taken and price came back",
+"Снят Asia H {0}, цена вернулась"
+],
+"Asia L {0} olinib, narx qaytdi": [
+"Asia L {0} taken and price came back",
+"Снят Asia L {0}, цена вернулась"
+],
 "Authenticator ilovasidagi kod": [
 "Code from the Authenticator app",
 "Код из приложения Authenticator"
@@ -182,6 +190,10 @@
 "Bal boʻyicha": [
 "By score",
 "По баллу"
+],
+"Bal boʻyicha setap soni va natija": [
+"Setup count and result by score",
+"Количество сетапов и результат по баллу"
 ],
 "Bal oraligʻini natijaga qarab tanlang: faqat oʻrtacha natijasi barqaror musbat boʻlgan oraliqdan real savdo boshlang.": [
 "Choose the score range by results: start real trading only from a range whose average result is steadily positive.",
@@ -246,6 +258,10 @@
 "Balans {0}, risk {1}.": [
 "Balance {0}, risk {1}.",
 "Баланс {0}, риск {1}."
+],
+"Ball — sabablar yigʻindisi, yutish ehtimoli emas: tarixiy sinovda yuqori ball ham, daraja yonida kirish ham natijani yaxshilamagan.": [
+"The score is a sum of reasons, not a win probability: in historical tests neither a high score nor entering near a level improved the result.",
+"Балл — это сумма причин, а не вероятность выигрыша: в исторических тестах ни высокий балл, ни вход у уровня не улучшили результат."
 ],
 "Ball — strategiyalar bergan chek-roʻyxat, foiz emas. Aniqlik esa haqiqiy natijadan: shu turdagi setaplar tarixda {0} ga stopdan oldin necha foiz yetgan. Har setapning {1} masofasi boshqacha, shuning uchun avval tasodifiy kirishda shu masofada ehtimol hisoblanadi, soʻng tarixiy ustunlikning bir qismi qoʻshiladi. Robotning jonli savdolari qoʻshilgani sari jadval oʻzi yangilanadi.": [
 "The score is a checklist given by the strategies, not a percentage. Accuracy comes from real results: what share of such setups reached {0} before the stop historically. Every setup has a different {1} distance, so first the probability at that distance under random entry is computed, then a part of the historical edge is added. The table updates itself as the robot’s live trades accumulate.",
@@ -350,6 +366,10 @@
 "Bildirishnomalarni yoqing": [
 "Turn on notifications",
 "Включите уведомления"
+],
+"Bir joyda bir nechta daraja toʻplansa (konfluens) ham qaytish ortmadi. Reaksiya hajmi: oʻrtacha ≈{0} {1}, median ≈{2} {3} — tasodifiy chiziq bilan bir xil.": [
+"Even when several levels cluster in one place (confluence), the bounce rate did not rise. Reaction size: average ≈{0} {1}, median ≈{2} {3} — the same as a random line.",
+"Даже когда в одном месте сходится несколько уровней (конфлюэнс), доля отскоков не выросла. Размер реакции: в среднем ≈{0} {1}, медиана ≈{2} {3} — как у случайной линии."
 ],
 "Bir nechta juftlik {0} da · bosing — grafikda ochiladi": [
 "Several pairs on {0} · tap to open on the chart",
@@ -583,6 +603,14 @@
 "This setup’s {0} is {1} away (in stop sizes): even if price moved randomly, it would reach it ≈{2} of the time.",
 "Расстояние до {0} у этого сетапа — {1} (в размерах стопа): при случайном движении цены его достигали бы примерно в {2} случаев."
 ],
+"Bu signal eski versiyada yozilgan — sabablar saqlanmagan.": [
+"This signal was created in an older version — the reasons were not saved.",
+"Этот сигнал создан в старой версии — причины не сохранены."
+],
+"Bu signalda daraja maʼlumoti saqlanmagan.": [
+"No level data was saved for this signal.",
+"Для этого сигнала данные об уровнях не сохранены."
+],
 "Bu sozlamani sayt egasi oʻzgartiradi. Hozir: bal ≥{0} boʻlsa darhol.": [
 "The site owner changes this setting. Now: at market when score ≥{0}.",
 "Эту настройку меняет владелец сайта. Сейчас: по рынку при балле ≥{0}."
@@ -642,6 +670,14 @@
 "Bugungi savdo sessiyalari (mahalliy vaqt):": [
 "Today's trading sessions (local time):",
 "Торговые сессии сегодня (местное время):"
+],
+"Bugungi savdo sessiyalari (mahalliy vaqt): London {0} {1}–{2} New York {3} {4}–{5} Osiyo {6}–{7}": [
+"Today’s trading sessions (local time): London {0} {1}–{2} New York {3} {4}–{5} Asia {6}–{7}",
+"Торговые сессии сегодня (местное время): Лондон {0} {1}–{2} Нью-Йорк {3} {4}–{5} Азия {6}–{7}"
+],
+"Bugungi savdo sessiyalari (mahalliy vaqt): New York {0} {1}–{2} Osiyo {3}–{4} London {5} {6}–{7}": [
+"Today’s trading sessions (local time): New York {0} {1}–{2} Asia {3}–{4} London {5} {6}–{7}",
+"Торговые сессии сегодня (местное время): Нью-Йорк {0} {1}–{2} Азия {3}–{4} Лондон {5} {6}–{7}"
 ],
 "Bugungi savdo sessiyalari (mahalliy vaqt): Osiyo {0}–{1} London {2} {3}–{4} New York {5} {6}–{7}": [
 "Today's trading sessions (local time): Asia {0}–{1} London {2} {3}–{4} New York {5} {6}–{7}",
@@ -771,6 +807,10 @@
 "Grade",
 "Класс"
 ],
+"Daraja — kuzatish joyi, kirish signali emas. Oltinda {0} yillik sinovda Fibonachchi, swing, yaxlit narx va kecha/hafta darajalaridan qaytish tasodifiy chiziqdan farq qilmagan (hisob-kitob: Signallar sahifasi).": [
+"A level is a place to watch, not an entry signal. In a {0}-year test on gold, bounces from Fibonacci, swing, round-number and day/week levels did not differ from a random line (calculations: Signals page).",
+"Уровень — место для наблюдения, а не сигнал входа. В {0}-летнем тесте на золоте отскоки от уровней Фибоначчи, свингов, круглых чисел и уровней дня/недели не отличались от случайной линии (расчёты: страница «Сигналы»)."
+],
 "Daraja: isbotlangan — {0}+ savdoda tasodifdan ishonchli ustun; umidli — foyda bor, lekin hali isbotlanmagan; noaniq — foyda deyarli yoʻq yoki savdo kam; zaif — tarixda zarar bergan.": [
 "Grade: proven — a reliable edge over chance with {0}+ trades; promising — profitable, but not proven yet; unclear — profit close to zero or too few trades; weak — lost money historically.",
 "Класс: доказано — надёжное превосходство над случайностью при {0}+ сделках; перспективно — есть прибыль, но пока не доказано; неясно — прибыль около нуля или мало сделок; слабо — исторически приносил убыток."
@@ -782,6 +822,10 @@
 "Darajalar tahlildan keyin shu yerda chiziladi": [
 "Levels will be drawn here after the analysis",
 "Уровни появятся здесь после анализа"
+],
+"Darajalar:": [
+"Levels:",
+"Уровни:"
 ],
 "Darhol (bal ≥{0}) — tavsiya": [
 "At market (score ≥{0}) — recommended",
@@ -959,6 +1003,10 @@
 "Fib",
 "Fib"
 ],
+"Fib uzaytma {0} · {1} oyoq": [
+"Fib extension {0} · {1} swing",
+"Fib расширение {0} · свинг {1}"
+],
 "Fib {0}": [
 "Fib {0}",
 "Fib {0}"
@@ -966,6 +1014,10 @@
 "Fib {0} (impuls choʻqqisi)": [
 "Fib {0} (impulse extreme)",
 "Fib {0} (вершина импульса)"
+],
+"Fib {0} · {1} oyoq": [
+"Fib {0} · {1} swing",
+"Fib {0} · свинг {1}"
 ],
 "Fibonacci": [
 "Fibonacci",
@@ -978,6 +1030,14 @@
 "Fibonachchi": [
 "Fibonacci",
 "Фибоначчи"
+],
+"Fibonachchi va {0} haqiqatan ishlaydimi?": [
+"Do Fibonacci and {0} really work?",
+"Действительно ли работают Фибоначчи и {0}?"
+],
+"Fibonachchi {0} dan qaytish tasodifiy chiziqdan sezilarli farq qilmaydi: boshqa nisbatlar ({1} {2} {3}) ham shunday.": [
+"A bounce from Fibonacci {0} does not differ meaningfully from a random line: the other ratios ({1} {2} {3}) are the same.",
+"Отскок от Фибоначчи {0} заметно не отличается от случайной линии: остальные коэффициенты ({1} {2} {3}) — так же."
 ],
 "File → Open Data Folder → {0} → Experts": [
 "File → Open Data Folder → {0} → Experts",
@@ -998,6 +1058,10 @@
 "Foydalanuvchilar": [
 "Users",
 "Пользователи"
+],
+"Fundamental hisobga olinmadi — bal texnik shartlardan hisoblandi.": [
+"Fundamentals were not taken into account — the score is based on the technical conditions.",
+"Фундаментал не учтён — балл посчитан по техническим условиям."
 ],
 "Fundamental tahlil eskirgan — «Yangilash» ni bosing. Hozircha bal texnik shartlardan.": [
 "Fundamental analysis is outdated — press \"Refresh\". For now the score uses technical conditions.",
@@ -1115,6 +1179,10 @@
 "The week is about to close — no new scalps, day-trade analysis keeps running",
 "Неделя скоро закроется — новые скальпы не открываются, дневной анализ работает"
 ],
+"Haftasiga": [
+"Per week",
+"В неделю"
+],
 "Hajm": [
 "Volume",
 "Объём"
@@ -1203,6 +1271,10 @@
 "The spread is deducted from every trade. Average result {0} (before: {1}), maximum drawdown {2} (before: {3}). “Control” is the period that was not used when the rules were chosen. The rules were tuned on most of the remaining data, so the total looks better than reality. In the control period {4} ({5} trades) — that is not yet distinguishable from chance. Not a guarantee: try it on a demo account first; results build up in «Signal analysis».",
 "Спред вычтен из каждой сделки. Средний результат {0} (раньше {1}), максимальная просадка {2} (раньше {3}). «Контроль» — период, который не использовался при подборе правил. Правила подбирались на большей части остальных данных, поэтому итог выглядит лучше, чем есть на самом деле. В контрольном периоде {4} ({5} сделок) — это пока не отличить от случайности. Не гарантия: сначала проверьте на демо-счёте; результаты накапливаются в «Анализе сигналов»."
 ],
+"Har tegishda savdo qilish (turli {0}/{1} juftliklari) spreddan keyin hamma turda manfiy chiqdi. {2} kombinatsiyadan oʻqitish davrida yaxshi koʻringan {3} tasining {4} tasi keyingi ikki davrda ham plyusda — tasodif doirasida.": [
+"Trading every touch (various {0}/{1} pairs) was negative after spread in every variant. Of {2} combinations, {3} looked good in the training period, and only {4} of them were also positive in the next two periods — within chance.",
+"Вход на каждом касании (разные пары {0}/{1}) после спреда везде давал минус. Из {2} комбинаций {3} хорошо смотрелись на обучающем периоде, и лишь {4} из них остались в плюсе и в следующих двух периодах — в пределах случайности."
+],
 "Harakat sekinlashdi: shamlar kichik va ikki tomonga.": [
 "Movement slowed: small candles in both directions.",
 "Движение замедлилось: свечи маленькие и в обе стороны."
@@ -1238,6 +1310,10 @@
 "Hisoblangan lot {0} — minimal {1} dan kichik. {2} bilan risk {3} boʻladi.": [
 "Calculated lot {0} is below the minimum {1}. With {2} the risk is {3}.",
 "Расчётный лот {0} меньше минимального {1}. С {2} риск будет {3}."
+],
+"Hisoblanmadi": [
+"Not calculated",
+"Не рассчитано"
 ],
 "Hisoblashda xato": [
 "Calculation error",
@@ -1480,8 +1556,8 @@
 "В течение торгового дня"
 ],
 "Ishonch omillari · asosiy {0} ball + quyidagilar": [
-"Confidence factors · base {0} points + the following",
-"Факторы уверенности · база {0} баллов + следующие"
+"Confidence factors · base {0} points + the ones below",
+"Факторы доверия · базовые {0} баллов + нижеследующие"
 ],
 "Ishonch yuqori ({0}+): zonani kutmasdan, hozirgi narxda kirish — {1} va {2} quyida.": [
 "High confidence ({0}+): enter at the current price without waiting for the zone — {1} and {2} below.",
@@ -1514,6 +1590,10 @@
 "Jami natija": [
 "Total result",
 "Итог"
+],
+"Jami {0} shartdan {1} tasi bajarilgan · ball beradigan {2}/{3}": [
+"{1} of {0} conditions met · scoring {2}/{3}",
+"Выполнено {1} из {0} условий · дают балл {2}/{3}"
 ],
 "Jamlanma natija": [
 "Cumulative result",
@@ -1554,6 +1634,10 @@
 "Jonli: {0} {1} — bal {2}/{3} Kirish zonasi {4}–{5}, {6} {7}, {8} {9}.": [
 "Live: {0} {1} — score {2}/{3} Entry zone {4}–{5}, {6} {7}, {8} {9}.",
 "Онлайн: {0} {1} — балл {2}/{3} Зона входа {4}–{5}, {6} {7}, {8} {9}."
+],
+"Joriy narx": [
+"Current price",
+"Текущая цена"
 ],
 "Joylandi. Endi «Saqlash va tekshirish» ni bosing.": [
 "Pasted. Now press \"Save and check\".",
@@ -1602,6 +1686,10 @@
 "Juma kechqurun — yangi skalp yoʻq": [
 "Friday evening — no new scalps",
 "Пятница вечером — новых скальпов нет"
+],
+"Juma — tarixda natija yomonroq": [
+"Friday — historically a worse result",
+"Пятница — исторически результат хуже"
 ],
 "Jurnal": [
 "Journal",
@@ -1667,6 +1755,10 @@
 "Few trades",
 "Мало сделок"
 ],
+"Kam · {0}+": [
+"Few · {0}+",
+"Мало · {0}+"
+],
 "Kanal oʻrtasida": [
 "Middle of the channel",
 "Середина канала"
@@ -1702,6 +1794,22 @@
 "Kech: narx kirishdan {0}R uzoqlashdi — quvmang, keyingi qaytishni kuting.": [
 "Late: price moved {0}R away from the entry — don't chase, wait for the next pullback.",
 "Поздно: цена ушла на {0}R от входа — не догоняйте, ждите следующий откат."
+],
+"Kecha/hafta": [
+"Prev. day/week",
+"Пред. день/неделя"
+],
+"Kecha/hafta {0}": [
+"Prev. day/week {0}",
+"Пред. день/неделя {0}"
+],
+"Kechagi High": [
+"Yesterday’s High",
+"Максимум вчера"
+],
+"Kechagi Low": [
+"Yesterday’s Low",
+"Минимум вчера"
 ],
 "Kechagi high": [
 "Yesterday's high",
@@ -1831,6 +1939,10 @@
 "Entry (now)",
 "Вход (сейчас)"
 ],
+"Kirish atrofidagi darajalar · ±{0} {1}": [
+"Levels around entry · ±{0} {1}",
+"Уровни у входа · ±{0} {1}"
+],
 "Kirish bajarildi — savdo ochiq": [
 "Entry filled — trade open",
 "Вход исполнен — сделка открыта"
@@ -1838,6 +1950,10 @@
 "Kirish bajarildi — savdo ochiq, natija kuzatilmoqda.": [
 "Entry filled — trade open, tracking the result.",
 "Вход исполнен — сделка открыта, результат отслеживается."
+],
+"Kirish diapazonning {0} qismida": [
+"Entry in the {0} part of the range",
+"Вход в {0} части диапазона"
 ],
 "Kirish diapazonning {0} qismida — premium": [
 "Entry in the {0} part of the range — premium",
@@ -1959,9 +2075,17 @@
 "Enter the {0}/{1} rate in contract settings.",
 "Укажите курс {0}/{1} в параметрах контракта."
 ],
+"Koʻp · {0}+": [
+"Many · {0}+",
+"Много · {0}+"
+],
 "Koʻproq koʻrsatish": [
 "Show more",
 "Показать ещё"
+],
+"Koʻproq signal — koʻproq savdo, lekin sifati bir xil: tarixda yuqori ball natijani yaxshilamagan. Kam signal xato emas — tanlov. Risk kichik boʻlsin.": [
+"More signals means more trades, but the same quality: historically a higher score did not improve the result. Fewer signals is not a mistake — it is a choice. Keep the risk small.",
+"Больше сигналов — больше сделок, но качество то же: исторически высокий балл результат не улучшал. Мало сигналов — не ошибка, а выбор. Держите риск небольшим."
 ],
 "Koʻrinish": [
 "View",
@@ -2135,6 +2259,14 @@
 "London",
 "Лондон"
 ],
+"London High": [
+"London High",
+"Максимум Лондона"
+],
+"London Low": [
+"London Low",
+"Минимум Лондона"
+],
 "London close": [
 "London close",
 "Закрытие Лондона"
@@ -2230,6 +2362,10 @@
 "Maʼlumot olinmadi": [
 "Couldn't load data",
 "Не удалось получить данные"
+],
+"Maʼlumot uchun, ball bermaydi": [
+"For reference — gives no points",
+"Для справки — баллов не даёт"
 ],
 "Maʼlumot yetarli emas": [
 "Not enough data",
@@ -2331,6 +2467,10 @@
 "Price above the cloud, Tenkan > Kijun",
 "Цена выше облака, Tenkan > Kijun"
 ],
+"Narx darajaga birinchi marta tegsa, qaysi biri oldin boʻldi: {0} {1} ga qaytdimi yoki {2} {3} oʻtib ketdimi? {4}–{5} yillik oltin, {6} mingdan ortiq tegish. Tasodifiy chiziqlar ham shu oʻlchovda ≈{7} beradi — mezon shu. Jadval {8} daraja turlari uchun ({9} ham shunga oʻxshash). Qizil — tasodifiy chiziqdan sezilarli past: narx koʻproq oʻtib ketgan.": [
+"When price touches a level for the first time, what came first: a move back of {0} {1}, or a break through by {2} {3}? Gold {4}–{5}, more than {6} thousand touches. Random lines also give ≈{7} on this measure — that is the benchmark. The table is for {8} level types ({9} is similar). Red — clearly below the random line: price broke through more often.",
+"Когда цена впервые касается уровня, что случилось раньше: откат на {0} {1} или пробой на {2} {3}? Золото {4}–{5}, более {6} тыс. касаний. Случайные линии по этой мере тоже дают ≈{7} — это эталон. Таблица — для типов уровней {8} (для {9} похоже). Красный — заметно ниже случайной линии: цену пробивали чаще."
+],
 "Narx diapazonning pastki qismida (discount): davom etishdan oldin pullback boʻlishi mumkin.": [
 "Price is in the lower part of the range (discount): a pullback may come before continuation.",
 "Цена в нижней части диапазона (discount): перед продолжением возможен откат."
@@ -2402,6 +2542,10 @@
 "Narx kutilmoqda · yana ~{0} soat": [
 "Waiting for price · ~{0} h left",
 "Ожидаем цену · ещё ~{0} ч"
+],
+"Narx qayerda reaksiya berishi mumkin: Fibonachchi, swing, yaxlit narx, kecha va hafta High/Low darajalari. Bu maʼlumot uchun — signalga ball qoʻshmaydi.": [
+"Where price may react: Fibonacci, swing, round numbers, yesterday’s and last week’s High/Low levels. For information only — it adds no score to a signal.",
+"Где цена может отреагировать: Фибоначчи, свинги, круглые числа, максимумы/минимумы вчера и прошлой недели. Только для информации — балл сигналу не добавляет."
 ],
 "Narx qaytsa, qayta kirish zonasi: {0} {1} {2}–{3}.": [
 "If price returns, the re-entry zone: {0} {1} {2}–{3}.",
@@ -2547,6 +2691,10 @@
 "Why did most of them fail?",
 "Почему большинство сигналов не сработало?"
 ],
+"Nega signal kam? Signal soni": [
+"Why so few signals? Signal volume",
+"Почему мало сигналов? Количество сигналов"
+],
 "Nega zona emas:": [
 "Why not the zone:",
 "Почему не зона:"
@@ -2635,6 +2783,10 @@
 "Previous {0}K",
 "Пред. {0}K"
 ],
+"Oltin, Day trade, {0} yillik tarix, takrorlarsiz: haftasiga ≈{1} ta setap, shundan ≈{2} tasida narx kirish darajasiga keladi. Bal ≥{3} — bozor narxida darhol, {4}–{5} va undan past — zonaga limit buyurtma ({6} tadan {7} tasi ishlaydi).": [
+"Gold, Day trade, {0} years of history, without duplicates: ≈{1} setups per week, of which price reaches the entry level in ≈{2}. Score ≥{3} — instantly at market, {4}–{5} and below — a limit order into the zone ({7} of {6} fill).",
+"Золото, Day trade, история {0} лет, без дублей: ≈{1} сетапов в неделю, из них цена доходит до уровня входа примерно в {2}. Балл ≥{3} — сразу по рынку, {4}–{5} и ниже — лимитный ордер в зону (срабатывает {7} из {6})."
+],
 "Opsion maʼlumoti yoʻq": [
 "No options data",
 "Нет данных по опционам"
@@ -2646,6 +2798,14 @@
 "Osiyo": [
 "Asia",
 "Азия"
+],
+"Osiyo High": [
+"Asia High",
+"Максимум Азии"
+],
+"Osiyo Low": [
+"Asia Low",
+"Минимум Азии"
 ],
 "Osiyo diapazoni": [
 "Asian range",
@@ -2763,6 +2923,10 @@
 "Medium",
 "Среднее"
 ],
+"Oʻrta · {0}+": [
+"Medium · {0}+",
+"Средне · {0}+"
+],
 "Oʻrtacha": [
 "Average",
 "Среднее"
@@ -2774,6 +2938,10 @@
 "Oʻrtacha natija": [
 "Average result",
 "Средний результат"
+],
+"Oʻrtacha natija hamma qatorda ≈{0}: tasodif doirasida. {1} foizi kirish turiga bogʻliq (bozor narxida ≈{2}, zonadan limit bilan ≈{3}) — shuning uchun asosiy koʻrsatkich oʻrtacha R.": [
+"The average result is ≈{0} in every row: within chance. The {1} rate depends on the entry type (at market ≈{2}, limit from the zone ≈{3}) — so the main metric is the average R.",
+"Средний результат во всех строках ≈{0}: в пределах случайности. Доля {1} зависит от типа входа (по рынку ≈{2}, лимитка из зоны ≈{3}) — поэтому главный показатель — средний R."
 ],
 "Oʻrtacha savdo": [
 "Average trade",
@@ -2802,6 +2970,14 @@
 "Oʻsish": [
 "Rising",
 "Рост"
+],
+"Oʻtgan hafta High": [
+"Last week’s High",
+"Максимум прошлой недели"
+],
+"Oʻtgan hafta Low": [
+"Last week’s Low",
+"Минимум прошлой недели"
 ],
 "Oʻtgan kunning tasodifiy joyi ochiladi — keyingi shamlarni bilmaysiz. {0} yoki {1} bosing, soʻng shamlarni birma-bir oching. Pul ishlatilmaydi.": [
 "A random spot from a past day opens — you don't know the next candles. Press {0} or {1}, then reveal candles one by one. No money is used.",
@@ -2927,6 +3103,10 @@
 "Opposite position — not an entry rule",
 "Встречная позиция — не правило входа"
 ],
+"Qarshilik (yuqorida)": [
+"Resistance (above)",
+"Сопротивление (выше)"
+],
 "Qattiq ohang (hawkish)": [
 "Hawkish tone",
 "Жёсткий тон (hawkish)"
@@ -2951,6 +3131,10 @@
 "Pullback not deeper than {0}",
 "Откат не глубже {0}"
 ],
+"Qaytish {0} · {1} {2}–{3}": [
+"Pullback {0} · {1} {2}–{3}",
+"Откат {0} · {1} {2}–{3}"
+],
 "Qaytishda likvidlik olinmagan": [
 "No liquidity was taken on the pullback",
 "На откате ликвидность не снята"
@@ -2967,9 +3151,13 @@
 "Manual",
 "Вручную"
 ],
+"Qoʻllab-quvvat (pastda)": [
+"Support (below)",
+"Поддержка (ниже)"
+],
 "Qoʻshimcha belgilar": [
-"Extra signals",
-"Доп. признаки"
+"Additional signs",
+"Дополнительные признаки"
 ],
 "Qoʻshimcha belgilar · maʼlumot uchun, ball bermaydi": [
 "Extra signals · for information, no score",
@@ -2994,6 +3182,10 @@
 "R:R kamida {0}": [
 "R:R at least {0}",
 "R:R не меньше {0}"
+],
+"Reaksiya xaritasi": [
+"Reaction map",
+"Карта реакций"
 ],
 "Rejim": [
 "Mode",
@@ -3098,6 +3290,18 @@
 "S/R:": [
 "S/R:",
 "S/R:"
+],
+"Sabablar yuklanmadi. Keyinroq qayta urinib koʻring.": [
+"Reasons did not load. Try again later.",
+"Причины не загрузились. Повторите позже."
+],
+"Sabablar yuklanmoqda…": [
+"Loading reasons…",
+"Загрузка причин…"
+],
+"Sabablar:": [
+"Reasons:",
+"Причины:"
 ],
 "Sana": [
 "Date",
@@ -3275,6 +3479,10 @@
 "Between sessions",
 "Между сессиями"
 ],
+"Sessiyalar orasida": [
+"Between sessions",
+"Между сессиями"
+],
 "Sessiya…": [
 "Session…",
 "Сессия…"
@@ -3290,6 +3498,10 @@
 "Setap kutilmoqda": [
 "Waiting for a setup",
 "Ждём сетап"
+],
+"Setap tuzilishi ({0})": [
+"Setup structure ({0})",
+"Структура сетапа ({0})"
 ],
 "Setap tuzilishi ({0}) · maʼlumot uchun, ball bermaydi": [
 "Setup structure ({0}) · for information, adds no points",
@@ -3322,6 +3534,10 @@
 "Sham yopilishigacha": [
 "Time to candle close",
 "До закрытия свечи"
+],
+"Shiftdan oldin likvidlik olinmagan": [
+"No liquidity was taken before the shift",
+"Перед сдвигом ликвидность не снята"
 ],
 "Shu baldan yuqori setaplar Telegramga va telefonga xabar boʻlib keladi. Hamma setaplar baribir Signallar tabida saqlanadi.": [
 "Setups at or above this score come to Telegram and your phone. All setups are still saved on the Signals page.",
@@ -3362,6 +3578,10 @@
 "Signal matnini nusxalash": [
 "Copy signal text",
 "Скопировать текст сигнала"
+],
+"Signal soni": [
+"Signal volume",
+"Количество сигналов"
 ],
 "Signal va lot": [
 "Signal and lot",
@@ -3671,6 +3891,22 @@
 "Supertrend — not enough history on this timeframe",
 "Supertrend — на этом таймфрейме недостаточно истории"
 ],
+"Swing": [
+"Swing",
+"Swing"
+],
+"Swing High · {0}": [
+"Swing High · {0}",
+"Swing High · {0}"
+],
+"Swing Low · {0}": [
+"Swing Low · {0}",
+"Swing Low · {0}"
+],
+"Swing {0}": [
+"Swing {0}",
+"Swing {0}"
+],
 "Tahlil qilish": [
 "Analyze",
 "Анализировать"
@@ -3775,6 +4011,10 @@
 "Random",
 "Случайный"
 ],
+"Tasodifiy chiziq (nazorat)": [
+"Random line (control)",
+"Случайная линия (контроль)"
+],
 "Tasodifiy kirishda ≈{0}": [
 "Random entry ≈{0}",
 "Случайный вход ≈{0}"
@@ -3814,6 +4054,10 @@
 "Telegram bot — {0}/{1} xabar": [
 "Telegram bot — {0}/{1} alerts",
 "Telegram-бот — уведомления {0}/{1}"
+],
+"Telegram va ogohlantirishlar faqat chegaradan yuqori balli setaplarni yuboradi. Sizning chegarangiz:": [
+"Telegram and alerts only send setups scoring above the threshold. Your thresholds:",
+"Telegram и уведомления присылают только сетапы с баллом выше порога. Ваши пороги:"
 ],
 "Telegramda": [
 "In Telegram",
@@ -3983,6 +4227,10 @@
 "No edge",
 "Без преимущества"
 ],
+"Uzaytmalar ({0} {1} {2}) va yaxlit narxlar, kecha/hafta High da narx tasodifiydan koʻproq oʻtib ketgan: oltin {3} dan beri oʻsgan, shuning uchun choʻqqilar koʻproq buzilgan.": [
+"Price broke through extensions ({0} {1} {2}), round numbers and yesterday/last-week Highs more often than random: gold has been rising since {3}, so highs were broken more often.",
+"Расширения ({0} {1} {2}), круглые числа и максимумы вчера/прошлой недели цена пробивала чаще случайного: золото росло с {3}, поэтому максимумы пробивались чаще."
+],
 "Uzish": [
 "Disconnect",
 "Отключить"
@@ -4042,6 +4290,10 @@
 "Xavfli — hisobni yoʻqotish ehtimoli katta, ishlatilmaydi": [
 "Dangerous — high chance of blowing the account, not used",
 "Опасно — высокий риск слить счёт, не используется"
+],
+"Xulosa: Fibonachchi va {0} — kuzatish joyi hamda stop/maqsad uchun maʼlumot. Ular yolgʻiz kirish signali sifatida aniqlikni oshirmaydi, shuning uchun ball ham ular bilan boʻrttirilmadi.": [
+"Conclusion: Fibonacci and {0} are places to watch and information for stops/targets. On their own as an entry signal they do not improve accuracy, so the score is not inflated with them.",
+"Вывод: Фибоначчи и {0} — места для наблюдения и информация для стопа/цели. Как самостоятельный сигнал входа они точность не повышают, поэтому балл за них не завышается."
 ],
 "Yana {0} ta — «Signallar tahlili»da.": [
 "{0} more — in «Signal analysis».",
@@ -4119,6 +4371,10 @@
 "News, scenarios, ideas",
 "Новости, сценарии, идеи"
 ],
+"Yaqin atrofda daraja yoʻq.": [
+"No levels nearby.",
+"Рядом уровней нет."
+],
 "Yaqin kunlarda kuchli yangilik yoʻq.": [
 "No high-impact news in the coming days.",
 "В ближайшие дни важных новостей нет."
@@ -4126,6 +4382,18 @@
 "Yashirish": [
 "Hide",
 "Скрыть"
+],
+"Yaxlit narx": [
+"Round number",
+"Круглое число"
+],
+"Yaxlit narx {0}": [
+"Round number {0}",
+"Круглое число {0}"
+],
+"Yaxlit narx · {0} ning karralisi": [
+"Round number · multiples of {0}",
+"Круглое число · кратное {0}"
 ],
 "Yaxshi setap": [
 "Good setup",
@@ -4346,6 +4614,10 @@
 "Zonalar:": [
 "Zones:",
 "Зоны:"
+],
+"allaqachon tegilgan": [
+"already touched",
+"уже тестировался"
 ],
 "aniq yoʻnalish yoʻq": [
 "no clear direction",
@@ -4955,6 +5227,10 @@
 "add: on your phone tap \"Open in app\" or enter the key manually.",
 "добавьте: на телефоне нажмите «Открыть в приложении» или введите ключ вручную."
 ],
+"range": [
+"range",
+"флэт"
+],
 "resistance {0} strong": [
 "resistance {0} strong",
 "сопротивление {0} сильное"
@@ -5047,6 +5323,18 @@
 "analysis",
 "анализ"
 ],
+"tarixda {0} qaytgan · tasodifiy chiziqda {1}": [
+"bounced {0} historically · random line {1}",
+"отскок в истории {0} · у случайной линии {1}"
+],
+"tarixda {0} qaytgan · tasodifiy chiziqda {1} · koʻproq oʻtib ketgan": [
+"bounced {0} historically · random line {1} · broke through more often",
+"отскок в истории {0} · у случайной линии {1} · пробивали чаще"
+],
+"tarixda {0} qaytgan · tasodifiy chiziqda {1} · koʻproq qaytgan": [
+"bounced {0} historically · random line {1} · bounced more often",
+"отскок в истории {0} · у случайной линии {1} · отскакивали чаще"
+],
 "tarixda {0} savdoga": [
 "historically {0} per trade",
 "в истории {0} на сделку"
@@ -5062,6 +5350,10 @@
 "tasodifiy kirishda ≈{0}": [
 "≈{0} with random entries",
 "≈{0} при случайном входе"
+],
+"tegilgan": [
+"touched",
+"тронут"
 ],
 "telefonda «Ilovada ochish» ni bosing yoki kalitni qoʻlda kiriting.": [
 "on your phone tap \"Open in app\" or enter the key manually.",
@@ -5106,6 +5398,10 @@
 "yana {0} daqiqa": [
 "{0} min left",
 "ещё {0} мин"
+],
+"yana {0} ta nuqta": [
+"{0} more points",
+"ещё точек: {0}"
 ],
 "yana ~{0} soat": [
 "~{0} h left",
@@ -5259,6 +5555,14 @@
 "{0} CHoCH impulse",
 "импульс {0} CHoCH"
 ],
+"{0} CHoCH {1} — pastga burilish": [
+"{0} CHoCH {1} — turn down",
+"{0} CHoCH {1} — разворот вниз"
+],
+"{0} CHoCH {1} — yuqoriga burilish": [
+"{0} CHoCH {1} — turn up",
+"{0} CHoCH {1} — разворот вверх"
+],
 "{0} Keys": [
 "{0} Keys",
 "{0} Keys"
@@ -5278,6 +5582,14 @@
 "{0} bullish CHoCH {1}": [
 "{0} bullish CHoCH {1}",
 "{0} бычий CHoCH {1}"
+],
+"{0} bullish {1} {2}–{3}": [
+"{0} bullish {1} {2}–{3}",
+"{0} бычий {1} {2}–{3}"
+],
+"{0} buzildi": [
+"{0} invalidated",
+"{0} пробит"
 ],
 "{0} choʻqqi": [
 "{0} high",
@@ -5306,6 +5618,14 @@
 "{0} da pastga CHoCH boʻlsa": [
 "if there's a bearish CHoCH on {0}",
 "если на {0} будет CHoCH вниз"
+],
+"{0} da pastga CHoCH kutilmoqda": [
+"Waiting for a downward CHoCH on {0}",
+"Ждём CHoCH вниз на {0}"
+],
+"{0} da pastga CHoCH/{1} yoʻq": [
+"No downward CHoCH/{1} on {0}",
+"На {0} нет CHoCH/{1} вниз"
 ],
 "{0} da pozitsiyaning yarmini yoping va {1} ni kirish narxiga (breakeven) suring, qolganini {2} gacha olib boring.": [
 "At {0} close half the position and move the {1} to the entry price (breakeven); run the rest to {2}.",
@@ -5343,6 +5663,14 @@
 "closing half at {0} gives {1}",
 "закрыв половину на {0}, получите {1}"
 ],
+"{0} da yuqoriga CHoCH kutilmoqda": [
+"Waiting for an upward CHoCH on {0}",
+"Ждём CHoCH вверх на {0}"
+],
+"{0} da yuqoriga CHoCH/{1} yoʻq": [
+"No upward CHoCH/{1} on {0}",
+"На {0} нет CHoCH/{1} вверх"
+],
 "{0} da {1} CHoCH yoki {2} kutilmoqda (oldin qarama-qarshi likvidlik olinsa yaxshi).": [
 "Waiting for a {1} CHoCH or {2} on {0} (better if opposite liquidity is taken first).",
 "Ждём CHoCH {1} или {2} на {0} (лучше, если сначала снимут противоположную ликвидность)."
@@ -5350,6 +5678,10 @@
 "{0} da {1} CHoCH/{2} yoʻq": [
 "No {1} CHoCH/{2} on {0}",
 "Нет CHoCH {1}/{2} на {0}"
+],
+"{0} dan past": [
+"Below {0}",
+"Ниже {0}"
 ],
 "{0} daqiqa oldin yangilandi": [
 "updated {0} min ago",
@@ -5402,6 +5734,10 @@
 "{0} hisobotini yuklash": [
 "Upload {0} report",
 "Загрузить отчёт {0}"
+],
+"{0} ichida": [
+"inside {0}",
+"внутри {0}"
 ],
 "{0} ichida {1}": [
 "{1} inside {0}",
@@ -5500,8 +5836,8 @@
 "Модель {0}"
 ],
 "{0} momentum: {1} da ≥{2} {3} da ≤{4}": [
-"{0} momentum: {1} ≥{2} on {3}, ≤{4}",
-"{0} моментум: {1} ≥{2} на {3}, ≤{4}"
+"{0} momentum: {1} at ≥{2} {3} at ≤{4}",
+"{0} моментум: {1} при ≥{2} {3} при ≤{4}"
 ],
 "{0} mos emas": [
 "{0} not aligned",
@@ -5519,6 +5855,10 @@
 "{0} is on the wrong side.",
 "{0} не с той стороны."
 ],
+"{0} pastligi {1} olindi": [
+"{0} low {1} swept",
+"Снят минимум {0} {1}"
+],
 "{0} pip, {1} lot": [
 "{0} pip, {1} lot",
 "{0} пипс, {1} лот"
@@ -5530,6 +5870,10 @@
 "{0} resistance {1}": [
 "{0} resistance {1}",
 "{0} сопротивление {1}"
+],
+"{0} sabab": [
+"reasons: {0}",
+"причин: {0}"
 ],
 "{0} savdo": [
 "{0} trades",
@@ -5602,6 +5946,10 @@
 "{0} ta": [
 "{0}",
 "{0} шт."
+],
+"{0} ta daraja": [
+"levels: {0}",
+"уровней: {0}"
 ],
 "{0} ta oʻsish, {1} ta neytral, {2} ta tushish": [
 "{0} rising, {1} neutral, {2} falling",
@@ -5711,6 +6059,10 @@
 "{0} or set an alert on TradingView",
 "{0} или поставьте алерт в TradingView"
 ],
+"{0} yoʻlidagi darajalar": [
+"Levels on the way to {0}",
+"Уровни на пути к {0}"
+],
 "{0} yoʻq": [
 "No {0}",
 "Нет {0}"
@@ -5782,6 +6134,14 @@
 "{0} {1} {2} · narx {3} ({4}) dan {5}": [
 "{0} {1} {2} · price {5} {3} ({4})",
 "{0} {1} {2} · цена {5} {3} ({4})"
+],
+"{0} {1} {2} — pastga burilish": [
+"{0} {1} {2} — turn down",
+"{0} {1} {2} — разворот вниз"
+],
+"{0} {1} {2} — yuqoriga burilish": [
+"{0} {1} {2} — turn up",
+"{0} {1} {2} — разворот вверх"
 ],
 "{0} {1} — bu taymfreymda tarix yetarli emas": [
 "{0} {1} — not enough history on this timeframe",
@@ -5874,6 +6234,10 @@
 "{0} — oltin": [
 "{0} — gold",
 "{0} — золото"
+],
+"{0} — trend davom etmoqda": [
+"{0} — the trend continues",
+"{0} — тренд продолжается"
 ],
 "{0} — zarar rejadagidek · {1}": [
 "{0} — loss as planned · {1}",
@@ -6002,6 +6366,10 @@
 "· bal — · zona kutilmoqda": [
 "· score — · waiting for the zone",
 "· балл — · ждём зону"
+],
+"· faqat tegilmagan darajalar": [
+"· untouched levels only",
+"· только нетронутые уровни"
 ],
 "· ketma-ket {0} ta stop": [
 "· {0} stops in a row",

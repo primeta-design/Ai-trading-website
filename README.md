@@ -36,6 +36,7 @@ Eski havolalar ishlayveradi: `#signal` → AI tahlil, `#tradingview` → Grafik 
 - **Bugungi reja** — H4/H1/M15 trendi, kechagi va Osiyo high/low, premium/discount, sessiyalar vaqti, muhim yangiliklar.
 - **Mashq** — oʻtgan kunning tasodifiy joyi ochiladi, keyingi shamlar yashirin: BUY/SELL qilib, natijani koʻrasiz.
 - **MT5 importi** — MT5 «Tarix → Hisobot (HTML)» faylidan yopilgan pozitsiyalar jurnalga qoʻshiladi.
+- **Signal sabablari va reaksiya xaritasi (v45)** — Signallar sahifasida setap qatoridagi ^ tugmasi nechta sabab borligini va qaysilari ekanini tushuntiradi; Asosiy sahifada narx atrofidagi Fibonachchi/swing/yaxlit narx/kecha-hafta darajalari xaritasi. Daraja tarixda tasodifiy chiziqdan yaxshiroq reaksiya bermagani uchun bu maʼlumot, ball emas.
 - **Telegram bot (24/7)** — sayt yopiq boʻlsa ham setap, ertalabki reja va savdo kuzatuvi xabarlari (pastda).
 - **MT5 koʻrsatkichi** — bot darajalarini MT5 grafigida broker narxida chizadi, push xabar yuboradi, savdo qilmaydi (pastda).
 
@@ -81,6 +82,27 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 ## Maxfiylik
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
+
+## «Signal kam va ishonchsiz — nega?» va Fibonachchi / SNR reaksiya tadqiqoti (v45)
+Savol: signal juda kam va ishonchsiz; narx Fibonachchi (0→1 oyoqda 0.618 dan qaytish, 1.272 / 1.618 / 2.618 uzaytmalarda reaksiya), SNR zonalari va yaxlit narxda reaksiya bersa va shu «sabablar» tasdiq boʻlsa, aniqlik oshadimi? Sayt ^ tugmasi ichida nechta sabab va qaysilari ekanini koʻrsatsin.
+
+**Nima oʻlchandi** (oltin, 2020-01 … 2026-12, M15/H1/H4 — 162 838 sham, kelajakka qaramasdan: daraja tuzilgan paytdan keyin «maʼlum» boʻladi):
+- **608 344 ta «birinchi tegish»**: Fib qaytish (0.236 … 0.786) va uzaytma (1 / 1.272 / 1.618 / 2 / 2.618) — H1 va H4 oyoqlarida; swing S/R; yaxlit narx (10 / 50 / 100); kechagi, oʻtgan hafta, Osiyo va London High/Low. «Qaytdi» = narx darajadan 1 ATR qaytdi va 1 ATR oʻtib ketmadi. Nazorat — tasodifiy darajalar.
+- **Natija: hech bir daraja tasodifiy chiziqdan yaxshi emas.** Tasodifiy chiziq H1: 47.8% [46.7–48.9]. Fib 0.618 H1: 50.4% [48.3–52.5] (n=1789; boshqa nisbatlar 48–50% — 0.618 alohida emas). Uzaytmalar tasodifdan koʻproq **oʻtib ketadi**: 1.272 — 45.0%, 1.618 — 43.5%, 2.618 — 43.4%; yaxlit narx 50 — 44.5%, 100 — 42.6%; kechagi High 42.9%, oʻtgan hafta High 41.1% (oltin 2020 dan beri oʻsgan, shuning uchun choʻqqilar koʻproq buzilgan). Reaksiya hajmi: oʻrtacha ≈1.8 ATR (≈$14), median ≈1 ATR (≈$8) — tasodifiy chiziq bilan bir xil. Bir joyda bir nechta daraja toʻplansa (konfluens) ham qaytish ortmadi.
+- **Har tegishda savdo qilish** (8 xil SL/TP juftligi, spred 0.4) hamma turda manfiy (−0.06 … −0.37R). 3616 (guruh × juftlik) kombinatsiyadan <2024 da yaxshi koʻringan 30 tasining **6 tasi** keyingi ikki davrda ham plyusda — tasodifiy tanlovda ham ≈7 kutilardi; oltovi ham nostandart mayda nisbatlar (0.32, 0.34, 0.4, 0.42 — bir-biriga oʻxshash), standart Fibonachchi emas.
+- **Toʻgʻridan-toʻgʻri sinov: 1 731 ta mustaqil, kirilgan Day setap** (takrorsiz, 6.9 yil). Kirishda yaqin daraja bor-yoʻqligi natijani oldindan aytmaydi: Fib 0.618 yaqinida TP1 24.4% / **−0.04R** (yoʻqida 26.7% / +0.08R); yaxlit narx yaqinida +0.13R va yoʻqida 0.00R (z 1.5 — ishonchli emas, ≈17 sinovdan bittasi); PDH/PDL/Osiyo/London yaqinida −0.12R. Kirishdagi daraja soni (1519/1731 da ≥5 ta) ma'lumot bermaydi. TP1 yoʻlida ≥3 daraja boʻlsa TP1 ulushi 37–40% dan 23–24% ga tushadi, lekin oʻrtacha R oʻzgarmaydi — bu masofa effekti, sifat emas.
+- **Bal natijani oldindan aytmaydi:** 90+ ball — TP1 21.8%, +0.03R; 75–89 — 22.3%, +0.02R; 60–74 — 34.7% (limit kirish), +0.08R; 60 dan past — 32.3%, −0.04R (standart xato ±0.03–0.08R).
+
+**Nega signal kam?** Takrorlar olib tashlangach (v44) 6.9 yilda 6 661 yozuv emas, **3 936 ta setap ≈ haftasiga 11, shundan ≈5 tasida narx kirish darajasiga keladi.** Bal ≥90 — haftasiga ≈0.9 (oyiga ≈4); ≥75 — ≈3.4; ≥60 — ≈7.7. Telegram standartda faqat bal ≥90 Day signalni yuboradi, shuning uchun «kam» koʻrinadi. (Oldin yozilgan «≥90 ≈ haftasiga 2» takrorlar bilan edi — tuzatildi.) Sayt: Signallar sahifasidagi **«Nega signal kam? Signal soni»** kartasi shu jadvalni koʻrsatadi va `Kam · 90+` / `Oʻrta · 75+` / `Koʻp · 60+` tugmalari faqat ogohlantirish chegarasini oʻzgartiradi (sifatni emas).
+
+**Nima qoʻshildi (v45) — faqat maʼlumot, ball va kirish qoidalari oʻzgarmagan:**
+- `assets/levels.js` — daraja xaritasi (`LV.build`): Fib qaytish/uzaytma (H1/H4 oyoqlari, `legsOf`), swing S/R, yaxlit narx, kechagi/hafta/sessiya High-Low; tegilgan/tegilmagan holati; 0.5 ATR dan kichik zonalar; `LV.reasons` — kirish atrofidagi va TP1 yoʻlidagi darajalar; `LV.stat` — har daraja turining tarixiy qaytish foizi va tasodifiy chiziq bilan solishtirma (koʻp sinash ehtiyotkorligi: ≥5 pp farqsiz «koʻproq qaytgan» deyilmaydi).
+- **Server:** har yangi signalga `feat.ck` (shartlar) va `feat.why` (izohlar + darajalar surati) yoziladi; `why` RPC sabablarni ^ ochilganda yuklaydi (roʻyxat yengil qoladi). Eski signallarda «eski versiyada yozilgan» yoki faqat tarixdan hisoblangan sabablar koʻrinadi.
+- **Sayt, signal ^ tugmasi:** «Sabablar: N ta» va «Jami A shartdan N tasi bajarilgan · ball beradigan a/b»; har shart izohi bilan; **Kirish atrofidagi darajalar (±0.5 ATR)** va **TP1 yoʻlidagi darajalar** (Fib/Swing/yaxlit narx/kecha-hafta, har biri tarixiy qaytish foizi bilan); ball tushuntirishi.
+- **Sayt, Asosiy sahifa:** «Reaksiya xaritasi» — narx ustidagi/ostidagi tegilmagan darajalar zonalari, har biri nechta sabab va qaysi oila ekanini koʻrsatadi. **Signallar sahifasi:** «Fibonachchi va SNR haqiqatan ishlaydimi?» kartasi (yuqoridagi jadval).
+- **Qabul qilinmadi:** Fib/SNR/yaxlit narxga asoslangan yangi kirish detektori, bal ogʻirligi, «daraja yonida kirish» filtri — tarixiy sinovda ustunlik yoʻq (yuqoriga qarang). Daraja — kuzatish joyi va stop/maqsad uchun maʼlumot.
+- **Halol xulosa:** aniqlikni oshiradigan Fib/SNR formulasi topilmadi; v45 buni **isbotlab koʻrsatadi** va signal sabablarini ochiq tushuntiradi. Koʻproq signal = koʻproq savdo, sifat bir xil: risk kichik boʻlsin, natijani 100+ yopilgan savdodan keyin baholang.
+- Test: `node research/levels_test.js [maʼlumot papkasi]` (42 tekshiruv). Tadqiqot skriptlari: `research/levels/` (`events.js` → `stat.js` → jadval, `oos.js`, `setups.js` + `setups_ana.js`, `freq.js`).
 
 ## «79 ta signalning koʻpchiligi SL boʻldi — nega?» tahlili va tuzatishlar (v44)
 Savol: jonli jurnaldagi 79–80 ta signalning koʻpi «yutqazdi». Har bir yozuv **haqiqiy M1 shamlar** (Twelve Data, 18–21 dekabr) bilan qayta tekshirildi.
@@ -333,6 +355,7 @@ Server nima qiladi: TOPGFLEET kabi kirish (parol, 5 xato → 15 daqiqa blok, Aut
 | `assets/app.js` | Ilova mantiqi: maʼlumot, grafik, lot, Claude, jurnal |
 | `assets/engine.js` | SMC/ICT avto-tahlil dvigateli |
 | `assets/scalp.js` | Skalping dvigateli, ochiq savdoni boshqarish va «keyin nima boʻladi» tahlili |
+| `assets/levels.js` | Daraja xaritasi (Fib qaytish/uzaytma, swing, yaxlit narx, kecha/hafta), signal sabablari va darajalarning tarixiy reaksiya jadvali (v45) |
 | `assets/lab.js` | Umumiy modul: instrumentlar, sessiyalar, bal, lot, robot statistikasi, backtest |
 | `assets/ind.js`, `assets/tech.js` | 13 indikator hisobi (laboratoriya bilan bir xil formulalar), «Texnik oʻqish» kartasi va grafik qatlamlari |
 | `assets/bt.js` | Backtest fon oqimi (Web Worker) |

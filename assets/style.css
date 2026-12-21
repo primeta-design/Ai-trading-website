@@ -851,3 +851,52 @@ table.tpt td.sell{color:var(--sell)}table.tpt td.buy{color:var(--buy)}
 .sgdp{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--zone);color:var(--mute);font-size:12px;font-weight:600;white-space:nowrap;vertical-align:1px}
 .sgdup{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--zone);font-size:13.5px;line-height:1.45;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 .sgdup[hidden]{display:none}.sgdup button{min-height:44px;padding:4px 16px;font-size:14px}
+
+/* ---------- v45: signal sabablari (^ ichida), daraja xaritasi, Fibonachchi/SNR hisob-kitobi ---------- */
+.sgwx{margin-top:6px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:4px}
+.sgwx p{margin:0;font-size:14px}
+.sgwh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0;font-size:15px;font-weight:600}
+.sgwh b{font-family:"Space Grotesk",Inter,sans-serif;font-size:19px}
+.sgwh .mute{font-size:13px;font-weight:400}
+.sgck li{padding:8px 0}.sgck li.inf{padding:6px 0}
+.sgck .cks,.ck .cks{display:block;padding:8px 0 4px;font-size:13px;font-weight:600;color:var(--mute)}
+.sgi2{margin-top:2px}.sgi2>summary{min-height:44px;font-size:14px;color:var(--link)}.sgi2[open]>summary{color:var(--ink)}
+.sgi2>summary b{font-family:"Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.sgwx h5,.lvm h5{margin:10px 0 2px;font-size:13px;font-weight:600;color:var(--mute)}
+.lvi{list-style:none;margin:0;padding:0}
+.lvi li{display:grid;gap:2px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.lvi li:first-child{border-top:0}
+.lvp{font-family:"Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums;font-weight:600}
+.lvs{font-size:13px;color:var(--mute)}.lvs.up{color:var(--buy)}.lvs.dn{color:var(--sell)}
+.sgwx .lvmore{font-size:13px}
+.sgwn{font-size:13px!important;color:var(--mute);padding:8px 10px;border-radius:8px;background:var(--zone)}
+.lvm{display:grid;gap:2px}
+.lvm .lvnow{margin:0 0 4px;font-size:13.5px}
+.lvz{border-top:1px solid var(--line)}
+.lvz>summary{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);grid-template-areas:"p d" "q q";gap:2px 14px;align-items:baseline;min-height:52px;padding:8px 28px 8px 0;position:relative}
+.lvz>summary::after{position:absolute;right:6px;top:50%;margin:-6px 0 0}
+.lvz[open]>summary::after{margin:-2px 0 0}
+.lvz>summary .lvp{grid-area:p;font-size:17px}
+.lvz>summary .lvd{grid-area:d;justify-self:start;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.lvz>summary .lvq{grid-area:q;font-size:13px;font-weight:400;color:var(--mute)}
+.lvz .lvi{padding:0 0 8px 2px}
+.lvpx{display:flex;justify-content:space-between;align-items:center;margin:4px 0;padding:8px 12px;border-radius:10px;background:var(--zone2);font-size:14px}
+.lvpx b{font-family:"Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums;font-size:17px}
+.lvft{margin:8px 0 0;font-size:13px}
+.lvh{margin:0 0 6px;font-size:14px}
+.lvt{list-style:none;margin:8px 0;padding:0;font-size:14px}
+.lvt li{display:grid;grid-template-columns:minmax(0,1fr) auto 3.4em;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+.lvt .lvt0{border-top:0;background:var(--zone);padding:8px 8px;border-radius:8px;font-weight:600}
+.lvt .lvn2{font-size:12.5px;font-variant-numeric:tabular-nums}
+.lvt .lvn3{text-align:right;font-variant-numeric:tabular-nums;font-family:"Space Grotesk",Inter,sans-serif}
+.lvt .lvn3.up{color:var(--buy)}.lvt .lvn3.dn{color:var(--sell)}
+.lvk{margin:10px 0;padding-left:18px;display:grid;gap:8px;font-size:14px;line-height:1.5}.lvk li::marker{color:var(--mute)}
+.lvf{width:100%;margin:8px 0}
+.lvpre{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.lvpre button{min-height:44px;padding:6px 16px;font-size:14px}
+.lvpre button[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+#lvbox,#fbbox{display:grid;gap:10px}#lvbox p,#fbbox p{margin:0;font-size:14px;line-height:1.5}
+
+.lvfam{margin:0 0 2px;font-size:13px}.lvfam b{color:var(--ink);font-variant-numeric:tabular-nums}
+.lvl>span{font-weight:600}.lvl>span+span::before{content:" + ";font-weight:400;color:var(--mute)}.lvl small{margin-left:4px}
+.sgwc{margin:0 0 2px;font-size:13px}
