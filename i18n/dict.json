@@ -599,6 +599,10 @@
 "Watching is off on this device",
 "На этом устройстве наблюдение выключено"
 ],
+"Bu reja hozir yangi signal emas: robot yangi savdo ochmaydi. Chiziqlar va raqamlar faqat maʼlumot uchun.": [
+"This plan is not a new signal right now: the robot will not open a new trade. The lines and numbers are for information only.",
+"Сейчас этот план — не новый сигнал: робот не откроет новую сделку. Линии и цифры — только для информации."
+],
 "Bu robotning oʻzi — natijasi «Signallar tahlili» sahifasida": [
 "This is the robot itself — its results are on the «Signal analysis» page",
 "Это сам робот — его результаты на странице «Анализ сигналов»"
@@ -1875,9 +1879,13 @@
 "No sentiment data",
 "Нет данных о настроениях"
 ],
-"Kech: narx kirishdan {0}R uzoqlashdi — quvmang, keyingi qaytishni kuting.": [
-"Late: price moved {0}R away from the entry — don't chase, wait for the next pullback.",
-"Поздно: цена ушла на {0}R от входа — не догоняйте, ждите следующий откат."
+"Kech qoldi — quvmang": [
+"Too late — don't chase",
+"Поздно — не догоняйте"
+],
+"Kech: narx kirishdan {0} uzoqlashdi — quvmang, keyingi qaytishni kuting.": [
+"Late: price moved {0} away from the entry — don't chase, wait for the next pullback.",
+"Поздно: цена ушла на {0} от входа — не догоняйте, ждите следующий откат."
 ],
 "Kecha/hafta": [
 "Prev. day/week",
@@ -2118,6 +2126,10 @@
 "Kirish {0} (darhol)": [
 "Entry {0} (at market)",
 "Вход {0} (по рынку)"
+],
+"Kirish — signal emas": [
+"Entry — not a signal",
+"Вход — не сигнал"
 ],
 "Kirish — zona oʻrtasi ({0}), limit order. Darajalarni oʻzgartirsangiz, lot qayta hisoblanadi.": [
 "Entry — zone middle ({0}), limit order. If you change the levels, the lot is recalculated.",
@@ -2707,6 +2719,10 @@
 "Price is in the zone — enter at the current price. {0} and {1} below.",
 "Цена в зоне — вход по текущей цене. {0} и {1} ниже."
 ],
+"Narx zonada — tasdiq kutilmoqda": [
+"Price in the zone — waiting for confirmation",
+"Цена в зоне — ждём подтверждения"
+],
 "Narx zonada — {0} da tasdiq (CHoCH) boʻlsa kiring": [
 "Price is in the zone — enter on confirmation (CHoCH) on {0}",
 "Цена в зоне — входите при подтверждении (CHoCH) на {0}"
@@ -2734,6 +2750,14 @@
 "Narx {0}": [
 "Price {0}",
 "Цена {0}"
+],
+"Narx {0} da. {1} da pastga CHoCH chiqsa — kiring (yoki limit {2}).": [
+"Price is in the {0}. If a bearish CHoCH prints on {1} — enter (or place a limit at {2}).",
+"Цена в {0}. Если на {1} появится CHoCH вниз — входите (или лимит {2})."
+],
+"Narx {0} da. {1} da yuqoriga CHoCH chiqsa — kiring (yoki limit {2}).": [
+"Price is in the {0}. If a bullish CHoCH prints on {1} — enter (or place a limit at {2}).",
+"Цена в {0}. Если на {1} появится CHoCH вверх — входите (или лимит {2})."
 ],
 "Narx {0} da. {1} da {2} CHoCH chiqsa — kiring (yoki limit {3}).": [
 "Price at {0}. If a {2} CHoCH forms on {1} — enter (or limit {3}).",
@@ -3427,6 +3451,10 @@
 "Robot",
 "Робот"
 ],
+"Robot SL": [
+"Robot SL",
+"SL робота"
+],
 "Robot boʻyicha": [
 "By robot",
 "По роботу"
@@ -3450,6 +3478,10 @@
 "Robot kuzatadigan juftliklar": [
 "Pairs the robot watches",
 "Пары, которые отслеживает робот"
+],
+"Robot savdosi": [
+"Robot trade",
+"Сделка робота"
 ],
 "Robot setapi": [
 "Robot setup",
@@ -4323,9 +4355,37 @@
 "The historical edge was tested on {0} only — for this instrument the percentage is approximate.",
 "Историческое преимущество проверено только на {0} — для этого инструмента процент приблизителен."
 ],
+"Tasdiq bor — limit qoʻying": [
+"Confirmed — place a limit order",
+"Есть подтверждение — выставьте лимитный ордер"
+],
+"Tasdiq bor, lekin narx kirishdan {0} uzoqlashdi: {1} ga buy limit qoʻying ({2} {3}). Quvmang.": [
+"Confirmed, but price moved {0} away from the entry: place a buy limit at {1} ({2} {3}). Don't chase.",
+"Подтверждение есть, но цена ушла на {0} от входа: поставьте buy-лимит на {1} ({2} {3}). Не догоняйте."
+],
+"Tasdiq bor, lekin narx kirishdan {0} uzoqlashdi: {1} ga buy limit qoʻying. Quvmang.": [
+"Confirmed, but price moved {0} away from the entry: place a buy limit at {1}. Don't chase.",
+"Подтверждение есть, но цена ушла на {0} от входа: поставьте buy-лимит на {1}. Не догоняйте."
+],
+"Tasdiq bor, lekin narx kirishdan {0} uzoqlashdi: {1} ga sell limit qoʻying ({2} {3}). Quvmang.": [
+"Confirmed, but price moved {0} away from the entry: place a sell limit at {1} ({2} {3}). Don't chase.",
+"Подтверждение есть, но цена ушла на {0} от входа: поставьте sell-лимит на {1} ({2} {3}). Не догоняйте."
+],
+"Tasdiq bor, lekin narx kirishdan {0} uzoqlashdi: {1} ga sell limit qoʻying. Quvmang.": [
+"Confirmed, but price moved {0} away from the entry: place a sell limit at {1}. Don't chase.",
+"Подтверждение есть, но цена ушла на {0} от входа: поставьте sell-лимит на {1}. Не догоняйте."
+],
 "Tasdiq bor, lekin narx kirishdan {0}R uzoqlashdi: {1} ga {2} limit qoʻying{3}": [
 "Confirmation is there, but price moved {0}R from the entry: place a {2} limit at {1}{3}",
 "Подтверждение есть, но цена ушла на {0}R от входа: поставьте лимит {2} на {1}{3}"
+],
+"Tasdiq bor: hozir {0} atrofida kiring (bozor narxida).": [
+"Confirmed: enter around {0} now (at market).",
+"Подтверждение есть: входите сейчас около {0} (по рынку)."
+],
+"Tasdiq bor: hozir {0} atrofida kiring ({1} {2} {3}–{4}).": [
+"Confirmed: enter around {0} now ({1} {2} {3}–{4}).",
+"Подтверждение есть: входите сейчас около {0} ({1} {2} {3}–{4})."
 ],
 "Tasdiq shami keldi — darhol kirildi": [
 "Confirmation candle — entered at market",
@@ -4686,6 +4746,10 @@
 "Yangi setap kutilmoqda.": [
 "Waiting for a new setup.",
 "Ждём новый сетап."
+],
+"Yangi setap {0}": [
+"New setup {0}",
+"Новый сетап {0}"
 ],
 "Yangi setap: {0} {1} · bal {2} · kirish {3} (darhol), {4} {5} {6} {7}": [
 "New setup: {0} {1} · score {2} · entry {3} (at market), {4} {5} {6} {7}",
@@ -5099,6 +5163,10 @@
 "bp/day",
 "б.п./день"
 ],
+"bu reja takroriy": [
+"this plan is a duplicate",
+"этот план — дубль"
+],
 "bu taymfreymda tarix yetarli emas": [
 "not enough history on this timeframe",
 "на этом таймфрейме недостаточно истории"
@@ -5259,6 +5327,10 @@
 "not counted",
 "не учтено"
 ],
+"hisobga olinmaydi": [
+"not counted",
+"не учитывается"
+],
 "hozir": [
 "now",
 "сейчас"
@@ -5266,6 +5338,10 @@
 "hozir savdo yoʻq": [
 "no trade now",
 "сейчас сделки нет"
+],
+"hozir {0}": [
+"now {0}",
+"сейчас {0}"
 ],
 "iPhone (Safari): Ulashish → «Bosh ekranga».": [
 "iPhone (Safari): Share → \"Add to Home Screen\".",
@@ -5346,6 +5422,18 @@
 "kirilmadi — narx qaytmadi": [
 "not entered — price didn't come back",
 "входа не было — цена не вернулась"
+],
+"kirish kutilmoqda": [
+"waiting for entry",
+"ждёт входа"
+],
+"kirish {0}": [
+"entry {0}",
+"вход {0}"
+],
+"kirish {0} (darhol)": [
+"entry {0} (at market)",
+"вход {0} (по рынку)"
 ],
 "kirish {0} {1} yoki {2} dan": [
 "entry {0} {1} or from {2}",
@@ -6199,6 +6287,10 @@
 "Also sync {0} keys",
 "Синхронизировать и ключи {0}"
 ],
+"{0} kirish {1}": [
+"{0} entry {1}",
+"{0} вход {1}"
+],
 "{0} kirishda — zarar yoʻq. {1} {2} da yarmini yoping.": [
 "{0} at entry — no risk of loss. Close half at {1} {2}.",
 "{0} в безубытке — убытка не будет. Половину закройте на {1} {2}."
@@ -6310,6 +6402,10 @@
 "{0} pastligi {1} olindi": [
 "{0} low {1} swept",
 "Снят минимум {0} {1}"
+],
+"{0} pastlik": [
+"{0} low",
+"минимум {0}"
 ],
 "{0} pip, {1} lot": [
 "{0} pip, {1} lot",
@@ -6474,6 +6570,10 @@
 "{0} ta yopilgan savdo · oʻrtacha {1}{2}R{3}": [
 "{0} closed trades · average {1}{2}R{3}",
 "{0} закрытых сделок · в среднем {1}{2}R{3}"
+],
+"{0} tasdiq": [
+"{0} confirmation",
+"подтверждение {0}"
 ],
 "{0} tasi kirib yopildi · {1} tasi kirilmadi": [
 "{0} entered and closed · {1} not entered",
@@ -6734,6 +6834,10 @@
 "{0} — oltin": [
 "{0} — gold",
 "{0} — золото"
+],
+"{0} — tasdiq bor": [
+"ENTER — confirmed",
+"ВХОД — есть подтверждение"
 ],
 "{0} — trend davom etmoqda": [
 "{0} — the trend continues",

@@ -206,6 +206,17 @@ function aggr(a){
    voqea statistikada bir necha marta sanaladi (jonli jurnal, 3.5 kun: ochilgan 34 savdoning 17 tasi shunday edi; 21 ta natijadan 10 tasi takror — mustaqil natija 11 ta).
    Takrorlar yoʻqolmaydi, kuzatiladi; lekin hisobga, aniqlikka, qoʻngʻiroqqa va Telegramga kirmaydi. `r.dup` — yozilgan paytdagi belgi (barqaror).
    Natija — Set (yozuv obyektlari boʻyicha), kirish tartibiga bogʻliq emas. */
+/* Yangi signal xabari — har bir signal uchun BIR marta. Oldin «koʻrildi» belgisi faqat Signallar tabiga kirganda yangilanardi, shu sababli boshqa tabda
+   (masalan Skalping) bir xil signal har 2 daqiqada qayta chiqardi. Endi «xabar berilgan oxirgi id» (al) alohida yuradi.
+   Takroriy (dup) va mantiqsiz (bad) signallar xabar bermaydi — Telegramdagi qoida bilan bir xil.
+   list: serverdan kelgan roʻyxat; o: {seen (Signallar tabida koʻrilgan oxirgi id), al (xabar berilgan oxirgi id), thr, sthr (ball chegarasi: day / skalp), rep (Set: shu qurilma oʻzi yozgan kalitlar)}.
+   Qaytaradi {n: xabar beriladiganlar (yangisi birinchi, ≤3), al: yangi chegara}. */
+function newAlerts(list,o){
+ const L=list||[],top=L.reduce((m,x)=>Math.max(m,+x.id||0),0),seen=+o.seen||0,al=+o.al||0,base=Math.max(seen,al);
+ if(!(top>base))return{n:[],al};
+ const n=L.filter(x=>x.id>base&&!x.dup&&!x.bad&&!(o.rep&&o.rep.has(x.src+'|'+x.sym+'|'+x.key))&&(x.sc||0)>=(+(x.src==='scalp'?o.sthr:o.thr)||0));
+ return{n:n.slice(0,3),al:top};
+}
 function dupMark(recs){
  const out=new Set(),act=new Map(),L=(recs||[]).filter(r=>r&&r.sym&&r.dir).slice().sort((a,b)=>(a.created||a.t||0)-(b.created||b.t||0));
  for(const r of L){
@@ -348,5 +359,5 @@ function walkScalp(o){
  return recs;
 }
 
-G.LAB={INS,TD,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,swapUnits,costCalc,vplOf,mkRec,advance,summary,bucket,accMk,accCls,PRIOR,walkIntra,walkScalp,scalpOff,dupMark,badRec,counted};
+G.LAB={INS,TD,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,swapUnits,costCalc,vplOf,mkRec,advance,summary,bucket,accMk,accCls,PRIOR,walkIntra,walkScalp,scalpOff,dupMark,newAlerts,badRec,counted};
 })(typeof window!=='undefined'?window:typeof self!=='undefined'?self:globalThis);
