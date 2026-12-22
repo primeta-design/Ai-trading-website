@@ -1,0 +1,14 @@
+// research/shorthold — v51 tadqiqoti. Maʼlumot (M1/M5/M15 shamlar) repoda yoʻq: DATA papkasini koʻrsating (README.md).
+// BTC/ETH/EUR: eski day kirishlari — eski geometriya (3 kun) vs SL 1.5×ATR15, 1/2/3R, 4 soat. M15 shamlar, pessimistik
+const fs=require('fs');const {sim,mean,q}=require('./sim.js');const {LAB}=require('./tfb.js');
+const cl=X=>{const m={};X.forEach(x=>{const d=Math.floor(x.t/86400);(m[d]=m[d]||[]).push(x.R)});const N=X.length,mu=mean(X.map(x=>x.R));let v=0;for(const d in m){const s=m[d].reduce((a,b)=>a+b-mu,0);v+=s*s}return{m:mu,t:N>1?mu/(Math.sqrt(v)/N):0}};
+for(const [f,sym] of [['btc','BTCUSD'],['eth','ETHUSD'],['eur','EURUSD']]){if(!fs.existsSync('gen/'+f+'.json'))continue;const {a,R}=JSON.parse(fs.readFileSync('gen/'+f+'.json'));const IX=new Map(a.map((b,i)=>[b.t,i])),sp=LAB.INS[sym].sp,pip=LAB.INS[sym].pip;
+ for(const mk of [true,false]){const E=[];for(const r of R){if(!r.opened||r.st!=='closed'||r.R==null||(r.opened===r.created)!==mk)continue;const t=Math.floor(r.opened/1000/900)*900+(mk?900:0),i=IX.get(t);if(i==null||i<20)continue;let s=0;for(let k=i-14;k<i;k++){const x=a[k],p=a[k-1];s+=Math.max(x.h-x.l,Math.abs(x.h-p.c),Math.abs(x.l-p.c))}
+   const atr=s/14,d=r.dir==='buy'?1:-1,dd=1.5*atr;let o;const T={dir:d,e:r.e,sl:r.e-d*dd,tp:[1,2,3].map(z=>r.e+d*z*dd),fr:[.3,.4,.3]};
+   if(!mk){const b=a[i],lo=d>0?b.l:b.h;if((lo-T.sl)*d<=0)o={R:-1,hit:0,m:7};else o=sim(T,a,i+1,{cap:240,tf:900,maxGap:3*3600,be:'e',trail2:1})}else o=sim(T,a,i,{cap:240,tf:900,maxGap:3*3600,be:'e',trail2:1});
+   E.push({t:r.opened/1000,R:o.R-sp/dd,hit:o.hit,m:o.m,old:r.R,oh:(r.xt-r.opened)/36e5,osl:Math.abs(r.e-r.sl0)/pip,nsl:dd/pip,cs:sp/dd})}
+  if(E.length<20)continue;const n=cl(E),o=cl(E.map(x=>({t:x.t,R:x.old})));console.log(sym,mk?'bozor':'limit','n',E.length,'| ESKI R',o.m.toFixed(3),'t',o.t.toFixed(2),'SL',q(E.map(x=>x.osl),.5).toFixed(1),'soat',q(E.map(x=>x.oh),.5).toFixed(1),'| YANGI R',n.m.toFixed(3),'t',n.t.toFixed(2),'TP1',(100*E.filter(x=>x.hit).length/E.length).toFixed(0)+'%','SL',q(E.map(x=>x.nsl),.5).toFixed(1),'xarajat',mean(E.map(x=>x.cs)).toFixed(3))}
+}
+// oltin: eski va yangi, 2026 iyul-dek va 2024-03+
+const G=JSON.parse(fs.readFileSync((process.env.DATA||'/home/claude')+'/test/gold6/recs6.json')).filter(r=>r.opened&&r.st==='closed'&&r.R!=null);
+for(const [n,a] of [['2024-03+',Date.UTC(2024,2,1)],['2026',Date.UTC(2026,0,1)],['2026 iyul-dek',Date.UTC(2026,6,1)]]){const z=G.filter(r=>r.opened>=a),s=cl(z.map(r=>({t:r.opened/1000,R:r.R})));console.log('OLTIN ESKI day',n,'n',z.length,'R',s.m.toFixed(3),'t',s.t.toFixed(2),'TP1',(100*z.filter(r=>r.fl&&r.fl.tp1).length/z.length).toFixed(0)+'%','SL med',q(z.map(r=>Math.abs(r.e-r.sl0)*10),.5).toFixed(0),'soat med',q(z.map(r=>(r.xt-r.opened)/36e5),.5).toFixed(1),'pips/savdo',mean(z.map(r=>r.R*Math.abs(r.e-r.sl0)*10)).toFixed(1))}

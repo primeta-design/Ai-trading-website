@@ -56,18 +56,22 @@ async function main() {
     try { const { rows } = await brain.stats(); ACC = { at: Date.now(), f: brain.LAB.accMk(rows.filter(x => !x.dup && !x.bad).map(x => x.rec)) }; }
     catch (e) { ACC.at = Date.now() - 24e4; if (!ACC.f) ACC.f = brain.LAB.accMk([]); }
   }
-  const accOf = r => { const f = ACC.f || (brain ? brain.LAB.accMk([]) : null); return f ? f({ e: r.e, sl: r.sl0 != null ? r.sl0 : r.sl, t1: r.t1, mode: r.src === 'scalp' ? 'scalp' : 'swing', sym: r.sym, mkt: r.opened != null && r.opened === r.created }) : null; };
+  const accOf = r => { const f = ACC.f || (brain ? brain.LAB.accMk([]) : null); return f ? f({ e: r.e, sl: r.sl0 != null ? r.sl0 : r.sl, t1: r.t1, mode: r.src === 'scalp' ? 'scalp' : 'swing', sym: r.sym, mkt: r.opened != null && r.opened === r.created, eng: r.eng }) : null; };
   function accLine(r, l) {
     const a = accOf(r); if (!a) return '';
     return a.n && a.be != null ? T(l, 'acc', Math.round(a.p * 100), a.g, T(l, 'acc' + a.g), a.n, Math.round(a.rand * 100), Math.round(a.be * 100)) : a.n ? T(l, 'acc', Math.round(a.p * 100), a.g, T(l, 'acc' + a.g), a.n, Math.round(a.rand * 100), '—') : T(l, 'accNo', Math.round(a.p * 100), a.g, T(l, 'acc' + a.g));
   }
+  // v51: masofa pipsda (indeks va kriptoda — punktda) va ushlash chegarasi
+  const pps = (r, x, l) => { const I = INS(r.sym), d = x == null ? null : Math.abs(x - r.e); return d == null || !(I.pip > 0) ? '' : ` (${I.pt ? fm(d, r.sym) + ' ' + T(l, 'pts') : (d / I.pip >= 10 ? Math.round(d / I.pip) : (d / I.pip).toFixed(1)) + ' pips'})`; };
+  const holdLine = (r, l) => !(r.om > 0) ? '' : T(l, 'hold', r.om >= 60 && r.om % 60 === 0 ? T(l, 'hrs', r.om / 60) : T(l, 'mins', r.om));
   function sigText(id, r, f, l = 'uz', v = null, p = {}) {
     const s = r.sym, up = r.dir === 'buy';
     return [
       `${T(l, up ? 'buy' : 'sell')} <b>${s}</b> · ${T(l, r.src === 'scalp' ? 'scalp' : 'intra')} · ${T(l, 'score')} <b>${r.sc == null ? '—' : Math.round(r.sc)}</b>`,
       accLine(r, l),
-      r.opened != null && r.opened === r.created ? T(l, 'entMkt', fm(r.e, s)) + (f && f.el != null && f.em !== 'in' ? T(l, 'zoneInfo', fm(f.el, s), fm(f.eh, s)) : '') + '\n' + T(l, r.src === 'scalp' ? 'whyGo' : f && f.em === 'in' ? 'whyIn' : 'whyMkt') : T(l, 'entLim', fm(r.e, s)) + (f && f.el != null ? T(l, 'zone', fm(f.el, s), fm(f.eh, s)) : ''),
-      `SL <b>${fm(r.sl0 != null ? r.sl0 : r.sl, s)}</b> · TP1 <b>${fm(r.t1, s)}</b>${r.t2 != null ? ` · TP2 ${fm(r.t2, s)}` : ''}${r.t3 != null ? ` · TP3 ${fm(r.t3, s)}` : ''}`,
+      r.opened != null && r.opened === r.created ? T(l, 'entMkt', fm(r.e, s)) + (f && f.el != null && f.em !== 'in' ? T(l, 'zoneInfo', fm(f.el, s), fm(f.eh, s)) : '') + '\n' + T(l, r.src === 'scalp' ? 'whyGo' : r.eng === 'trend' ? 'whyTrend' : f && f.em === 'in' ? 'whyIn' : 'whyMkt') : T(l, 'entLim', fm(r.e, s)) + (f && f.el != null ? T(l, 'zone', fm(f.el, s), fm(f.eh, s)) : ''),
+      `SL <b>${fm(r.sl0 != null ? r.sl0 : r.sl, s)}</b>${pps(r, r.sl0 != null ? r.sl0 : r.sl, l)} · TP1 <b>${fm(r.t1, s)}</b>${pps(r, r.t1, l)}${r.t2 != null ? ` · TP2 ${fm(r.t2, s)}${pps(r, r.t2, l)}` : ''}${r.t3 != null ? ` · TP3 ${fm(r.t3, s)}${pps(r, r.t3, l)}` : ''}`,
+      holdLine(r, l),
       p.lot === false ? '' : lotLine(r, v, l),
       `${esc(r.model || '')}${f && f.ind ? ' · ' + T(l, 'ind', f.ind.n_ok, f.ind.n_all) : ''}`,
       r.src === 'scalp' ? T(l, 'scalpNote') : '',
@@ -94,7 +98,7 @@ async function main() {
     await accPool();
     const msgs = [];
     for (const c of await chats()) {   // saytdagi «Ogohlantirishlar» chegarasi boʻyicha: intraday — thr, skalp — sthr
-      const lim = rec.src === 'scalp' ? Math.min(80, +c.p.sthr) : +c.p.thr; if ((rec.sc || 0) < lim) continue;
+      const lim = rec.src === 'scalp' ? Math.min(80, +c.p.sthr) : rec.eng === 'trend' ? Math.min(90, +c.p.thr) : +c.p.thr; if ((rec.sc || 0) < lim) continue;
       const a = accOf(rec);   // ustunligi koʻrinmagan (C, D) setaplar saytda saqlanadi; Telegramga faqat «hammasi» yoqilgan boʻlsa
       if (c.p.all !== true && a && (a.g === 'C' || a.g === 'D')) {
         if (!c.p.hn) { c.p.hn = true; await db.q('UPDATE users SET prefs = prefs || $2::jsonb WHERE id=$1', [c.uid, JSON.stringify({ hn: true })]); await tg.send(c.c, T(c.l, 'held')); }
@@ -149,7 +153,7 @@ async function main() {
     await db.q(`UPDATE signals SET marks = CASE WHEN $3='' THEN marks - $2 ELSE marks || jsonb_build_object($2::text, jsonb_build_object('m',$3::text,'at',$4::bigint)) END WHERE id=$1`, [id, String(uid), m, Date.now()]);
     return T(l, { in: 'mkIn', no: 'mkNo', miss: 'mkMiss', '': 'mkOff' }[m]);
   }
-  const sigOut = (x, uid) => { const r = x.rec, f = x.feat || {}; return { id: x.id, key: r.key, web: !!f.web, src: x.src, sym: x.sym, dir: x.dir, sc: x.sc, st: x.st, res: x.res, R: x.r, e: r.e, sl: r.sl, sl0: r.sl0, t1: r.t1, t2: r.t2, t3: r.t3, t: r.created, opened: r.opened, xt: r.xt, exit: r.exit, mk: r.opened != null && r.opened === r.created, em: f.em || null, el: f.el != null ? f.el : null, eh: f.eh != null ? f.eh : null, model: r.model, ses: f.ses || '', kz: r.kz, fl: r.fl || {}, ind: f.ind ? [f.ind.n_ok, f.ind.n_all] : null, stb: f.st ? { b: f.st.b, a: f.st.a || [], o: f.st.o || [], m: f.st.m || [], sc0: f.st.sc0, nm: Object.fromEntries([...(f.st.a || []), ...(f.st.o || [])].map(id => [id, STRAT.CAT[id] ? STRAT.CAT[id].name : id])) } : null, mark: x.marks && x.marks[uid] ? x.marks[uid].m : '', dup: !!x.dup, bad: !!x.bad }; };
+  const sigOut = (x, uid) => { const r = x.rec, f = x.feat || {}; return { id: x.id, key: r.key, web: !!f.web, src: x.src, sym: x.sym, dir: x.dir, sc: x.sc, st: x.st, res: x.res, R: x.r, e: r.e, sl: r.sl, sl0: r.sl0, t1: r.t1, t2: r.t2, t3: r.t3, t: r.created, opened: r.opened, xt: r.xt, exit: r.exit, mk: r.opened != null && r.opened === r.created, em: f.em || null, eng: r.eng || null, om: r.om || null, pm: r.pm || null, el: f.el != null ? f.el : null, eh: f.eh != null ? f.eh : null, model: r.model, ses: f.ses || '', kz: r.kz, fl: r.fl || {}, ind: f.ind ? [f.ind.n_ok, f.ind.n_all] : null, stb: f.st ? { b: f.st.b, a: f.st.a || [], o: f.st.o || [], m: f.st.m || [], sc0: f.st.sc0, nm: Object.fromEntries([...(f.st.a || []), ...(f.st.o || [])].map(id => [id, STRAT.CAT[id] ? STRAT.CAT[id].name : id])) } : null, mark: x.marks && x.marks[uid] ? x.marks[uid].m : '', dup: !!x.dup, bad: !!x.bad }; };
   if (tg) {
     tg.H.kb = KB; tg.H.onMark = mark;
     const prefsOf = async uid => Object.assign({ thr: 90, sthr: 75 }, ((await db.q('SELECT prefs FROM users WHERE id=$1', [uid])).rows[0] || {}).prefs || {});

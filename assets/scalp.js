@@ -52,7 +52,7 @@ function build(M1,M15,o){
  const out={src:'scalp',price,dir:'none',state:'none',m15:X.bname(S15.tr),m5:X.bname(S5.tr),checks:{},fib:null,zone:null,rz:null,sweep:null,choch:null,e:null,sl:null,t1:null,t2:null,t3:null,tl:[],R:null,plan:'',model:'',trigger:'',inval:'',wait:'',warn:[],liq,A1,A5,ema50:e50[n5-1]};
  const ck=(ok,note)=>({ok:!!ok,note:note||''});
  out.checks.kz=ck(o.kz,o.kzLabel);
- out.checks.proof=ck(false,'Hozircha yoʻq: skalp tarixiy sinovlarda spreddan keyin ≈0R berdi. Shu sababli ball 80 dan oshmaydi.');
+ out.checks.proof=ck(false,'Hozircha yoʻq: tarixda +0.13R, lekin namuna kichik (195 savdo). Shu sababli ball 80 dan oshmaydi.');
  const dir=S5.tr||S15.tr;
  if(!dir){out.wait='M15 va M5 da aniq yoʻnalish yoʻq — BOS yoki CHoCH kutilmoqda.';return fin(out,o)}
  const up=dir>0,sg=dir,w=up?'yuqoriga':'pastga';
@@ -104,6 +104,7 @@ function build(M1,M15,o){
   out.plan='confirm';out.choch={t1:M1[ce.from].t,t2:M1[ce.i].t,p:ce.lvl,type:ce.type};
  }else{E=lv(.705);SL=x0-sg*(.25*A1+spr);out.plan='limit'}
  const mr=o.minR!=null?+o.minR:2;if(Math.abs(E-SL)<mr*A1+spr)SL=E-sg*(mr*A1+spr);   // stop kamida 2×ATR(M1)+spred — shovqindan uzoqroq
+ const LM=o.lim||null;if(LM&&LM.slMax>0&&Math.abs(E-SL)>LM.slMax){SL=E-sg*LM.slMax;out.slc=1}   // v51: SL chegarasi (oltinda 60 pips) — katta stop oʻrniga tor stop
  const Rr=Math.abs(E-SL);out.R=Rr;
 
  /* 5. maqsadlar: Fibonacci kengaytmalari va olinmagan likvidlik */
@@ -117,12 +118,14 @@ function build(M1,M15,o){
  const tm=o.t1max!=null?+o.t1max:1.5;if(tm>0&&rr(T1.p)>tm)T1={p:E+sg*tm*Rr,lab:tm+'R'};   // TP1 uzoq boʻlsa — realistik nishon
  const T2=tg.find(c=>beyond(c.p,T1.p)&&rr(c.p)>=Math.max(2,rr(T1.p)+.5))||{p:E+sg*Math.max(2.5*Rr,Math.abs(T1.p-E)+Rr),lab:'2.5R'};
  const T3=tg.find(c=>beyond(c.p,T2.p)&&rr(c.p)>=Math.max(3,rr(T2.p)+.5))||{p:E+sg*Math.max(4*Rr,Math.abs(T2.p-E)+1.5*Rr),lab:'4R'};
+ if(LM&&LM.tpMax>0){const far=T=>T&&Math.abs(T.p-E)>LM.tpMax;for(const T of[T2,T3])if(far(T)){T.p=E+sg*LM.tpMax;T.lab='chegara'}if(beyond(T2.p,T1.p)&&!beyond(T3.p,T2.p))T3.p=null}   // v51: nishon chegarasi (oltinda 200 pips)
  Object.assign(out,{e:E,sl:SL,t1:T1.p,t2:T2.p,t3:T3.p,tl:[T1.lab,T2.lab,T3.lab]});
  out.checks.rr=ck(rr(T1.p)>=1.5,`TP1 gacha 1:${rr(T1.p).toFixed(1)}`);
 
  /* 6. holat */
  const d=(price-E)*sg/Rr;
  out.state=ce?(d>1?'late':d>.3?'pending':'go'):tap>=0?'zone':'wait';
+ if(LM&&LM.slMax>0&&out.state==='go'&&Math.abs(price-SL)>LM.slMax){SL=price-sg*LM.slMax;out.sl=SL;out.slc=1}   // bozor narxida kirilganda ham SL chegaradan oshmasin
  const age=Math.round((M1[n1-1].t+60-M5[ih].t)/60),fr=o.fresh!=null?+o.fresh:30;out.age=age;
  if(fr>0&&age>fr&&out.state!=='late'){out.state='stale'}
  /* v3 sifat shartlari: tasdiq bor, lekin shu uchtadan biri bajarilmasa — «weak» (tarixda bunday skalplar foyda bermagan) */
@@ -150,6 +153,7 @@ function manage(tr,c){
  const up=tr.dir==='buy',sg=up?1:-1,R0=Math.abs(tr.e-tr.sl0);if(!(R0>0))return null;
  const f=c.fmt||(v=>String(+(+v).toFixed(5))),tf=c.tf||60,now=c.now||Date.now(),n=b.length,price=b[n-1].c;
  const T=JSON.parse(JSON.stringify(tr));T.fl=T.fl||{};if(T.sl==null)T.sl=T.sl0;T.part=T.part||0;T.real=T.real||0;
+ const F1=T.f1>0?+T.f1:.5,F2=T.f2>0?+T.f2:.3,pct=v=>Math.round(v*100)+'%';   // v51: qisman yopish ulushlari yozuvda boʻlishi mumkin (trend: 30% / 40%)
  const ev=[],Rof=p=>(p-T.e)*sg/R0,last=[T.t3,T.t2,T.t1].find(v=>v!=null),beR=T.be!=null?+T.be:(T.mode==='scalp'?1.5:1);
  if(T.st==='pending'){
   const cT=Math.floor((T.created||T.opened)/1000/tf)*tf+tf;let fill=null;
@@ -179,10 +183,10 @@ function manage(tr,c){
   if(T.best==null||(up?fx>T.best:fx<T.best))T.best=fx;if(T.worst==null||(up?ax<T.worst:ax>T.worst))T.worst=ax;
   const reach=L=>L!=null&&(up?x.h>=L:x.l<=L);
   if(reach(last)){exit(last,'tp');return}
-  if(!T.fl.tp1&&T.t1!=null&&reach(T.t1)){T.fl.tp1=1;T.real+=.5*Rof(T.t1);T.part=.5;if(Rof(T.sl)<0){T.sl=T.e;T.slAt=x.t*1000}
-   ev.push({k:'tp1',m:`TP1 ✓ ${f(T.t1)}: pozitsiyaning yarmini yoping va SL ni kirish narxiga (${f(T.e)}) suring.`})}
-  if(!T.fl.tp2&&T.t2!=null&&T.t2!==last&&reach(T.t2)){T.fl.tp2=1;T.real+=.3*Rof(T.t2);T.part=Math.min(.8,T.part+.3);if(T.t1!=null&&(up?T.t1>T.sl:T.t1<T.sl)){T.sl=T.t1;T.slAt=x.t*1000}
-   ev.push({k:'tp2',m:`TP2 ✓ ${f(T.t2)}: yana 30% yoping va SL ni TP1 (${f(T.t1)}) ga suring. Qolgani ${f(last)} gacha.`})}
+  if(!T.fl.tp1&&T.t1!=null&&reach(T.t1)){T.fl.tp1=1;T.real+=F1*Rof(T.t1);T.part=F1;if(Rof(T.sl)<0){T.sl=T.e;T.slAt=x.t*1000}
+   ev.push({k:'tp1',m:F1===.5?`TP1 ✓ ${f(T.t1)}: pozitsiyaning yarmini yoping va SL ni kirish narxiga (${f(T.e)}) suring.`:`TP1 ✓ ${f(T.t1)}: pozitsiyaning ${pct(F1)} ini yoping va SL ni kirish narxiga (${f(T.e)}) suring.`})}
+  if(!T.fl.tp2&&T.t2!=null&&T.t2!==last&&reach(T.t2)){T.fl.tp2=1;T.real+=F2*Rof(T.t2);T.part=Math.min(F1+F2,T.part+F2);if(T.t1!=null&&(up?T.t1>T.sl:T.t1<T.sl)){T.sl=T.t1;T.slAt=x.t*1000}
+   ev.push({k:'tp2',m:`TP2 ✓ ${f(T.t2)}: yana ${pct(F2)} yoping va SL ni TP1 (${f(T.t1)}) ga suring. Qolgani ${f(last)} gacha.`})}
   if(!T.fl.be&&!T.fl.tp1&&beR>0&&Rof(fx)>=beR&&Rof(T.sl)<0){T.fl.be=1;T.sl=T.e;T.slAt=x.t*1000;
    ev.push({k:'be',m:`+${beR}R foydada: SL ni kirish narxiga (${f(T.e)}) suring — endi zarar yoʻq.`})}
  };
@@ -207,15 +211,17 @@ function manage(tr,c){
  /* vaqt, sessiya va yangilik */
  const mins=(now-T.opened)/6e4,bR=Rof(T.best);
  if(T.st!=='closed'){
-  if(!T.fl.time&&bR<.5&&mins>=(T.mode==='scalp'?20:240)){T.fl.time=1;ev.push({k:'time',m:T.mode==='scalp'?`${Math.round(mins)} daqiqa oʻtdi, savdo 0.5R ham bermadi — skalp ishlamayapti. Yopishni yoki SL ni qisqartirishni oʻylang.`:`${Math.round(mins/60)} soatdan beri harakat yoʻq — setap kuchini yoʻqotgan boʻlishi mumkin.`})}
+  if(!T.fl.time&&bR<.5&&mins>=(T.mode==='scalp'?20:120)){T.fl.time=1;ev.push({k:'time',m:T.mode==='scalp'?`${Math.round(mins)} daqiqa oʻtdi, savdo 0.5R ham bermadi — skalp ishlamayapti. Yopishni yoki SL ni qisqartirishni oʻylang.`:`${Math.round(mins/60)} soatdan beri harakat yoʻq — setap kuchini yoʻqotgan boʻlishi mumkin.`})}
+  const hold=T.om>0?+T.om:T.mode==='scalp'?60:240;
+  if(!T.fl.tmax&&mins>=hold){T.fl.tmax=1;ev.push({k:'tmax',m:T.mode==='scalp'?`Vaqt chegarasi: ${hold} daqiqa oʻtdi — skalp uzoq ushlanmaydi. Bozor narxida yoping (hozir ${Rof(price)>=0?'+':''}${Rof(price).toFixed(2)}R).`:`Vaqt chegarasi: ${Math.round(hold/60)} soat oʻtdi — kun ichi savdosi kunlab ushlanmaydi. Bozor narxida yoping (hozir ${Rof(price)>=0?'+':''}${Rof(price).toFixed(2)}R).`})}
   if(T.mode==='scalp'&&c.kzEnd&&!T.fl.kz){T.fl.kz=1;ev.push({k:'kz',m:'Kill zone tugadi — likvidlik kamayadi. Skalpni yoping yoki SL ni kirishga suring.'})}
   if(c.news&&c.news.m>=0&&c.news.m<=15&&!T.fl['n'+c.news.t]){T.fl['n'+c.news.t]=1;ev.push({k:'news',m:`${c.news.m} daqiqadan keyin ${(c.news.cur||'')+' '+(c.news.title||'muhim yangilik')}: SL ni kirishga suring yoki foydani oling.`.replace(/\s+/g,' ')})}
   if(c.fri&&!T.fl.wk){T.fl.wk=1;ev.push({k:'wk',m:'Juma kechasi: savdoni dam olish kunlariga qoldirmang — dushanba narx sakrashi (gap) mumkin.'})}
  }
- T.next=T.st==='closed'?'':T.fl.tp2?`Qolgan 20% ${f(last)} gacha. SL ${f(T.sl)} da.`
-  :T.fl.tp1?`Qolgan yarmi ${f(T.t2!=null?T.t2:last)} gacha. SL ${f(T.sl)} da; yangi ${stf} ${up?'pastligi':'choʻqqisi'} hosil boʻlsa, SL ni uning ${up?'ostiga':'ustiga'} surish kerak.`
-  :T.fl.be?`SL kirishda — zarar yoʻq. TP1 ${f(T.t1)} da yarmini yoping.`
-  :`SL ${f(T.sl)} da. Narx ${f(T.e+sg*beR*R0)} (${beR}R) ga yetsa, SL ni kirishga suring. TP1 ${f(T.t1)} da yarmini yoping.`;
+ T.next=T.st==='closed'?'':T.fl.tp2?`Qolgan ${pct(1-F1-F2)} ${f(last)} gacha. SL ${f(T.sl)} da.`
+  :T.fl.tp1?`${F1===.5?'Qolgan yarmi':'Qolgan '+pct(1-F1)} ${f(T.t2!=null?T.t2:last)} gacha. SL ${f(T.sl)} da; yangi ${stf} ${up?'pastligi':'choʻqqisi'} hosil boʻlsa, SL ni uning ${up?'ostiga':'ustiga'} surish kerak.`
+  :T.fl.be?`SL kirishda — zarar yoʻq. TP1 ${f(T.t1)} da ${F1===.5?'yarmini':pct(F1)+' ini'} yoping.`
+  :`SL ${f(T.sl)} da. Narx ${f(T.e+sg*beR*R0)} (${beR}R) ga yetsa, SL ni kirishga suring. TP1 ${f(T.t1)} da ${F1===.5?'yarmini':pct(F1)+' ini'} yoping.`;
  return{T,ev,price,cur:Rof(price),bR};
 }
 

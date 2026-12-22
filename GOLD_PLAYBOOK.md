@@ -69,6 +69,7 @@ Juftlab farq: 60 daqiqada −0.015R/savdo (t = −0.5, 16 ta savdo oʻzgargan); 
 - **Top-down paneli** (Day va Skalping kartalarida): D1/H4/H1 yoʻnalishi (tugagan shamlarda EMA 20/50), «hamfikr N/3», beshta sabab (top-down, kill zone, muhim daraja, OTE, likvidlik) va «qoida «3 sabab» bajarilgan / bajarilmagan». Oltin uchun tarixiy raqamlar. **Faqat maʼlumot** — ballga qoʻshilmaydi, robotning qaroriga taʼsir qilmaydi.
 - **«Oltin qoʻllanma» kartasi** (Strategiyalar): 10 ta gʻoya, hukmlar, «3 sabab» grafigi, skalp vaqt jadvali, manbalar.
 - **Skalp vaqt chegarasi:** TP1 ga kirgandan 60 daqiqada yetmasa robot bozor narxida yopadi (`res: time`); skalp rejasida «Vaqt chegarasi» qatori bor. Eski yozuvlar oʻz qoidasi bilan tugaydi.
+- **v51 yangilanishi:** skalp endi har qanday holatda eng koʻpi 60 daqiqa (SL ≤60, TP ≤200 pips), oltin Day savdosi eng koʻpi 4 soat (SL 30–150, TP ≤500 pips) — sabab va raqamlar: `research/shorthold/README.md`.
 
 ## Sinalmagan yoki sinalishi cheklangan narsalar
 

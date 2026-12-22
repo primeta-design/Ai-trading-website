@@ -1,0 +1,9 @@
+// research/shorthold — v51 tadqiqoti. Maʼlumot (M1/M5/M15 shamlar) repoda yoʻq: DATA papkasini koʻrsating (README.md).
+const fs=require('fs');const {mean,q}=require('./sim.js');
+const cl=X=>{const m={};X.forEach(x=>{const d=Math.floor((x.t/1000-18000)/86400);(m[d]=m[d]||[]).push(x.R)});const N=X.length,mu=mean(X.map(x=>x.R));let v=0;for(const d in m){const s=m[d].reduce((a,b)=>a+b-mu,0);v+=s*s}return{m:mu,t:N>1?mu/(Math.sqrt(v)/N):0}};
+const w=r=>!!((r.fl&&r.fl.tp1)||r.res==='tp2');
+for(const v of process.argv.slice(2)){const fs1=['a','b'].map(x=>'ws/'+v+'_'+x+'.json').filter(f=>fs.existsSync(f));let R=[].concat(...fs1.map(f=>JSON.parse(fs.readFileSync(f))));const C=R.filter(r=>r.st==='closed'&&r.R!=null);
+ const show=(n,Z)=>{if(!Z.length)return;const s=cl(Z);console.log('  '+n.padEnd(18),'n',Z.length,'R',s.m.toFixed(3),'t',s.t.toFixed(2),'TP1',(100*Z.filter(w).length/Z.length).toFixed(1)+'%','jami',Z.reduce((a,r)=>a+r.R,0).toFixed(1)+'R','| SL med',q(Z.map(r=>Math.abs(r.e-r.sl0)*10),.5).toFixed(0),'p90',q(Z.map(r=>Math.abs(r.e-r.sl0)*10),.9).toFixed(0),'TP1 med',q(Z.map(r=>Math.abs(r.t1-r.e)*10),.5).toFixed(0),'oxirgi TP max',Math.max(...Z.map(r=>Math.abs((r.t3??r.t2)-r.e)*10)).toFixed(0),'| daq oʻrt',mean(Z.map(r=>(r.xt-r.opened)/6e4)).toFixed(0),'max',Math.max(...Z.map(r=>(r.xt-r.opened)/6e4)).toFixed(0))};
+ console.log(v,'yozuv',R.length,'kirilgan',C.length,JSON.stringify(R.reduce((m,r)=>(m[r.res]=(m[r.res]||0)+1,m),{})));
+ show('hammasi',C);show('8 oyna 2023-26',C.filter(r=>r.t<Date.UTC(2026,6,1)));show('iyul-sen 2026',C.filter(r=>r.t>=Date.UTC(2026,6,1)&&r.t<Date.UTC(2026,9,1)));show('okt-dek 2026',C.filter(r=>r.t>=Date.UTC(2026,9,1)));
+ const o={n:C.length,h:C.filter(w).length,s:C.filter(r=>r.res==='sl'&&!w(r)).length,R:0,Q:0,Rw:0,Rl:0};for(const r of C){o.R+=r.R;o.Q+=r.R*r.R;if(w(r))o.Rw+=r.R;else o.Rl+=r.R}for(const k of ['R','Q','Rw','Rl'])o[k]=+o[k].toFixed(2);console.log('  PRIOR',JSON.stringify(o).replace(/"/g,''))}

@@ -1,0 +1,5 @@
+// research/shorthold — v51 tadqiqoti. Maʼlumot (M1/M5/M15 shamlar) repoda yoʻq: DATA papkasini koʻrsating (README.md).
+// Tasodifiy baza: oʻsha SL/TP1 (1R) qoidasi bilan tasodifiy vaqt va yoʻnalishda 4 soat ichida TP1 ga SL dan oldin yetish ulushi (M5)
+const {L,TR,atrAt}=require('./prod1.js');const {sim,mean}=require('./sim.js');let sd=99;const rnd=()=>{sd=(sd*1103515245+12345)&0x7fffffff;return sd/0x7fffffff};
+let n=0,h=0,R=[],yr={};for(let k=0;k<40000;k++){const i=300+Math.floor(rnd()*(L.length-400));if(L[i].t-L[i-12].t>3900||L[i+48].t-L[i].t>4*3600+3600)continue;const A=atrAt(L[i].t+300);if(!A)continue;const d=rnd()<.5?1:-1,v=TR.levels(d,L[i].c,A,'XAUUSD',.25);if(!v||v.cost>.08)continue;const r=sim({dir:d,e:L[i].c,sl:v.sl,tp:[v.t1,v.t2,v.t3],fr:[.3,.4,.3]},L,i+1,{cap:240,tf:300,maxGap:3*3600,be:'e',trail2:1});n++;if(r.hit)h++;R.push(r.R-.25/v.R);const y=new Date(L[i].t*1000).getUTCFullYear();(yr[y]=yr[y]||[0,0]);yr[y][0]++;yr[y][1]+=r.hit?1:0}
+console.log('tasodifiy n',n,'TP1',(h/n).toFixed(4),'R',mean(R).toFixed(4),JSON.stringify(Object.fromEntries(Object.entries(yr).map(([y,v])=>[y,(v[1]/v[0]).toFixed(3)]))));

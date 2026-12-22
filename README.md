@@ -83,6 +83,24 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## Qisqa ushlash: skalp 1 soatgacha, Day trade 4 soatgacha, SL kichik (v51)
+
+Shikoyat: «Day trade kunlab emas, 3–4 soat; SL 200–300 pips juda katta; skalp tez kirib tez chiqish». Tekshiruv buni tasdiqladi: 2026-yil iyul–dekabrda Day signallarining SL i oʻrtacha 238 pips, TP1 i 476 pips edi, 68% i 4 soatdan uzoq ushlangan. Toʻliq tadqiqot: [research/shorthold/README.md](research/shorthold/README.md).
+
+| | Oldin (v50) | Endi (v51) |
+| --- | --- | --- |
+| **Day (oltin)** | M15 order block, SL oʻrta 238 pips, 3 kungacha | D1/H4/H1 bir tomonda + M5 tasdiq (`assets/trend.js`), SL 30–150 (oʻrta 105) pips, TP 1R/2R/3R ≤500 pips, **4 soatgacha** |
+| **Skalp (oltin)** | SL 91 pipsgacha va undan katta, oxirgi TP chegarasiz, 4 soatgacha | SL ≤60, TP ≤200 pips, **60 daqiqagacha** |
+| **Boshqa instrumentlar** | Day 3 kungacha | SL/TP eskicha (tor SL u yerda natijani yomonlashtirdi), Day 4 soatgacha, limit 2 soat |
+
+- **Natija (tarix, spreddan keyin):** Day 1 643 savdo +0.086R (2024 +0.07, 2025 +0.13, 2026 +0.05; oxirgi yarim yil +0.03R), TP1 49%, eng katta pasayish 27R, ketma-ket 9 tagacha zarar. Skalp 195 savdo +0.13R, TP1 45%. Ikkalasi ham «B — umidli»: isbotlangan emas, kafolat emas.
+- **«10 pips kafolat» yoʻq:** Day signallarida 10 pipsga 88% yetadi, lekin bitta SL oʻsha yutuqlarni yeb, −0.065R chiqadi. Jadval Day kartasida («Oltinda Day trade qanday ishlaydi»).
+- **Kartalar va xabarlar:** SL va TP yonida pips, «Eng koʻp ushlash», ochiq savdoda «eng kechi HH:MM da yopiladi». «Savdoga kirdim» bilan kuzatilgan savdoga ham vaqt chegarasi xabari keladi. Telegram xabarida ham pips va muddat bor.
+- **Server:** `lib/brain.js` — `trendRun` (har M5 sham), `trendWatch` (ochiq savdo har daqiqada M1 bilan); bir vaqtda bitta Day savdo. Eski ochiq yozuvlar oʻz qoidasi bilan tugaydi: muddat yozuvning oʻzida (`rec.om`, `rec.pm`).
+- **Strategiyalar laboratoriyasi** ham shu muddatlarda sinaydi (Day 4 soat, skalp 1 soat; oldin 12 / 3).
+- Google Apps Script boti (`bot/Code.gs`) yangilanmadi — u eski (v40) qoidalarda. Yangi signallar Railway serveridagi botdan keladi.
+- Testlar: `node research/trend_test.js`, `node research/hold_test.js`.
+
 ## Oltin qoʻllanma: gʻoyalar sinovi, top-down paneli, skalp vaqt chegarasi (v50)
 Soʻrov: «day trade — TP ga kelishi aniq, xavfi kichik; skalping — tez kirib tez chiqish (15 daqiqa–1 soat); top-down, order block, SNR, yopilish + retest, trend liniya, engulfing + Fibo (0.5 → 1.272/1.618), «3 ta sabab topsang kir» — hammasini oʻrganib, day trade 100%, skalp 90–95% ishlaydigan qil.» Hammasi 6.9 yillik oltin M15 tarixida (162 838 sham, spred $0.40, tasodifiy nazorat, kun-klasterli t) sinaldi; toʻliq hisobot — **`GOLD_PLAYBOOK.md`**, kod — `research/playbook/`.
 - **Asosiy natija (halol): 90–100% yoʻq.** Sinalgan 10 ta gʻoyadan birortasi spreddan keyin foyda bermadi. TP yaqinlashsa urish foizi oshadi, lekin zararsizlik chegarasi (1/(1+R)) tezroq oshadi. Tasodifiydan statistik ahamiyatli yaxshi chiqqanlar: **D1/H4/H1 hamfikrligi** (EMA 20/50: 3/3 mos −0.06R, 0/3 −0.18R; farq +0.11R, t = 5.3 — lekin asosan 2024–26 da, 2020–23 da +0.02R; spredsiz +0.05R) va **«3 sabab» sanogʻi** (har sabab ≈ +0.03R, t = 3.2; 3+ sabab spredsiz +0.02R, spredli −0.12R). Robotning oʻz 3 569 setapida bu takrorlanmadi. **Malay SNR**, yopilishdan keyin **retest**, **BOS hamfikrligi** — ustunligi yoʻq; **breakout** tasodifiydan biroz yaxshi, lekin manfiy; **engulfing + Fibo 0.5 → 1.272/1.618** M15 da tasodifiy vaqtdagi kirishdan yomonroq (−0.07R, t = −5.0). Trend liniya (subyektiv) sinalmadi.
@@ -312,7 +330,7 @@ Skalp (4 ta M1 sinov: XAUUSD 8-iyul — 18-dek uch davr, EURUSD 19-noy — 18-de
 ## Strategiyalar laboratoriyasi (v29)
 Roʻyxatdagi 248 ta strategiyaning har biri yo alohida qoida (173 ta detektor), yo boshqasining aynan oʻzi (masalan, *Break and Retest* = *Retest Trading*), yo nega sinab boʻlmasligi yozilgan (yangiliklar arxivi yoʻq, birja savdo oqimi kerak, martingale xavfli va h.k.).
 - Server har kuni har bir instrument uchun uzun tarix oladi (OANDA: 40 000 tagacha sham, Bitstamp ham) va ikki rejimda sinaydi: **day trade (M15)** va **skalping (M5)**. Hisob alohida oqimda (`worker_threads`) — sayt sekinlashmaydi.
-- Bir xil qoida: keyingi sham ochilishida kirish (zona strategiyalarida — limit), SL strategiyaniki yoki 1.5 ATR, TP 2R (oʻrtachaga qaytishda — oʻrtacha), vaqt chegarasi 12 soat / 3 soat, spred ayriladi. Kelajakka qaramaydi: har qaror faqat oʻsha shamgacha boʻlgan maʼlumotdan.
+- Bir xil qoida: keyingi sham ochilishida kirish (zona strategiyalarida — limit), SL strategiyaniki yoki 1.5 ATR, TP 2R (oʻrtachaga qaytishda — oʻrtacha), vaqt chegarasi 4 soat / 1 soat (v51 gacha 12 / 3), spred ayriladi. Kelajakka qaramaydi: har qaror faqat oʻsha shamgacha boʻlgan maʼlumotdan.
 - **Isbotlangan**: ≥30 savdo, oʻrtacha ≥ +0.05R, PF ≥ 1.15, tarixning ikkala yarmida ham musbat va Benjamini–Hochberg (q = 10%) testidan oʻtgan. Faqat shular robot baliga qoʻshiladi: bir yoʻnalishda +5, qarshi −5, bir vaqtda kiradigan (bogʻliq) guruhdan bittasi, jami ±10. Kirish usuli (bozor/limit) avvalgidek tasdiqlangan v2 bal boʻyicha.
 - Sahifa: ☰ → **Strategiyalar**. Telegram xabarida «Strategiyalar (tarixda isbotlangan)» qatori.
 - `STRATS=0` — laboratoriyani oʻchirish; `STRATS_DELAY` — birinchi ishga tushish kechikishi (ms, standart 90 000).
@@ -397,6 +415,7 @@ Server nima qiladi: TOPGFLEET kabi kirish (parol, 5 xato → 15 daqiqa blok, Aut
 | `assets/app.js` | Ilova mantiqi: maʼlumot, grafik, lot, Claude, jurnal |
 | `assets/engine.js` | SMC/ICT avto-tahlil dvigateli |
 | `assets/scalp.js` | Skalping dvigateli, ochiq savdoni boshqarish va «keyin nima boʻladi» tahlili |
+| `assets/trend.js` | v51: oltin Day dvigateli — D1/H4/H1 hamfikr + M5 tasdiq, SL/TP pips chegaralari, 4 soat (brauzer va server bir xil kod) |
 | `assets/goldrep.js`, `assets/goldrep-data.js` | Strategiyalar sahifasidagi «Oltin harakati: yashirin algoritm bormi?» kartasi va uning maʼlumoti (`research/gold/make_card.py` yasaydi) (v47); v48: «Xarajatlaringiz bilan» bloki va «Makro omillar» boʻlimi (`research/macro/` natijasi) |
 | `assets/levels.js` | Daraja xaritasi (Fib qaytish/uzaytma, swing, yaxlit narx, kecha/hafta), signal sabablari va darajalarning tarixiy reaksiya jadvali (v45) |
 | `assets/lab.js` | Umumiy modul: instrumentlar, sessiyalar, bal, lot, robot statistikasi, backtest; v48: `swapUnits`, `costCalc` (spred + komissiya + swap, zararsizlik narxi) |

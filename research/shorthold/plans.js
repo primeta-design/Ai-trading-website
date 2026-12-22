@@ -1,0 +1,8 @@
+// research/shorthold — v51 tadqiqoti. Maʼlumot (M1/M5/M15 shamlar) repoda yoʻq: DATA papkasini koʻrsating (README.md).
+// Trend-day signallari: chiqish rejalari — kutilma va "yutish" ulushi. SL 1.5×ATR15, 4 soat. Xarajat 3.5% ATR15
+const {ALL,T}=require('./trend.js');const {mean,q}=require('./sim.js');
+const P=[['A 2R toʻliq',[2],[1],{}],['B 2R½+3R½, BE@TP1',[2,3],[.5,.5],{be:'e'}],['C 2R½+3R½, BE@1R',[2,3],[.5,.5],{be:'e',beR:1}],['D 1R½ 2R.3 3R.2 (BE,trail)',[1,2,3],[.5,.3,.2],{be:'e',trail2:1}],
+ ['E 1R.3 2R.4 3R.3 (BE,trail)',[1,2,3],[.3,.4,.3],{be:'e',trail2:1}],['F 1R.3 2R.4 3R.3 (SL joyida)',[1,2,3],[.3,.4,.3],{}],['G 1R.3 2.5R.7 (SL joyida)',[1,2.5],[.3,.7],{}],['H 0.5R.3 2R.7 (SL joyida)',[.5,2],[.3,.7],{}],['I 1R⅓ 2R⅓ 4R⅓ (SL joyida)',[1,2,4],[1/3,1/3,1/3],{}],['J 3R toʻliq',[3],[1],{}],
+ ['K 1R.25 2R.5 3R.25 SL joyida, TP2 da SL→TP1',[1,2,3],[.25,.5,.25],{trail2:1}],['L 0.6R.3 1.5R.4 3R.3',[.6,1.5,3],[.3,.4,.3],{}],['M 1R toʻliq',[1],[1],{}],['N 0.5R toʻliq',[.5],[1],{}],['O 0.3R toʻliq (~30 pips)',[.3],[1],{}]];
+for(const [n,tp,fr,o] of P){const O=T.run(ALL,1.5,tp,Object.assign({one:true,fr},o)).map(x=>({...x,Rn:x.R+.3/x.dd-.035/1.5}));const s=T.cl(O.map(x=>({t:x.t,R:x.Rn})));
+ const last=O.filter(x=>x.t>=Date.UTC(2026,0,1)/1000);console.log(n.padEnd(46),'n',O.length,'TP1',(100*O.filter(x=>x.hit).length/O.length).toFixed(0)+'%','foydada',(100*O.filter(x=>x.Rn>.02).length/O.length).toFixed(0)+'%','zarar',(100*O.filter(x=>x.Rn<-.02).length/O.length).toFixed(0)+'%','daq',mean(O.map(x=>x.m)).toFixed(0),'R',s.m.toFixed(3),'t',s.t.toFixed(2),'| jami R',(s.m*O.length).toFixed(0),'| 2026',mean(last.map(x=>x.Rn)).toFixed(3))}

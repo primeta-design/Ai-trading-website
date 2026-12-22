@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=50">
+<link rel="stylesheet" href="assets/style.css?v=51">
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -122,7 +122,7 @@
   <div class="card">
    <div class="sh">
     <svg viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="arc2" cx="50" cy="50" r="42" fill="none" stroke="var(--cob)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><text id="sc2" x="50" y="60" text-anchor="middle" font-size="30" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" fill="var(--ink)">–</text></svg>
-    <div><p class="mute">Intraday robot · M15</p><p id="gr2" class="gr">Maʼlumot kutilmoqda</p><p id="st2" class="mute"></p></div>
+    <div><p class="mute">Day trade roboti · 4 soatgacha</p><p id="gr2" class="gr">Maʼlumot kutilmoqda</p><p id="st2" class="mute"></p></div>
    </div>
    <div id="ac2" class="acb" hidden></div>
    <p class="big"><span id="ld2">—</span><span id="lot2">–</span><small>lot</small></p>
@@ -137,6 +137,14 @@
    <div id="td2" class="tdw" hidden></div>
    <ul id="ck2" class="ck"></ul>
    <div id="sum2"></div>
+   <details id="dayhow"><summary>Oltinda Day trade qanday ishlaydi</summary>
+    <ol class="steps"><li>D1, H4 va H1 yoʻnalishi (tugagan shamlarda EMA 20/50) bir tomonda boʻlishi shart — 3/3.</li><li>M5 da tasdiq kutiladi: narx EMA20 ga qaytib, trend tomonga yopiladi yoki oxirgi 20 sham choʻqqisi/pastligini kuchli (RSI 70/30) buzadi.</li><li>Kirish — tasdiq shami yopilganda, bozor narxida. SL = 1.5×ATR(M15), lekin 30–150 pips oraligʻida.</li><li>TP1, TP2, TP3 = 1R, 2R, 3R (eng koʻpi 500 pips): 30%, 40% va 30% yopiladi, TP1 dan keyin SL kirishda.</li><li>Eng koʻpi 4 soat: natija boʻlmasa, bozor narxida yopiladi. Bir vaqtda bitta savdo; juma kuni NY 13:00 dan keyin yangi savdo yoʻq.</li></ol>
+    <table class="st"><caption>Tarix: 2024-yil mart — 2026-yil dekabr, spred $0.25</caption><thead><tr><th scope="col">Davr</th><th scope="col">Savdo</th><th scope="col">Oʻrtacha</th></tr></thead><tbody>
+     <tr><th scope="row">2024</th><td>408</td><td class="buy">+0.07R</td></tr><tr><th scope="row">2025</th><td>636</td><td class="buy">+0.13R</td></tr><tr><th scope="row">2026</th><td>599</td><td class="buy">+0.05R</td></tr><tr><th scope="row">shundan iyul–dekabr 2026</th><td>268</td><td class="buy">+0.03R</td></tr></tbody></table>
+    <p class="mute">TP1 ga 49% yetgan (tasodifiy kirishda 44%). Ketma-ket 9 tagacha zarar va 27R gacha pasayish boʻlgan: har savdoda 1% risk bilan bu hisobning ≈27% i — riskni kichik ushlang. Qoida shu tarixda tanlangan, shuning uchun «isbotlangan» emas, «umidli» — kafolat ham, moliyaviy maslahat ham emas.</p>
+    <table class="st"><caption>Nega 10 pips bilan chiqilmaydi: TP yaqinlashsa foiz oshadi, lekin bitta SL oʻsha yutuqlarni yeb qoʻyadi</caption><thead><tr><th scope="col">TP</th><th scope="col">Yetadi</th><th scope="col">Oʻrtacha natija</th></tr></thead><tbody>
+     <tr><th scope="row">≈10 pips</th><td>88%</td><td class="sell">−0.06R</td></tr><tr><th scope="row">≈30 pips</th><td>76%</td><td class="sell">−0.05R</td></tr><tr><th scope="row">≈50 pips</th><td>66%</td><td class="sell">−0.03R</td></tr><tr><th scope="row">≈100 pips (1R)</th><td>48%</td><td class="buy">+0.01R</td></tr><tr><th scope="row">≈200 pips (2R)</th><td>24%</td><td class="buy">+0.07R</td></tr><tr><th scope="row">≈300 pips (3R)</th><td>14%</td><td class="buy">+0.12R</td></tr><tr><th scope="row">Robot rejasi (30/40/30%)</th><td>49%</td><td class="buy">+0.09R</td></tr></tbody></table>
+   </details>
    <h3>Reaksiya xaritasi</h3>
    <p class="mute lvh">Narx qayerda reaksiya berishi mumkin: Fibonachchi, swing, yaxlit narx, kecha va hafta High/Low darajalari. Bu maʼlumot uchun — signalga ball qoʻshmaydi.</p>
    <div id="lvmap" class="lvm"></div>
@@ -211,7 +219,7 @@
   <div class="card">
    <div class="sh">
     <svg viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="arc3" cx="50" cy="50" r="42" fill="none" stroke="var(--cob)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><text id="sc3" x="50" y="60" text-anchor="middle" font-size="30" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" fill="var(--ink)">–</text></svg>
-    <div><p class="mute">Skalp robot · M1/M5</p><p id="gr3" class="gr">Maʼlumot kutilmoqda</p><p id="st3" class="mute"></p></div>
+    <div><p class="mute">Skalp robot · 1 soatgacha</p><p id="gr3" class="gr">Maʼlumot kutilmoqda</p><p id="st3" class="mute"></p></div>
    </div>
    <div id="ac3" class="acb" hidden></div>
    <p class="big"><span id="ld3">—</span><span id="lot3">–</span><small>lot</small></p>
@@ -229,21 +237,18 @@
    <ul id="sck" class="ck"></ul>
    <div id="ssum"></div>
    <details><summary>Qanday ishlaydi</summary>
-    <ol class="steps"><li>M15 va M5 da trend yoʻnalishi aniqlanadi.</li><li>M5 da oxirgi impuls (BOS yoki CHoCH) topiladi va unga Fibonacci tortiladi.</li><li>Narx 0.618–0.79 (OTE) zonasiga qaytadi va M1 da CHoCH tasdigʻi chiqadi — faqat impulsdan keyingi 30 daqiqa ichida (kech kirishlar tarixda yomon ishlagan).</li><li>Sifat filtri: M1 EMA 9/21 va M5 EMA 50 mos kelishi, qaytish 0.886 dan chuqur boʻlmasligi va spred stopning 12% idan oshmasligi kerak. Aks holda setap «Sifat past» deb belgilanadi va xabar yuborilmaydi.</li><li>Stop — impuls pastligi/choʻqqisi ortida, lekin kamida 2×ATR(M1)+spred. TP1 koʻpi bilan 1.5R, keyin TP2/TP3 va zararsiz (BE).</li><li>Juma kechqurun (NY 15:00 dan) yangi skalp ochilmaydi.</li></ol>
+    <ol class="steps"><li>M15 va M5 da trend yoʻnalishi aniqlanadi.</li><li>M5 da oxirgi impuls (BOS yoki CHoCH) topiladi va unga Fibonacci tortiladi.</li><li>Narx 0.618–0.79 (OTE) zonasiga qaytadi va M1 da CHoCH tasdigʻi chiqadi — faqat impulsdan keyingi 30 daqiqa ichida (kech kirishlar tarixda yomon ishlagan).</li><li>Sifat filtri: M1 EMA 9/21 va M5 EMA 50 mos kelishi, qaytish 0.886 dan chuqur boʻlmasligi va spred stopning 12% idan oshmasligi kerak. Aks holda setap «Sifat past» deb belgilanadi va xabar yuborilmaydi.</li><li>Stop — impuls pastligi/choʻqqisi ortida, kamida 2×ATR(M1)+spred, oltinda koʻpi bilan 60 pips. TP1 koʻpi bilan 1.5R, TP2/TP3 oltinda koʻpi bilan 200 pips.</li><li>Savdo eng koʻpi 60 daqiqa ushlanadi: natija boʻlmasa, bozor narxida yopiladi.</li><li>Juma kechqurun (NY 15:00 dan) yangi skalp ochilmaydi.</li></ol>
     <p class="mute">Bal — bajarilgan shartlar soni, gʻalaba ehtimoli emas, va 80 dan oshmaydi: «katta tarixiy namunada isbotlangan afzallik» (20 ball) skalpda hali yoʻq. Kill zone, sweep, OB/FVG, yumaloq daraja va R:R koʻrsatiladi, lekin ballga qoʻshilmaydi: tarixiy sinovda ular natijani barqaror yaxshilamagan.</p>
     <p class="mute">Ballning yonidagi «Aniqlik» alohida belgi: shu turdagi setaplar tarixda TP1 ga stopdan oldin necha foiz yetgani (spreddan keyin). U ballga bogʻliq emas, kafolat ham emas.</p>
    </details>
    <details class="sv2"><summary>Tarixiy sinov (spreddan keyin)</summary>
-    <table class="st"><thead><tr><th scope="col">M1 maʼlumot</th><th scope="col">Oldingi qoidalar</th><th scope="col">Hozirgi qoidalar</th></tr></thead><tbody>
-     <tr><th scope="row">XAUUSD 8-iyl — 19-sen <span class="mute">(nazorat)</span></th><td class="sell">−2.5R<small>121 savdo</small></td><td class="buy">+3.0R<small>47 savdo</small></td></tr>
-     <tr><th scope="row">XAUUSD 20-sen — 9-okt</th><td class="sell">−3.7R<small>40 savdo</small></td><td class="buy">+1.7R<small>18 savdo</small></td></tr>
-     <tr><th scope="row">XAUUSD 14-okt — 18-dek</th><td class="buy">+3.8R<small>139 savdo</small></td><td class="buy">+11.8R<small>63 savdo</small></td></tr>
-     <tr><th scope="row">EURUSD 19-noy — 18-dek</th><td class="sell">−7.7R<small>71 savdo</small></td><td>0 savdo<small>spred qimmat</small></td></tr>
-     <tr><th scope="row">Jami</th><td class="sell">−10.0R<small>371 savdo</small></td><td class="buy">+16.6R<small>128 savdo</small></td></tr>
-     <tr><th scope="row">XAUUSD 8 ta begona oyna <span class="mute">(2023–2026)</span></th><td>—</td><td class="buy">+10.4R<small>75 savdo</small></td></tr>
+    <table class="st"><caption>Hozirgi qoida: SL ≤60 pips, TP ≤200 pips, 60 daqiqagacha</caption><thead><tr><th scope="col">Davr (M1)</th><th scope="col">Savdo</th><th scope="col">TP1 ga yetdi</th><th scope="col">Oʻrtacha</th></tr></thead><tbody>
+     <tr><th scope="row">8 ta begona oyna (2023–2026)</th><td>79</td><td>49%</td><td class="buy">+0.21R</td></tr><tr><th scope="row">iyul–sentabr 2026</th><td>50</td><td>38%</td><td class="buy">+0.04R</td></tr><tr><th scope="row">oktabr–dekabr 2026</th><td>66</td><td>45%</td><td class="buy">+0.12R</td></tr><tr><th scope="row">Jami</th><td>195</td><td>45%</td><td class="buy">+0.13R</td></tr>
     </tbody></table>
-    <p class="mute">Har bir savdodan spred ayirilgan. Oʻrtacha natija +0.13R (oldin −0.03R), eng katta pasayish 9.3R (oldin 26.4R). «Nazorat» — qoidalar tanlanganda ishlatilmagan davr. Qoidalar qolgan maʼlumotning katta qismida tanlangan, shuning uchun jami natija haqiqatdagidan chiroyliroq koʻrinadi. Nazorat davrida +0.06R (47 savdo) — bu hali tasodifdan ajralmaydi. Kafolat emas: avval demo hisobda sinang; natijalar «Signallar tahlili»da yigʻilib boradi.</p>
-    <p class="mute">Begona oynalar: qoidalar tanlanmagan 8 ta ≈2 haftalik M1 oyna (2023-mart — 2026-iyun), 75 savdo: TP1 ga 56% yetgan, oʻrtacha +0.14R (limit buy uchun narx kirishdan spred qadar pastga tushganda hisobga olingan). Bu ijobiy, lekin tasodifdan hali ajralmaydi: oyna boʻyicha 95% oraliq −0.15 … +0.38R. Daraja B — «isbotlanmagan».</p>
+    <p class="mute">Har savdodan spred ($0.25) ayirilgan, oʻrtacha ushlash 31 daqiqa. Natija musbat, lekin namuna kichik (195 savdo): tasodifdan hali ishonchli ajralmaydi, shuning uchun daraja B. «Begona oyna» — qoidalar tanlanmagan davr. Kafolat emas: avval demo hisobda sinang; natijalar «Signallar tahlili»da yigʻilib boradi.</p>
+    <table class="st"><caption>Shu savdolar faqat bitta TP bilan yopilsa</caption><thead><tr><th scope="col">TP</th><th scope="col">Yetadi</th><th scope="col">Oʻrtacha natija</th></tr></thead><tbody>
+     <tr><th scope="row">10 pips</th><td>82%</td><td class="sell">−0.04R</td></tr><tr><th scope="row">20 pips</th><td>68%</td><td class="sell">−0.04R</td></tr><tr><th scope="row">30 pips</th><td>58%</td><td class="sell">−0.04R</td></tr><tr><th scope="row">50 pips</th><td>48%</td><td class="buy">+0.07R</td></tr><tr><th scope="row">Robot rejasi (TP1/TP2/TP3)</th><td>45%</td><td class="buy">+0.13R</td></tr>
+    </tbody></table>
    </details>
   </div>
  </div>
@@ -299,7 +304,7 @@
   </section>
   <details class="card" id="sthow"><summary><span class="h3">Qanday sinaladi</span></summary>
    <div class="stexp">
-    <p>Roʻyxatdagi har bir strategiya alohida qoida sifatida yozilgan va tarixda <b>bir xil sharoitda</b> sinaladi: signal shamidan keyingi sham ochilishida kirish (zona strategiyalarida — oʻsha darajada limit), SL strategiyaniki yoki 1.5 ATR, TP 2R (oʻrtachaga qaytish strategiyalarida — oʻrtacha qiymat), spred va sirpanish ayriladi. Day trade savdosi 12 soat, skalping 3 soat ichida yopiladi.</p>
+    <p>Roʻyxatdagi har bir strategiya alohida qoida sifatida yozilgan va tarixda <b>bir xil sharoitda</b> sinaladi: signal shamidan keyingi sham ochilishida kirish (zona strategiyalarida — oʻsha darajada limit), SL strategiyaniki yoki 1.5 ATR, TP 2R (oʻrtachaga qaytish strategiyalarida — oʻrtacha qiymat), spred va sirpanish ayriladi. Day trade savdosi 4 soat, skalping 1 soat ichida yopiladi.</p>
     <p><b>Isbotlangan</b> — kamida 30 savdo, oʻrtacha natija +0.05R dan yuqori, foyda omili 1.15 dan yuqori, tarixning ikkala yarmida ham foyda va yuzlab sinov ichida tasodifan chiqib qolmagani tekshirilgan (Benjamini–Hochberg, 10%). Faqat shular ballga qoʻshiladi.</p>
     <p><b>Istiqbolli</b> — ikkala yarmida ham foyda, lekin isbot yetarli emas. Koʻrsatiladi, ball bermaydi.</p>
     <p>Bir vaqtda kiradigan strategiyalar bitta guruhga birlashtiriladi: 5 ta oʻxshash signal 5 barobar ishonch degani emas, shuning uchun ballda har guruhdan bittasi hisoblanadi.</p>
@@ -538,6 +543,7 @@
    <h3>Day trade kirish usuli</h3>
    <div class="seg" id="enseg" role="group" aria-label="Kirish usuli"><button type="button" data-em="auto" aria-pressed="true">Darhol (bal ≥75) — tavsiya</button><button type="button" data-em="zone" aria-pressed="false">Faqat zonadan</button></div>
    <p class="mute" id="endesc">Bal 75 va undan yuqori boʻlsa robot zonani kutmasdan bozor narxida kiradi (SL oʻsha, TP 2R va 3R). Tarixiy sinovda bunday setaplarning ~86% ida narx zonaga qaytmagan: zonani kutish 35 ta kirish va +4.4R, darhol kirish 243 ta savdo va +43.7R bergan. «Faqat zonadan» tanlansa, hamma setap zona oʻrtasidagi limit bilan beriladi — kamroq, lekin aniq zonadan. Skalpingga taʼsir qilmaydi.</p>
+   <p class="mute">Oltinda bu tanlov ishlamaydi: kirish har doim M5 tasdigʻida, bozor narxida.</p>
    <p id="enst" class="mute" aria-live="polite"></p>
   </div>
   <div class="card" id="mt5card">
@@ -578,7 +584,7 @@
    <div><label for="ktd">Twelve Data API kaliti</label><div class="key"><input id="ktd" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="ktdv" type="button" class="q">Koʻrsatish</button></div></div>
    <div class="acts"><button id="ktdc" class="p">Saqlash va tekshirish</button><button id="ktdx" class="q dg">Kalitni oʻchirish</button></div>
    <p id="ktds" class="mute" aria-live="polite"></p>
-   <p class="mute">Bepul tarif: daqiqasiga 8, kuniga 800 soʻrov. Intraday robot «har 2 daqiqa» rejimida taxminan 21 soatga yetadi. Skalp robot yoqilsa, soatiga yana 60–70 soʻrov ketadi (jami taxminan 8 soat).</p>
+   <p class="mute">Bepul tarif: daqiqasiga 8, kuniga 800 soʻrov. Intraday robot «har 2 daqiqa» rejimida taxminan 21 soatga, oltinda (M5 ham olinadi) 15 soatga yetadi. Skalp robot yoqilsa, soatiga yana 60–70 soʻrov ketadi (jami taxminan 8 soat).</p>
   </div>
   <h3 class="ssec" id="zs4">Hisob va kirish</h3>
   <div class="card" id="acard">
@@ -649,26 +655,27 @@
 </dialog>
 <div id="toast" role="alert" hidden><div class="tb"><p id="ttm" class="ttm"></p><p id="tt"></p><p id="tts" class="tts" hidden></p></div><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=50"></script>
-<script defer src="assets/engine.js?v=50"></script>
-<script defer src="assets/levels.js?v=50"></script>
-<script defer src="assets/scalp.js?v=50"></script>
-<script defer src="assets/config.js?v=50"></script>
-<script defer src="assets/lab.js?v=50"></script>
-<script defer src="assets/cd.js?v=50"></script>
-<script src="assets/i18n-dict.js?v=50"></script>
-<script src="assets/i18n.js?v=50"></script>
-<script defer src="assets/ind.js?v=50"></script>
-<script defer src="assets/topdown.js?v=50"></script>
-<script defer src="assets/playbook-data.js?v=50"></script>
-<script defer src="assets/app.js?v=50"></script>
-<script defer src="assets/shell.js?v=50"></script>
-<script defer src="assets/today.js?v=50"></script>
-<script defer src="assets/draw.js?v=50"></script>
-<script defer src="assets/strats.js?v=50"></script>
-<script defer src="assets/goldrep-data.js?v=50"></script>
-<script defer src="assets/goldrep.js?v=50"></script>
-<script defer src="assets/playbook.js?v=50"></script>
-<script defer src="assets/tech.js?v=50"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=51"></script>
+<script defer src="assets/engine.js?v=51"></script>
+<script defer src="assets/levels.js?v=51"></script>
+<script defer src="assets/scalp.js?v=51"></script>
+<script defer src="assets/trend.js?v=51"></script>
+<script defer src="assets/config.js?v=51"></script>
+<script defer src="assets/lab.js?v=51"></script>
+<script defer src="assets/cd.js?v=51"></script>
+<script src="assets/i18n-dict.js?v=51"></script>
+<script src="assets/i18n.js?v=51"></script>
+<script defer src="assets/ind.js?v=51"></script>
+<script defer src="assets/topdown.js?v=51"></script>
+<script defer src="assets/playbook-data.js?v=51"></script>
+<script defer src="assets/app.js?v=51"></script>
+<script defer src="assets/shell.js?v=51"></script>
+<script defer src="assets/today.js?v=51"></script>
+<script defer src="assets/draw.js?v=51"></script>
+<script defer src="assets/strats.js?v=51"></script>
+<script defer src="assets/goldrep-data.js?v=51"></script>
+<script defer src="assets/goldrep.js?v=51"></script>
+<script defer src="assets/playbook.js?v=51"></script>
+<script defer src="assets/tech.js?v=51"></script>
 </body>
 </html>

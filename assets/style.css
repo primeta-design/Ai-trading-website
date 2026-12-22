@@ -480,7 +480,7 @@ li.cks{display:block;font-size:13px;font-weight:600;color:var(--mute);padding:10
 li.inf{opacity:.75}
 /* v20: xabar holati, sarlavha telefonda */
 .tts.live,.lst.live{color:var(--cob)}.tts.open,.lst.open{color:var(--buy)}.tts.win,.lst.win{color:var(--buy)}.tts.loss,.lst.loss{color:var(--sell)}.tts.gone,.lst.gone{color:var(--mute)}
-#toast .tts.live{color:#1d4ed8}#toast .tts.gone{color:#5b6478}
+#toast .tts,#toast .tts.live,#toast .tts.open,#toast .tts.win,#toast .tts.loss,#toast .tts.gone{color:inherit;opacity:.88}
 #log li.lg{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
 #log li.lg time{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;padding-top:2px}
 .lst{font-size:13px;font-weight:600}
@@ -795,6 +795,7 @@ td .acp{margin-left:6px}
 #tpbox p{margin:8px 0}.tpseg{margin:10px 0 4px}.tpseg button{font-size:13.5px;padding:4px 6px;white-space:nowrap}
 table.tpt{width:100%;margin:2px 0 4px}table.tpt caption{text-align:left;font-weight:600;font-size:14px;padding:6px 0 2px;color:var(--ink)}
 table.tpt th[scope=col]{font-size:12.5px;font-weight:600;color:var(--mute);line-height:1.25;vertical-align:bottom}
+@media (max-width:480px){table.tpt th[scope=col]{font-size:11.5px;overflow-wrap:anywhere;hyphens:auto}table.tpt th,table.tpt td{padding-left:3px;padding-right:3px}}
 table.tpt td.sell{color:var(--sell)}table.tpt td.buy{color:var(--buy)}
 
 /* ---------- Indikator qatlamlari va «Texnik oʻqish» kartasi (v37) ---------- */
@@ -946,3 +947,6 @@ table.tpt td.sell{color:var(--sell)}table.tpt td.buy{color:var(--buy)}
 .tds li.ok{border-color:color-mix(in srgb,var(--buy) 45%,transparent);color:var(--buy);font-weight:600}
 .tds li.na{opacity:.65}
 .tdt{margin:0;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
+
+/* v51: «Oltinda Day trade qanday ishlaydi» va skalp tarixi jadvallari */
+#dayhow table.st,.sv2 table.st{width:100%;margin:10px 0 4px}#dayhow table.st caption,.sv2 table.st caption{text-align:left;font-weight:600;font-size:14px;line-height:1.35;padding:6px 0 4px;color:var(--ink)}#dayhow{margin:10px 0 4px}
