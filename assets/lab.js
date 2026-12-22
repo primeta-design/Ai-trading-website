@@ -155,13 +155,15 @@ function costCalc(c,o){
 function vplOf(key,price){const I=INS[key];if(!I)return null;if(I.q==='USD')return I.cs;if(I.base&&price>0)return I.cs/price;return null}
 
 /* ---------- robot statistikasi: har setap virtual savdo sifatida ---------- */
-const EXPM={scalp:[30,240],swing:[480,4320]};
+const EXPM={scalp:[30,240,60],swing:[480,4320,0]};   // [kutilayotgan buyruq muddati, ochiq savdo muddati, TP1 ga yetish muddati] — daqiqa. Uchinchisi (v50): TP1 ga yetmasa shuncha daqiqadan keyin bozor narxida yopiladi (0 — yoʻq).
 function mkRec(o){
- const mode=o.src==='scalp'?'scalp':'swing',mk=!!o.market;
- return{sv:2,id:Math.floor(o.t).toString(36)+Math.random().toString(36).slice(2,6),key:o.key,src:o.src,sym:o.sym,tds:o.tds||null,dir:o.dir,
+ const mode=o.src==='scalp'?'scalp':'swing',mk=!!o.market,p1=(EXPM[mode]||EXPM.swing)[2];
+ const rec={sv:2,id:Math.floor(o.t).toString(36)+Math.random().toString(36).slice(2,6),key:o.key,src:o.src,sym:o.sym,tds:o.tds||null,dir:o.dir,
   e:o.e,sl0:o.sl,sl:o.sl,t1:o.t1,t2:o.t2==null?null:o.t2,t3:o.t3==null?null:o.t3,sc:o.sc==null?null:o.sc,scm:o.sc==null?null:o.sc,
   model:o.model||'',dp:o.dp==null?2:o.dp,t:o.t,created:o.t,opened:mk?o.t:null,ses:sesKey(o.t),kz:!!o.kz,mode,st:mk?'open':'pending',
   sp:o.sp>0?+o.sp:null,fl:{},part:0,real:0,R:null,res:null,lt:0};
+ if(p1>0)rec.p1=p1;   /* v50: «TP1 ga yetish muddati» faqat yangi yozuvga muhrlanadi — eski yozuvlar oʻz qoidasi bilan tugaydi */
+ return rec;
 }
 /* Spred xarajati (R da): savdo yopilganda bir marta ayirib qoʻyiladi. Eski backtest va jurnal spredni hisobga olmagan edi —
    skalpda u stopning 5–25% ini tashkil qiladi va «+0.10R» ni deyarli 0 ga aylantiradi. */
@@ -177,9 +179,9 @@ function advance(rec,bars,o){
  if(!r)return false;
  const T=r.T;
  for(const k of['st','sl','slAt','opened','lt','fl','part','real','best','worst','R','res','exit','xt'])if(T[k]!==undefined)rec[k]=T[k];
- const[pm0,om0]=EXPM[rec.mode]||EXPM.swing,pm=rec.pm||pm0,om=rec.om||om0;
+ const[pm0,om0]=EXPM[rec.mode]||EXPM.swing,pm=rec.pm||pm0,om=rec.om||om0,p1=rec.p1!=null?+rec.p1:0;
  if(rec.st==='pending'&&o.now-rec.created>pm*6e4){rec.st='closed';rec.res='exp';rec.R=null;rec.xt=o.now}
- else if(rec.st==='open'&&rec.opened&&o.now-rec.opened>om*6e4){
+ else if(rec.st==='open'&&rec.opened&&(o.now-rec.opened>om*6e4||(p1>0&&!(rec.fl&&rec.fl.tp1)&&o.now-rec.opened>p1*6e4))){
   const s=rec.dir==='buy'?1:-1,R0=Math.abs(rec.e-rec.sl0),R=rec.real+(1-rec.part)*(r.price-rec.e)*s/R0;
   rec.st='closed';rec.R=Math.round(R*100)/100;rec.res='time';rec.exit=r.price;rec.xt=o.now}
  if(rec.res==='skip')rec.R=null;
@@ -359,5 +361,5 @@ function walkScalp(o){
  return recs;
 }
 
-G.LAB={INS,TD,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,swapUnits,costCalc,vplOf,mkRec,advance,summary,bucket,accMk,accCls,PRIOR,walkIntra,walkScalp,scalpOff,dupMark,newAlerts,badRec,counted};
+G.LAB={INS,TD,EXPM,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,swapUnits,costCalc,vplOf,mkRec,advance,summary,bucket,accMk,accCls,PRIOR,walkIntra,walkScalp,scalpOff,dupMark,newAlerts,badRec,counted};
 })(typeof window!=='undefined'?window:typeof self!=='undefined'?self:globalThis);

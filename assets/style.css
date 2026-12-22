@@ -934,3 +934,15 @@ table.tpt td.sell{color:var(--sell)}table.tpt td.buy{color:var(--buy)}
 .gdi p{font-size:13.5px}
 .gds{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:14px}
 .gds a{display:block;min-height:36px;padding:8px 0;color:var(--link)}
+/* v50: Top-down (D1/H4/H1) va «sabablar» paneli — faqat maʼlumot */
+.tdw{margin:0 0 10px}.tdw[hidden]{display:none}
+.tdp{display:grid;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--rc);background:var(--bg)}
+.tdh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.tda{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0 10px;border-radius:99px;background:var(--zone);font-size:13px;font-weight:600}
+.tda i{font-style:normal}.tda.up i{color:var(--buy)}.tda.dn i{color:var(--sell)}.tda.nt i{color:var(--mute)}
+.tdn{margin-left:auto;font-size:13px;font-weight:600;color:var(--mute)}.tdn.ok{color:var(--buy)}.tdn.bad{color:var(--sell)}
+.tds{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tds li{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0 10px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--mute)}
+.tds li.ok{border-color:color-mix(in srgb,var(--buy) 45%,transparent);color:var(--buy);font-weight:600}
+.tds li.na{opacity:.65}
+.tdt{margin:0;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}

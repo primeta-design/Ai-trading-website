@@ -619,6 +619,10 @@
 "This setup is closed: not entered — price didn't come back. Wait for a new setup.",
 "Сетап закрыт: входа не было — цена не вернулась. Дождитесь нового сетапа."
 ],
+"Bu setap yopildi: {0} · vaqt. Yangi setapni kuting.": [
+"This setup is closed: {0} · time. Wait for a new setup.",
+"Этот сетап закрыт: {0} · время. Ждите новый сетап."
+],
 "Bu setap yopildi: {0}. Yangi setapni kuting.": [
 "This setup is closed: {0}. Wait for a new setup.",
 "Сетап закрыт: {0}. Дождитесь нового сетапа."
@@ -751,6 +755,10 @@
 "Charting by TradingView",
 "Charting by TradingView"
 ],
+"Chegarasiz": [
+"No limit",
+"Без лимита"
+],
 "Chiqdi": [
 "Released",
 "Вышло"
@@ -842,6 +850,18 @@
 "Daraja": [
 "Grade",
 "Класс"
+],
+"Daraja ustida yopilgach davom etishga kirish: {0} da {1}, tasodifiy chiziqdan {2} yaxshiroq (t={3}; {4} yilning {5} tasida), lekin oʻzi hali manfiy.": [
+"Entering for continuation after a close beyond a level: {1} on {0}, {2} better than a random line (t={3}; in {5} of {4} years), but still negative on its own.",
+"Вход на продолжение после закрытия за уровнем: на {0} {1}, лучше случайной линии на {2} (t={3}; в {5} из {4} лет), но сам по себе всё ещё отрицательный."
+],
+"Daraja ustida yopilish — davom (breakout)": [
+"Close beyond a level — continuation (breakout)",
+"Закрытие за уровнем — продолжение (пробой)"
+],
+"Daraja yopilish bilan buzilib, orqaga qaytganda kirish: {0} da {1} ({2} ta), tasodifiy chiziqda ham shunday (farq {3}, t={4}); {5} da {6}.": [
+"Entry when a level is broken by a close and price comes back: {1} on {0} ({2} trades), the same on a random line (difference {3}, t={4}); {6} on {5}.",
+"Вход, когда уровень пробит закрытием и цена возвращается: на {0} {1} ({2} шт.), на случайной линии так же (разница {3}, t={4}); на {5} {6}."
 ],
 "Daraja — kuzatish joyi, kirish signali emas. Oltinda {0} yillik sinovda Fibonachchi, swing, yaxlit narx va kecha/hafta darajalaridan qaytish tasodifiy chiziqdan farq qilmagan (hisob-kitob: Signallar sahifasi).": [
 "A level is a place to watch, not an entry signal. In a {0}-year test on gold, bounces from Fibonacci, swing, round-number and day/week levels did not differ from a random line (calculations: Signals page).",
@@ -959,6 +979,10 @@
 "Board",
 "Доска"
 ],
+"Dvigatelning oʻzida (yarim yopish, {0}, {1}/{2} bilan, {3} ta savdo): chegarasiz {4} (jami {5}), {6} gacha {7} daqiqa chegarasi bilan {8} (jami {9}). Farq har savdoga {10} (t={11}) — ahamiyatsiz: qoida foyda bermaydi. Foydasi faqat kutishning qisqarishi: {12} soatdan uzoq ushlangan savdolar {13} → {14} ta, oʻrtacha ushlash {15} → {16} daqiqa.": [
+"In the engine itself (partial close, {0} and {1}/{2}; {3} trades): without a limit {4} (total {5}); with a {7}-minute limit to reach {6} {8} (total {9}). The difference is {10} per trade (t={11}) — insignificant: the rule does not add profit. Its only benefit is shorter waiting: trades held longer than {12} hours {13} → {14}, average holding {15} → {16} minutes.",
+"В самом движке (частичное закрытие, {0} и {1}/{2}; {3} сделок): без лимита {4} (всего {5}), с лимитом {7} минут на достижение {6} — {8} (всего {9}). Разница на сделку {10} (t={11}) — незначима: правило прибыли не добавляет. Польза лишь в сокращении ожидания: сделок, удерживаемых дольше {12} часов, было {13}, стало {14}; среднее удержание {15} → {16} мин."
+],
 "Egani yaratish": [
 "Create owner",
 "Создать владельца"
@@ -990,6 +1014,10 @@
 "English": [
 "English",
 "English"
+],
+"Engulfing + Fibo ({0} dan {1} / {2} gacha)": [
+"Engulfing + Fibo (from {0} to {1} / {2})",
+"Поглощение + Фибо (от {0} до {1} / {2})"
 ],
 "Equilibrium": [
 "Equilibrium",
@@ -1354,6 +1382,10 @@
 "Harakat sekinlashdi: shamlar kichik va ikki tomonga.": [
 "Movement slowed: small candles in both directions.",
 "Движение замедлилось: свечи маленькие и в обе стороны."
+],
+"Hech bir qoida spreddan keyin foyda bermadi. «Aniq {0}» va «yuqori foiz» bir-biriga qarama-qarshi: urish foizi katta boʻlsa, {1} stopdan kichik boʻladi va zararsizlik chegarasi ham oshadi. Eng yaxshi natija — hamfikrlik va vaqt filtri: odds ni ≈{2} punktga yaxshilaydi, lekin foydaga aylantirmaydi.": [
+"No rule made a profit after the spread. “Certain {0}” and “high win rate” pull in opposite directions: the higher the hit rate, the smaller the {1} is compared with the stop, and the break-even level rises as well. The best result — the alignment and time filters: they improve the odds by ≈{2} percentage points, but do not turn it into a profit.",
+"Ни одно правило не дало прибыли после спреда. «Точный {0}» и «высокий процент» тянут в разные стороны: чем выше процент достижения, тем меньше {1} по сравнению со стопом, и порог безубыточности тоже растёт. Лучший результат — совпадение таймфреймов и фильтр по времени: они улучшают шансы примерно на {2} п.п., но не превращают их в прибыль."
 ],
 "Hisob": [
 "Account",
@@ -1967,6 +1999,10 @@
 "CHoCH / {1} on lower {0}",
 "CHoCH / {1} на младшем {0}"
 ],
+"Kill zone": [
+"Kill zone",
+"Kill zone"
+],
 "Kill zone atrofida": [
 "Around the kill zone",
 "Около kill zone"
@@ -2343,6 +2379,10 @@
 "Liquidity",
 "Ликвидность"
 ],
+"Likvidlik olindi": [
+"Liquidity taken",
+"Ликвидность снята"
+],
 "Likvidlik olindi (sweep)": [
 "Liquidity taken (sweep)",
 "Ликвидность снята (sweep)"
@@ -2455,6 +2495,10 @@
 "Macro: Twelve Data daily closes (gold, {0}, {1}, {2}, {3}), {4}–{5}. Periods fixed in advance: up to {6}, {7}–{8} {9} onward.",
 "Макро: дневные закрытия Twelve Data (золото, {0}, {1}, {2}, {3}), {4}–{5} годы. Периоды заданы заранее: до {6}, {7}–{8} {9} и далее."
 ],
+"Malay {0}: A/V yopilish darajalari, fresh va unfresh": [
+"Malay {0}: A/V closing levels, fresh and unfresh",
+"Малайский {0}: уровни закрытия A/V, fresh и unfresh"
+],
 "Manba: robotning oʻz kodi bilan oʻtgan shamlarda yurgizilgan sinov, spreddan keyin. Oltin ({0}, {1} — {2}), {3} va {4} ({5} — {6}), {7} ({8}-iyul — {9}). «{10}» — tarixda {11} ga yetgan ulush, «Zararsiz» — oʻrtacha natija nolga teng boʻlishi uchun {12} ga yetishi kerak boʻlgan ulush, «Oʻrtacha» — savdoga sof natija. Bozor narxida kirish — bal ≥{13} zonaga limit — bal {14} dan past. Sinov faqat oltinda ustunlik koʻrsatdi, qolganlarida yoʻq.": [
 "Source: a test run with the robot’s own code on past candles, after spread. Gold ({0}, {1} — {2}), {3} and {4} ({5} — {6}), {7} ({8} — {9}). “{10}” — the share that reached {11} historically, “Break-even” — the share of {12} hits needed for the average result to be zero, “Average” — net result per trade. Entry at market price — score ≥{13}, limit at the zone — score below {14}. The test showed an edge only on gold, not on the others.",
 "Источник: проверка кодом самого робота на прошедших свечах, после спреда. Золото ({0}, {1} — {2}), {3} и {4} ({5} — {6}), {7} ({8} — {9}). «{10}» — доля сделок, дошедших до {11} в истории, «Безубыточность» — доля достижений {12}, при которой средний результат равен нулю, «Среднее» — чистый результат на сделку. Вход по рынку — балл ≥{13}, лимит на зону — балл ниже {14}. Проверка показала преимущество только на золоте, на остальных — нет."
@@ -2562,6 +2606,10 @@
 "Mos boʻlsa {0}, mos boʻlmasa {1} (farq {2}, t={3}; oylar boʻyicha t={4}). Davrlar boʻyicha farq ({5}–{6} {7} {8}–{9}): {10} / {11} / {12} — birinchi davrda yoʻq, shuning uchun barqaror emas.": [
 "When it agrees {0}, when it doesn’t {1} (difference {2}, t={3}; by month t={4}). Difference by period ({5}–{6} {7} {8}–{9}): {10} / {11} / {12} — absent in the first period, so not stable.",
 "Если совпадает — {0}, если нет — {1} (разница {2}, t={3}; по месяцам t={4}). Разница по периодам ({5}–{6} {7} {8}–{9}): {10} / {11} / {12} — в первом периоде её нет, поэтому она нестабильна."
+],
+"Muhim daraja": [
+"Key level",
+"Ключевой уровень"
 ],
 "Muhim darajalar": [
 "Key levels",
@@ -2987,6 +3035,10 @@
 "Gold price action: is there a hidden algorithm?",
 "Движение золота: есть ли скрытый алгоритм?"
 ],
+"Oltin qoʻllanma: gʻoyalaringiz sinovi": [
+"Gold playbook: testing your ideas",
+"Руководство по золоту: проверка ваших идей"
+],
 "Oltin, Day trade, {0} yillik tarix, takrorlarsiz: haftasiga ≈{1} ta setap, shundan ≈{2} tasida narx kirish darajasiga keladi. Bal ≥{3} — bozor narxida darhol, {4}–{5} va undan past — zonaga limit buyurtma ({6} tadan {7} tasi ishlaydi).": [
 "Gold, Day trade, {0} years of history, without duplicates: ≈{1} setups per week, of which price reaches the entry level in ≈{2}. Score ≥{3} — instantly at market, {4}–{5} and below — a limit order into the zone ({7} of {6} fill).",
 "Золото, Day trade, история {0} лет, без дублей: ≈{1} сетапов в неделю, из них цена доходит до уровня входа примерно в {2}. Балл ≥{3} — сразу по рынку, {4}–{5} и ниже — лимитный ордер в зону (срабатывает {7} из {6})."
@@ -3235,6 +3287,10 @@
 "Missed it",
 "Пропустил"
 ],
+"Oʻtmishdagi natija kelajakni kafolatlamaydi. Davrlar: {0}–{1} yillar, {2}{3}{4} gacha. Kod va natijalar GitHubda:": [
+"Past results do not guarantee future results. Periods: {0}–{1}, up to {2}{3}{4}. Code and results are on GitHub:",
+"Прошлые результаты не гарантируют будущих. Периоды: {0}–{1} гг., до {2}{3}{4}. Код и результаты на GitHub:"
+],
 "Oʻzbek": [
 "Oʻzbek",
 "Oʻzbek"
@@ -3427,6 +3483,10 @@
 "In the lower zone",
 "В нижней зоне"
 ],
+"R, spreddan keyin": [
+"R, after spread",
+"R после спреда"
+],
 "R:R kamida {0}": [
 "R:R at least {0}",
 "R:R не меньше {0}"
@@ -3566,6 +3626,14 @@
 "S/R:": [
 "S/R:",
 "S/R:"
+],
+"Sabablar soni va har savdoga natija (R)": [
+"Number of reasons and result per trade (R)",
+"Число причин и результат на сделку (R)"
+],
+"Sabablar soni {0}…{1} boʻlsa oʻrtacha {2}, {3}, {4}, {5}, {6}: har bir sabab ≈{7} qoʻshadi (t={8}). {9}+ sabab: urish {10}, {11}; spredsiz {12}. Ishlaydigan sabablar — top-down hamfikr ({13}) va kill zone ({14}); daraja ({15}), {16} ({17}), likvidlik ({18}) farq bermadi.": [
+"With {0}…{1} reasons the average is {2}, {3}, {4}, {5}, {6}: each reason adds ≈{7} (t={8}). {9}+ reasons: hit rate {10}, {11}; without the spread {12}. The reasons that work — top-down alignment ({13}) and kill zone ({14}); level ({15}), {16} ({17}) and liquidity ({18}) made no difference.",
+"При {0}…{1} причинах среднее {2}, {3}, {4}, {5}, {6}: каждая причина добавляет ≈{7} (t={8}). {9}+ причин: достижение цели {10}, {11}; без спреда {12}. Работают: совпадение top-down ({13}) и kill zone ({14}); уровень ({15}), {16} ({17}) и ликвидность ({18}) разницы не дали."
 ],
 "Sabablar yuklanmadi. Keyinroq qayta urinib koʻring.": [
 "Reasons did not load. Try again later.",
@@ -3995,6 +4063,14 @@
 "Scalp — passed the quality filter",
 "Скальп — прошёл фильтр качества"
 ],
+"Skalp: ushlab turish vaqti": [
+"Scalp: holding time",
+"Скальп: время удержания"
+],
+"Skalp: {0} ga yetish vaqti ({1}–{2} daqiqa)": [
+"Scalp: time to reach {0} ({1}–{2} minutes)",
+"Скальп: время до {0} ({1}–{2} минут)"
+],
 "Skalpda risk, %": [
 "Scalp risk, %",
 "Риск в скальпе, %"
@@ -4295,6 +4371,10 @@
 "History",
 "История"
 ],
+"Tarixda (oltin, {0}, {1} yil, spred {2}): {3}+ sabab — {4} {5} ga urish {6}, har savdoga {7}; {8}–{9} sabab — {10}, {11}. Har bir sabab ≈{12} qoʻshadi, lekin spreddan keyin ikkalasi ham manfiy: bu kafolat emas, faqat sifat filtri.": [
+"In history (gold, {0}, {1} years, spread {2}): {3}+ reasons — {4} {5} hit rate {6}, {7} per trade; {8}–{9} reasons — {10}, {11}. Each reason adds ≈{12}, but after the spread both are negative: this is not a guarantee, only a quality filter.",
+"В истории (золото, {0}, {1} года, спред {2}): {3}+ причин — достижение {4} {5} в {6} случаев, {7} на сделку; {8}–{9} причин — {10}, {11}. Каждая причина добавляет ≈{12}, но после спреда оба результата отрицательные: это не гарантия, а лишь фильтр качества."
+],
 "Tarixda bunday setaplar tasodifiy kirishdan {0} punkt past chiqqan ({1} savdo, spreddan keyin). Qoidalar shu maʼlumotda tanlangani uchun ustunlikning faqat {2} qismi hisobga olindi.": [
 "Historically such setups came out {0} points worse than random entry ({1} trades, after spread). Because the rules were chosen on this data, only {2} of the edge was counted.",
 "В истории такие сетапы оказались на {0} п.п. хуже случайного входа ({1} сделок, после спреда). Правила подбирались на этих данных, поэтому учтена только {2} часть преимущества."
@@ -4342,6 +4422,10 @@
 "Tarixiy davrda bozor asosan pasaygan va sotuv setaplari yaxshiroq ishlagan — koʻtarilish davrida natija boshqacha boʻlishi mumkin.": [
 "In the historical period the market mostly fell and sell setups worked better — in a rising market the result may differ.",
 "В исторический период рынок в основном падал, и сетапы на продажу работали лучше — при росте рынка результат может быть другим."
+],
+"Tarixiy maʼlumot asosidagi qoidalar (moliyaviy maslahat emas): faqat uchala taymfreym ({0}, {1}, {2}) yoʻnalishiga mos setaplarni oling; London va Nyu-York kill zone da ishlang; «{3} sabab» ni minimal talab sifatida qoʻying; skalpda {4} ga {5} daqiqa ichida yetmasa chiqing; xavfni kichik ushlang. Bu foyda kafolati emas: avval demo hisobda sinang.": [
+"Rules based on historical data (not financial advice): take only setups that match the direction of all three timeframes ({0}, {1}, {2}); trade in the London and New York kill zones; set “{3} reasons” as the minimum requirement; in scalping, exit if {4} is not reached within {5} minutes; keep risk small. This is not a guarantee of profit: test on a demo account first.",
+"Правила на основе исторических данных (не финансовая рекомендация): берите только сетапы, совпадающие с направлением всех трёх таймфреймов ({0}, {1}, {2}); работайте в kill zone Лондона и Нью-Йорка; ставьте «{3} причины» минимальным требованием; в скальпинге выходите, если {4} не достигнут за {5} минут; держите риск малым. Это не гарантия прибыли: сначала проверьте на демо-счёте."
 ],
 "Tarixiy sinov (spreddan keyin)": [
 "Historical test (after spread)",
@@ -4495,6 +4579,22 @@
 "Tools → Options → Expert Advisors",
 "Tools → Options → Expert Advisors"
 ],
+"Top-down hamfikr": [
+"Top-down agrees",
+"Top-down совпадает"
+],
+"Top-down hamfikr va kill zone ikkalasi bor {0} ta setap {1}, qolgan {2} tasi {3} (farq {4}, t={5}). Kill zone alohida: farq {6} (t={7}). Umumiy triggerdagi topilma bu tanlamada takrorlanmadi.": [
+"{0} setups that have both top-down alignment and the kill zone: {1}; the other {2}: {3} (difference {4}, t={5}). Kill zone alone: difference {6} (t={7}). The finding from the generic trigger did not repeat in this sample.",
+"{0} сетапов, где есть и совпадение top-down, и kill zone: {1}; остальные {2}: {3} (разница {4}, t={5}). Kill zone отдельно: разница {6} (t={7}). Находка на общем триггере в этой выборке не повторилась."
+],
+"Top-down hamfikrligi robotning oʻz setaplarida": [
+"Top-down alignment on the robot’s own setups",
+"Согласованность top-down на собственных сетапах робота"
+],
+"Top-down va sabablar": [
+"Top-down and reasons",
+"Top-down и причины"
+],
 "Toʻliq ekran": [
 "Full screen",
 "Во весь экран"
@@ -4559,6 +4659,10 @@
 "Downtrend",
 "Нисходящий тренд"
 ],
+"Tuzilma ({0}) boʻyicha uchala taymfreym mos boʻlsa, mos kelmaganidan farq {1} (t={2}): {3} ga qaraganda ham zaif.": [
+"When all three timeframes match by structure ({0}), the difference from the non-matching case is {1} (t={2}): weaker even than {3}.",
+"Если все три таймфрейма совпадают по структуре ({0}), разница с несовпадающим случаем {1} (t={2}): слабее, чем {3}."
+],
 "Tuzilma:": [
 "Structure:",
 "Структура:"
@@ -4611,6 +4715,10 @@
 "All three families point down.",
 "Все три группы указывают вниз."
 ],
+"Uchala taymfreym kirish tomoniga mos boʻlsa {0} {1} ga urish {2}, birortasi ham mos boʻlmasa {3} (farq {4}, t={5}). Farq asosan {6}–{7} da ({8}, t={9}); {10}–{11} da deyarli yoʻq ({12}, t={13}) — oltin koʻtarilgan yillar. Spreddan keyin hali manfiy ({14}); spredsiz {15}.": [
+"When all three timeframes match the entry direction, {0} {1} is hit {2} of the time; when none match, {3} (difference {4}, t={5}). The difference is mostly in {6}–{7} ({8}, t={9}); in {10}–{11} it is almost absent ({12}, t={13}) — the years gold was rising. After the spread it is still negative ({14}); without the spread {15}.",
+"Когда все три таймфрейма совпадают с направлением входа, {0} {1} достигается в {2} случаев, когда не совпадает ни один — в {3} (разница {4}, t={5}). Разница в основном в {6}–{7} гг. ({8}, t={9}); в {10}–{11} гг. её почти нет ({12}, t={13}) — это годы роста золота. После спреда результат всё ещё отрицательный ({14}); без спреда {15}."
+],
 "Ulangan.": [
 "Connected.",
 "Подключено."
@@ -4618,6 +4726,14 @@
 "Ulash": [
 "Connect",
 "Подключить"
+],
+"Ushlab turish": [
+"Holding time",
+"Удержание"
+],
+"Ustun — shu sabablar soni bilan engulfing/pin-bar kirishlari ({0} {1} {2} {3} {4} ta), chiziq — tasodifiy vaqtdagi kirish. Hamma ustun nol chizigʻidan pastda: sabab koʻpaygani sari yaxshilanadi, lekin spred yutadi.": [
+"Bar — engulfing/pin-bar entries with that number of reasons ({0} {1} {2} {3} {4} entries), line — entry at a random time. Every bar is below the zero line: results improve as reasons are added, but the spread eats the gain.",
+"Столбец — входы по engulfing/pin-bar с таким числом причин ({0} {1} {2} {3} {4} шт.), линия — вход в случайное время. Все столбцы ниже нулевой линии: с ростом числа причин результат улучшается, но спред съедает выигрыш."
 ],
 "Ustunligi yoʻq": [
 "No edge",
@@ -4643,9 +4759,17 @@
 "Time",
 "Время"
 ],
+"Vaqt chegarasi:": [
+"Time limit:",
+"Лимит времени:"
+],
 "Vaqt tugadi": [
 "Time out",
 "По времени"
+],
+"Vaqt tugadi — yopildi": [
+"Time is up — closed",
+"Время вышло — закрыто"
 ],
 "Vaqt tugadi — yopildi · {0}": [
 "Time limit — closed · {0}",
@@ -4854,6 +4978,10 @@
 "Yopilish": [
 "Closed by",
 "Закрыто по"
+],
+"Yopilishdan keyin retest ({0})": [
+"Retest after a close ({0})",
+"Ретест после закрытия ({0})"
 ],
 "Yopiq bozor (tanaffus, dam olish)": [
 "Closed market (daily break, weekend)",
@@ -5074,6 +5202,10 @@
 "allaqachon tegilgan": [
 "already touched",
 "уже тестировался"
+],
+"aniq emas": [
+"unclear",
+"неясно"
 ],
 "aniq yoʻnalish yoʻq": [
 "no clear direction",
@@ -5311,6 +5443,10 @@
 "no trades closed yet.",
 "закрытых сделок пока нет."
 ],
+"hamfikr {0}/{1}": [
+"{0}/{1} agree",
+"совпало {0}/{1}"
+],
 "har bir savdoga": [
 "per trade",
 "на сделку"
@@ -5414,6 +5550,10 @@
 "kichik {0}": [
 "lower {0}",
 "младший {0}"
+],
+"kirgandan {0} daqiqa ichida {1} ga yetmasa, bozor narxida chiqing — robot ham shunday yopadi. Skalp tez hal boʻlishi kerak.": [
+"if {1} is not reached within {0} minutes of entry, exit at the market price — the robot closes it the same way. A scalp should resolve quickly.",
+"если {1} не достигнут в течение {0} минут после входа, выходите по рыночной цене — робот закрывает так же. Скальп должен решаться быстро."
 ],
 "kirilmadi": [
 "not entered",
@@ -6195,6 +6335,10 @@
 "Below {0}",
 "Ниже {0}"
 ],
+"{0} daqiqa": [
+"{0} minutes",
+"{0} мин."
+],
 "{0} daqiqa oldin yangilandi": [
 "updated {0} min ago",
 "обновлено {0} мин назад"
@@ -6371,6 +6515,10 @@
 "{0} thousand setups: {1} when the dollar trend agrees with the setup direction, {2} when it doesn’t (difference {3}, t={4}) — the dollar factor was not added to the score.",
 "{0} тыс. сетапов: {1}, когда тренд доллара совпадает с направлением сетапа, и {2}, когда нет (разница {3}, t={4}) — фактор доллара в балл не добавлен."
 ],
+"{0} ming ta setap: uchala taymfreym mos boʻlsa {1} ({2} ta), qolganida {3} ({4} ta); farq {5} (t={6}). Plyus faqat {7}–{8} da ({9}); {10}–{11} da yoʻq ({12}). Robot ballida {13} {14} allaqachon bor.": [
+"{0} thousand setups: when all three timeframes match, {1} ({2} setups), otherwise {3} ({4} setups); difference {5} (t={6}). The plus is only in {7}–{8} ({9}); in {10}–{11} it is absent ({12}). The robot’s score already includes {13} {14}.",
+"{0} тыс. сетапов: при совпадении трёх таймфреймов {1} ({2} шт.), в остальных {3} ({4} шт.); разница {5} (t={6}). Плюс только в {7}–{8} гг. ({9}); в {10}–{11} гг. его нет ({12}). В балле робота {13} {14} уже учтены."
+],
 "{0} ming ta tegish: narx darajadan qaytishi {1}, tasodifiy chiziqda {2} — spreddan keyin ustunlik yoʻq.": [
 "{0} thousand touches: price bounced off the level {1} of the time, {2} on a random line — no edge after the spread.",
 "{0} тыс. касаний: цена отскакивала от уровня в {1} случаев, на случайной линии — в {2}; после спреда преимущества нет."
@@ -6515,6 +6663,10 @@
 "{0} ideas tested: no hidden algorithm found",
 "Проверено идей: {0}; скрытый алгоритм не найден"
 ],
+"{0} ta gʻoya {1} yillik tarixda sinaldi: spreddan keyin foyda beradigani yoʻq": [
+"{0} ideas tested on {1} years of history: none is profitable after the spread",
+"{0} идей проверено на истории за {1} года: после спреда прибыльных нет"
+],
 "{0} ta gʻoya {1} yillik tarixda sinaldi: yashirin algoritm topilmadi": [
 "{0} ideas tested on {1} years of history: no hidden algorithm found",
 "Проверено идей: {0}; история {1} лет — скрытый алгоритм не найден"
@@ -6534,6 +6686,10 @@
 "{0} ta rollover (hafta)": [
 "Rollovers: {0} (a week)",
 "Ролловеров: {0} (неделя)"
+],
+"{0} ta savdo ({1} impuls → Fib {2} → {3} CHoCH, {4}-yil iyuldan dekabrgacha), {5} oʻrtacha {6} {7} ≈{8}, spred {9} Zararsiz urish ≈{10}. Vaqt chegarasidan keyin pozitsiya bozor narxida yopiladi.": [
+"{0} trades ({1} impulse → Fib {2} → {3} CHoCH, July to December {4}), {5} average {6} {7} ≈{8}, spread {9} Break-even hit rate ≈{10}. After the time limit the position is closed at the market price.",
+"{0} сделок ({1} импульс → Фибо {2} → {3} CHoCH, с июля по декабрь {4} г.), {5} в среднем {6} {7} ≈{8}, спред {9} Безубыточный процент ≈{10}. По истечении лимита времени позиция закрывается по рыночной цене."
 ],
 "{0} ta savdodan": [
 "of {0} trades",
@@ -6570,6 +6726,14 @@
 "{0} ta yopilgan savdo · oʻrtacha {1}{2}R{3}": [
 "{0} closed trades · average {1}{2}R{3}",
 "{0} закрытых сделок · в среднем {1}{2}R{3}"
+],
+"{0} ta {1} savdo: {2} gacha median {3} daqiqa; gʻoliblarning {4} i {5} daqiqa, {6} i {7} daqiqa ichida keladi. {8} daqiqa chegarasi natijani buzmaydi ({9} va chegarasiz {10}); {11} daqiqa gʻoliblarning yarmidan koʻpini kesadi ({12}). Barchasida t<{13} ustunlik isbotlanmagan.": [
+"{0} {1} trades: median {3} minutes to {2}; {4} of the winners arrive within {5} minutes, {6} within {7} minutes. A {8}-minute limit does not spoil the result ({9} versus {10} without a limit); {11} minutes cuts off more than half of the winners ({12}). In all cases t<{13} no edge is proven.",
+"{0} сделок {1}: медиана до {2} — {3} мин.; {4} выигрышных достигают цели за {5} мин., {6} — за {7} мин. Лимит {8} минут не портит результат ({9} против {10} без лимита); {11} минут отсекают больше половины выигрышных ({12}). Везде t<{13} преимущество не доказано."
+],
+"{0} ta {1} sham ({2} yil), spred {3} har kirishga. Har gʻoya tasodifiy nazorat bilan solishtirildi: tasodifiy chiziqlar, tasodifiy vaqtdagi kirishlar. Faqat tasodifiydan yaxshi chiqqan va spreddan keyin ham plyusda qolgan qoida foydali deb sanalardi — bunday qoida topilmadi.": [
+"{0} {1} candles ({2} years), spread {3} on every entry. Each idea was compared against a random control: random lines, entries at random times. A rule would count as useful only if it beat the random control and stayed positive after the spread — no such rule was found.",
+"{0} свечей {1} ({2} года), спред {3} на каждый вход. Каждая идея сравнивалась со случайным контролем: случайные линии, входы в случайное время. Полезным считалось бы только правило, которое лучше случайного и остаётся в плюсе после спреда, — такого правила не нашлось."
 ],
 "{0} tasdiq": [
 "{0} confirmation",
@@ -6666,6 +6830,10 @@
 "{0} yoʻq": [
 "No {0}",
 "Нет {0}"
+],
+"{0} zona": [
+"{0} zone",
+"Зона {0}"
 ],
 "{0} {1}": [
 "{0} {1}",
@@ -6795,6 +6963,10 @@
 "{0} · fast entry",
 "{0} · быстрый вход"
 ],
+"{0} · vaqt": [
+"{0} · time",
+"{0} · время"
+],
 "{0} · {1} pips": [
 "{0} · {1} pips",
 "{0} · {1} пипсов"
@@ -6859,6 +7031,14 @@
 "{0} ✓ — closed in profit · {1}",
 "{0} ✓ — закрыта с прибылью · {1}"
 ],
+"{0}+ sabab": [
+"{0}+ reasons",
+"{0}+ причин"
+],
+"{0}+ spredsiz": [
+"{0}+ without spread",
+"{0}+ без спреда"
+],
 "{0}, {1} va {2} skrinshotlarini yuklang — Claude darajalarni topib, lotni hisoblaydi (Claude {3} kaliti kerak).": [
 "Upload {0}, {1} and {2} screenshots — Claude finds the levels and calculates the lot (needs a Claude {3} key).",
 "Загрузите скриншоты {0}, {1} и {2} — Claude найдёт уровни и рассчитает лот (нужен ключ Claude {3})."
@@ -6911,9 +7091,29 @@
 "{0} Jan",
 "{0} янв"
 ],
+"{0}/{1} sabab": [
+"{0}/{1} reasons",
+"{0}/{1} причин"
+],
+"{0}/{1} yopilish choʻqqi va pastliklaridan {2} ming daraja, {3} ming tegish. Fresh (tegilmagan) darajadan qaytganda urish {4}; tasodifiy chiziqdan farq {5} (t={6}). Unfresh: {7}, farq {8}. Yangi daraja eskisidan yaxshi emas.": [
+"{2} thousand levels from {0}/{1} closing peaks and troughs, {3} thousand touches. Bouncing from a fresh (untouched) level: hit rate {4}; difference from a random line {5} (t={6}). Unfresh: {7}, difference {8}. A new level is no better than an old one.",
+"{2} тыс. уровней по максимумам и минимумам закрытия {0}/{1}, {3} тыс. касаний. При отскоке от fresh (нетронутого) уровня достижение цели {4}; разница со случайной линией {5} (t={6}). Unfresh: {7}, разница {8}. Новый уровень не лучше старого."
+],
 "{0}/{1} · Fibonacci {2}, sweep, CHoCH · server {3}/{4} kuzatadi, tugma faqat shu qurilmadagi xabar uchun": [
 "{0}/{1} · Fibonacci {2}, sweep, CHoCH · server watches {3}/{4}; this button only controls alerts on this device",
 "{0}/{1} · Фибоначчи {2}, sweep, CHoCH · сервер следит {3}/{4}; кнопка управляет только уведомлениями на этом устройстве"
+],
+"{0}/{1}/{2} hamfikrligi ({3} {4}/{5})": [
+"{0}/{1}/{2} alignment ({3} {4}/{5})",
+"Согласованность {0}/{1}/{2} ({3} {4}/{5})"
+],
+"{0}/{1}/{2} hamfikrligi — tuzilma ({3}) boʻyicha": [
+"{0}/{1}/{2} alignment — by structure ({3})",
+"Согласованность {0}/{1}/{2} — по структуре ({3})"
+],
+"{0}: engulfingdan {1} gacha qaytganda limit buyruq. {2} {3} — urish {4} (zararsiz {5}), tasodifiy vaqtdagi kirishdan {6} yomon (t={7}); {8} {9} — {10} (zararsiz {11}), farq {12}. {13} da tasodifiydan farqi yoʻq ({14}, {15}).": [
+"{0}: a limit order when price pulls back to {1} after an engulfing candle. {2} {3} — hit rate {4} (break-even {5}); versus entries at random times {6} (t={7}); {8} {9} — {10} (break-even {11}), difference {12}. On {13} it does not differ from random ({14}, {15}).",
+"{0}: лимитный ордер, когда цена откатывает к {1} после поглощения. {2} {3} — достижение {4} (безубыток {5}); по сравнению со входами в случайное время {6} (t={7}); {8} {9} — {10} (безубыток {11}), разница {12}. На {13} от случайного не отличается ({14}, {15})."
 ],
 "{0}: narx {1} kirish zonasiga keldi ({2}–{3}).": [
 "{0}: price reached the entry zone ({2}–{3}).",
@@ -6930,6 +7130,14 @@
 "{0}–{1} ming ta savdo: har savdoga {2}…{3}, yillarning birortasida ham foyda yoʻq.": [
 "{0}–{1} thousand trades: {2}…{3} per trade, not profitable in any year.",
 "{0}–{1} тыс. сделок: {2}…{3} на сделку, ни в одном году нет прибыли."
+],
+"{0}–{1} sabab": [
+"{0}–{1} reasons",
+"{0}–{1} причин"
+],
+"{0}–{1} spredsiz": [
+"{0}–{1} without spread",
+"{0}–{1} без спреда"
 ],
 "{0}–{1} · kutilmaydi": [
 "{0}–{1} · not waited for",
@@ -6959,6 +7167,18 @@
 "Press \"Refresh\"",
 "Нажмите «Обновить»"
 ],
+"«{0} sabab» qoidasi (top-down, daraja, kill zone, {1}, likvidlik)": [
+"The “{0} reasons” rule (top-down, level, kill zone, {1}, liquidity)",
+"Правило «{0} причины» (top-down, уровень, kill zone, {1}, ликвидность)"
+],
+"«{0} sabab» robotning oʻz setaplarida": [
+"“{0} reasons” on the robot’s own setups",
+"«{0} причины» на собственных сетапах робота"
+],
+"«{0} sabab»: har savdoga natija (R)": [
+"“{0} reasons”: result per trade (R)",
+"«{0} причины»: результат на сделку (R)"
+],
 "«{0} tahlil» tabida Claude bilan yangilang yoki pastdagi taqvimni oching.": [
 "Update with Claude on the \"{0} analysis\" page or open the calendar below.",
 "Обновите с Claude на странице «{0}-анализ» или откройте календарь ниже."
@@ -6982,6 +7202,14 @@
 "· ketma-ket {0} ta stop": [
 "· {0} stops in a row",
 "· {0} стопа подряд"
+],
+"· qoida «{0} sabab» bajarilgan": [
+"· the “{0} reasons” rule is met",
+"· правило «{0} причины» выполнено"
+],
+"· qoida «{0} sabab» hali bajarilmagan": [
+"· the “{0} reasons” rule is not met yet",
+"· правило «{0} причины» ещё не выполнено"
 ],
 "· server {0}/{1} kuzatadi, tugma faqat shu qurilmadagi xabar uchun": [
 "· server watches {0}/{1}; this button only controls alerts on this device",
