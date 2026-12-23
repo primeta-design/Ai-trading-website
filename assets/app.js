@@ -1278,7 +1278,7 @@ async function btRun(){
   const main=kind==='trend'?d.M5:kind==='intra'?d.M15:d.M1;if(!BT.busy)return;
   if(!main||main.length<400){btStop('Maʼlumot yetarli emas (kamida 400 ta sham kerak).');return}
   $('bts').textContent='Robot oʻtgan shamlarda qadam-baqadam yurmoqda…';
-  BT.w=new Worker('assets/bt.js?v=53');
+  BT.w=new Worker('assets/bt.js?v=54');
   BT.w.onmessage=e=>{const m=e.data||{};
    if(m.p!=null){$('btp').value=m.p;$('bts').textContent=`Hisoblanmoqda… ${Math.round(m.p*100)}%`;return}
    if(m.err){btStop('Backtest xatosi: '+str(m.err,160));return}
@@ -1556,7 +1556,7 @@ async function srvGate(){
  let inv=null;try{inv=new URLSearchParams(location.search).get('invite')}catch(e){}
  SG.mode='login';auStep(1);$('aupw').hidden=false;$('aupw2').hidden=true;$('ausc').hidden=true;$('aue').readOnly=false;$('aup').autocomplete='current-password';
  $('aut').removeAttribute('pattern');$('aut').maxLength=14;
- $('aun').textContent='Email va parolingiz bilan kiring. Akkauntni faqat sayt egasi ochadi.';$('aus').textContent='Kirish';
+ $('aun').textContent='Email va parolingiz bilan kiring. Akkauntni faqat sayt egasi ochadi.';$('aus').textContent='Saytga kirish';
  try{
   if(inv){const r=await auCall('invite_info',{token:inv});
    if(r.ok){SG.mode='invite';SG.inv=inv;$('aue').value=r.email;$('aue').readOnly=true;$('aupw2').hidden=false;$('aup').autocomplete='new-password';$('auh').textContent=r.kind==='reset'?'Yangi parol':'Taklif';$('aun').textContent=(r.kind==='reset'?'Yangi parol oʻrnating':'Sizni saytga taklif qilishdi — parol oʻylab toping')+' (kamida 8 belgi).';$('aus').textContent='Saqlash va kirish';return}
@@ -1869,8 +1869,8 @@ function aiBtns(){const on=!!KEY.get('an');for(const id of ['ai2'])if($(id))$(id
 /* kirish oynasi */
 function auStep(n,msg,bad){
  $('auf1').hidden=n!==1;$('auf2').hidden=n!==2;$('auf3').hidden=n!==3;
- $('auh').textContent=n===1?'Kirish':n===2?'Kodni kiriting':'Ikki bosqichli himoya';
- $('aun').textContent=n===1?'Emailingizni kiriting — unga 6 xonali kod yuboramiz. Faqat taklif qilingan emaillar kira oladi.':n===2?`${AU.email0} manziliga kod yuborildi. Xat kelmasa, «Spam» papkasini ham tekshiring.`:'Authenticator ilovasidagi 6 xonali kodni kiriting.';
+ $('auh').textContent=n===1?'Saytga kirish':n===2?'Kodni kiriting':'Ikki bosqichli himoya';
+ $('aun').textContent=n===1?'Emailingizni kiriting — unga 6 xonali kod yuboramiz. Faqat taklif qilingan emaillar kira oladi.':n===2?`Kod yuborildi: ${AU.email0}. Xat kelmasa, «Spam» papkasini ham tekshiring.`:'Authenticator ilovasidagi 6 xonali kodni kiriting.';
  $('aum').textContent=msg||'';$('aum').className='aum'+(bad?' bad2':'');
  setTimeout(()=>{const f=n===1?$('aue'):n===2?$('auc'):$('aut');try{f.focus()}catch(e){}},50);
 }
@@ -2214,7 +2214,7 @@ $('a2ok').addEventListener('click',async()=>{const c=String($('a2c').value||'').
  catch(x){$('a2s').textContent=auErr(x)}});
 $('uinb').addEventListener('click',async()=>{const v=String($('uinv').value||'').trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){$('ums').textContent=AUE.email;return}
  $('uinb').disabled=true;$('ums').textContent='Taklif yuborilmoqda…';
- try{const r=await auCall('invite',{email:v,site:location.origin+location.pathname});if(!r.ok)throw r;if(r.link){$('ums').innerHTML=`<b>${esc(v)}</b> uchun taklif havolasi (7 kun). Shu odamga yuboring — u parol oʻylab topib kiradi:<input class="lnk" readonly value="${esc(r.link)}" onclick="this.select()">`;try{navigator.clipboard.writeText(r.link)}catch(x){}}else $('ums').textContent=`${v} ga taklif xati yuborildi. U faqat shu email bilan kira oladi.`;$('uinv').value='';renderUsers()}
+ try{const r=await auCall('invite',{email:v,site:location.origin+location.pathname});if(!r.ok)throw r;if(r.link){$('ums').innerHTML=`<b>${esc(v)}</b> uchun taklif havolasi (7 kun). Shu odamga yuboring — u parol oʻylab topib kiradi:<input class="lnk" readonly value="${esc(r.link)}" onclick="this.select()">`;try{navigator.clipboard.writeText(r.link)}catch(x){}}else $('ums').textContent=`Taklif xati yuborildi: ${v}. U faqat shu email bilan kira oladi.`;$('uinv').value='';renderUsers()}
  catch(x){$('ums').textContent=auErr(x)}finally{$('uinb').disabled=false}});
 $('ulist').addEventListener('click',async e=>{const b=e.target.closest('[data-urm]');if(!b)return;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tasdiqlash';setTimeout(()=>{b.dataset.ok='';b.textContent='Olib tashlash'},4000);return}
  try{const r=await auCall('remove',{email:b.dataset.urm});if(!r.ok)throw r;$('ums').textContent=`${b.dataset.urm} olib tashlandi — u endi kira olmaydi.`;renderUsers()}catch(x){$('ums').textContent=auErr(x)}});
@@ -2245,7 +2245,7 @@ $('tgkv').addEventListener('click',()=>{const i=$('tgk'),sh=i.type==='password';
 $('tgwin').addEventListener('change',()=>LS.set('tgwin',$('tgwin').value));
 $('tgsc').addEventListener('change',()=>LS.set('tgsc',$('tgsc').value==='1'));
 $('tgbr').addEventListener('change',()=>LS.set('tgbr',$('tgbr').value));
-$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=53',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
+$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=54',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
 if($('tgcp'))$('tgcp').addEventListener('click',async()=>{
  const tg=$('tgk').value.trim();KEY.set('tg',tg);
  if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}

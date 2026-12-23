@@ -135,6 +135,10 @@
 "In Apps Script,",
 "В Apps Script:"
 ],
+"Apps Scriptʼdagi kodni almashtiring": [
+"replace the code in Apps Script",
+"замените код в Apps Script"
+],
 "Aralash — aniq yoʻnalish yoʻq": [
 "Mixed — no clear direction",
 "Смешанно — нет чёткого направления"
@@ -147,13 +151,29 @@
 "Asia L {0} taken and price came back",
 "Снят Asia L {0}, цена вернулась"
 ],
+"Asosiy tabida instrument belgisini kiriting (masalan {0}).": [
+"Enter the instrument symbol on the main tab (for example {0}).",
+"Введите символ инструмента на главной вкладке (например, {0})."
+],
 "Authenticator ilovasidagi kod": [
 "Code from the Authenticator app",
 "Код из приложения Authenticator"
 ],
+"Authenticator ilovasidagi {0} xonali kodni kiriting.": [
+"Enter the {0}-digit code from the Authenticator app.",
+"Введите {0}-значный код из приложения Authenticator."
+],
 "Authenticator kodi": [
 "Authenticator code",
 "Код из Authenticator"
+],
+"Authenticator kodi yoki {0} belgili tiklash kodi.": [
+"Authenticator code or a {0}-character recovery code.",
+"Код Authenticator или {0}-значный код восстановления."
+],
+"Authenticatorʼni oʻchirish": [
+"Turn off Authenticator",
+"Отключить Authenticator"
 ],
 "Authenticatorʼni yoqish": [
 "Turn on Authenticator",
@@ -171,9 +191,29 @@
 "Couldn't copy automatically — select the text below and copy it.",
 "Не удалось скопировать автоматически — выделите текст ниже и скопируйте."
 ],
+"Avval BotFather bergan bot tokenini toʻliq joylang.": [
+"Paste the full bot token from BotFather first.",
+"Сначала вставьте полный токен бота от BotFather."
+],
 "Avval Telegram botni oʻrnating.": [
 "First set up the Telegram bot.",
 "Сначала настройте Telegram-бота."
+],
+"Avval darajalarni kiriting.": [
+"Enter the levels first.",
+"Сначала введите уровни."
+],
+"Avval grafik skrinshotini yuklang.": [
+"Upload a chart screenshot first.",
+"Сначала загрузите скриншот графика."
+],
+"Avval jonli maʼlumot yuklansin.": [
+"Load the live data first.",
+"Сначала загрузите живые данные."
+],
+"Avval kirish va {0} ni kiriting.": [
+"Enter the entry and {0} first.",
+"Сначала введите вход и {0}."
 ],
 "Avval narx {0} ga kelishi kerak": [
 "First the price must come to {0}",
@@ -214,6 +254,10 @@
 "Bal {0} (≥{1}). Tarixiy sinovda bunday setaplarning ~{2} ida narx zonaga qaytmagan — kutilsa, foydali savdolarning koʻpi oʻtib ketardi. Shuning uchun robot bozor narxida kirdi, {3} oʻsha, {4} — {5} va {6}. Setap zonasi {7}–{8} faqat maʼlumot uchun. Faqat zonadan kirishni ⚙ Sozlamada tanlash mumkin.": [
 "Score {0} (≥{1}). In historical tests price did not come back to the zone in ~{2} of such setups — waiting would have missed most winning trades. So the robot entered at market: same {3}, {4} — {5} and {6}. The setup zone {7}–{8} is shown for reference only. Zone-only entries can be chosen in ⚙ Settings.",
 "Балл {0} (≥{1}). В историческом тесте в ~{2} таких сетапов цена не вернулась в зону — при ожидании большинство прибыльных сделок были бы упущены. Поэтому робот вошёл по рынку: {3} тот же, {4} — {5} и {6}. Зона сетапа {7}–{8} — только для справки. Вход только из зоны можно выбрать в ⚙ Настройках."
+],
+"Bal {0} bilan cheklandi.": [
+"Score capped at {0}.",
+"Балл ограничен до {0}."
 ],
 "Bal {0} dan past": [
 "Score below {0}",
@@ -259,6 +303,10 @@
 "Balance",
 "Баланс"
 ],
+"Balans egri chizigʻi": [
+"Balance curve",
+"Кривая баланса"
+],
 "Balans va risk foizini kiriting.": [
 "Enter balance and risk percent.",
 "Введите баланс и процент риска."
@@ -283,6 +331,10 @@
 "The score is a strategy checklist, not a percentage. Accuracy is the chance that this setup reaches {0} before the stop, calculated from historical results.",
 "Балл — чек-лист стратегий, а не процент. Точность — вероятность, что этот сетап дойдёт до {0} раньше стопа, рассчитанная по историческим результатам."
 ],
+"Ballga faqat isbotlanganlar qoʻshiladi: shu yoʻnalishda signal bersa {0} qarshi boʻlsa {1} (bogʻliq guruhdan bittasi, jami ±{2}).": [
+"Only proven ones count in the score: {0} when they signal this direction, {1} when they signal against it (one per related group, ±{2} in total).",
+"В балл входят только доказанные: {0} если сигнал в эту сторону, {1}, если против (по одной из связанной группы, всего ±{2})."
+],
 "Ballga faqat isbotlanganlar qoʻshiladi: shu yoʻnalishda signal bersa {0}, qarshi boʻlsa {1} (bogʻliq guruhdan bittasi, jami ±{2}).": [
 "Only proven strategies add to the score: {0} if one signals this direction, {1} if against (one per correlated group, ±{2} in total).",
 "К баллу добавляются только доказанные: {0}, если сигнал в эту сторону, {1} — если против (одна из связанной группы, всего ±{2})."
@@ -301,7 +353,7 @@
 ],
 "Barcha yangiliklar TradingViewʼda ↗": [
 "All news on TradingView ↗",
-"Все новости в TradingView ↗"
+"Все новости на TradingView ↗"
 ],
 "Barmoq yoki sichqonchani chiziq ustida yuring — har savdodan keyingi natija.": [
 "Move your finger or mouse along the line — result after each trade.",
@@ -411,6 +463,10 @@
 "First sign-in code (Railway → Deployments → Logs)",
 "Код первого входа (Railway → Deployments → Logs)"
 ],
+"Birinchi kirish kodi notoʻgʻri (Railway loglaridagi eng oxirgi kodni oling).": [
+"The first sign-in code is wrong (take the latest code from the Railway logs).",
+"Неверный код первого входа (возьмите самый последний код из логов Railway)."
+],
 "Birinchi nuqtani bosing.": [
 "Tap the first point.",
 "Нажмите первую точку."
@@ -426,6 +482,14 @@
 "Birja savdo oqimi (bid/ask delta) kerak — forexda markaziy hajm yoʻq": [
 "Needs exchange order flow (bid/ask delta) — forex has no central volume",
 "Нужен биржевой поток ордеров (bid/ask дельта) — у форекса нет центрального объёма"
+],
+"Bitstamp bilan aloqa yoʻq": [
+"No connection to Bitstamp",
+"Нет связи с Bitstamp"
+],
+"Bitstamp bu instrument/taymfreymni bermaydi": [
+"Bitstamp does not provide this instrument or timeframe",
+"Bitstamp не даёт этот инструмент или таймфрейм"
 ],
 "Bitta kechaning odatdagi tebranishi ±{0} ({1} lot, {2}σ) — oʻrtacha ustunlikdan ≈{3} barobar katta. Sof ustunlikni ishonchli ({4}σ) tasdiqlash uchun ≈{5} kecha (≈{6} yil) kerak: {7}–{8} oylik demo hisob natijani isbotlay olmaydi.": [
 "A single night typically swings ±{0} ({1} lot, {2}σ) — ≈{3} times larger than the average edge. Confirming the net edge reliably ({4}σ) takes ≈{5} nights (≈{6} years): a demo account of {7}–{8} months cannot prove the result.",
@@ -471,9 +535,21 @@
 "Test signals on other pairs",
 "Тестовые сигналы на других парах"
 ],
+"Boshqa qurilma bilan toʻqnashuv": [
+"Conflict with another device",
+"Конфликт с другим устройством"
+],
+"Boshqa qurilma bilan toʻqnashuv — qayta urinilmoqda.": [
+"Conflict with another device — trying again.",
+"Конфликт с другим устройством — повторная попытка."
+],
 "Boshqa qurilma havolasi": [
 "Link for another device",
 "Ссылка для другого устройства"
+],
+"Boshqa qurilmalardagi kirishlar yopildi.": [
+"Other devices were signed out.",
+"На других устройствах выполнен выход."
 ],
 "Boshqa treyderni nusxalash — strategiya emas": [
 "Copying another trader — not a strategy",
@@ -495,6 +571,14 @@
 "Pressure against you: {2} of the last {0} {1} candles closed the other way.",
 "Давление против: {2} из последних {0} свечей {1} закрылись в обратную сторону."
 ],
+"Bot kodi nusxalandi ({0} {1})": [
+"The bot code was copied ({0} {1})",
+"Код бота скопирован ({0} {1})"
+],
+"Bot kodi nusxalandi ({0} {1}). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.": [
+"The bot code was copied ({0} {1}). It contains your token and settings. Paste it into a new project on script.google.com, save it and Run «ornatish».",
+"Код бота скопирован ({0} {1}). В нём ваш токен и настройки. Вставьте в новый проект на script.google.com, сохраните и выполните Run «ornatish»."
+],
 "Bot kodini nusxalash": [
 "Copy bot code",
 "Скопировать код бота"
@@ -515,9 +599,21 @@
 "Bot token",
 "Токен бота"
 ],
+"Bot tokeni notoʻgʻri koʻrinadi": [
+"The bot token looks wrong",
+"Токен бота выглядит неверным"
+],
+"Bot tokeni notoʻgʻri koʻrinadi. BotFather bergan «{0}{1}…» koʻrinishidagi matnni toʻliq joylang.": [
+"The bot token looks wrong. Paste the full text from BotFather that looks like «{0}{1}…».",
+"Токен бота выглядит неверным. Вставьте полный текст от BotFather вида «{0}{1}…»."
+],
 "Bot {0}/{1} ishlaydi: har setapni holati va": [
 "The bot works {0}/{1}: it sends every setup with its status and",
 "Бот работает {0}/{1}: присылает каждый сетап со статусом и"
+],
+"BotFather bergan «{0}{1}…» koʻrinishidagi matnni toʻliq joylang.": [
+"Paste the full text from BotFather that looks like «{0}{1}…».",
+"Вставьте полный текст от BotFather вида «{0}{1}…»."
 ],
 "Botga yuboriladigan kod": [
 "Code to send to the bot",
@@ -591,9 +687,45 @@
 "If your broker's contract size is different",
 "Если у вашего брокера другой размер контракта"
 ],
+"Bu amal faqat sayt egasi uchun.": [
+"Only the site owner can do this.",
+"Это может только владелец сайта."
+],
+"Bu brauzer bildirishnomani qoʻllamaydi. iPhoneʼda avval saytni bosh ekranga qoʻshing.": [
+"This browser does not support notifications. On iPhone, add the site to the home screen first.",
+"Этот браузер не поддерживает уведомления. На iPhone сначала добавьте сайт на экран «Домой»."
+],
+"Bu brauzer fon hisobini qoʻllamaydi.": [
+"This browser does not support background calculation.",
+"Этот браузер не поддерживает фоновые вычисления."
+],
+"Bu brauzer qoʻllamaydi.": [
+"This browser does not support it.",
+"Этот браузер не поддерживает."
+],
+"Bu davrda robot birorta ham setap topmadi": [
+"The robot found no setups in this period",
+"За этот период робот не нашёл ни одного сетапа"
+],
+"Bu davrda robot birorta ham setap topmadi. Uzunroq davrni tanlang.": [
+"The robot found no setups in this period. Choose a longer one.",
+"За этот период робот не нашёл ни одного сетапа. Выберите период длиннее."
+],
 "Bu deyarli tanga tashlash: {0} yillik sinovda model {1} soatlik yoʻnalishni {2}, {3} soatlikni {4} toʻgʻri topgan. Shu sababli signal emas. Robot signal berganda esa narx {5} soatdan keyin {6} holatda signal tomonda boʻlgan ({7} ta signal, {8}–{9}).": [
 "This is almost a coin toss: in the {0}-year test the model got the {1}-hour direction right {2} of the time and the {3}-hour direction {4}. So it is not a signal. After the robot’s own signals, price was on the signal’s side {5} hours later in {6} of cases ({7} signals, {8}–{9}).",
 "Это почти подбрасывание монеты: в проверке за {0} лет модель угадала направление на {1} час в {2} случаев, на {3} часа в {4}. Поэтому это не сигнал. После сигналов робота через {5} часа цена была на стороне сигнала в {6} случаев ({7} сигналов, {8}–{9})."
+],
+"Bu email bilan akkaunt allaqachon bor.": [
+"An account with this email already exists.",
+"Аккаунт с этим email уже есть."
+],
+"Bu email taklif qilinmagan": [
+"This email is not invited",
+"Этот email не приглашён"
+],
+"Bu email taklif qilinmagan. Sayt egasidan taklif soʻrang.": [
+"This email is not invited. Ask the site owner for an invitation.",
+"Этот email не приглашён. Попросите приглашение у владельца сайта."
 ],
 "Bu filtrda signal yoʻq.": [
 "No signals for this filter.",
@@ -607,6 +739,14 @@
 "This instrument is not available on the live chart",
 "Этого инструмента нет на живом графике"
 ],
+"Bu instrument narxi Twelve Data da yoʻq": [
+"Twelve Data has no price for this instrument",
+"В Twelve Data нет цены этого инструмента"
+],
+"Bu instrument narxi Twelve Data da yoʻq — avtomatik kuzatib boʻlmaydi.": [
+"Twelve Data has no price for this instrument — it cannot be tracked automatically.",
+"В Twelve Data нет цены этого инструмента — автоматически отслеживать нельзя."
+],
 "Bu instrument skalpingda yoʻq": [
 "This instrument is not available in Scalping",
 "Этого инструмента нет в скальпинге"
@@ -618,6 +758,10 @@
 "Bu instrument tahlil qilinmagan": [
 "This instrument hasn't been analyzed",
 "Этот инструмент не анализировался"
+],
+"Bu instrument uchun Twelve Data maʼlumoti yoʻq.": [
+"Twelve Data has no data for this instrument.",
+"В Twelve Data нет данных по этому инструменту."
 ],
 "Bu instrument uchun prognoz yoʻq: uzun narx tarixi {0} yoki Bitstamp dan olinadi.": [
 "No forecast for this instrument: the long price history comes from {0} or Bitstamp.",
@@ -646,6 +790,10 @@
 "Bu kafolat emas: kelajakda natija boshqacha boʻlishi mumkin. Moliyaviy maslahat emas.": [
 "This is not a guarantee: future results may differ. Not financial advice.",
 "Это не гарантия: в будущем результат может быть другим. Не финансовый совет."
+],
+"Bu kalitga ruxsat yoʻq.": [
+"This key has no permission.",
+"У этого ключа нет доступа."
 ],
 "Bu laboratoriyaning oʻzi: har bir qoida tarixda sinaladi. Alohida {0} modeli qoʻshilmadi — kam maʼlumotda oʻzini aldaydi": [
 "This is the lab itself: every rule is tested on history. No separate {0} model was added — with little data it fools itself",
@@ -690,6 +838,10 @@
 "Bu sahifa serverda (Railway) ishlaydi.": [
 "This page works on the server (Railway).",
 "Эта страница работает на сервере (Railway)."
+],
+"Bu setap yopildi": [
+"This setup is closed",
+"Этот сетап закрыт"
 ],
 "Bu setap yopildi: kirilmadi — narx qaytmadi. Yangi setapni kuting.": [
 "This setup is closed: not entered — price didn't come back. Wait for a new setup.",
@@ -743,6 +895,14 @@
 "This tool supports your decisions; it is not financial advice. The auto-analysis and {0} can misread the chart: check the levels and use a stop-loss on every trade. Chart: TradingView Lightweight Charts™ and TradingView widgets. Prices: {1}, Bitstamp or Twelve Data.",
 "Этот инструмент помогает принимать решения, но не является финансовой рекомендацией. Автоанализ и {0} могут неверно прочитать график: проверяйте уровни и ставьте стоп-лосс в каждой сделке. График: TradingView Lightweight Charts™ и виджеты TradingView. Цены: {1}, Bitstamp или Twelve Data."
 ],
+"Bu {0} hisobotiga oʻxshamadi": [
+"This does not look like an {0} report",
+"Это не похоже на отчёт {0}"
+],
+"Bu {0} hisobotiga oʻxshamadi. {1} da: «Tarix» (History) → oʻng tugma → «Hisobot» (Report) → {2} sifatida saqlang.": [
+"This does not look like an {0} report. In {1}: «History» → right-click → «Report» → save as {2}.",
+"Это не похоже на отчёт {0}. В {1}: «История» (History) → правая кнопка → «Отчёт» (Report) → сохраните как {2}."
+],
 "Bu — TradingView’ning oʻz grafigi (chizish asboblari chapda). Robot zonalari «Robot tahlili» koʻrinishida.": [
 "This is TradingView’s own chart (drawing tools on the left). The robot’s zones are in the «Robot analysis» view.",
 "Это собственный график TradingView (инструменты рисования слева). Зоны робота — в режиме «Анализ робота»."
@@ -767,9 +927,21 @@
 "No important news today.",
 "Сегодня важных новостей нет."
 ],
+"Bugun tanaffus qilish yaxshiroq": [
+"It is better to take a break today",
+"Сегодня лучше сделать паузу"
+],
 "Bugun va ertaga muhim yangilik yoʻq.": [
 "No important news today or tomorrow.",
 "Сегодня и завтра важных новостей нет."
+],
+"Bugun yangi savdo ochmang.": [
+"Open no new trades today.",
+"Сегодня новых сделок не открывайте."
+],
+"Bugun yetarli": [
+"Enough for today",
+"На сегодня достаточно"
 ],
 "Bugun:": [
 "Today:",
@@ -895,9 +1067,33 @@
 "Claude Sonnet {0} — fast and affordable",
 "Claude Sonnet {0} — быстро и недорого"
 ],
+"Claude bilan aloqa yoʻq": [
+"No connection to Claude",
+"Нет связи с Claude"
+],
+"Claude bilan aloqa yoʻq — internetni tekshiring.": [
+"No connection to Claude — check the internet.",
+"Нет связи с Claude — проверьте интернет."
+],
 "Claude bilan skrinshot tahlili": [
 "Screenshot analysis with Claude",
 "Анализ скриншотов с Claude"
+],
+"Claude grafikni koʻrmoqda": [
+"Claude is looking at the chart",
+"Claude смотрит график"
+],
+"Claude hisobida mablagʻ yetarli emas.": [
+"The Claude account has no credit left.",
+"На счёте Claude недостаточно средств."
+],
+"Claude hozir band": [
+"Claude is busy",
+"Claude занят"
+],
+"Claude hozir band — keyinroq urinib koʻring.": [
+"Claude is busy — try again later.",
+"Claude занят — попробуйте позже."
 ],
 "Claude internetdan iqtisodiy taqvim va yangiliklarni qidiradi (Claude {0} kaliti kerak)": [
 "Claude searches the web for the economic calendar and news (needs a Claude {0} key)",
@@ -915,6 +1111,18 @@
 "Claude analysis",
 "Анализ Claude"
 ],
+"Claude tahlili tayyor ({0})": [
+"Claude’s analysis is ready ({0})",
+"Анализ Claude готов ({0})"
+],
+"Claude tahlili tayyor ({0}): hozir savdo yoʻq — grafikda va «{1} tahlil» tabida.": [
+"Claude’s analysis is ready ({0}): no trade now — see the chart and the «{1} analysis» tab.",
+"Анализ Claude готов ({0}): сейчас сделки нет — на графике и на вкладке «{1}-анализ»."
+],
+"Claude tahlili tayyor ({0}): {1} — grafikda va «{2} tahlil» tabida.": [
+"Claude’s analysis is ready ({0}): {1} — see the chart and the «{2} analysis» tab.",
+"Анализ Claude готов ({0}): {1} — на графике и на вкладке «{2}-анализ»."
+],
 "Claude {0} kaliti": [
 "Claude {0} key",
 "Ключ Claude {0}"
@@ -922,6 +1130,10 @@
 "Claude {0} kaliti (ixtiyoriy)": [
 "Claude {0} key (optional)",
 "Ключ Claude {0} (необязательно)"
+],
+"Claude {0} kaliti notoʻgʻri.": [
+"The Claude {0} key is wrong.",
+"Неверный ключ Claude {0}."
 ],
 "Claude {0} kaliti obunadan alohida, ishlatilganiga qarab toʻlanadi. Kalit faqat shu qurilmada saqlanadi.": [
 "The Claude {0} key is separate from a subscription and is paid by usage. The key is stored only on this device.",
@@ -935,6 +1147,18 @@
 "Compile",
 "Compile"
 ],
+"Dam olish kunlaridagi “tekis” shamlar hisobga olinmaydi.": [
+"Flat weekend candles are not counted.",
+"«Плоские» свечи выходных не учитываются."
+],
+"Daqiqalik limit": [
+"Per-minute limit",
+"Минутный лимит"
+],
+"Daqiqalik limit — biroz kuting": [
+"Per-minute limit — wait a little",
+"Минутный лимит — подождите немного"
+],
 "Daraja": [
 "Grade",
 "Класс"
@@ -946,6 +1170,10 @@
 "Daraja ustida yopilish — davom (breakout)": [
 "Close beyond a level — continuation (breakout)",
 "Закрытие за уровнем — продолжение (пробой)"
+],
+"Daraja xaritasi uchun maʼlumot yetarli emas.": [
+"Not enough data for the level map.",
+"Недостаточно данных для карты уровней."
 ],
 "Daraja yopilish bilan buzilib, orqaga qaytganda kirish: {0} da {1} ({2} ta), tasodifiy chiziqda ham shunday (farq {3}, t={4}); {5} da {6}.": [
 "Entry when a level is broken by a close and price comes back: {1} on {0} ({2} trades), the same on a random line (difference {3}, t={4}); {6} on {5}.",
@@ -970,6 +1198,10 @@
 "Darajalar:": [
 "Levels:",
 "Уровни:"
+],
+"Darajalarni tekshiring.": [
+"Check the levels.",
+"Проверьте уровни."
 ],
 "Darhol (bal ≥{0}) — tavsiya": [
 "At market (score ≥{0}) — recommended",
@@ -1063,6 +1295,10 @@
 "Range:",
 "Диапазон:"
 ],
+"Diqqat": [
+"Attention",
+"Внимание"
+],
 "Discount": [
 "Discount",
 "Discount"
@@ -1099,6 +1335,18 @@
 "Create owner",
 "Создать владельца"
 ],
+"Egasini olib tashlab boʻlmaydi.": [
+"The owner cannot be removed.",
+"Владельца нельзя удалить."
+],
+"Ehtiyot": [
+"Careful",
+"Осторожно"
+],
+"Ehtiyot: struktura teskari buzildi — trend almashishi mumkin, yangi savdoga shoshilmang.": [
+"Careful: the structure broke the other way — the trend may be changing, do not rush into a new trade.",
+"Осторожно: структура сломалась в обратную сторону — тренд может меняться, не спешите с новой сделкой."
+],
 "Ekspertni {0} grafigiga torting:": [
 "Drag the expert onto the {0} chart:",
 "Перетащите эксперта на график {0}:"
@@ -1107,13 +1355,33 @@
 "Email",
 "Эл. почта"
 ],
+"Email notoʻgʻri.": [
+"The email is wrong.",
+"Неверный email."
+],
 "Email va parolingiz bilan kiring. Akkauntni faqat sayt egasi ochadi.": [
 "Sign in with your email and password. Only the site owner can create accounts.",
 "Войдите по email и паролю. Аккаунты создаёт только владелец сайта."
 ],
+"Email yoki parol notoʻgʻri.": [
+"Wrong email or password.",
+"Неверный email или пароль."
+],
 "Emailingizni kiriting": [
 "Enter your email",
 "Введите email"
+],
+"Endi Google hisobingiz emaili bilan kiring.": [
+"Now sign in with the email of your Google account.",
+"Теперь войдите с email вашего аккаунта Google."
+],
+"Endi shamlarni oching.": [
+"Now open the candles.",
+"Теперь открывайте свечи."
+],
+"Endi «Bot kodini nusxalash» ni bosib": [
+"Now press «Copy bot code»",
+"Теперь нажмите «Скопировать код бота»"
 ],
 "Eng harakatli soatlar: {0} (≈{1} pips), {2} (≈{3} pips), {4} (≈{5} pips).": [
 "Busiest hours: {0} (≈{1} pips), {2} (≈{3} pips), {4} (≈{5} pips).",
@@ -1183,6 +1451,14 @@
 "Morning plan",
 "Утренний план"
 ],
+"Eski kalit oʻchadi": [
+"The old key will be deleted",
+"Старый ключ удалится"
+],
+"Eski kalit oʻchadi — yana bosing": [
+"The old key will be deleted — press again",
+"Старый ключ удалится — нажмите ещё раз"
+],
 "Eski qoidalar": [
 "Old rules",
 "Старые правила"
@@ -1218,6 +1494,14 @@
 "Faqat {0} va undan kichik taymfreymda": [
 "Only on {0} and lower timeframes",
 "Только на {0} и младших таймфреймах"
+],
+"Faqat {0}, {1} yoki WebP rasm qabul qilinadi.": [
+"Only {0}, {1} or WebP images are accepted.",
+"Принимаются только изображения {0}, {1} или WebP."
+],
+"Fayl notoʻgʻri.": [
+"The file is wrong.",
+"Неверный файл."
 ],
 "Fayl oʻqilmadi:": [
 "Couldn't read the file:",
@@ -1323,6 +1607,10 @@
 "No fundamental analysis — the score is from technical conditions.",
 "Фундаментальный анализ не проводился — балл посчитан по техническим условиям."
 ],
+"Fundamental tahlil uchun ⚙ Sozlamada Claude {0} kalitini kiriting. Jonli taqvim va yangiliklar Asosiy tabida bor.": [
+"For fundamental analysis, enter a Claude {0} key in ⚙ Settings. The live calendar and news are on the main tab.",
+"Для фундаментального анализа введите ключ Claude {0} в ⚙ Настройках. Живой календарь и новости — на главной вкладке."
+],
 "Fundamental va yangiliklar (Claude)": [
 "Fundamentals and news (Claude)",
 "Фундаментал и новости (Claude)"
@@ -1375,6 +1663,14 @@
 "Chart view",
 "Вид графика"
 ],
+"Grafik kutubxonasi yuklanmadi": [
+"The chart library did not load",
+"Библиотека графика не загрузилась"
+],
+"Grafik kutubxonasi yuklanmadi.": [
+"The chart library did not load.",
+"Библиотека графика не загрузилась."
+],
 "Grafik naqshlari": [
 "Chart patterns",
 "Графические паттерны"
@@ -1382,6 +1678,10 @@
 "Grafik qatlamlari": [
 "Chart layers",
 "Слои графика"
+],
+"Grafik uchun ⚙ Sozlamada bepul Twelve Data {0} kalitini kiriting.": [
+"For the chart, enter a free Twelve Data {0} key in ⚙ Settings.",
+"Для графика введите бесплатный ключ Twelve Data {0} в ⚙ Настройках."
 ],
 "Grafik yuklanmoqda…": [
 "Loading chart…",
@@ -1475,9 +1775,25 @@
 "No practice yet.",
 "Тренировок пока не было."
 ],
+"Hali setap yozilmadi. Intraday yoki skalp robot yoqilgan boʻlsa, har topilgan setap shu yerga oʻzi tushadi va natijasi kuzatiladi.": [
+"No setups recorded yet. If the intraday or scalp robot is on, every setup it finds is added here by itself and its result is tracked.",
+"Сетапов пока нет. Если включён робот интрадей или скальпинга, каждый найденный сетап сам попадёт сюда, и его результат будет отслежен."
+],
 "Hali signal yoʻq. Server har {0} daqiqada tahlil qiladi — setap chiqishi bilan shu yerda va Telegramda koʻrinadi.": [
 "No signals yet. The server analyzes every {0} minutes — a setup appears here and in Telegram as soon as it forms.",
 "Сигналов пока нет. Сервер анализирует каждые {0} минут — сетап появится здесь и в Telegram, как только сформируется."
+],
+"Hali sinxronlanmagan.": [
+"Not synced yet.",
+"Ещё не синхронизировано."
+],
+"Hali ulanmagan": [
+"Not connected yet",
+"Ещё не подключено"
+],
+"Hali ulanmagan — buni sayt egasi qiladi.": [
+"Not connected yet — the site owner does this.",
+"Ещё не подключено — это делает владелец сайта."
 ],
 "Hali ulanmagan. Pastdagi qadamlarni bajaring.": [
 "Not connected yet. Follow the steps below.",
@@ -1519,6 +1835,10 @@
 "All",
 "Все"
 ],
+"Hammasi avval qoʻshilgan.": [
+"All of them were already added.",
+"Все они уже были добавлены."
+],
 "Haqiqiy natija tarixiy kutilmadan past — bu davrning tasodifi yoki xato boʻlishi mumkin; yopilgan savdolar koʻpayguncha kuzating.": [
 "The actual result is below the historical expectation — it may be chance in this period or a defect; keep watching until more trades close.",
 "Фактический результат ниже исторически ожидаемого — это может быть случайность периода или ошибка; наблюдайте, пока не закроется больше сделок."
@@ -1534,6 +1854,10 @@
 "Haqiqiy {0}": [
 "Actual {0}",
 "Факт {0}"
+],
+"Har bir muhim oʻzgarishda xabar beraman": [
+"I will message you on every important change",
+"Сообщу о каждом важном изменении"
 ],
 "Har bir omil {0} oʻssa, oltin kunlik oʻrtacha: dollar ({1}) {2} (t={3}), real foiz obligatsiyalari ({4}) {5} (t={6}), obligatsiya ({7}) {8}, fond bozori ({9}) {10}. Faqat dollar va real foiz ishonchli.": [
 "When a driver rises {0}, gold’s average daily move is: dollar ({1}) {2} (t={3}), real-yield bonds ({4}) {5} (t={6}), bonds ({7}) {8}, stocks ({9}) {10}. Only the dollar and real yields are reliable.",
@@ -1559,13 +1883,37 @@
 "Trading every touch (various {0}/{1} pairs) was negative after spread in every variant. Of {2} combinations, {3} looked good in the training period, and only {4} of them were also positive in the next two periods — within chance.",
 "Вход на каждом касании (разные пары {0}/{1}) после спреда везде давал минус. Из {2} комбинаций {3} хорошо смотрелись на обучающем периоде, и лишь {4} из них остались в плюсе и в следующих двух периодах — в пределах случайности."
 ],
+"Har {0} daqiqada yangilanadi": [
+"Updates every {0} minutes",
+"Обновляется каждые {0} минут"
+],
 "Harakat sekinlashdi: shamlar kichik va ikki tomonga.": [
 "Movement slowed: small candles in both directions.",
 "Движение замедлилось: свечи маленькие и в обе стороны."
 ],
+"Havola nusxalandi": [
+"The link was copied",
+"Ссылка скопирована"
+],
+"Havola nusxalandi — boshqa qurilmada oching va shu email bilan kiring.": [
+"The link was copied — open it on another device and sign in with this email.",
+"Ссылка скопирована — откройте на другом устройстве и войдите с этим email."
+],
 "Hech bir qoida spreddan keyin foyda bermadi. «Aniq {0}» va «yuqori foiz» bir-biriga qarama-qarshi: urish foizi katta boʻlsa, {1} stopdan kichik boʻladi va zararsizlik chegarasi ham oshadi. Eng yaxshi natija — hamfikrlik va vaqt filtri: odds ni ≈{2} punktga yaxshilaydi, lekin foydaga aylantirmaydi.": [
 "No rule made a profit after the spread. “Certain {0}” and “high win rate” pull in opposite directions: the higher the hit rate, the smaller the {1} is compared with the stop, and the break-even level rises as well. The best result — the alignment and time filters: they improve the odds by ≈{2} percentage points, but do not turn it into a profit.",
 "Ни одно правило не дало прибыли после спреда. «Точный {0}» и «высокий процент» тянут в разные стороны: чем выше процент достижения, тем меньше {1} по сравнению со стопом, и порог безубыточности тоже растёт. Лучший результат — совпадение таймфреймов и фильтр по времени: они улучшают шансы примерно на {2} п.п., но не превращают их в прибыль."
+],
+"Himoya {0} {1} da ishladi": [
+"The protective {0} was hit at {1}",
+"Защитный {0} сработал на {1}"
+],
+"Himoya {0} {1} da ishladi — foyda saqlandi: {2}.": [
+"The protective {0} was hit at {1} — profit kept: {2}.",
+"Защитный {0} сработал на {1} — прибыль сохранена: {2}."
+],
+"Himoyadagi foyda": [
+"Protected profit",
+"Защищённая прибыль"
 ],
 "Hisob": [
 "Account",
@@ -1610,6 +1958,10 @@
 "Hisobot": [
 "Report",
 "Отчёт"
+],
+"Hisobotda yopilgan pozitsiya topilmadi.": [
+"No closed positions were found in the report.",
+"В отчёте нет закрытых позиций."
 ],
 "Holat": [
 "Status",
@@ -1747,6 +2099,18 @@
 "No open {0} inside the impulse",
 "Внутри импульса нет открытого {0}"
 ],
+"Impuls kuchli": [
+"Strong impulse",
+"Сильный импульс"
+],
+"Impuls kuchli: oxirgi {0} ta {1} shamdan {2} tasi pastga yopildi.": [
+"Strong impulse: {2} of the last {0} {1} candles closed down.",
+"Сильный импульс: {2} из последних {0} свечей {1} закрылись вниз."
+],
+"Impuls kuchli: oxirgi {0} ta {1} shamdan {2} tasi yuqoriga yopildi.": [
+"Strong impulse: {2} of the last {0} {1} candles closed up.",
+"Сильный импульс: {2} из последних {0} свечей {1} закрылись вверх."
+],
 "Impuls kuchli: oxirgi {0} ta {1} shamdan {2} tasi {3} yopildi.": [
 "Strong impulse: {2} of the last {0} {1} candles closed {3}.",
 "Сильный импульс: {2} из последних {0} свечей {1} закрылись {3}."
@@ -1775,6 +2139,10 @@
 "Instrument symbol",
 "Тикер инструмента"
 ],
+"Instrument belgisini kiriting.": [
+"Enter the instrument symbol.",
+"Введите символ инструмента."
+],
 "Instrument — Asosiy tabda tanlangan. Shamlar maʼlumot manbaidan ({0} yoki Twelve Data) olinadi.": [
 "Instrument — chosen on the Day trade page. Candles come from the data source ({0} or Twelve Data).",
 "Инструмент выбирается на странице «Дейтрейдинг». Свечи берутся из источника данных ({0} или Twelve Data)."
@@ -1782,6 +2150,10 @@
 "Instrumentlar: kun yoʻnalishi": [
 "Instruments: today's direction",
 "Инструменты: направление дня"
+],
+"Internet yoki server bilan aloqa yoʻq.": [
+"No connection to the internet or the server.",
+"Нет связи с интернетом или сервером."
 ],
 "Intraday": [
 "Intraday",
@@ -1875,6 +2247,14 @@
 "During the trading day",
 "В течение торгового дня"
 ],
+"Ishlashi uchun Twelve Data kaliti kerak": [
+"It needs a Twelve Data key",
+"Для работы нужен ключ Twelve Data"
+],
+"Ishlashi uchun Twelve Data kaliti kerak — yuqoridagi sozlashni tugating.": [
+"It needs a Twelve Data key — finish the setup above.",
+"Для работы нужен ключ Twelve Data — завершите настройку выше."
+],
 "Ishonch omillari · asosiy {0} ball + quyidagilar": [
 "Confidence factors · base {0} points + the ones below",
 "Факторы доверия · базовые {0} баллов + нижеследующие"
@@ -1934,6 +2314,14 @@
 "Javob boʻsh keldi": [
 "The response came back empty",
 "Ответ пришёл пустым"
+],
+"Javobni oʻqib boʻlmadi": [
+"Could not read the answer",
+"Не удалось прочитать ответ"
+],
+"Javobni oʻqib boʻlmadi. Qayta urinib koʻring.": [
+"Could not read the answer. Try again.",
+"Не удалось прочитать ответ. Попробуйте ещё раз."
 ],
 "Jonli": [
 "Live",
@@ -1999,9 +2387,25 @@
 "Position",
 "Положение"
 ],
+"Juda katta rasm tashlab yuborildi.": [
+"An image that was too large was skipped.",
+"Слишком большое изображение пропущено."
+],
+"Juda koʻp soʻrov": [
+"Too many requests",
+"Слишком много запросов"
+],
 "Juda koʻp soʻrov — keyinroq urinib koʻring": [
 "Too many requests — try again later",
 "Слишком много запросов — попробуйте позже"
+],
+"Juda koʻp urinish": [
+"Too many attempts",
+"Слишком много попыток"
+],
+"Juda koʻp urinish — bir soatdan keyin qayta urinib koʻring.": [
+"Too many attempts — try again in an hour.",
+"Слишком много попыток — попробуйте через час."
 ],
 "Juda tez ulanish yoki birjalar orasidagi farq kerak — chakana savdoda imkonsiz": [
 "Needs ultra-fast connections or cross-exchange gaps — impossible for retail",
@@ -2014,6 +2418,10 @@
 "Juftlik instrumentining tarixi yoʻq": [
 "No history for the paired instrument",
 "Нет истории парного инструмента"
+],
+"Juftliklar ⚙ Sozlamada.": [
+"Choose pairs in ⚙ Settings.",
+"Пары — в ⚙ Настройках."
 ],
 "Juma": [
 "Friday",
@@ -2055,6 +2463,14 @@
 "Journal sections",
 "Разделы журнала"
 ],
+"Jurnalga saqlandi": [
+"Saved to the journal",
+"Сохранено в журнал"
+],
+"Jurnalga saqlandi. Natijasini «Jurnal» tabida belgilang.": [
+"Saved to the journal. Mark the result in the «Journal» tab.",
+"Сохранено в журнал. Отметьте результат на вкладке «Журнал»."
+],
 "Jurnalga saqlash": [
 "Save to journal",
 "Сохранить в журнал"
@@ -2067,6 +2483,10 @@
 "Key",
 "Ключ"
 ],
+"Kalit bor, lekin {0} hali ulanmagan. {1} grafikda turibdimi va WebRequest ruxsati berilganmi — tekshiring.": [
+"The key exists, but the {0} is not connected yet. Check that the {1} is on the chart and WebRequest is allowed.",
+"Ключ есть, но {0} ещё не подключён. Проверьте, что {1} на графике и WebRequest разрешён."
+],
 "Kalit ishlayapti.": [
 "The key works.",
 "Ключ работает."
@@ -2078,6 +2498,10 @@
 "Kalit matnida Twelve Data va bot kalitlari bor — uni faqat Apps Scriptʼdagi AITT_BOT ga joylang, hech kimga yubormang. Keyin balans yoki instrumentni botga yozib oʻzgartirasiz:": [
 "The key text contains your Twelve Data and bot keys — paste it only into AITT_BOT in Apps Script and send it to no one. Then change the balance or instrument by writing to the bot:",
 "В тексте ключа есть ключи Twelve Data и бота — вставьте его только в AITT_BOT в Apps Script и никому не отправляйте. Затем баланс или инструмент меняются сообщением боту:"
+],
+"Kalit oʻchirildi.": [
+"The key was deleted.",
+"Ключ удалён."
 ],
 "Kalit saqlangan.": [
 "Key saved.",
@@ -2099,9 +2523,21 @@
 "Put the key only into {1} in {0} and don't send it to anyone. If you create a new key, the old one stops working immediately.",
 "Вставьте ключ только в {1} в {0} и никому не отправляйте. Если создадите новый ключ, старый сразу перестанет работать."
 ],
+"Kalitni ilovaga qoʻshing va ilova koʻrsatgan {0} xonali kodni kiriting.": [
+"Add the key to the app and enter the {0}-digit code it shows.",
+"Добавьте ключ в приложение и введите {0}-значный код из него."
+],
+"Kalitni kiriting.": [
+"Enter the key.",
+"Введите ключ."
+],
 "Kalitni oʻchirish": [
 "Delete key",
 "Удалить ключ"
+],
+"Kalitni tekshiring.": [
+"Check the key.",
+"Проверьте ключ."
 ],
 "Kalitsiz ham Asosiy tabida jonli taqvim va yangiliklar bor.": [
 "Even without a key, the Today page has a live calendar and news.",
@@ -2114,6 +2550,14 @@
 "Kam · {0}+": [
 "Few · {0}+",
 "Мало · {0}+"
+],
+"Kamida {0} ni kiriting.": [
+"Enter at least {0}.",
+"Введите хотя бы {0}."
+],
+"Kamida {0} ta juftlik tanlang.": [
+"Choose at least {0} pair.",
+"Выберите хотя бы {0} пару."
 ],
 "Kanal oʻrtasida": [
 "Middle of the channel",
@@ -2210,6 +2654,10 @@
 "Keyingi kuchli yangilik:": [
 "Next high-impact news:",
 "Следующая важная новость:"
+],
+"Keyingi maqsadlar (olinmagan likvidlik)": [
+"Next targets (liquidity not taken yet)",
+"Следующие цели (несобранная ликвидность)"
 ],
 "Keyingi sham": [
 "Next candle",
@@ -2364,7 +2812,7 @@
 "Вход в {0}% части диапазона — {1}{2}"
 ],
 "Kirish kerak": [
-"Sign-in required",
+"Please sign in",
 "Нужно войти"
 ],
 "Kirish narxi": [
@@ -2374,6 +2822,10 @@
 "Kirish narxi diapazondan tashqarida": [
 "Entry price is outside the range",
 "Цена входа вне диапазона"
+],
+"Kirish narxi va stop-loss ni kiriting.": [
+"Enter the entry price and the stop-loss.",
+"Введите цену входа и стоп-лосс."
 ],
 "Kirish qoidasi emas — pozitsiya hajmini boshqarish usuli": [
 "Not an entry rule — a position-sizing method",
@@ -2451,13 +2903,37 @@
 "Don't enter — too few conditions",
 "Не входить — мало условий"
 ],
+"Kod eskirgan": [
+"The code has expired",
+"Код устарел"
+],
+"Kod eskirgan — yangisini soʻrang.": [
+"The code has expired — request a new one.",
+"Код устарел — запросите новый."
+],
+"Kod notoʻgʻri.": [
+"The code is wrong.",
+"Неверный код."
+],
 "Kod va natijalar GitHub repozitoriyasida:": [
 "Code and results in the GitHub repository:",
 "Код и результаты в репозитории GitHub:"
 ],
+"Kod yuborildi": [
+"The code was sent",
+"Код отправлен"
+],
+"Kod yuborildi. {0} daqiqa amal qiladi.": [
+"The code was sent. It is valid for {0} minutes.",
+"Код отправлен. Действует {0} минут."
+],
 "Kod yuborish": [
 "Send code",
 "Отправить код"
+],
+"Kodni kiriting": [
+"Enter the code",
+"Введите код"
 ],
 "Kodni qayta yuborish": [
 "Resend code",
@@ -2474,6 +2950,10 @@
 "Komissiya, lot boshiga (bir tomonga)": [
 "Commission per lot (per side)",
 "Комиссия за лот (за одну сторону)"
+],
+"Kompyuter va {0} yoqiqmi? Hozircha robot Twelve Data bilan ishlayapti.": [
+"Are the computer and {0} on? For now the robot works with Twelve Data.",
+"Включены ли компьютер и {0}? Пока робот работает с Twelve Data."
 ],
 "Kompyuterdagi {0} shamlarni serverga yuboradi: soʻrov limiti yoʻq, narx aynan brokeringizniki. Server topgan setaplarni {1} grafigida ham chizadi. Savdo qilmaydi. Kompyuter oʻchsa, robot oʻzi Twelve Data’ga qaytadi.": [
 "{0} on your computer sends candles to the server: no request limit, prices exactly from your broker. It also draws the server's setups on the {1} chart. It doesn't trade. If the computer is off, the robot switches to Twelve Data on its own.",
@@ -2498,6 +2978,10 @@
 "Kontrakt sozlamalarida {0}/{1} kursini kiriting.": [
 "Enter the {0}/{1} rate in contract settings.",
 "Укажите курс {0}/{1} в параметрах контракта."
+],
+"Koʻp": [
+"Many",
+"Много"
 ],
 "Koʻp · {0}+": [
 "Many · {0}+",
@@ -2575,6 +3059,10 @@
 "Daily protection",
 "Дневная защита"
 ],
+"Kunlik limit tugadi (server)": [
+"The daily limit is used up (server)",
+"Дневной лимит исчерпан (сервер)"
+],
 "Kunlik sham": [
 "Daily candle",
 "Дневная свеча"
@@ -2611,6 +3099,10 @@
 "Tracked trades are logged here automatically. The journal is stored on this device — download it from time to time.",
 "Отслеживаемые сделки записываются сюда автоматически. Журнал хранится на этом устройстве — время от времени скачивайте его."
 ],
+"Kuzatish uchun Twelve Data kaliti kerak (⚙ Sozlama).": [
+"Tracking needs a Twelve Data key (⚙ Settings).",
+"Для отслеживания нужен ключ Twelve Data (⚙ Настройки)."
+],
 "Kuzatish vaqti": [
 "Watch window",
 "Время наблюдения"
@@ -2618,6 +3110,14 @@
 "Kuzatishni boshlash": [
 "Start tracking",
 "Начать отслеживание"
+],
+"Kuzatuv boshlandi": [
+"Tracking started",
+"Отслеживание началось"
+],
+"Kuzatuv boshlandi. Har bir muhim oʻzgarishda xabar beraman. {0} va {1} ni {2} ning oʻzida ham qoʻying.": [
+"Tracking started. I will message you on every important change. Set the {0} and {1} in {2} itself too.",
+"Отслеживание началось. Сообщу о каждом важном изменении. Поставьте {0} и {1} и в самом {2}."
 ],
 "Kuzatuv oʻchiq": [
 "Watching off",
@@ -2679,6 +3179,14 @@
 "Limit order",
 "Лимитный ордер"
 ],
+"Limit order ishladi": [
+"The limit order filled",
+"Лимитный ордер сработал"
+],
+"Limit order ishladi: {0} — savdo ochildi. {1} {2}": [
+"The limit order filled: {0} — the trade is open. {1} {2}",
+"Лимитный ордер сработал: {0} — сделка открыта. {1} {2}"
+],
 "Limit order ishladi: {0} — savdo ochildi. {1} {2}.": [
 "Limit order filled: {0} — trade opened. {1} {2}.",
 "Лимитный ордер исполнен: {0} — сделка открыта. {1} {2}."
@@ -2686,6 +3194,18 @@
 "Limit order kutilmoqda: narx {0} ga qaytsa savdo ochiladi.": [
 "Waiting for the limit order: the trade opens if price returns to {0}.",
 "Ждём лимитный ордер: сделка откроется, если цена вернётся к {0}."
+],
+"Limit order kuzatilmoqda: narx {0} ga qaytsa savdo ochildi deb hisoblayman. {1} va {2} ni {3} ning oʻzida ham qoʻying.": [
+"Tracking the limit order: if price returns to {0}, I count the trade as open. Set the {1} and {2} in {3} itself too.",
+"Слежу за лимитным ордером: если цена вернётся к {0}, сделка считается открытой. Поставьте {1} и {2} и в самом {3}."
+],
+"Limit order {0} daqiqada ishlamadi": [
+"The limit order did not fill in {0} minutes",
+"Лимитный ордер не сработал за {0} минут"
+],
+"Limit order {0} daqiqada ishlamadi — setap eskirgan boʻlishi mumkin, bekor qilishni oʻylang.": [
+"The limit order did not fill in {0} minutes — the setup may be old, consider cancelling it.",
+"Лимитный ордер не сработал за {0} минут — сетап мог устареть, подумайте об отмене."
 ],
 "Limit order {0} ishlamadi — setap eskirgan boʻlishi mumkin, bekor qilishni oʻylang.": [
 "Limit order {0} didn't fill — the setup may be stale, consider cancelling.",
@@ -2698,6 +3218,14 @@
 "Limit order: narx {0} ga qaytsa savdo ochiladi. Ochilmasdan {1} ga yetsa — orderni bekor qiling.": [
 "Limit order: the trade opens if price returns to {0}. If it reaches {1} without filling — cancel the order.",
 "Лимитный ордер: сделка откроется, если цена вернётся к {0}. Если цена дойдёт до {1} без исполнения — отмените ордер."
+],
+"Limitga yaqinlashdingiz": [
+"You are close to the limit",
+"Вы близко к лимиту"
+],
+"Limitga yaqinlashdingiz — keyingi savdoni faqat eng kuchli setapda oching.": [
+"You are close to the limit — take the next trade only on the strongest setup.",
+"Вы близко к лимиту — следующую сделку открывайте только на самом сильном сетапе."
 ],
 "London": [
 "London",
@@ -2759,6 +3287,10 @@
 "Lot size is calculated from this.",
 "Лот рассчитывается по этим данным."
 ],
+"Lotni kiriting.": [
+"Enter the lot size.",
+"Введите лот."
+],
 "Makro omillar: bir vaqtda tushuntiradi, ertangi harakatni bashorat qilmaydi": [
 "Macro drivers: they explain the move at the same time, but don’t predict tomorrow’s",
 "Макрофакторы: объясняют движение в тот же момент, но не предсказывают завтрашнее"
@@ -2783,6 +3315,10 @@
 "Sources",
 "Источники"
 ],
+"Manzil https://script.google.com/macros/s/…/exec koʻrinishida boʻlishi kerak.": [
+"The address must look like https://script.google.com/macros/s/…/exec.",
+"Адрес должен иметь вид https://script.google.com/macros/s/…/exec."
+],
 "Maqsadlar": [
 "Targets",
 "Цели"
@@ -2795,6 +3331,10 @@
 "Margin ≈ {0} ({1})",
 "Маржа ≈ {0} ({1})"
 ],
+"Marja ≈ {0} ({1}) — balansning yarmidan koʻp, lotni kamaytiring.": [
+"Margin ≈ {0} ({1}) — more than half of the balance, reduce the lot.",
+"Маржа ≈ {0} ({1}) — больше половины баланса, уменьшите лот."
+],
 "Marja ≈ {0} ({1}).": [
 "Margin ≈ {0} ({1}).",
 "Маржа ≈ {0} ({1})."
@@ -2803,6 +3343,10 @@
 "Practice",
 "Тренировка"
 ],
+"Mashq uchun Twelve Data kaliti kerak (Asosiy tab).": [
+"Practice needs a Twelve Data key (main tab).",
+"Для тренажёра нужен ключ Twelve Data (главная вкладка)."
+],
 "Maydonni bosib turing va «Joylash» ni tanlang.": [
 "Press and hold the field and choose \"Paste\".",
 "Нажмите и удерживайте поле, выберите «Вставить»."
@@ -2810,6 +3354,10 @@
 "Maʼlumot boʻsh keldi": [
 "The data came back empty",
 "Данные пришли пустыми"
+],
+"Maʼlumot juda katta.": [
+"The data is too large.",
+"Данные слишком большие."
 ],
 "Maʼlumot kelmadi": [
 "No data received",
@@ -2827,6 +3375,10 @@
 "Couldn't load data",
 "Не удалось получить данные"
 ],
+"Maʼlumot olinmadi:": [
+"No data received:",
+"Данные не получены:"
+],
 "Maʼlumot uchun, ball bermaydi": [
 "For reference — gives no points",
 "Для справки — баллов не даёт"
@@ -2835,6 +3387,14 @@
 "Not enough data",
 "Недостаточно данных"
 ],
+"Maʼlumot yetarli emas (kamida {0} ta sham kerak).": [
+"Not enough data (at least {0} candles are needed).",
+"Недостаточно данных (нужно не меньше {0} свечей)."
+],
+"Maʼlumot yetarli emas.": [
+"Not enough data.",
+"Недостаточно данных."
+],
 "Maʼlumot yetarli emas: {0}, {1}, {2} va {3} shamlari yuklanmoqda.": [
 "Not enough data: {0}, {1}, {2} and {3} candles are loading.",
 "Данных недостаточно: загружаются свечи {0}, {1}, {2} и {3}."
@@ -2842,6 +3402,10 @@
 "Maʼlumot yetmadi": [
 "Not enough data",
 "Не хватило данных"
+],
+"Maʼlumot yuklanmoqda…": [
+"Loading data…",
+"Загрузка данных…"
 ],
 "Menyu": [
 "Menu",
@@ -2910,6 +3474,14 @@
 "Namuna cheklangan (savdolar va davrlar kam): bozor rejimi oʻzgarsa natija boshqacha boʻlishi mumkin.": [
 "The sample is limited (few trades and periods): results may differ if the market regime changes.",
 "Выборка ограничена (мало сделок и периодов): при смене рыночного режима результат может быть другим."
+],
+"Namuna tahlil saqlanmaydi": [
+"The sample analysis is not saved",
+"Пример анализа не сохраняется"
+],
+"Namuna tahlil saqlanmaydi — oʻz tahlilingizni qiling yoki darajalarni kiriting.": [
+"The sample analysis is not saved — run your own analysis or enter the levels.",
+"Пример анализа не сохраняется — сделайте свой анализ или введите уровни."
 ],
 "Namuna: raqamlar oʻylab topilgan, savdo uchun emas. Grafik tabidagi robotdan foydalaning yoki skrinshot yuklang.": [
 "Sample: the numbers are made up, not for trading. Use the robot on the Chart page or upload a screenshot.",
@@ -2983,6 +3555,18 @@
 "Price is in the entry zone — wait for confirmation on lower {0}.",
 "Цена в зоне входа — ждите подтверждения на младшем {0}."
 ],
+"Narx kirishga ({0}) qaytdi": [
+"Price returned to the entry ({0})",
+"Цена вернулась ко входу ({0})"
+],
+"Narx kirishga ({0}) qaytdi — savdo zararsiz yopildi, qisman foyda bilan: {1}.": [
+"Price returned to the entry ({0}) — the trade closed at break-even, with a partial profit: {1}.",
+"Цена вернулась ко входу ({0}) — сделка закрыта в безубыток, с частичной прибылью: {1}."
+],
+"Narx kirishga ({0}) qaytdi — savdo zararsiz yopildi.": [
+"Price returned to the entry ({0}) — the trade closed at break-even.",
+"Цена вернулась ко входу ({0}) — сделка закрыта в безубыток."
+],
 "Narx kirishga ({0}) qaytdi — savdo zararsiz yopildi{1}": [
 "Price returned to the entry ({0}) — trade closed at breakeven{1}",
 "Цена вернулась ко входу ({0}) — сделка закрыта в безубыток{1}"
@@ -3031,9 +3615,29 @@
 "Waiting for price · ~{0} h left",
 "Ожидаем цену · ещё ~{0} ч"
 ],
+"Narx kutilmoqda…": [
+"Waiting for the price…",
+"Ожидание цены…"
+],
 "Narx qayerda reaksiya berishi mumkin: Fibonachchi, swing, yaxlit narx, kecha va hafta High/Low darajalari. Bu maʼlumot uchun — signalga ball qoʻshmaydi.": [
 "Where price may react: Fibonacci, swing, round numbers, yesterday’s and last week’s High/Low levels. For information only — it adds no score to a signal.",
 "Где цена может отреагировать: Фибоначчи, свинги, круглые числа, максимумы/минимумы вчера и прошлой недели. Только для информации — балл сигналу не добавляет."
+],
+"Narx qayerga borishini oʻylang: {0}, {1} yoki «Keyingi sham» bilan kuting.": [
+"Think about where price will go: {0}, {1}, or wait with «Next candle».",
+"Подумайте, куда пойдёт цена: {0}, {1} или подождите кнопкой «Следующая свеча»."
+],
+"Narx qaytsa": [
+"If price pulls back",
+"Если цена вернётся"
+],
+"Narx qaytsa, qayta kirish zonasi: bearish {0} {1}–{2}": [
+"If price pulls back, the re-entry zone: bearish {0} {1}–{2}",
+"Если цена вернётся, зона повторного входа: bearish {0} {1}–{2}"
+],
+"Narx qaytsa, qayta kirish zonasi: bullish {0} {1}–{2}": [
+"If price pulls back, the re-entry zone: bullish {0} {1}–{2}",
+"Если цена вернётся, зона повторного входа: bullish {0} {1}–{2}"
 ],
 "Narx qaytsa, qayta kirish zonasi: {0} {1} {2}–{3}.": [
 "If price returns, the re-entry zone: {0} {1} {2}–{3}.",
@@ -3090,6 +3694,10 @@
 "Narx {0}": [
 "Price {0}",
 "Цена {0}"
+],
+"Narx {0} ({1}) ga yetsa": [
+"When price reaches {0} ({1})",
+"Когда цена дойдёт до {0} ({1})"
 ],
 "Narx {0} da. {1} da pastga CHoCH chiqsa — kiring (yoki limit {2}).": [
 "Price is in the {0}. If a bearish CHoCH prints on {1} — enter (or place a limit at {2}).",
@@ -3167,6 +3775,10 @@
 "The result differs from chance, but the rule was chosen on this same history and the profit is uneven: {0} {1}, {2} {3}, {4} {5}, last half-year {6}. That is why it is “promising”, not “proven”.",
 "Результат отличается от случайного, но правило выбрано на этой же истории и прибыль неровная: {0} год {1}, {2} год {3}, {4} год {5}, последние полгода {6}. Поэтому «перспективно», а не «доказано»."
 ],
+"Natija {0}.": [
+"Result {0}.",
+"Результат {0}."
+],
 "Natijagacha": [
 "To the result",
 "До результата"
@@ -3186,6 +3798,14 @@
 "Natijani toʻgʻri oʻqish": [
 "How to read this result",
 "Как читать результат"
+],
+"Natijasini «Jurnal» tabida belgilang.": [
+"Mark the result in the «Journal» tab.",
+"Отметьте результат на вкладке «Журнал»."
+],
+"Navbat juda uzun": [
+"The queue is too long",
+"Очередь слишком длинная"
 ],
 "Navbatda — natija bir necha daqiqada yangilanadi.": [
 "Queued — results will update in a few minutes.",
@@ -3267,6 +3887,10 @@
 "Normal",
 "Норма"
 ],
+"Notoʻgʻri soʻrov": [
+"Wrong request",
+"Неверный запрос"
+],
 "Nuqtalar narx ostida": [
 "Dots below price",
 "Точки под ценой"
@@ -3278,6 +3902,14 @@
 "Nusxa": [
 "Copy",
 "Копия"
+],
+"Nusxalab boʻlmadi": [
+"Could not copy",
+"Не удалось скопировать"
+],
+"Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.": [
+"Could not copy — download it from the «Code.gs» link below and paste the text.",
+"Не удалось скопировать — скачайте по ссылке «Code.gs» ниже и вставьте текст."
 ],
 "Nusxalash": [
 "Copy",
@@ -3303,6 +3935,10 @@
 "Open {0}",
 "Открытие {0}"
 ],
+"Ochiq savdolar ({0})": [
+"Open trades ({0})",
+"Открытые сделки ({0})"
+],
 "Ogohlantirishlar": [
 "Alerts",
 "Уведомления"
@@ -3318,6 +3954,18 @@
 "Oilalarning koʻpi tushish tomonda, qarshisi yoʻq.": [
 "Most families point down, none against.",
 "Большинство групп указывает вниз, против нет."
+],
+"Oldinda qarshi zona": [
+"Opposite zone ahead",
+"Впереди встречная зона"
+],
+"Oldinda qarshi zona: bearish {0} {1}–{2} — u yerda sekinlashishi mumkin.": [
+"Opposite zone ahead: bearish {0} {1}–{2} — price may slow down there.",
+"Впереди встречная зона: bearish {0} {1}–{2} — там движение может замедлиться."
+],
+"Oldinda qarshi zona: bullish {0} {1}–{2} — u yerda sekinlashishi mumkin.": [
+"Opposite zone ahead: bullish {0} {1}–{2} — price may slow down there.",
+"Впереди встречная зона: bullish {0} {1}–{2} — там движение может замедлиться."
 ],
 "Oldinda qarshi zona: {0} {1} {2}–{3} — u yerda sekinlashishi mumkin.": [
 "Opposing zone ahead: {0} {1} {2}–{3} — price may slow down there.",
@@ -3455,6 +4103,14 @@
 "Undo last drawing",
 "Удалить последний рисунок"
 ],
+"Oxirgi maqsad ✓ {0}": [
+"Final target ✓ {0}",
+"Последняя цель ✓ {0}"
+],
+"Oxirgi maqsad ✓ {0} savdoni toʻliq yoping. Natija {1}.": [
+"Final target ✓ {0} close the whole trade. Result {1}.",
+"Последняя цель ✓ {0} закройте сделку полностью. Результат {1}."
+],
 "Oxirgi maqsad ✓ {0}: savdoni toʻliq yoping. Natija {1}.": [
 "Final target ✓ {0}: close the whole trade. Result {1}.",
 "Последняя цель ✓ {0}: закройте сделку полностью. Результат {1}."
@@ -3503,6 +4159,14 @@
 "The last analysis is for {0}. Run a new analysis for {1}.",
 "Последний анализ для {0}. Для {1} проведите новый анализ."
 ],
+"Oxirgi xabar ({0})": [
+"Last message ({0})",
+"Последнее сообщение ({0})"
+],
+"Oxirgi xabar ({0}):": [
+"Last message ({0}):",
+"Последнее сообщение ({0}):"
+],
 "Oxirgi xabarlar": [
 "Latest alerts",
 "Последние уведомления"
@@ -3546,6 +4210,10 @@
 "Oʻchirish": [
 "Turn off",
 "Выключить"
+],
+"Oʻchirish uchun Authenticator kodini kiriting.": [
+"Enter the Authenticator code to turn it off.",
+"Чтобы отключить, введите код Authenticator."
 ],
 "Oʻng tugma →": [
 "Right click →",
@@ -3623,6 +4291,10 @@
 "A random spot from a past day opens — you don't know the next candles. Press {0} or {1}, then reveal candles one by one. No money is used.",
 "Открывается случайный момент прошлого дня — следующих свечей вы не знаете. Нажмите {0} или {1}, затем открывайте свечи по одной. Деньги не используются."
 ],
+"Oʻtgan shamlar yuklanmoqda…": [
+"Loading past candles…",
+"Загружаются прошлые свечи…"
+],
 "Oʻtib ketdi": [
 "Missed",
 "Упущено"
@@ -3662,6 +4334,26 @@
 "Parol": [
 "Password",
 "Пароль"
+],
+"Parol kamida {0} belgidan iborat boʻlsin.": [
+"The password must have at least {0} characters.",
+"Пароль должен быть не короче {0} символов."
+],
+"Parol oʻzgartirildi": [
+"The password was changed",
+"Пароль изменён"
+],
+"Parol oʻzgartirildi. Boshqa qurilmalardagi kirishlar yopildi.": [
+"The password was changed. Other devices were signed out.",
+"Пароль изменён. На других устройствах выполнен выход."
+],
+"Parollar bir xil emas.": [
+"The passwords do not match.",
+"Пароли не совпадают."
+],
+"Parolni kiriting.": [
+"Enter the password.",
+"Введите пароль."
 ],
 "Parolni oʻzgartirish": [
 "Change password",
@@ -3715,6 +4407,10 @@
 "Calculating the forecast…",
 "Прогноз рассчитывается…"
 ],
+"Prognoz konusi": [
+"Forecast cone",
+"Конус прогноза"
+],
 "Prognoz modeli tayyorlanmoqda — bir daqiqadan keyin yana urinib koʻring.": [
 "The forecast model is being prepared — try again in a minute.",
 "Модель прогноза готовится — попробуйте через минуту."
@@ -3754,6 +4450,10 @@
 "Pullback boshlangan: foydani himoya qiling.": [
 "Pullback started: protect the profit.",
 "Начался откат: защитите прибыль."
+],
+"Pullback ketyapti. Keyingi zonada yangi tasdiq chiqsa, qayta kirish mumkin.": [
+"A pullback is under way. A new entry is possible if a new confirmation appears in the next zone.",
+"Идёт откат. Новый вход возможен, если в следующей зоне появится новое подтверждение."
 ],
 "Pullik xizmat ({0})": [
 "Paid service ({0})",
@@ -3815,6 +4515,10 @@
 "Re-test",
 "Перепроверить"
 ],
+"Qayta urinib koʻring.": [
+"Try again.",
+"Попробуйте ещё раз."
+],
 "Qaytish juda chuqur ({0} dan oshdi) — impuls zaiflashgan boʻlishi mumkin.": [
 "Pullback too deep (beyond {0}) — the impulse may have weakened.",
 "Откат слишком глубокий (за {0}) — импульс мог ослабнуть."
@@ -3851,6 +4555,14 @@
 "Rule: at most {0} loss per day, {1} trades, a break after {2} stops in a row. Change it in ⚙ Settings.",
 "Правило: не более {0} убытка в день, {1} сделок, пауза после {2} стопов подряд. Меняется в ⚙ Настройках."
 ],
+"Qolgan yarmi {0} gacha. {1} {2} da; yangi {3} choʻqqisi hosil boʻlsa, {4} ni uning ustiga surish kerak.": [
+"The other half runs to {0}. {1} is at {2}; when a new {3} high forms, move {4} above it.",
+"Вторая половина — до {0}. {1} на {2}; когда появится новый {3} максимум, перенесите {4} над него."
+],
+"Qolgan yarmi {0} gacha. {1} {2} da; yangi {3} pastligi hosil boʻlsa, {4} ni uning ostiga surish kerak.": [
+"The other half runs to {0}. {1} is at {2}; when a new {3} low forms, move {4} below it.",
+"Вторая половина — до {0}. {1} на {2}; когда появится новый {3} минимум, перенесите {4} под него."
+],
 "Qolgan {0} {1} gacha. {2} {3} da.": [
 "The remaining {0} runs to {1} with {2} at {3}.",
 "Оставшиеся {0} — до {1} при {2} {3}."
@@ -3871,6 +4583,14 @@
 "Manual",
 "Вручную"
 ],
+"Qoʻlda yopildi": [
+"Closed by hand",
+"Закрыто вручную"
+],
+"Qoʻlda yopildi: {0} · {1}.": [
+"Closed by hand: {0} · {1}.",
+"Закрыто вручную: {0} · {1}."
+],
 "Qoʻllab-quvvat (pastda)": [
 "Support (below)",
 "Поддержка (ниже)"
@@ -3886,6 +4606,10 @@
 "Qurilma vaqti": [
 "Device time",
 "Время устройства"
+],
+"Quvmang": [
+"Do not chase",
+"Не догоняйте"
 ],
 "Quyi chiziqdan tashqarida": [
 "Outside the lower band",
@@ -3906,6 +4630,22 @@
 "R:R kamida {0}": [
 "R:R at least {0}",
 "R:R не меньше {0}"
+],
+"Railway Variables ga Telegram bot tokenini qoʻshing.": [
+"add the Telegram bot token in Railway Variables.",
+"добавьте токен Telegram-бота в Railway Variables."
+],
+"Railway Variables'ga Twelve Data kalitini qoʻshing": [
+"add the Twelve Data key in Railway Variables",
+"добавьте ключ Twelve Data в Railway Variables"
+],
+"Railway loglaridagi «{0} {1} {2}»": [
+"the first sign-in code from the Railway logs",
+"код первого входа из логов Railway"
+],
+"Railway’dagi OANDA_TOKEN ni tekshiring": [
+"check OANDA_TOKEN in Railway",
+"проверьте OANDA_TOKEN в Railway"
 ],
 "Reaksiya xaritasi": [
 "Reaction map",
@@ -3943,6 +4683,10 @@
 "With robot levels",
 "С уровнями робота"
 ],
+"Robot darajalari bilan edi": [
+"It used the robot’s levels",
+"Это были уровни робота"
+],
 "Robot hamma sessiyada kuzatadi": [
 "The robot watches in every session",
 "Робот следит во всех сессиях"
@@ -3954,6 +4698,10 @@
 "Robot kuzatadigan juftliklar": [
 "Pairs the robot watches",
 "Пары, которые отслеживает робот"
+],
+"Robot oʻtgan shamlarda qadam-baqadam yurmoqda…": [
+"The robot is walking through past candles step by step…",
+"Робот шаг за шагом проходит прошлые свечи…"
 ],
 "Robot rejasi ({0}/{1}/{2})": [
 "Robot plan ({0}/{1}/{2})",
@@ -4019,6 +4767,18 @@
 "In the robot’s {1} Day trades and {2} scalp trades from July–December {0}, indicator agreement at entry did not reliably raise the {3} probability (checked with multiple-testing control), so it is not added to the score.",
 "В {1} Day trade и {2} скальп-сделках робота за июль–декабрь {0} года согласие индикаторов на входе надёжно не повышало вероятность {3} (проверено с контролем множественных тестов), поэтому в балл оно не добавляется."
 ],
+"Rostdan chiqasizmi? Yana bosing": [
+"Really sign out? Press again",
+"Точно выйти? Нажмите ещё раз"
+],
+"Rostdan tozalansinmi? Yana bosing": [
+"Really clear it? Press again",
+"Точно очистить? Нажмите ещё раз"
+],
+"Rostdan uzilsinmi? Yana bosing": [
+"Really disconnect? Press again",
+"Точно отключить? Нажмите ещё раз"
+],
 "Rostdanmi? Yana bosing": [
 "Sure? Press again",
 "Точно? Нажмите ещё раз"
@@ -4083,6 +4843,10 @@
 "Save",
 "Сохранить"
 ],
+"Saqlash va kirish": [
+"Save and sign in",
+"Сохранить и войти"
+],
 "Saqlash va tekshirish": [
 "Save and check",
 "Сохранить и проверить"
@@ -4114,6 +4878,10 @@
 "Savdo ochiq · {0} ✓, {1} kirishda": [
 "Trade open · {0} ✓, {1} at entry",
 "Сделка открыта · {0} ✓, {1} на входе"
+],
+"Savdo qayta ochildi, kuzatuv davom etadi. Kerak boʻlsa {0} ni tahrirlang.": [
+"The trade is open again and tracking continues. Edit the {0} if needed.",
+"Сделка снова открыта, отслеживание продолжается. При необходимости измените {0}."
 ],
 "Savdo turi": [
 "Trade type",
@@ -4151,6 +4919,14 @@
 "Delete trade",
 "Удалить сделку"
 ],
+"Sayt egasidan taklif soʻrang.": [
+"Ask the site owner for an invitation.",
+"Попросите приглашение у владельца сайта."
+],
+"Sayt egasidan yangisini soʻrang.": [
+"Ask the site owner for a new one.",
+"Попросите новую у владельца сайта."
+],
 "Sayt va Telegram bot shu tilda yozadi.": [
 "The site and the Telegram bot use this language.",
 "Сайт и Telegram-бот пишут на этом языке."
@@ -4158,6 +4934,10 @@
 "Sayt yopiq, telefon qulflangan boʻlsa ham setap, ertalabki reja va kuzatilayotgan savdo xabarlari Telegramga keladi. Bot sizning Google hisobingizda (Apps Script) har daqiqada bepul ishlaydi. Shu kodning oʻzida kirish tizimi ham bor. Oʻrnatish kompyuterda qulayroq — taxminan {0} daqiqa.": [
 "Even when the site is closed and the phone is locked, setups, the morning plan and tracked-trade messages arrive in Telegram. The bot runs for free every minute in your own Google account (Apps Script). The same code also includes the sign-in system. Setup is easier on a computer — about {0} minutes.",
 "Даже если сайт закрыт, а телефон заблокирован, сетапы, утренний план и сообщения по отслеживаемым сделкам приходят в Telegram. Бот бесплатно работает каждую минуту в вашем аккаунте Google (Apps Script). В этом же коде есть и система входа. Устанавливать удобнее на компьютере — примерно {0} мин."
+],
+"Saytga kirish": [
+"Sign in",
+"Войти"
 ],
 "Saytni telefon bosh ekraniga qoʻshsangiz, oddiy ilovadek ochiladi.": [
 "Add the site to your phone's home screen and it opens like a regular app.",
@@ -4223,6 +5003,22 @@
 "The server watches {0}/{1} · this button only controls updates and alerts on this device",
 "Сервер следит {0}/{1} · эта кнопка управляет только обновлением и уведомлениями на этом устройстве"
 ],
+"Serverda TD_KEY yoʻq": [
+"No TD_KEY on the server",
+"На сервере нет TD_KEY"
+],
+"Serverda TD_KEY yoʻq — Railway Variables'ga Twelve Data kalitini qoʻshing": [
+"No TD_KEY on the server — add the Twelve Data key in Railway Variables",
+"На сервере нет TD_KEY — добавьте ключ Twelve Data в Railway Variables"
+],
+"Serverda TG_TOKEN yoʻq": [
+"No TG_TOKEN on the server",
+"На сервере нет TG_TOKEN"
+],
+"Serverda TG_TOKEN yoʻq — Railway Variables ga Telegram bot tokenini qoʻshing.": [
+"No TG_TOKEN on the server — add the Telegram bot token in Railway Variables.",
+"На сервере нет TG_TOKEN — добавьте токен Telegram-бота в Railway Variables."
+],
 "Serverda TG_TOKEN yoʻq — Railway Variables ga bot tokenini qoʻshing.": [
 "No TG_TOKEN on the server — add the bot token in Railway Variables.",
 "На сервере нет TG_TOKEN — добавьте токен бота в Railway Variables."
@@ -4271,6 +5067,10 @@
 "Setup",
 "Сетап"
 ],
+"Setap bekor boʻldi": [
+"The setup was cancelled",
+"Сетап отменён"
+],
 "Setap chiqqanda telefonga xabar keladi.": [
 "You'll get a phone alert when a setup appears.",
 "Когда появится сетап, придёт уведомление на телефон."
@@ -4291,9 +5091,21 @@
 "Setup closed",
 "Сетап закрыт"
 ],
+"Setap yoʻq": [
+"No setup",
+"Сетапа нет"
+],
+"Setap yoʻq — kuting": [
+"No setup — wait",
+"Сетапа нет — ждите"
+],
 "Setap zonasi": [
 "Setup zone",
 "Зона сетапа"
+],
+"Setap zonasi {0}–{1} faqat maʼlumot uchun.": [
+"The setup zone {0}–{1} is for information only.",
+"Зона сетапа {0}–{1} — только для справки."
 ],
 "Setap:": [
 "Setup:",
@@ -4323,6 +5135,18 @@
 "How the candles will close",
 "Как закроются свечи"
 ],
+"Shamlar yuklanmoqda (Bitstamp)…": [
+"Loading candles (Bitstamp)…",
+"Загружаются свечи (Bitstamp)…"
+],
+"Shamlar yuklanmoqda (Twelve Data)…": [
+"Loading candles (Twelve Data)…",
+"Загружаются свечи (Twelve Data)…"
+],
+"Shamlar yuklanmoqda ({0})…": [
+"Loading candles ({0})…",
+"Загружаются свечи ({0})…"
+],
 "Shiftdan oldin likvidlik olinmagan": [
 "No liquidity was taken before the shift",
 "Перед сдвигом ликвидность не снята"
@@ -4331,9 +5155,21 @@
 "Setups at or above this score come to Telegram and your phone. All setups are still saved on the Signals page.",
 "Сетапы с этим баллом и выше приходят в Telegram и на телефон. Все сетапы всё равно сохраняются на странице «Сигналы»."
 ],
+"Shu bot boshqa joyda ham ishlayapti (eski Apps Script bot?)": [
+"This bot also runs somewhere else (the old Apps Script bot?)",
+"Этот бот работает ещё где-то (старый бот Apps Script?)"
+],
+"Shu bot boshqa joyda ham ishlayapti (eski Apps Script bot?). U yerda «toxtatish» funksiyasini ishga tushiring.": [
+"This bot also runs somewhere else (the old Apps Script bot?). Run the «toxtatish» function there.",
+"Этот бот работает ещё где-то (старый бот Apps Script?). Запустите там функцию «toxtatish»."
+],
 "Shu kun ichida yopiladi": [
 "Closed the same day",
 "Закрывается в тот же день"
+],
+"Shu odamga yuboring": [
+"Send it to this person",
+"Отправьте её этому человеку"
 ],
 "Shu savdolar faqat bitta {0} bilan yopilsa": [
 "The same trades closed at a single {0}",
@@ -4471,9 +5307,13 @@
 "What you did",
 "Что вы сделали"
 ],
+"Siz sayt egasisiz": [
+"You are the site owner",
+"Вы владелец сайта"
+],
 "Siz sayt egasisiz: Railway loglaridagi «{0} {1} {2}», emailingiz va yangi parol.": [
-"You are the site owner: the «{0} {1} {2}» from the Railway logs, your email and a new password.",
-"Вы владелец сайта: «{0} {1} {2}» из логов Railway, ваш email и новый пароль."
+"You are the site owner: the first sign-in code from the Railway logs, your email and a new password.",
+"Вы владелец сайта: код первого входа из логов Railway, ваш email и новый пароль."
 ],
 "Siz soʻraganingizdek, faqat skalping va day trade": [
 "As you asked — scalping and day trading only",
@@ -4482,6 +5322,14 @@
 "Siz:": [
 "You:",
 "Вы:"
+],
+"Sizni saytga taklif qilishdi": [
+"You are invited to the site",
+"Вас пригласили на сайт"
+],
+"Sizni saytga taklif qilishdi — parol oʻylab toping": [
+"You are invited to the site — choose a password",
+"Вас пригласили на сайт — придумайте пароль"
 ],
 "Sizning xarajatlaringizda oʻrtacha natija nolga yetmaydi: bu qoida sizda zarar keltiradi.": [
 "With your costs the average result doesn’t reach zero: this rule loses money for you.",
@@ -4575,6 +5423,10 @@
 "Live scalping checks work with {0}, Bitstamp or {1} (to save the Twelve Data limit).",
 "Живая проверка для скальпинга работает с {0}, Bitstamp или {1} (чтобы не тратить лимит Twelve Data)."
 ],
+"Skalping uchun ⚙ Sozlamada bepul Twelve Data {0} kalitini kiriting.": [
+"For scalping, enter a free Twelve Data {0} key in ⚙ Settings.",
+"Для скальпинга введите бесплатный ключ Twelve Data {0} в ⚙ Настройках."
+],
 "Skalpingni ochish": [
 "Open scalping",
 "Открыть скальпинг"
@@ -4587,6 +5439,10 @@
 "Scanner pairs",
 "Пары сканера"
 ],
+"Skaner uchun Twelve Data kaliti kerak.": [
+"The scanner needs a Twelve Data key.",
+"Для сканера нужен ключ Twelve Data."
+],
 "Skrinshot tahlili, «Claude tahlili» tugmasi va yangiliklar tahlili uchun.": [
 "For screenshot analysis, the \"Claude analysis\" button and news analysis.",
 "Для анализа скриншотов, кнопки «Анализ Claude» и анализа новостей."
@@ -4594,6 +5450,10 @@
 "Skrinshot yuklash": [
 "Upload screenshot",
 "Загрузить скриншот"
+],
+"Soatiga ~{0} ta qoʻshimcha soʻrov": [
+"~{0} extra requests per hour",
+"~{0} дополнительных запросов в час"
 ],
 "Soatlar boʻyicha kutilgan harakat": [
 "Expected movement by hour",
@@ -4627,6 +5487,10 @@
 "Setup: {0} steps",
 "Настройка: {0} шага"
 ],
+"Soʻng botga yangi kodni yuboring.": [
+"Then send the new code to the bot.",
+"Затем отправьте боту новый код."
+],
 "Soʻnggi savdolar": [
 "Recent trades",
 "Последние сделки"
@@ -4642,6 +5506,26 @@
 "Soʻnggi {0} chorak: yashil — oltin kechasi oʻsgan, qizil — tushgan.": [
 "Last {0} quarters: green — gold rose overnight, red — fell.",
 "Последние {0} кварталов: зелёный — золото ночью выросло, красный — упало."
+],
+"Soʻrov boshqa saytdan keldi": [
+"The request came from another site",
+"Запрос пришёл с другого сайта"
+],
+"Soʻrov boshqa saytdan keldi — rad etildi.": [
+"The request came from another site — rejected.",
+"Запрос пришёл с другого сайта — отклонён."
+],
+"Soʻrov juda katta": [
+"The request is too large",
+"Слишком большой запрос"
+],
+"Soʻrovlar navbati band": [
+"The request queue is busy",
+"Очередь запросов занята"
+],
+"Soʻrovlar navbati band — bir daqiqadan keyin qayta urinib koʻring.": [
+"The request queue is busy — try again in a minute.",
+"Очередь запросов занята — попробуйте через минуту."
 ],
 "Spred": [
 "Spread",
@@ -4715,6 +5599,14 @@
 "Average before the spread. Up days — share of days the block closed higher; years up — years with a gain (out of {0}).",
 "Среднее без учёта спреда. Дни роста — доля дней, когда блок закрылся выше; годы роста — годы с плюсом (из {0})."
 ],
+"Ssenariy buziladi: {0} shami {1} dan pastda yopilsa.": [
+"The scenario breaks if an {0} candle closes below {1}.",
+"Сценарий ломается, если свеча {0} закроется ниже {1}."
+],
+"Ssenariy buziladi: {0} shami {1} dan yuqorida yopilsa.": [
+"The scenario breaks if an {0} candle closes above {1}.",
+"Сценарий ломается, если свеча {0} закроется выше {1}."
+],
 "Ssenariy — yangilik qaysi tomonga itarishi mumkinligi. Bozor baʼzan teskari reaksiya beradi: chiqqandan keyin narx tasdiqlashini kuting.": [
 "A scenario shows which way the news could push price. Markets sometimes react the opposite way: after the release, wait for price to confirm.",
 "Сценарий показывает, куда новость может толкнуть цену. Иногда рынок реагирует наоборот: после выхода дождитесь подтверждения ценой."
@@ -4762,6 +5654,10 @@
 "Stop-loss": [
 "Stop-loss",
 "Стоп-лосс"
+],
+"Stop-loss kirish narxiga teng boʻlmasligi kerak.": [
+"The stop-loss must differ from the entry price.",
+"Стоп-лосс не должен совпадать с ценой входа."
 ],
 "Strategiyalar": [
 "Strategies",
@@ -4843,6 +5739,14 @@
 "Analyze",
 "Анализировать"
 ],
+"Tahlil tayyor": [
+"Analysis ready",
+"Анализ готов"
+],
+"Tahlil tayyor ·": [
+"Analysis ready ·",
+"Анализ готов ·"
+],
 "Tahlil yoʻq": [
 "No analysis",
 "Анализа нет"
@@ -4850,6 +5754,14 @@
 "Tahlil {0} soatdan eski. Qayta tahlil qiling.": [
 "The analysis is older than {0} hours. Run it again.",
 "Анализу больше {0} ч. Проведите заново."
+],
+"Taklif havolasi eskirgan yoki ishlatilgan": [
+"The invitation link has expired or was used",
+"Ссылка-приглашение устарела или уже использована"
+],
+"Taklif havolasi eskirgan yoki ishlatilgan. Sayt egasidan yangisini soʻrang.": [
+"The invitation link has expired or was used. Ask the site owner for a new one.",
+"Ссылка-приглашение устарела или уже использована. Попросите новую у владельца сайта."
 ],
 "Taklif qilingan odam faqat shu emaili bilan kiradi: kod oʻsha pochtaga keladi. Har kimning jurnali va sozlamasi alohida.": [
 "An invited person can only sign in with this email: the code goes to that inbox. Everyone's journal and settings are separate.",
@@ -4859,13 +5771,25 @@
 "Invite",
 "Пригласить"
 ],
+"Taklif xati yuborildi": [
+"The invitation was sent",
+"Приглашение отправлено"
+],
 "Takror": [
 "Duplicate",
 "Дубль"
 ],
+"Tanlangan instrument {0}": [
+"The chosen instrument is {0}",
+"Выбран инструмент {0}"
+],
 "Tanlangan instrument {0}: bu hisob {1} uchun, shuning uchun standart xarajatlar olindi.": [
-"The selected instrument is {0}: this calculation is for {1}, so default costs were used.",
-"Выбран инструмент {0}: этот расчёт для {1}, поэтому взяты стандартные расходы."
+"The chosen instrument is {0}: this calculation is for {1}, so standard costs are used.",
+"Выбран инструмент {0}: этот расчёт для {1}, поэтому взяты стандартные издержки."
+],
+"Taqqoslash, xuddi shu shamlarda:": [
+"Comparison on the same candles:",
+"Сравнение на тех же свечах:"
 ],
 "Tarix": [
 "History",
@@ -4991,6 +5915,10 @@
 "Confirm",
 "Подтвердить"
 ],
+"Tasdiqlash: oʻchirish": [
+"Confirm: delete",
+"Подтвердите: удалить"
+],
 "Tasodifiy": [
 "Random",
 "Случайный"
@@ -5014,6 +5942,14 @@
 "Taymfreym": [
 "Timeframe",
 "Таймфрейм"
+],
+"Tayyor": [
+"Ready",
+"Готово"
+],
+"Tayyor · {0}": [
+"Ready · {0}",
+"Готово · {0}"
 ],
 "Taʼsir": [
 "Impact",
@@ -5039,6 +5975,10 @@
 "Turn on phone notifications",
 "Включить уведомления на телефоне"
 ],
+"Telegram bot hozir ishlamayapti.": [
+"The Telegram bot is not working right now.",
+"Telegram-бот сейчас не работает."
+],
 "Telegram bot kartasidagi «Bot kodini nusxalash» bilan Apps Scriptʼga yangi kodni joylang (kirish tizimi shu kodda).": [
 "Use “Copy bot code” on the Telegram bot card to paste the new code into Apps Script (the sign-in system is in this code).",
 "Кнопкой «Скопировать код бота» на карточке Telegram-бота вставьте новый код в Apps Script (система входа находится в этом коде)."
@@ -5062,6 +6002,10 @@
 "Telegramda botingizga pastdagi kodni yuboring — bir daqiqada «Ulandi ✅» keladi.": [
 "In Telegram, send the code below to your bot — “Connected ✅” arrives within a minute.",
 "В Telegram отправьте боту код ниже — через минуту придёт «Подключено ✅»."
+],
+"Telegramda oching va": [
+"Open in Telegram and press",
+"Откройте в Telegram и нажмите"
 ],
 "Telegramda:": [
 "In Telegram:",
@@ -5091,6 +6035,10 @@
 "Quick risk choice",
 "Быстрый выбор риска"
 ],
+"Tiklash kodlari — faqat hozir koʻrinadi, yozib qoʻying (telefon yoʻqolsa shular bilan kirasiz):": [
+"Recovery codes — shown only now, write them down (you sign in with them if you lose the phone):",
+"Коды восстановления — видны только сейчас, запишите их (с ними вы войдёте, если потеряете телефон):"
+],
 "Til": [
 "Language",
 "Язык"
@@ -5119,6 +6067,10 @@
 "Top-down and reasons",
 "Top-down и причины"
 ],
+"Topilmadi": [
+"Not found",
+"Не найдено"
+],
 "Toʻliq ekran": [
 "Full screen",
 "Во весь экран"
@@ -5126,6 +6078,18 @@
 "Toʻrtburchak (zona)": [
 "Rectangle (zone)",
 "Прямоугольник (зона)"
+],
+"Toʻxtang": [
+"Stop",
+"Стоп"
+],
+"Toʻxtang:": [
+"Stop:",
+"Стоп:"
+],
+"Toʻxtatildi.": [
+"Stopped.",
+"Остановлено."
 ],
 "Toʻxtatish": [
 "Stop",
@@ -5150,6 +6114,18 @@
 "Trend chizigʻi": [
 "Trend line",
 "Линия тренда"
+],
+"Trend davom etyapti": [
+"The trend continues",
+"Тренд продолжается"
+],
+"Trend davom etyapti (keyingi maqsad {0})": [
+"The trend continues (next target {0})",
+"Тренд продолжается (следующая цель {0})"
+],
+"Trend davom etyapti. Quvmang: qayta kirish uchun pullbackka qaytishi va tasdiqni kuting.": [
+"The trend continues. Do not chase: for a new entry wait for a pullback and a confirmation.",
+"Тренд продолжается. Не догоняйте: для нового входа дождитесь отката и подтверждения."
 ],
 "Trend davomi ({0}), qaytish emas": [
 "Trend continuation ({0}), not a reversal",
@@ -5199,13 +6175,45 @@
 "Structure: {0} / CHoCH, {1}, {2}, liquidity",
 "Структура: {0} / CHoCH, {1}, {2}, ликвидность"
 ],
+"Twelve Data bilan aloqa yoʻq": [
+"No connection to Twelve Data",
+"Нет связи с Twelve Data"
+],
+"Twelve Data bilan aloqa yoʻq — internetni tekshiring.": [
+"No connection to Twelve Data — check the internet.",
+"Нет связи с Twelve Data — проверьте интернет."
+],
 "Twelve Data bilan aloqa yoʻq.": [
 "No connection to Twelve Data.",
 "Нет связи с Twelve Data."
 ],
+"Twelve Data daqiqalik limiti tugadi": [
+"The Twelve Data per-minute limit is used up",
+"Минутный лимит Twelve Data исчерпан"
+],
+"Twelve Data daqiqalik limiti tugadi — {0} daqiqadan keyin davom etadi.": [
+"The Twelve Data per-minute limit is used up — it continues in {0} minute.",
+"Минутный лимит Twelve Data исчерпан — продолжится через {0} минуту."
+],
+"Twelve Data hisobidan koʻpi bilan {0} ta juftlik": [
+"At most {0} pairs from the Twelve Data account",
+"Не больше {0} пар на аккаунте Twelve Data"
+],
 "Twelve Data hisobidan koʻpi bilan {0} ta juftlik.": [
 "At most {0} pairs on the Twelve Data quota.",
 "Не больше {0} пар за счёт Twelve Data."
+],
+"Twelve Data hisobidan koʻpi bilan {0} ta juftlik. {1} va Bitstamp beradiganlari limitsiz.": [
+"At most {0} pairs from the Twelve Data account. Pairs from {1} and Bitstamp have no limit.",
+"Не больше {0} пар на аккаунте Twelve Data. Для пар от {1} и Bitstamp лимита нет."
+],
+"Twelve Data indekslarni bermaydi": [
+"Twelve Data does not provide indices",
+"Twelve Data не даёт индексы"
+],
+"Twelve Data indekslarni bermaydi. Oltin, forex yoki kriptoni tanlang.": [
+"Twelve Data does not provide indices. Choose gold, forex or crypto.",
+"Twelve Data не даёт индексы. Выберите золото, форекс или криптовалюту."
 ],
 "Twelve Data indekslarni bermaydi. Yuqoridagi «TradingView» koʻrinishida koʻring.": [
 "Twelve Data does not provide indices. View it in the “TradingView” mode above.",
@@ -5215,9 +6223,33 @@
 "Twelve Data key",
 "Ключ Twelve Data"
 ],
+"Twelve Data kaliti kerak": [
+"A Twelve Data key is needed",
+"Нужен ключ Twelve Data"
+],
+"Twelve Data kaliti kerak.": [
+"A Twelve Data key is needed.",
+"Нужен ключ Twelve Data."
+],
+"Twelve Data kaliti ulangach": [
+"Once the Twelve Data key is connected",
+"Когда ключ Twelve Data подключён"
+],
+"Twelve Data kaliti ulangach, bugungi reja shu yerda tuziladi.": [
+"Once the Twelve Data key is connected, today’s plan is built here.",
+"Когда ключ Twelve Data подключён, здесь появится план на сегодня."
+],
 "Twelve Data kalitini ulang": [
 "Connect the Twelve Data key",
 "Подключите ключ Twelve Data"
+],
+"Twelve Data kunlik limiti ({0} soʻrov) tugadi": [
+"The Twelve Data daily limit ({0} requests) is used up",
+"Дневной лимит Twelve Data ({0} запросов) исчерпан"
+],
+"Twelve Data kunlik limiti ({0} soʻrov) tugadi — limit yangilanganda davom etadi.": [
+"The Twelve Data daily limit ({0} requests) is used up — it continues when the limit resets.",
+"Дневной лимит Twelve Data ({0} запросов) исчерпан — продолжится после обновления лимита."
 ],
 "Twelve Data {0} kaliti": [
 "Twelve Data {0} key",
@@ -5230,6 +6262,14 @@
 "Twelve Data: limitsiz · qolganlari (kripto) Twelve Data hisobidan, koʻpi bilan {0} ta": [
 "Twelve Data: unlimited · the rest (crypto) use Twelve Data, at most {0}",
 "Twelve Data: без лимита · остальные (крипта) через Twelve Data, не более {0}"
+],
+"U faqat shu email bilan kira oladi.": [
+"They can sign in only with this email.",
+"Войти можно только с этим email."
+],
+"U yerda «toxtatish» funksiyasini ishga tushiring.": [
+"Run the «toxtatish» function there.",
+"Запустите там функцию «toxtatish»."
 ],
 "Uch baravar swap kuni": [
 "Triple-swap day",
@@ -5251,6 +6291,14 @@
 "A signal is searched for once all three point the same way.",
 "Сигнал ищется, когда все три смотрят в одну сторону."
 ],
+"Ulandi": [
+"Connected",
+"Подключено"
+],
+"Ulandi. Endi Google hisobingiz emaili bilan kiring.": [
+"Connected. Now sign in with the email of your Google account.",
+"Подключено. Теперь войдите с email вашего аккаунта Google."
+],
 "Ulangan ✅ {0} · {1} ta chat": [
 "Connected ✅ {0} · chats: {1}",
 "Подключено ✅ {0} · чатов: {1}"
@@ -5259,9 +6307,25 @@
 "Connected.",
 "Подключено."
 ],
+"Ulanib boʻlmadi:": [
+"Could not connect:",
+"Не удалось подключиться:"
+],
 "Ulash": [
 "Connect",
 "Подключить"
+],
+"Unda tokeningiz va sozlamangiz bor": [
+"It contains your token and settings",
+"В нём ваш токен и настройки"
+],
+"Urinishlar tugadi": [
+"No attempts left",
+"Попытки закончились"
+],
+"Urinishlar tugadi — yangi kod soʻrang.": [
+"No attempts left — request a new code.",
+"Попытки закончились — запросите новый код."
 ],
 "Ushlab turish": [
 "Holding time",
@@ -5279,9 +6343,21 @@
 "Price broke through extensions ({0} {1} {2}), round numbers and yesterday/last-week Highs more often than random: gold has been rising since {3}, so highs were broken more often.",
 "Расширения ({0} {1} {2}), круглые числа и максимумы вчера/прошлой недели цена пробивала чаще случайного: золото росло с {3}, поэтому максимумы пробивались чаще."
 ],
+"Uzilgan": [
+"Disconnected",
+"Нет связи"
+],
 "Uzish": [
 "Disconnect",
 "Отключить"
+],
+"Uzun tarix faqat {0} yoki Bitstamp beradigan juftliklarda": [
+"Long history only for pairs from {0} or Bitstamp",
+"Длинная история — только для пар от {0} или Bitstamp"
+],
+"Uzunroq davrni tanlang.": [
+"Choose a longer one.",
+"Выберите период длиннее."
 ],
 "Valyuta": [
 "Currency",
@@ -5331,6 +6407,10 @@
 "Web app URL",
 "Адрес Web app"
 ],
+"Web app «Anyone» uchun joylanganini tekshiring.": [
+"Check that the Web app is deployed for «Anyone».",
+"Проверьте, что Web app развёрнут для «Anyone»."
+],
 "XAUUSD 8 ta begona oyna": [
 "XAUUSD: 8 unseen windows",
 "XAUUSD: 8 невидимых окон"
@@ -5342,6 +6422,10 @@
 "Xabarlar": [
 "Notifications",
 "Сообщения"
+],
+"Xabarlar tarixi": [
+"Message history",
+"История сообщений"
 ],
 "Xarajat (jami)": [
 "Cost (total)",
@@ -5362,6 +6446,26 @@
 "Xaridor bosimi": [
 "Buying pressure",
 "Давление покупателей"
+],
+"Xat kelmasa": [
+"If the email does not arrive",
+"Если письмо не пришло"
+],
+"Xat kelmasa, «Spam» papkasini ham tekshiring.": [
+"If the email does not arrive, check the «Spam» folder too.",
+"Если письмо не пришло, проверьте папку «Спам»."
+],
+"Xato": [
+"Error",
+"Ошибка"
+],
+"Xato yuz berdi.": [
+"Something went wrong.",
+"Произошла ошибка."
+],
+"Xato.": [
+"Error.",
+"Ошибка."
 ],
 "Xavf": [
 "Risk",
@@ -5387,6 +6491,14 @@
 "{0} more — in «Signal analysis».",
 "Ещё {0} — в «Анализе сигналов»."
 ],
+"Yangi impuls kutilmoqda.": [
+"Waiting for a new impulse.",
+"Ждём новый импульс."
+],
+"Yangi kalit yaratish": [
+"Create a new key",
+"Создать новый ключ"
+],
 "Yangi kalit yaratsangiz": [
 "If you create a new key",
 "Если создадите новый ключ"
@@ -5399,6 +6511,14 @@
 "New code",
 "Новый код"
 ],
+"Yangi kod tayyor": [
+"The new code is ready",
+"Новый код готов"
+],
+"Yangi kod tayyor. Endi «Bot kodini nusxalash» ni bosib, Apps Scriptʼdagi kodni almashtiring, saqlang va Manage deployments → New version qiling. Soʻng botga yangi kodni yuboring.": [
+"The new code is ready. Now press «Copy bot code», replace the code in Apps Script, save it and do Manage deployments → New version. Then send the new code to the bot.",
+"Новый код готов. Теперь нажмите «Скопировать код бота», замените код в Apps Script, сохраните и сделайте Manage deployments → New version. Затем отправьте боту новый код."
+],
 "Yangi mashq": [
 "New practice",
 "Новая тренировка"
@@ -5410,6 +6530,14 @@
 "Yangi parol ({0}+ belgi)": [
 "New password ({0}+ characters)",
 "Новый пароль ({0}+ символов)"
+],
+"Yangi parol oʻrnating": [
+"Set a new password",
+"Задайте новый пароль"
+],
+"Yangi savdo ochmang": [
+"Open no new trades",
+"Новых сделок не открывайте"
 ],
 "Yangi setap": [
 "New setup",
@@ -5431,6 +6559,14 @@
 "New setup: {0} {1} · score {2} · zone {3}–{4} {5} {6} {7} {8}",
 "Новый сетап: {0} {1} · балл {2} · зона {3}–{4} {5} {6} {7} {8}"
 ],
+"Yangi setapni kuting.": [
+"Wait for a new setup.",
+"Ждите новый сетап."
+],
+"Yangi yil": [
+"New Year",
+"Новый год"
+],
 "Yangilandi {0} Har soat boshida yangi prognoz yoziladi va keyin tekshiriladi.": [
 "Updated {0} A new forecast is saved at every full hour and checked later.",
 "Обновлено {0} В начале каждого часа новый прогноз сохраняется и потом проверяется."
@@ -5442,6 +6578,10 @@
 "Yangilash": [
 "Refresh",
 "Обновление"
+],
+"Yangilik atrofida kirmang": [
+"Do not enter around news",
+"Не входите около новостей"
 ],
 "Yangilik topilmadi.": [
 "No news found.",
@@ -5475,6 +6615,10 @@
 "No levels nearby.",
 "Рядом уровней нет."
 ],
+"Yaqin atrofda tegilmagan daraja yoʻq.": [
+"No untouched levels nearby.",
+"Поблизости нет нетронутых уровней."
+],
 "Yaqin kunlarda kuchli yangilik yoʻq.": [
 "No high-impact news in the coming days.",
 "В ближайшие дни важных новостей нет."
@@ -5503,6 +6647,10 @@
 "Round number · multiples of {0}",
 "Круглое число · кратное {0}"
 ],
+"Yaxshi savdo!": [
+"Good trade!",
+"Хорошая сделка!"
+],
 "Yaxshi setap": [
 "Good setup",
 "Хороший сетап"
@@ -5527,9 +6675,13 @@
 "Closed",
 "Закрыто"
 ],
+"Yopildi —": [
+"Closed —",
+"Закрыто —"
+],
 "Yopilgan {0} savdo: {1} tasi foydada, {2} tasi {3} ({4}). {5} ga yetish: haqiqatda {6}, tarixiy sinovda shunday setaplar uchun ≈{7}.": [
-"Closed trades: {0} — in profit: {1}, hit {3}: {2} ({4}). Reaching {5}: actually {6}; historically ≈{7} for setups like these.",
-"Закрыто сделок: {0} — в плюсе: {1}, по {3}: {2} ({4}). Достижение {5}: фактически {6}, по истории для таких сетапов ≈{7}."
+"Closed trades: {0}. In profit {1}, {3} {2} ({4}). {5} reached: {6} in reality, ≈{7} for such setups in the historical test.",
+"Закрыто сделок: {0}. В прибыли {1}, {3} {2} ({4}). {5} достигнут: на деле {6}, в исторической проверке для таких сетапов ≈{7}."
 ],
 "Yopilish": [
 "Closed by",
@@ -5563,9 +6715,17 @@
 "On.",
 "Включено."
 ],
+"Yoqilgan: kirishda email kodidan keyin Authenticator kodi ham soʻraladi.": [
+"On: after the email code, sign-in also asks for the Authenticator code.",
+"Включено: после кода из email при входе спрашивается и код Authenticator."
+],
 "Yoqish": [
 "Turn on",
 "Включить"
+],
+"Yoqsangiz": [
+"If you turn it on",
+"Если включить"
 ],
 "Yoqsangiz, {0}, {1} ham {2} da kuzatiladi va bal {3}+ boʻlsa xabar keladi.": [
 "Turn it on and {0}, {1} will also be watched on {2}; you'll be alerted at score {3}+.",
@@ -5591,6 +6751,10 @@
 "Directions disagree",
 "Направления не совпадают"
 ],
+"Yoʻnalish {0} qayerdaligiga qarab aniqlanadi.": [
+"The direction is set by where the {0} is.",
+"Направление определяется по положению {0}."
+],
 "Yoʻnalish — {0} va {1} dagi {2} {3}/{4} trendi bir xil boʻlsa {5} yoki {6}, boʻlmasa «aralash». Bu kirish signali emas: kirishni robot setapi va bali beradi.": [
 "Direction — {5} or {6} when the {2} {3}/{4} trend on {0} and {1} agrees, otherwise «mixed». This is not an entry signal: entries come from the robot's setup and score.",
 "Направление — {5} или {6}, если тренд {2} {3}/{4} на {0} и {1} совпадает, иначе «смешанно». Это не сигнал на вход: вход даёт сетап и балл робота."
@@ -5598,6 +6762,10 @@
 "Yoʻnalish — {0} va {1} dagi {2} {3}/{4} trendi. Bu kirish signali emas: kirishni robot setapi va bali beradi.": [
 "Direction is the {2} {3}/{4} trend on {0} and {1}. It isn't an entry signal: entries come from the robot's setup and score.",
 "Направление — тренд {2} {3}/{4} на {0} и {1}. Это не сигнал на вход: вход даёт сетап робота и его балл."
+],
+"Yoʻnalish: {0} — {1} kirishdan past": [
+"Direction: {0} — {1} below the entry",
+"Направление: {0} — {1} ниже входа"
 ],
 "Yoʻnalish: {0} — {1} va {2} bir xil": [
 "Direction: {0} — {1} and {2} agree",
@@ -5640,8 +6808,12 @@
 "Верхняя половина"
 ],
 "Yuqori zonada": [
-"In the upper zone",
-"В верхней зоне"
+"Overbought",
+"Перекупленность"
+],
+"Yuqori zonada ·": [
+"Overbought ·",
+"Перекупленность ·"
 ],
 "Yuqoridagi roʻyxatdan": [
 "From the list above, choose",
@@ -5654,6 +6826,10 @@
 "Zarar limiti": [
 "Loss limit",
 "Лимит убытка"
+],
+"Zarar rejadagi chegarada qoldi.": [
+"The loss stayed within the plan.",
+"Убыток в пределах плана."
 ],
 "Zararli": [
 "Losing",
@@ -5771,6 +6947,10 @@
 "Zones:",
 "Зоны:"
 ],
+"akkaunt {0} daqiqaga bloklandi.": [
+"the account is locked for {0} minutes.",
+"аккаунт заблокирован на {0} минут."
+],
 "allaqachon tegilgan": [
 "already touched",
 "уже тестировался"
@@ -5803,6 +6983,10 @@
 "Aug",
 "авг"
 ],
+"avtomatik kuzatib boʻlmaydi.": [
+"it cannot be tracked automatically.",
+"автоматически отслеживать нельзя."
+],
 "bajarilgan": [
 "met",
 "выполнено"
@@ -5810,6 +6994,10 @@
 "bal {0}": [
 "score {0}",
 "балл {0}"
+],
+"bal {0} bilan cheklandi.": [
+"score capped at {0}.",
+"балл ограничен до {0}."
 ],
 "bal {0}+ boʻlgan setaplarda narx koʻpincha zonaga qaytmaydi (tarixiy sinovda ~{1} ida qaytmagan). Shuning uchun kirish hozirgi narxda: {2} oʻsha, {3} — {4} va {5}. Faqat zonadan kirishni sayt egasi ⚙ Sozlamada tanlaydi.": [
 "in setups with a score of {0}+ price usually does not come back to the zone (in historical tests it did not in ~{1}). So the entry is at the current price: same {2}, {3} — {4} and {5}. The site owner can switch to zone-only entries in ⚙ Settings.",
@@ -5819,9 +7007,17 @@
 "score {0}/{1}",
 "балл {0}/{1}"
 ],
+"balansning yarmidan koʻp": [
+"more than half of the balance",
+"больше половины баланса"
+],
 "ball va undan yuqori": [
 "points and above",
 "баллов и выше"
+],
+"baribir kirsangiz": [
+"if you still enter",
+"если всё же входите"
 ],
 "bearish": [
 "bearish",
@@ -5831,9 +7027,29 @@
 "bearish {0} {1}–{2}",
 "медвежий {0} {1}–{2}"
 ],
+"bekor qilishni oʻylang.": [
+"consider cancelling it.",
+"подумайте об отмене."
+],
+"bir daqiqadan keyin qayta urinib koʻring.": [
+"try again in a minute.",
+"попробуйте через минуту."
+],
+"bir soatdan keyin qayta urinib koʻring.": [
+"try again in an hour.",
+"попробуйте через час."
+],
 "bir xil sharoitda": [
 "under identical conditions",
 "в одинаковых условиях"
+],
+"biroz kuting": [
+"wait a little",
+"подождите немного"
+],
+"boshqa qurilmada oching va shu email bilan kiring.": [
+"open it on another device and sign in with this email.",
+"откройте на другом устройстве и войдите с этим email."
 ],
 "bosing — Day trade’da ochiladi": [
 "tap — opens in Day trade",
@@ -5848,8 +7064,8 @@
 "по рыночной цене"
 ],
 "bozor shu oraliqda yopiladi": [
-"the market closes during this period",
-"рынок закроется в этот период"
+"the market closes in this period",
+"в этот период рынок закрывается"
 ],
 "bozor yopiq": [
 "market closed",
@@ -5871,17 +7087,29 @@
 "bp/day",
 "б.п./день"
 ],
+"bu hisob {0} uchun": [
+"this calculation is for {0}",
+"этот расчёт для {0}"
+],
 "bu reja takroriy": [
 "this plan is a duplicate",
 "этот план — дубль"
 ],
 "bu taymfreymda tarix yetarli emas": [
 "not enough history on this timeframe",
-"на этом таймфрейме недостаточно истории"
+"на этом таймфрейме мало истории"
 ],
 "bugun": [
 "today",
 "сегодня"
+],
+"bugun {0} ta savdo": [
+"trades today: {0}",
+"сделок сегодня: {0}"
+],
+"bugun {0}/{1} soʻrov.": [
+"requests today: {0}/{1}.",
+"запросов сегодня: {0}/{1}."
 ],
 "bugun ~": [
 "today ~",
@@ -5891,6 +7119,10 @@
 "today's plan (trend",
 "план на сегодня (тренд"
 ],
+"bugungi reja shu yerda tuziladi.": [
+"today’s plan is built here.",
+"здесь появится план на сегодня."
+],
 "bullish": [
 "bullish",
 "бычий"
@@ -5899,6 +7131,10 @@
 "bullish {0} {1}–{2}",
 "бычий {0} {1}–{2}"
 ],
+"buni sayt egasi qiladi.": [
+"the site owner does this.",
+"это делает владелец сайта."
+],
 "butun davr": [
 "all time",
 "весь период"
@@ -5906,6 +7142,22 @@
 "chegara": [
 "cap",
 "лимит"
+],
+"chegaradan ({0}) oshdi": [
+"above your threshold ({0})",
+"выше порога ({0})"
+],
+"chegaradan past.": [
+"below the break-even line.",
+"ниже порога безубыточности."
+],
+"chegaradan yuqori.": [
+"above the break-even line.",
+"выше порога безубыточности."
+],
+"chegaraga deyarli teng.": [
+"almost equal to the break-even line.",
+"почти равно порогу безубыточности."
 ],
 "chiqib ketdi": [
 "broken",
@@ -5955,6 +7207,10 @@
 "discount",
 "дисконт"
 ],
+"discount (sotib olish uchun qulayroq)": [
+"discount (better for buying)",
+"discount (выгоднее для покупки)"
+],
 "discount (sotib olish uchun qulayroq).": [
 "discount (better for buying).",
 "discount (удобнее для покупок)."
@@ -5967,6 +7223,14 @@
 "owner · last sign-in {0} {1} · {2} devices",
 "владелец · последний вход {0} {1} · устройств: {2}"
 ],
+"emailingiz va yangi parol.": [
+"your email and a new password.",
+"ваш email и новый пароль."
+],
+"endi zarar yoʻq.": [
+"no loss from now on.",
+"теперь без убытка."
+],
 "eng katta pasayish {0}": [
 "max drawdown {0}",
 "макс. просадка {0}"
@@ -5974,6 +7238,10 @@
 "eng kechi {0} da yopiladi": [
 "closes at {0} at the latest",
 "закроется не позже {0}"
+],
+"eng koʻpi {0} soat.": [
+"{0} h at most.",
+"не дольше {0} ч."
 ],
 "eng yaxshi narx": [
 "best price",
@@ -5983,9 +7251,17 @@
 "tomorrow",
 "завтра"
 ],
+"ertaga toza bosh bilan davom eting.": [
+"continue tomorrow with a clear head.",
+"продолжите завтра со свежей головой."
+],
 "eski sinov savdosi ochiq": [
 "old test trade open",
 "открыта старая тестовая сделка"
+],
+"eski struktura darajalari": [
+"old structure levels",
+"старые уровни структуры"
 ],
 "eskisi darhol ishlamay qoladi.": [
 "the old one stops working immediately.",
@@ -5995,12 +7271,16 @@
 "shown only now",
 "показывается только сейчас"
 ],
+"faqat tahlil": [
+"analysis only",
+"только анализ"
+],
 "faqat tahlil, signal yoʻq": [
 "analysis only, no signals",
 "только анализ, без сигналов"
 ],
 "faqat {0} va undan kichik taymfreymda": [
-"only on {0} and lower timeframes",
+"only on {0} and smaller timeframes",
 "только на {0} и младших таймфреймах"
 ],
 "fev": [
@@ -6010,6 +7290,22 @@
 "filtr rad etgan": [
 "rejected by the filter",
 "отклонены фильтром"
+],
+"foyda bilan": [
+"in profit",
+"в прибыли"
+],
+"foyda bilan yopildi": [
+"closed in profit",
+"закрыто в прибыли"
+],
+"foyda bor": [
+"there is profit",
+"есть прибыль"
+],
+"foyda saqlandi": [
+"profit kept",
+"прибыль сохранена"
 ],
 "ga qoʻying": [
 "— put it there",
@@ -6026,6 +7322,10 @@
 "ga telefoningizdagi MetaQuotes {0} ni kiriting.": [
 "— enter the MetaQuotes {0} from your phone.",
 "— введите MetaQuotes {0} с вашего телефона."
+],
+"grafikda va «{0} tahlil» tabida.": [
+"see the chart and the «{0} analysis» tab.",
+"на графике и на вкладке «{0}-анализ»."
 ],
 "haftasiga ≈{0} ta savdo": [
 "≈{0} trades a week",
@@ -6095,6 +7395,14 @@
 "indicators {0}/{1}",
 "индикаторы {0}/{1}"
 ],
+"instrumentlar tanlanmoqda": [
+"choosing instruments",
+"выбираются инструменты"
+],
+"internetni tekshiring.": [
+"check the internet.",
+"проверьте интернет."
+],
 "intraday robot oʻchiq": [
 "intraday robot off",
 "интрадей-робот выключен"
@@ -6135,6 +7443,10 @@
 "July–September {0}",
 "июль–сентябрь {0}"
 ],
+"jami {0}": [
+"total {0}",
+"всего {0}"
+],
 "jonli": [
 "live",
 "онлайн"
@@ -6142,6 +7454,10 @@
 "jonli: {0} ta": [
 "live: {0}",
 "живых: {0}"
+],
+"kalit kerak": [
+"key needed",
+"нужен ключ"
 ],
 "katta {0}": [
 "higher {0}",
@@ -6155,9 +7471,25 @@
 "yesterday",
 "вчера"
 ],
+"ketma-ket {0} ta stop": [
+"{0} stops in a row",
+"{0} стопа подряд"
+],
+"keyingi safar kirishdan oldin zonani kuting.": [
+"next time wait for the zone before entering.",
+"в следующий раз дождитесь зоны перед входом."
+],
+"keyingi savdoni faqat eng kuchli setapda oching.": [
+"take the next trade only on the strongest setup.",
+"следующую сделку открывайте только на самом сильном сетапе."
+],
 "keyingi {0} soat": [
 "next {0} hours",
 "следующие {0} ч."
+],
+"keyinroq urinib koʻring.": [
+"try again later.",
+"попробуйте позже."
 ],
 "kichik ustunlik": [
 "small edge",
@@ -6182,6 +7514,10 @@
 "kirish kutilmoqda": [
 "waiting for entry",
 "ждёт входа"
+],
+"kirish narxi atrofida chiqishni oʻylang.": [
+"consider leaving near the entry price.",
+"подумайте о выходе около цены входа."
 ],
 "kirish {0}": [
 "entry {0}",
@@ -6211,6 +7547,14 @@
 "at most {0} · each ~{1} Twelve Data requests/day",
 "не более {0} · каждая ~{1} запросов Twelve Data в день"
 ],
+"koʻproq oʻtib ketgan": [
+"went through more often",
+"чаще проходила насквозь"
+],
+"koʻproq qaytgan": [
+"bounced more often",
+"чаще отскакивала"
+],
 "kuchayadi": [
 "strengthens",
 "укрепляется"
@@ -6227,9 +7571,17 @@
 "high-impact news",
 "важная новость"
 ],
+"kuchliroq harakat kutilmoqda.": [
+"waiting for a stronger move.",
+"ждём более сильного движения."
+],
 "kulrang {0} {1}": [
 "grey {0} {1}",
 "серая {0} {1}"
+],
+"kumush": [
+"silver",
+"серебро"
 ],
 "kunlik sham qizil yopiladi": [
 "daily candle closes red",
@@ -6238,6 +7590,14 @@
 "kunlik sham yashil yopiladi": [
 "daily candle closes green",
 "дневная свеча закроется зелёной"
+],
+"kunlik zarar limiti ({0}) tugadi": [
+"the daily loss limit ({0}) is used up",
+"дневной лимит убытка ({0}) исчерпан"
+],
+"kuting": [
+"wait",
+"ждите"
 ],
 "kuzatuv oʻchiq": [
 "watching off",
@@ -6255,9 +7615,17 @@
 "limit",
 "лимит"
 ],
+"limit yangilanganda davom etadi.": [
+"it continues when the limit resets.",
+"продолжится после обновления лимита."
+],
 "limit · Fib {0}": [
 "limit · Fib {0}",
 "лимит · Fib {0}"
+],
+"limitingiz {0} ta": [
+"your limit: {0}",
+"ваш лимит: {0}"
 ],
 "limitsiz": [
 "unlimited",
@@ -6270,6 +7638,10 @@
 "lot katta chiqadi": [
 "big lot",
 "большой лот"
+],
+"lotni kamaytiring.": [
+"reduce the lot.",
+"уменьшите лот."
 ],
 "mar": [
 "Mar",
@@ -6295,9 +7667,25 @@
 "waiting for data",
 "ожидание данных"
 ],
+"maʼlumot yetmadi": [
+"not enough data",
+"не хватило данных"
+],
 "maʼlumot:": [
 "data:",
 "данные:"
+],
+"maʼlumot: Bitstamp": [
+"data: Bitstamp",
+"данные: Bitstamp"
+],
+"maʼlumot: Twelve Data": [
+"data: Twelve Data",
+"данные: Twelve Data"
+],
+"maʼlumot: {0}": [
+"data: {0}",
+"данные: {0}"
 ],
 "mos": [
 "aligned",
@@ -6319,6 +7707,18 @@
 "price didn't come back",
 "цена не вернулась"
 ],
+"narx sizga qarshi": [
+"price is against you",
+"цена идёт против вас"
+],
+"narx sizga qarshi. {0} ni kutmasdan kichikroq zarar bilan chiqishni oʻylang.": [
+"price is against you. Consider leaving with a smaller loss without waiting for the {0}.",
+"цена идёт против вас. Подумайте о выходе с меньшим убытком, не дожидаясь {0}."
+],
+"narx zonada": [
+"price in the zone",
+"цена в зоне"
+],
 "narx zonada — kirish": [
 "price in the zone — entry",
 "цена в зоне — вход"
@@ -6331,6 +7731,14 @@
 "price {0}",
 "цена {0}"
 ],
+"narx {0} (Fib {1}) dan pastda yopildi": [
+"price closed below {0} (Fib {1})",
+"цена закрылась ниже {0} (Fib {1})"
+],
+"narx {0} (Fib {1}) dan yuqorida yopildi": [
+"price closed above {0} (Fib {1})",
+"цена закрылась выше {0} (Fib {1})"
+],
 "narx {0} ({1}) dan pastda": [
 "price below {0} ({1})",
 "цена ниже {0} ({1})"
@@ -6339,6 +7747,10 @@
 "price above {0} ({1})",
 "цена выше {0} ({1})"
 ],
+"narx {0} kirish zonasiga keldi ({1}–{2}).": [
+"price reached the {0} entry zone ({1}–{2}).",
+"цена пришла в зону входа {0} ({1}–{2})."
+],
 "narx {0} soat ichida yetish ehtimoli — {1} {2}, {3} {4} ({5} hisobga olinmagan).": [
 "chance price gets there within {0} h — {1} {2}, {3} {4} (ignoring {5}).",
 "вероятность дойти за {0} ч. — {1} {2}, {3} {4} (без учёта {5})."
@@ -6346,6 +7758,10 @@
 "narx {0} soat ichida yetish ehtimoli — {1} {2}, {3} {4}, {5} {6} ({7} hisobga olinmagan).": [
 "chance price gets there within {0} h — {1} {2}, {3} {4}, {5} {6} (ignoring {7}).",
 "вероятность дойти за {0} ч. — {1} {2}, {3} {4}, {5} {6} (без учёта {7})."
+],
+"narx {0} zonasida ({1}–{2})": [
+"price is in the {0} zone ({1}–{2})",
+"цена в зоне {0} ({1}–{2})"
 ],
 "narxni quvmang.": [
 "don’t chase the price.",
@@ -6358,6 +7774,10 @@
 "neytral": [
 "neutral",
 "нейтрально"
+],
+"ni bosing ({0} daqiqa amal qiladi):": [
+"(valid for {0} minutes):",
+"(действует {0} минут):"
 ],
 "ni bosing va kalitni nusxalang.": [
 "below and copy the key.",
@@ -6435,6 +7855,22 @@
 "gold",
 "золото"
 ],
+"oxirgi aloqa {0} daqiqa oldin": [
+"last contact {0} min ago",
+"последняя связь {0} мин назад"
+],
+"oxirgi aloqa {0} kun oldin": [
+"last contact {0} days ago",
+"последняя связь {0} дн. назад"
+],
+"oxirgi aloqa {0} soat oldin": [
+"last contact {0} h ago",
+"последняя связь {0} ч назад"
+],
+"oxirgi aloqa {0} soniya oldin": [
+"last contact {0} s ago",
+"последняя связь {0} с назад"
+],
 "oxirgi kirish": [
 "last entry",
 "последний вход"
@@ -6447,13 +7883,37 @@
 "on the last candle",
 "на последней свече"
 ],
+"oxirgi {0} choʻqqisi {1} ustiga": [
+"above the last {0} high {1}",
+"над последним {0} максимумом {1}"
+],
 "oxirgi {0} kun": [
 "last {0} days",
 "последние {0} дн."
 ],
+"oxirgi {0} pastligi {1} ostiga": [
+"below the last {0} low {1}",
+"под последним {0} минимумом {1}"
+],
 "oxirgi {0} setap yopildi": [
 "the last {0} setup closed",
 "последний сетап {0} закрыт"
+],
+"oxirgi {0} ta {1} shamdan {2} tasi pastga yopildi.": [
+"{2} of the last {0} {1} candles closed down.",
+"{2} из последних {0} свечей {1} закрылись вниз."
+],
+"oxirgi {0} ta {1} shamdan {2} tasi yuqoriga yopildi.": [
+"{2} of the last {0} {1} candles closed up.",
+"{2} из последних {0} свечей {1} закрылись вверх."
+],
+"oʻchirish": [
+"delete",
+"удалить"
+],
+"oʻrtacha {0}": [
+"average {0}",
+"в среднем {0}"
 ],
 "oʻrtada": [
 "middle",
@@ -6471,9 +7931,21 @@
 "skip it",
 "пропустите"
 ],
+"oʻz tahlilingizni qiling yoki darajalarni kiriting.": [
+"run your own analysis or enter the levels.",
+"сделайте свой анализ или введите уровни."
+],
 "oʻzgartirish": [
 "change",
 "изменить"
+],
+"parol oʻylab toping": [
+"choose a password",
+"придумайте пароль"
+],
+"pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.": [
+"download it from the «Code.gs» link below and paste the text.",
+"скачайте по ссылке «Code.gs» ниже и вставьте текст."
 ],
 "pastga": [
 "down",
@@ -6487,9 +7959,17 @@
 "platform.claude.com",
 "platform.claude.com"
 ],
+"pozitsiyaning yarmini yoping va {0} ni kirish narxiga ({1}) suring.": [
+"close half of the position and move {0} to the entry price ({1}).",
+"закройте половину позиции и перенесите {0} на цену входа ({1})."
+],
 "premium": [
 "premium",
 "премиум"
+],
+"premium (sotish uchun qulayroq)": [
+"premium (better for selling)",
+"premium (выгоднее для продажи)"
 ],
 "premium (sotish uchun qulayroq).": [
 "premium (better for selling).",
@@ -6507,20 +7987,56 @@
 "sign in again.",
 "войдите снова."
 ],
+"qayta kirish uchun narx {0}–{1} zonaga qaytishi va tasdiqni kuting.": [
+"for a new entry wait until price returns to the {0}–{1} zone and confirms.",
+"для нового входа дождитесь возврата цены в зону {0}–{1} и подтверждения."
+],
+"qayta kirish uchun pullbackka qaytishi va tasdiqni kuting.": [
+"for a new entry wait for a pullback and a confirmation.",
+"для нового входа дождитесь отката и подтверждения."
+],
+"qayta kirish zonasi": [
+"the re-entry zone",
+"зона повторного входа"
+],
+"qayta tahlil qiling.": [
+"run the analysis again.",
+"повторите анализ."
+],
+"qayta urinilmoqda.": [
+"trying again.",
+"повторная попытка."
+],
 "qaytish juda chuqur": [
 "pullback too deep",
 "откат слишком глубокий"
 ],
+"qisman foyda bilan": [
+"with a partial profit",
+"с частичной прибылью"
+],
 "qizil {0}": [
 "red {0}",
 "красная {0}"
+],
+"qoida «{0} sabab» bajarilgan": [
+"the «{0} reasons» rule is met",
+"правило «{0} причины» выполнено"
+],
+"qoida «{0} sabab» hali bajarilmagan": [
+"the «{0} reasons» rule is not met yet",
+"правило «{0} причины» пока не выполнено"
+],
+"qolganini yoping yoki {0} ni yaqinroq suring.": [
+"close the rest or move the {0} closer.",
+"закройте остаток или подтяните {0}."
 ],
 "qolganlari (kripto) Twelve Data hisobidan": [
 "the rest (crypto) on the Twelve Data budget",
 "остальные (крипто) — из лимита Twelve Data"
 ],
 "qoʻshimcha juftlik tanlanmagan": [
-"no extra pairs selected",
+"no extra pairs chosen",
 "дополнительные пары не выбраны"
 ],
 "qoʻshing": [
@@ -6531,6 +8047,10 @@
 "add: on your phone tap \"Open in app\" or enter the key manually.",
 "добавьте: на телефоне нажмите «Открыть в приложении» или введите ключ вручную."
 ],
+"rad etildi.": [
+"rejected.",
+"отклонён."
+],
 "range": [
 "range",
 "флэт"
@@ -6539,13 +8059,29 @@
 "resistance {0} strong",
 "сопротивление {0} сильное"
 ],
+"riskni kamaytiring.": [
+"reduce the risk.",
+"уменьшите риск."
+],
 "roʻyxatdagi {0} ta": [
 "{0} on the list",
 "{0} из списка"
 ],
+"saqlang va Manage deployments → New version qiling": [
+"save it and do Manage deployments → New version",
+"сохраните и сделайте Manage deployments → New version"
+],
+"saqlang va «ornatish» ni Run qiling.": [
+"save it and Run «ornatish».",
+"сохраните и выполните Run «ornatish»."
+],
 "savdo": [
 "trades",
 "сделок"
+],
+"savdo bekor qilindi": [
+"the trade was cancelled",
+"сделка отменена"
 ],
 "savdo eng koʻpi bilan 1 soat ushlanadi — natija boʻlmasa bozor narxida yoping. Robot ham shunday qiladi.": [
 "the trade is held for 1 hour at most — if nothing happens, close at market. The robot does the same.",
@@ -6558,6 +8094,10 @@
 "savdo eng koʻpi bilan {0} soat ushlanadi — natija boʻlmasa bozor narxida yoping. Robot ham shunday qiladi.": [
 "the trade is held for {0} hours at most — if nothing happens, close at market. The robot does the same.",
 "сделка держится не дольше {0} ч. — если результата нет, закройте по рынку. Робот делает так же."
+],
+"savdo ochildi": [
+"the trade is open",
+"сделка открыта"
 ],
 "savdo ochiq": [
 "trade open",
@@ -6575,9 +8115,25 @@
 "chance price gets there before the trade closes — {0} {1}, {2} {3}, {4} {5} (ignoring {6}).",
 "вероятность дойти до закрытия сделки — {0} {1}, {2} {3}, {4} {5} (без учёта {6})."
 ],
+"savdo zararsiz yopildi": [
+"the trade closed at break-even",
+"сделка закрыта в безубыток"
+],
+"savdo zararsiz yopildi.": [
+"the trade closed at break-even.",
+"сделка закрыта в безубыток."
+],
+"savdoni toʻliq yoping": [
+"close the whole trade",
+"закройте сделку полностью"
+],
 "sayt manzili": [
 "site address",
 "адрес сайта"
+],
+"script.google.com da yangi loyihaga joylang": [
+"Paste it into a new project on script.google.com",
+"Вставьте в новый проект на script.google.com"
 ],
 "sen": [
 "Sep",
@@ -6594,6 +8150,14 @@
 "setap endi yoʻq": [
 "the setup is gone",
 "сетапа больше нет"
+],
+"setap eskirgan boʻlishi mumkin": [
+"the setup may be old",
+"сетап мог устареть"
+],
+"setap kuchsizlandi": [
+"the setup got weaker",
+"сетап ослаб"
 ],
 "setap yoʻq": [
 "no setup",
@@ -6615,9 +8179,17 @@
 "so the lot is {0}",
 "поэтому лот {0}"
 ],
+"shuning uchun standart xarajatlar olindi.": [
+"so standard costs are used.",
+"поэтому взяты стандартные издержки."
+],
 "sifat filtridan oʻtgan": [
 "passed the quality filter",
 "прошли фильтр качества"
+],
+"signal yoʻq": [
+"no signals",
+"без сигналов"
 ],
 "sinaladi: signal shamidan keyingi sham ochilishida kirish (zona strategiyalarida — oʻsha darajada limit), {0} strategiyaniki yoki {1} {2}, {3} {4} (oʻrtachaga qaytish strategiyalarida — oʻrtacha qiymat), spred va sirpanish ayriladi. Day trade savdosi {5} soat, skalping {6} soat ichida yopiladi.": [
 ": entry at the open of the candle after the signal (zone strategies — a limit at that level), {0} from the strategy or {1} {2}, {3} {4} (mean-reversion strategies — the mean), spread and slippage subtracted. Day trades close within {5} hours, scalps within {6} hours.",
@@ -6632,8 +8204,8 @@
 "сжатие"
 ],
 "skalp tekshiruvi {0}": [
-"scalp checked {0}",
-"скальп проверен {0}"
+"scalp check {0}",
+"проверка скальпа {0}"
 ],
 "skaner oʻchiq": [
 "scanner off",
@@ -6651,9 +8223,17 @@
 "spread {0}",
 "спред {0}"
 ],
+"struktura teskari buzildi": [
+"the structure broke the other way",
+"структура сломалась в обратную сторону"
+],
 "support {0} strong": [
 "support {0} strong",
 "поддержка {0} сильная"
+],
+"symbol/interval notoʻgʻri": [
+"wrong symbol or interval",
+"неверный символ или интервал"
 ],
 "t-statistika": [
 "t-statistic",
@@ -6666,6 +8246,14 @@
 "tahlil": [
 "analysis",
 "анализ"
+],
+"tanlangan juftliklar ham {0} da kuzatiladi va bal {1}+ boʻlsa xabar keladi.": [
+"the chosen pairs are also watched on {0}, and you get a message when the score is {1}+.",
+"выбранные пары тоже отслеживаются на {0}, и при балле {1}+ придёт сообщение."
+],
+"tarix yuklanmoqda…": [
+"loading history…",
+"загружается история…"
 ],
 "tarixda {0} qaytgan · tasodifiy chiziqda {1}": [
 "bounced {0} historically · random line {1}",
@@ -6707,6 +8295,10 @@
 "trend + {0} confirmation ({1} hours)",
 "тренд + подтверждение {0} ({1} ч.)"
 ],
+"trend almashishi mumkin": [
+"the trend may be changing",
+"тренд может меняться"
+],
 "tugmalari bilan yuboradi.": [
 "buttons.",
 "кнопками."
@@ -6714,6 +8306,22 @@
 "tushish": [
 "falling",
 "падение"
+],
+"u parol oʻylab topib kiradi:": [
+"they choose a password and sign in:",
+"он придумает пароль и войдёт:"
+],
+"u yerda sekinlashishi mumkin.": [
+"price may slow down there.",
+"там движение может замедлиться."
+],
+"uchun taklif havolasi ({0} kun)": [
+"invitation link ({0} days)",
+"ссылка-приглашение ({0} дней)"
+],
+"uchun taklif havolasi ({0} kun). Shu odamga yuboring — u parol oʻylab topib kiradi:": [
+"invitation link ({0} days). Send it to this person — they choose a password and sign in:",
+"ссылка-приглашение ({0} дней). Отправьте её этому человеку — он придумает пароль и войдёт:"
 ],
 "umidli": [
 "promising",
@@ -6751,6 +8359,10 @@
 "Jan",
 "янв"
 ],
+"yana bosing": [
+"press again",
+"нажмите ещё раз"
+],
 "yana {0} daqiqa": [
 "{0} min left",
 "ещё {0} мин"
@@ -6771,9 +8383,21 @@
 "waiting for a new CHoCH.",
 "ожидается новый CHoCH."
 ],
+"yangi himoyalangan darajalar": [
+"new protected levels",
+"новые защищённые уровни"
+],
 "yangi kalit": [
 "a new key",
 "новый ключ"
+],
+"yangi kod soʻrang.": [
+"request a new code.",
+"запросите новый код."
+],
+"yangi savdoga shoshilmang.": [
+"do not rush into a new trade.",
+"не спешите с новой сделкой."
 ],
 "yangi setapni kuting.": [
 "wait for a new setup.",
@@ -6791,6 +8415,10 @@
 "updated {0} {1}",
 "обновлено {0} {1}"
 ],
+"yangisini soʻrang.": [
+"request a new one.",
+"запросите новый."
+],
 "yashil {0}": [
 "green {0}",
 "зелёная {0}"
@@ -6802,6 +8430,14 @@
 "yon": [
 "sideways",
 "флэт"
+],
+"yopildi": [
+"closed",
+"закрыто"
+],
+"yopildi:": [
+"closed:",
+"закрыто:"
 ],
 "yopildi: kirilmadi — narx qaytmadi": [
 "closed: not entered — price didn't come back",
@@ -6843,6 +8479,10 @@
 "no",
 "нет"
 ],
+"yuqoridagi sozlashni tugating.": [
+"finish the setup above.",
+"завершите настройку выше."
+],
 "yuqoriga": [
 "up",
 "вверх"
@@ -6867,6 +8507,10 @@
 "weakened",
 "ослаб"
 ],
+"zarar rejadagidek": [
+"the loss was as planned",
+"убыток в рамках плана"
+],
 "zararsiz boʻlish uchun ≈{0}": [
 "break-even needs ≈{0}",
 "для безубыточности нужно ≈{0}"
@@ -6875,9 +8519,17 @@
 "zone",
 "зона"
 ],
+"zona kutilmoqda": [
+"waiting for the zone",
+"ожидается зона"
+],
 "zona {0}–{1}": [
 "zone {0}–{1}",
 "зона {0}–{1}"
+],
+"zonadan oʻtib ketdi": [
+"price went through the zone",
+"цена прошла зону насквозь"
 ],
 "zonaga limit": [
 "limit at the zone",
@@ -6922,6 +8574,22 @@
 "{0} (limit order)": [
 "{0} (limit order)",
 "{0} (лимитный ордер)"
+],
+"{0} ({1} choʻqqisi)": [
+"{0} ({1} high)",
+"{0} (максимум {1})"
+],
+"{0} ({1} choʻqqisi).": [
+"{0} ({1} high).",
+"{0} (максимум {1})."
+],
+"{0} ({1} pastligi)": [
+"{0} ({1} low)",
+"{0} (минимум {1})"
+],
+"{0} ({1} pastligi).": [
+"{0} ({1} low).",
+"{0} (минимум {1})."
 ],
 "{0} ({1}) ga tegsa yoki {2} soat ichida natija boʻlmasa — yoping.": [
 "Close if {0} ({1}) is hit or there is no result within {2} hours.",
@@ -6979,6 +8647,10 @@
 "Pairs from {0} are unlimited; the rest use the Twelve Data quota, {1} at most.",
 "Пары от {0} — без лимита; остальные идут за счёт Twelve Data, не больше {1}."
 ],
+"{0} bilan aloqa yoʻq": [
+"No connection to {0}",
+"Нет связи с {0}"
+],
 "{0} bilan xavf belgilangandan katta boʻladi.": [
 "with {0} the risk will be larger than set.",
 "при {0} риск будет больше заданного."
@@ -6990,6 +8662,10 @@
 "{0} bp (t={1}), {2} yilning {3} tasida plyus. Bu «kechasi uzun» bilan bir xil effekt (ustma-ust).": [
 "{0} bp (t={1}), positive in {3} of {2} years. This is the same effect as “overnight long” (they overlap).",
 "{0} б.п. (t={1}), плюс в {3} годах из {2}. Это тот же эффект, что и «ночной лонг» (они пересекаются)."
+],
+"{0} bu juftlik/taymfreymni bermaydi": [
+"{0} does not provide this pair or timeframe",
+"{0} не даёт эту пару или таймфрейм"
 ],
 "{0} bullish CHoCH {1}": [
 "{0} bullish CHoCH {1}",
@@ -7004,6 +8680,10 @@
 "{0} пробит"
 ],
 "{0} choʻqqi": [
+"{0} high",
+"максимум {0}"
+],
+"{0} choʻqqisi": [
 "{0} high",
 "максимум {0}"
 ],
@@ -7035,9 +8715,21 @@
 "Waiting for a downward CHoCH on {0}",
 "Ждём CHoCH вниз на {0}"
 ],
+"{0} da pastga CHoCH kuting.": [
+"Wait for a downward CHoCH on {0}.",
+"Ждите CHoCH вниз на {0}."
+],
+"{0} da pastga CHoCH yoki {1} kutilmoqda (oldin qarama-qarshi likvidlik olinsa yaxshi).": [
+"Waiting for a downward CHoCH or {1} on {0} (better if the opposite liquidity is taken first).",
+"Ждём CHoCH или {1} вниз на {0} (лучше, если сначала снимут ликвидность с другой стороны)."
+],
 "{0} da pastga CHoCH/{1} yoʻq": [
 "No downward CHoCH/{1} on {0}",
 "На {0} нет CHoCH/{1} вниз"
+],
+"{0} da pastga impuls ({1}/CHoCH) kutilmoqda.": [
+"Waiting for a downward impulse ({1}/CHoCH) on {0}.",
+"Ждём импульс вниз ({1}/CHoCH) на {0}."
 ],
 "{0} da pozitsiyaning yarmini yoping va {1} ni kirish narxiga (breakeven) suring, qolganini {2} gacha olib boring.": [
 "At {0} close half the position and move the {1} to the entry price (breakeven); run the rest to {2}.",
@@ -7054,6 +8746,14 @@
 "{0} da tekshiriladi": [
 "check at {0}",
 "проверка в {0}"
+],
+"{0} da teskari CHoCH ({1})": [
+"Opposite CHoCH on {0} ({1})",
+"Встречный CHoCH на {0} ({1})"
+],
+"{0} da teskari {1} ({2})": [
+"Opposite {1} on {0} ({2})",
+"Встречный {1} на {0} ({2})"
 ],
 "{0} da teskari {1} ({2}): foyda bor — qolganini yoping yoki {3} ni yaqinroq suring.": [
 "Opposite {1} on {0} ({2}): you're in profit — close the rest or tighten {3}.",
@@ -7091,9 +8791,21 @@
 "Waiting for an upward CHoCH on {0}",
 "Ждём CHoCH вверх на {0}"
 ],
+"{0} da yuqoriga CHoCH kuting.": [
+"Wait for an upward CHoCH on {0}.",
+"Ждите CHoCH вверх на {0}."
+],
+"{0} da yuqoriga CHoCH yoki {1} kutilmoqda (oldin qarama-qarshi likvidlik olinsa yaxshi).": [
+"Waiting for an upward CHoCH or {1} on {0} (better if the opposite liquidity is taken first).",
+"Ждём CHoCH или {1} вверх на {0} (лучше, если сначала снимут ликвидность с другой стороны)."
+],
 "{0} da yuqoriga CHoCH/{1} yoʻq": [
 "No upward CHoCH/{1} on {0}",
 "На {0} нет CHoCH/{1} вверх"
+],
+"{0} da yuqoriga impuls ({1}/CHoCH) kutilmoqda.": [
+"Waiting for an upward impulse ({1}/CHoCH) on {0}.",
+"Ждём импульс вверх ({1}/CHoCH) на {0}."
 ],
 "{0} da {1} CHoCH yoki {2} kutilmoqda (oldin qarama-qarshi likvidlik olinsa yaxshi).": [
 "Waiting for a {1} CHoCH or {2} on {0} (better if opposite liquidity is taken first).",
@@ -7107,13 +8819,33 @@
 "Close {1} at {0} and move {2} to entry, another {4} at {3}, the rest at {5}.",
 "На {0} закройте {1} и переведите {2} в точку входа, на {3} ещё {4}, остальное до {5}."
 ],
+"{0} dan": [
+"since {0}",
+"с {0}"
+],
+"{0} dan kam": [
+"under {0}",
+"меньше {0}"
+],
 "{0} dan past": [
 "Below {0}",
 "Ниже {0}"
 ],
+"{0} daq oldin": [
+"{0} min ago",
+"{0} мин назад"
+],
 "{0} daqiqa": [
 "{0} minutes",
 "{0} мин."
+],
+"{0} daqiqa amal qiladi.": [
+"It is valid for {0} minutes.",
+"Действует {0} минут."
+],
+"{0} daqiqa oldin chiqdi": [
+"released {0} min ago",
+"вышла {0} мин назад"
 ],
 "{0} daqiqa oldin yangilandi": [
 "updated {0} min ago",
@@ -7127,6 +8859,14 @@
 "in {0} min",
 "через {0} мин"
 ],
+"{0} daqiqadan keyin davom etadi.": [
+"it continues in {0} minute.",
+"продолжится через {0} минуту."
+],
+"{0} daqiqadan keyin {1} Nonfarm Payrolls: {2} ni kirishga suring yoki foydani oling.": [
+"In {0} minutes {1} Nonfarm Payrolls: move {2} to the entry or take the profit.",
+"Через {0} мин {1} Nonfarm Payrolls: перенесите {2} на вход или возьмите прибыль."
+],
 "{0} daqiqadan keyin {1}: {2} ni kirishga suring yoki foydani oling.": [
 "In {0} minutes {1}: move {2} to entry or take profit.",
 "Через {0} мин {1}: переставьте {2} в безубыток или зафиксируйте прибыль."
@@ -7139,6 +8879,22 @@
 "Average move of a {0}-minute candle, New York time. Between {1}–{2} the move is ≈{4}× larger than at {3}; in the first {6} minutes of {5} it is ≈{7}× the usual. The direction, however, cannot be known in advance.",
 "Средний ход {0}-минутной свечи, время Нью-Йорка. В {1}–{2} движение примерно в {4} раза больше, чем в {3}; в первые {6} минут {5} — примерно в {7} раза больше обычного. Направление же заранее не предсказать."
 ],
+"{0} darajalari ishonchsiz (kirish": [
+"{0} levels are unreliable (entry",
+"Уровни {0} ненадёжны (вход"
+],
+"{0} darajalari ishonchsiz (kirish, {1} yoki {2} aniqlanmadi) — savdo bekor qilindi, qayta tahlil qiling.": [
+"{0} levels are unreliable (entry, {1} or {2} was not found) — the trade was cancelled, run the analysis again.",
+"Уровни {0} ненадёжны (вход, {1} или {2} не определены) — сделка отменена, повторите анализ."
+],
+"{0} darajalari ishonchsiz ({1} yoki {2} kirish zonasiga nisbatan notoʻgʻri tomonda)": [
+"{0} levels are unreliable ({1} or {2} is on the wrong side of the entry zone)",
+"Уровни {0} ненадёжны ({1} или {2} не с той стороны от зоны входа)"
+],
+"{0} darajalari ishonchsiz ({1} yoki {2} kirish zonasiga nisbatan notoʻgʻri tomonda) — savdo bekor qilindi, qayta tahlil qiling.": [
+"{0} levels are unreliable ({1} or {2} is on the wrong side of the entry zone) — the trade was cancelled, run the analysis again.",
+"Уровни {0} ненадёжны ({1} или {2} не с той стороны от зоны входа) — сделка отменена, повторите анализ."
+],
 "{0} ehtimol: narx shu zonada qoladi": [
 "{0} chance price stays in this zone",
 "{0}: цена останется в этой зоне"
@@ -7147,9 +8903,33 @@
 "{0} profit",
 "прибыль {0}"
 ],
+"{0} foyda tomonida boʻlishi kerak.": [
+"{0} must be on the profit side.",
+"{0} должен быть на стороне прибыли."
+],
+"{0} foydada": [
+"{0} in profit",
+"{0} в прибыли"
+],
+"{0} foydada: {1} ni kirish narxiga ({2}) suring — endi zarar yoʻq.": [
+"{0} in profit: move {1} to the entry price ({2}) — no loss from now on.",
+"{0} в прибыли: перенесите {1} на цену входа ({2}) — теперь без убытка."
+],
+"{0} ga tegdi": [
+"{0} was hit",
+"Сработал {0}"
+],
+"{0} ga tegdi: {1}. Robot darajalari bilan edi — keyingi safar kirishdan oldin zonani kuting.": [
+"{0} was hit: {1}. It used the robot’s levels — next time wait for the zone before entering.",
+"Сработал {0}: {1}. Это были уровни робота — в следующий раз дождитесь зоны перед входом."
+],
 "{0} ga yetdi": [
 "Reached {0}",
 "Достиг {0}"
+],
+"{0} ga yetdi: {1}. Yaxshi savdo!": [
+"Reached {0}: {1}. Good trade!",
+"{0} достигнут: {1}. Хорошая сделка!"
 ],
 "{0} ga yetish ehtimoli: {1} soatda {2}, {3} soatda {4}, {5} soatda {6}.": [
 "Chance of reaching {0}: {2} in {1} h, {4} in {3} h, {6} in {5} h.",
@@ -7164,8 +8944,8 @@
 "Вероятность дойти до {0}: {2} за {1} ч."
 ],
 "{0} ga yetish {1}. Narx tasodifiy yursa ham ≈{2} yetardi — haqiqiy afzallik: oʻrtacha {3} savdoga.": [
-"{0} hit rate {1}. Even if price moved at random, ≈{2} would reach it — the real edge: {3} per trade on average.",
-"Достижение {0}: {1}. Даже при случайном движении цены достигалось бы ≈{2} — реальное преимущество: в среднем {3} на сделку."
+"{0} reached: {1}. Even a random price would get there ≈{2} of the time — the real edge: {3} per trade on average.",
+"{0} достигнут: {1}. Даже случайная цена дошла бы в ≈{2} случаев — реальное преимущество: в среднем {3} на сделку."
 ],
 "{0} ga {1} yetgan (tasodifiy kirishda {2}). Ketma-ket {3} tagacha zarar va {4} gacha pasayish boʻlgan: har savdoda {5} risk bilan bu hisobning ≈{6} i — riskni kichik ushlang. Qoida shu tarixda tanlangan, shuning uchun «isbotlangan» emas, «umidli» — kafolat ham, moliyaviy maslahat ham emas.": [
 "{0} was reached in {1} (random entry: {2}). There were up to {3} losses in a row and a drawdown of up to {4}: at {5} risk per trade that is ≈{6} of the account — keep risk small. The rule was chosen on this same history, so it is “promising”, not “proven” — neither a guarantee nor financial advice.",
@@ -7186,6 +8966,14 @@
 "{0} gacha {1}": [
 "{1} to {0}",
 "{1} до {0}"
+],
+"{0} hafta": [
+"{0} weeks",
+"{0} нед."
+],
+"{0} ham {1} da kuzatiladi va bal {2}+ boʻlsa xabar keladi.": [
+"{0} is also watched on {1}, and you get a message when the score is {2}+.",
+"{0} тоже отслеживается на {1}, и при балле {2}+ придёт сообщение."
 ],
 "{0} har {1} daqiqada tekshiriladi": [
 "{0} is checked every {1} minutes",
@@ -7223,9 +9011,29 @@
 "{0} momentum ({1})",
 "импульс {0} ({1})"
 ],
+"{0} impulsi bekor boʻldi": [
+"The {0} impulse was cancelled",
+"Импульс {0} отменён"
+],
+"{0} impulsi bekor boʻldi: narx {1} (Fib {2}) dan pastda yopildi. Yangi impuls kutilmoqda.": [
+"The {0} impulse was cancelled: price closed below {1} (Fib {2}). Waiting for a new impulse.",
+"Импульс {0} отменён: цена закрылась ниже {1} (Fib {2}). Ждём новый импульс."
+],
+"{0} impulsi bekor boʻldi: narx {1} (Fib {2}) dan yuqorida yopildi. Yangi impuls kutilmoqda.": [
+"The {0} impulse was cancelled: price closed above {1} (Fib {2}). Waiting for a new impulse.",
+"Импульс {0} отменён: цена закрылась выше {1} (Fib {2}). Ждём новый импульс."
+],
 "{0} impulsi bekor boʻldi: narx {1} (Fib {2}) dan {3}da yopildi. Yangi impuls kutilmoqda.": [
 "{0} impulse cancelled: price closed {3} {1} (Fib {2}). Waiting for a new impulse.",
 "Импульс {0} отменён: цена закрылась {3} {1} (Fib {2}). Ждём новый импульс."
+],
+"{0} impulsi juda kichik": [
+"The {0} impulse is too small",
+"Импульс {0} слишком мал"
+],
+"{0} impulsi juda kichik — kuchliroq harakat kutilmoqda.": [
+"The {0} impulse is too small — waiting for a stronger move.",
+"Импульс {0} слишком мал — ждём более сильного движения."
 ],
 "{0} ishlatildi": [
 "{0} used",
@@ -7255,6 +9063,10 @@
 "{0} is at entry — no loss. Close {3} at {1} {2}.",
 "{0} на входе — убытка нет. На {1} {2} закройте {3}."
 ],
+"{0} kirishdan past": [
+"{0} below the entry",
+"{0} ниже входа"
+],
 "{0} kirishdan qanchalik uzoq boʻlsa, unga shunchalik kam yetiladi — bu oddiy geometriya. Day trade da {1} kirishdan {2} uzoqda, stop esa {3}; narx {4} ga yetsa, stop kirishga suriladi. Narx tasodifiy yursa ham {5} ga atigi ≈{6} yetadi, robot ≈{7} ga yetadi. Skalpda {8} ≤{9}, shuning uchun tasodifiy foiz ≈{10}. {11} ni yaqinroq qoʻysak yetish foizi oshadi (day trade da {12} da ≈{13}), lekin oʻrtacha foyda deyarli oʻzgarmaydi. Shuning uchun foizga emas, «Oʻrtacha natija» (R) va eng katta pasayishga qarang.": [
 "The farther {0} is from entry, the less often it is reached — simple geometry. In day trading {1} is {2} from entry while the stop is {3}; if price reaches {4}, the stop moves to entry. Even if price moved at random, only ≈{6} would reach {5}; the robot reaches it ≈{7} of the time. In scalping {8} is ≤{9}, so the random rate is ≈{10}. Placing {11} closer raises the hit rate (in day trading ≈{13} at {12}), but the average profit barely changes. So look at the “Average result” (R) and the maximum drawdown, not at the percentage.",
 "Чем дальше {0} от входа, тем реже он достигается — простая геометрия. В дейтрейде {1} находится в {2} от входа, а стоп — в {3}; если цена доходит до {4}, стоп переносится на вход. Даже при случайном движении цены {5} достигается лишь в ≈{6}, робот достигает его в ≈{7}. В скальпинге {8} ≤{9}, поэтому случайная доля ≈{10}. Если поставить {11} ближе, доля растёт (в дейтрейде ≈{13} при {12}), но средняя прибыль почти не меняется. Поэтому смотрите на «Средний результат» (R) и максимальную просадку, а не на процент."
@@ -7262,6 +9074,10 @@
 "{0} kirishdan qanchalik uzoq boʻlsa, unga shunchalik kam yetiladi — bu oddiy geometriya. Day trade da {1} kirishdan {2} uzoqda, stop esa {3}; narx {4} ga yetsa, stop kirishga suriladi. Narx tasodifiy yursa ham {5} ga atigi ≈{6} yetadi, robot ≈{7} ga yetadi. Skalpda {8} ≤{9}, shuning uchun tasodifiy foiz ≈{10}. {11} ni yaqinroq qoʻysak yetish foizi oshadi (day trade da {12} da ≈{13}), lekin zararsizlik chegarasi tezroq oshadi va oʻrtacha natija yomonlashadi (Signallar sahifasidagi «Nega aniqlik {14} emas?» jadvaliga qarang). Shuning uchun foizga emas, «Oʻrtacha natija» (R) va eng katta pasayishga qarang.": [
 "The farther {0} is from entry, the less often it is reached — simple geometry. In day trading {1} is {2} from entry while the stop is {3}; if price reaches {4}, the stop moves to entry. Even if price moved at random, only ≈{6} would reach {5}; the robot reaches it ≈{7} of the time. In scalping {8} is ≤{9}, so the random rate is ≈{10}. Placing {11} closer raises the hit rate (in day trading ≈{13} at {12}), but the break-even point rises faster and the average result gets worse (see the “Why isn’t accuracy {14}?” table on the Signals page). So look at the “Average result” (R) and the maximum drawdown, not at the percentage.",
 "Чем дальше {0} от входа, тем реже он достигается — простая геометрия. В дейтрейде {1} находится в {2} от входа, а стоп — в {3}; если цена доходит до {4}, стоп переносится на вход. Даже при случайном движении цены {5} достигается лишь в ≈{6}, робот достигает его в ≈{7}. В скальпинге {8} ≤{9}, поэтому случайная доля ≈{10}. Если поставить {11} ближе, доля растёт (в дейтрейде ≈{13} при {12}), но порог безубыточности растёт быстрее, и средний результат ухудшается (см. таблицу «Почему точность не {14}?» на странице сигналов). Поэтому смотрите на «Средний результат» (R) и максимальную просадку, а не на процент."
+],
+"{0} kirishdan yuqori": [
+"{0} above the entry",
+"{0} выше входа"
 ],
 "{0} koʻprigi — limitsiz maʼlumot": [
 "{0} bridge — unlimited data",
@@ -7306,6 +9122,14 @@
 "{0} lot hajmini kiriting.": [
 "Enter the {0} lot size.",
 "Введите размер лота {0}."
+],
+"{0} marta xato kiritildi": [
+"{0} wrong attempts",
+"{0} неверных попыток"
+],
+"{0} marta xato kiritildi — akkaunt {1} daqiqaga bloklandi.": [
+"{0} wrong attempts — the account is locked for {1} minutes.",
+"{0} неверных попыток — аккаунт заблокирован на {1} минут."
 ],
 "{0} masofasi": [
 "{0} distance",
@@ -7355,9 +9179,37 @@
 "{0} not aligned",
 "{0} не совпадает"
 ],
+"{0} ni kirish narxiga ({1}) suring": [
+"move {0} to the entry price ({1})",
+"перенесите {0} на цену входа ({1})"
+],
+"{0} ni kirishga suring": [
+"move {0} to the entry",
+"перенесите {0} на вход"
+],
+"{0} ni kirishga suring yoki foydani oling.": [
+"move {0} to the entry or take the profit.",
+"перенесите {0} на вход или возьмите прибыль."
+],
+"{0} ni kutmasdan kichikroq zarar bilan chiqishni oʻylang.": [
+"Consider leaving with a smaller loss without waiting for the {0}.",
+"Подумайте о выходе с меньшим убытком, не дожидаясь {0}."
+],
 "{0} ni uzish": [
 "Disconnect {0}",
 "Отключить {0}"
+],
+"{0} ni {1} ga suring": [
+"Move {0} to {1}",
+"Перенесите {0} на {1}"
+],
+"{0} ni {1} ga suring — oxirgi {2} choʻqqisi {3} ustiga. Himoyadagi foyda: {4}.": [
+"Move {0} to {1} — above the last {2} high {3}. Protected profit: {4}.",
+"Перенесите {0} на {1} — над последним {2} максимумом {3}. Защищённая прибыль: {4}."
+],
+"{0} ni {1} ga suring — oxirgi {2} pastligi {3} ostiga. Himoyadagi foyda: {4}.": [
+"Move {0} to {1} — below the last {2} low {3}. Protected profit: {4}.",
+"Перенесите {0} на {1} — под последним {2} минимумом {3}. Защищённая прибыль: {4}."
 ],
 "{0} ni {1} ga suring — oxirgi {2} {3} {4} {5}. Himoyadagi foyda: {6}R.": [
 "Move {0} to {1} — last {2} {3} {4} {5}. Protected profit: {6}R.",
@@ -7366,6 +9218,14 @@
 "{0} notoʻgʻri tomonda.": [
 "{0} is on the wrong side.",
 "{0} не с той стороны."
+],
+"{0} oy": [
+"{0} months",
+"{0} мес."
+],
+"{0} pastligi": [
+"{0} low",
+"минимум {0}"
 ],
 "{0} pastligi {1} olindi": [
 "{0} low {1} swept",
@@ -7401,7 +9261,7 @@
 ],
 "{0} savdo": [
 "{0} trades",
-"{0} сделок"
+"сделок: {0}"
 ],
 "{0} savdo · {1} {2}": [
 "{0} trades · {1} {2}",
@@ -7454,6 +9314,10 @@
 "{0} soat": [
 "{0} hours",
 "{0} ч."
+],
+"{0} soat oldin": [
+"{0} h ago",
+"{0} ч назад"
 ],
 "{0} soat oldin yangilandi": [
 "updated {0} h ago",
@@ -7531,6 +9395,10 @@
 "{0} ideas tested on {1} years of history: no hidden algorithm found",
 "Проверено идей: {0}; история {1} лет — скрытый алгоритм не найден"
 ],
+"{0} ta ochiq": [
+"{0} open",
+"открыто: {0}"
+],
 "{0} ta oʻsish, {1} ta neytral, {2} ta tushish": [
 "{0} rising, {1} neutral, {2} falling",
 "{0} рост, {1} нейтрально, {2} падение"
@@ -7546,6 +9414,10 @@
 "{0} ta rollover (hafta)": [
 "Rollovers: {0} (a week)",
 "Ролловеров: {0} (неделя)"
+],
+"{0} ta savdo": [
+"{0} trades",
+"сделок: {0}"
 ],
 "{0} ta savdo ({1} impuls → Fib {2} → {3} CHoCH, {4}-yil iyuldan dekabrgacha), {5} oʻrtacha {6} {7} ≈{8}, spred {9} Zararsiz urish ≈{10}. Vaqt chegarasidan keyin pozitsiya bozor narxida yopiladi.": [
 "{0} trades ({1} impulse → Fib {2} → {3} CHoCH, July to December {4}), {5} average {6} {7} ≈{8}, spread {9} Break-even hit rate ≈{10}. After the time limit the position is closed at the market price.",
@@ -7571,6 +9443,14 @@
 "Signals: {0}; entered as trades: {1}. Never entered: {2} — the price did not return to the entry level, so the limit order did not trigger (no loss, no gain).",
 "Сигналов: {0}; стали сделками: {1}. Не вошли: {2} — цена не вернулась к уровню входа, лимитный ордер не сработал (ни убытка, ни прибыли)."
 ],
+"{0} ta skrinshot tayyor (eng koʻpi {1}).": [
+"Screenshots ready: {0} ({1} at most).",
+"Готово скриншотов: {0} (не больше {1})."
+],
+"{0} ta sozlama": [
+"{0} settings",
+"настроек: {0}"
+],
 "{0} ta sozlama sinaldi: oʻrtacha t={1} birortasida t>{2} yoʻq.": [
 "{0} settings tested: average t={1} none has t>{2}.",
 "Проверено настроек: {0}; средний t={1} ни у одной нет t>{2}."
@@ -7587,6 +9467,10 @@
 "Duplicate signals hidden: {0}. Created while a trade in the same direction was open, not counted.",
 "Скрыто дублей: {0}. Созданы при открытой сделке в том же направлении, не учитываются."
 ],
+"{0} ta yopilgan savdo": [
+"{0} closed trades",
+"закрытых сделок: {0}"
+],
 "{0} ta yopilgan savdo · oʻrtacha {1}{2}R{3}": [
 "{0} closed trades · average {1}{2}R{3}",
 "{0} закрытых сделок · в среднем {1}{2}R{3}"
@@ -7595,9 +9479,25 @@
 "{0} {1} trades: median {3} minutes to {2}; {4} of the winners arrive within {5} minutes, {6} within {7} minutes. A {8}-minute limit does not spoil the result ({9} versus {10} without a limit); {11} minutes cuts off more than half of the winners ({12}). In all cases t<{13} no edge is proven.",
 "{0} сделок {1}: медиана до {2} — {3} мин.; {4} выигрышных достигают цели за {5} мин., {6} — за {7} мин. Лимит {8} минут не портит результат ({9} против {10} без лимита); {11} минут отсекают больше половины выигрышных ({12}). Везде t<{13} преимущество не доказано."
 ],
+"{0} ta {1} savdosi qoʻshildi ({2} tasi avval qoʻshilgan).": [
+"{1} trades added: {0} ({2} were added before).",
+"Добавлено сделок {1}: {0} ({2} уже были добавлены)."
+],
+"{0} ta {1} savdosi qoʻshildi.": [
+"{1} trades added: {0}.",
+"Добавлено сделок {1}: {0}."
+],
 "{0} ta {1} sham ({2} yil), spred {3} har kirishga. Har gʻoya tasodifiy nazorat bilan solishtirildi: tasodifiy chiziqlar, tasodifiy vaqtdagi kirishlar. Faqat tasodifiydan yaxshi chiqqan va spreddan keyin ham plyusda qolgan qoida foydali deb sanalardi — bunday qoida topilmadi.": [
 "{0} {1} candles ({2} years), spread {3} on every entry. Each idea was compared against a random control: random lines, entries at random times. A rule would count as useful only if it beat the random control and stayed positive after the spread — no such rule was found.",
 "{0} свечей {1} ({2} года), спред {3} на каждый вход. Каждая идея сравнивалась со случайным контролем: случайные линии, входы в случайное время. Полезным считалось бы только правило, которое лучше случайного и остаётся в плюсе после спреда, — такого правила не нашлось."
+],
+"{0} tadan keyin ishonchliroq boʻladi": [
+"more reliable after {0}",
+"надёжнее после {0}"
+],
+"{0} tahlil uchun ⚙ Sozlamada Claude {1} kalitini kiriting. Kalitsiz avto-tahlil «Grafik» tabida ishlaydi.": [
+"For {0} analysis, enter a Claude {1} key in ⚙ Settings. Without a key, auto-analysis works in the «Chart» tab.",
+"Для {0}-анализа введите ключ Claude {1} в ⚙ Настройках. Без ключа автоанализ работает на вкладке «График»."
 ],
 "{0} tasdiq": [
 "{0} confirmation",
@@ -7626,6 +9526,14 @@
 "{0} tasiga kirildi": [
 "{0} entered",
 "вход в {0}"
+],
+"{0} tokeni ishlamadi ({1})": [
+"The {0} token did not work ({1})",
+"Токен {0} не сработал ({1})"
+],
+"{0} tokeni ishlamadi ({1}) — Railway’dagi OANDA_TOKEN ni tekshiring": [
+"The {0} token did not work ({1}) — check OANDA_TOKEN in Railway",
+"Токен {0} не сработал ({1}) — проверьте OANDA_TOKEN в Railway"
 ],
 "{0} tomonga moyil — signal emas": [
 "leaning {0} — not a signal",
@@ -7663,9 +9571,17 @@
 "{0} trading analyst",
 "{0}-аналитик трейдинга"
 ],
+"{0} uchun ⚙ Sozlamada Claude {1} kalitini kiriting.": [
+"For {0}, enter a Claude {1} key in ⚙ Settings.",
+"Для {0} введите ключ Claude {1} в ⚙ Настройках."
+],
 "{0} ustun": [
 "{0} dominates",
 "преобладает {0}"
+],
+"{0} va Bitstamp beradiganlari limitsiz.": [
+"Pairs from {0} and Bitstamp have no limit.",
+"Для пар от {0} и Bitstamp лимита нет."
 ],
 "{0} va {1} bir tomonda": [
 "{0} and {1} on the same side",
@@ -7687,6 +9603,10 @@
 "{0} and {1} extensions or untaken liquidity.",
 "расширения {0} и {1} или неснятая ликвидность."
 ],
+"{0} va {1} ni {2} ning oʻzida ham qoʻying.": [
+"Set the {0} and {1} in {2} itself too.",
+"Поставьте {0} и {1} и в самом {2}."
+],
 "{0} va {1} turlicha": [
 "{0} and {1} differ",
 "{0} и {1} расходятся"
@@ -7694,6 +9614,10 @@
 "{0} xonali kod": [
 "{0}-digit code",
 "{0}-значный код"
+],
+"{0} xonali kodni kiriting.": [
+"Enter the {0}-digit code.",
+"Введите {0}-значный код."
 ],
 "{0} yaqin boʻlsa savdo oʻzini oqlamaydi.": [
 "if {0} is close, the trade does not pay off.",
@@ -7718,6 +9642,10 @@
 "{0} yoki TradingViewʼda alert qoʻyish": [
 "{0} or set an alert on TradingView",
 "{0} или поставьте алерт в TradingView"
+],
+"{0} yoki {1} aniqlanmadi)": [
+"{0} or {1} was not found)",
+"{0} или {1} не определены)"
 ],
 "{0} yoʻlidagi darajalar": [
 "Levels on the way to {0}",
@@ -7771,6 +9699,14 @@
 "{0} {1} bullish {2}–{3}",
 "{0} {1} бычий {2}–{3}"
 ],
+"{0} {1} da yarmini yoping.": [
+"Close half at {0} {1}.",
+"На {0} {1} закройте половину."
+],
+"{0} {1} da. Narx {2} ({3}) ga yetsa, {4} ni kirishga suring. {5} {6} da yarmini yoping.": [
+"{0} is at {1}. When price reaches {2} ({3}), move {4} to the entry. Close half at {5} {6}.",
+"{0} на {1}. Когда цена дойдёт до {2} ({3}), перенесите {4} на вход. На {5} {6} закройте половину."
+],
 "{0} {1} da. Narx {2} ({3}) ga yetsa, {4} ni kirishga suring. {5} {6} da {7} ini yoping.": [
 "{0} at {1}. When price reaches {2} ({3}), move {4} to entry. Close {7} at {5} {6}.",
 "{0} {1}. Когда цена дойдёт до {2} ({3}), переведите {4} в точку входа. На {5} {6} закройте {7}."
@@ -7778,6 +9714,14 @@
 "{0} {1} da. Narx {2} ({3}R) ga yetsa, {4} ni kirishga suring. {5} {6} da yarmini yoping.": [
 "{0} at {1}. If price reaches {2} ({3}R), move {4} to entry. Close half at {5} {6}.",
 "{0} на {1}. Если цена дойдёт до {2} ({3}R), переставьте {4} в безубыток. Половину закройте на {5} {6}."
+],
+"{0} {1} ga tegdi": [
+"{0} {1} was hit",
+"Сработал {0} {1}"
+],
+"{0} {1} ga tegdi: {2}. Zarar rejadagi chegarada qoldi.": [
+"{0} {1} was hit: {2}. The loss stayed within the plan.",
+"Сработал {0} {1}: {2}. Убыток в пределах плана."
 ],
 "{0} {1} gacha narx {2} ehtimol bilan shu zonadan chiqmaydi": [
 "Until {0} {1} price has an {2} chance to stay inside this zone",
@@ -7842,6 +9786,10 @@
 "{0} {1}/{2} ({3}) va {4} {5} ({6}) mos": [
 "{0} {1}/{2} ({3}) and {4} {5} ({6}) agree",
 "{0} {1}/{2} ({3}) и {4} {5} ({6}) совпадают"
+],
+"{0} {1}: bal {2}/{3} — chegaradan ({4}) oshdi. Darajalarni tekshiring.": [
+"{0} {1}: score {2}/{3} — above your threshold ({4}). Check the levels.",
+"{0} {1}: балл {2}/{3} — выше порога ({4}). Проверьте уровни."
 ],
 "{0} · Day trade sinovi: bu indikatorlarga asoslangan {1} ta strategiyadan {2} tasi isbotlangan, {3} tasi istiqbolli, {4} tasida ustunlik yoʻq.": [
 "{0} · Day trade test: of the {1} strategies built on these indicators, {2} proven, {3} promising, {4} with no edge.",
@@ -7927,13 +9875,33 @@
 "{0} — the trend continues",
 "{0} — тренд продолжается"
 ],
+"{0} — zarar rejadagidek": [
+"{0} — the loss was as planned",
+"{0} — убыток в рамках плана"
+],
 "{0} — zarar rejadagidek · {1}": [
 "{0} — loss as planned · {1}",
 "{0} — убыток по плану · {1}"
 ],
+"{0} — {1} kirishdan past": [
+"{0} — {1} below the entry",
+"{0} — {1} ниже входа"
+],
+"{0} — {1} kirishdan yuqori": [
+"{0} — {1} above the entry",
+"{0} — {1} выше входа"
+],
+"{0} ≈ {1} pips": [
+"{0} ≈ {1} pips",
+"{0} ≈ {1} пипс"
+],
 "{0} ≈ {1} pips, {2} ≈ {3} pips, {4} ≈ {5} pips, {6} ≈ {7} pips · eng koʻpi {8} soat.": [
-"{0} ≈ {1} pips, {2} ≈ {3} pips, {4} ≈ {5} pips, {6} ≈ {7} pips · {8} hours at most.",
-"{0} ≈ {1} пипсов, {2} ≈ {3}, {4} ≈ {5}, {6} ≈ {7} пипсов · не дольше {8} ч."
+"{0} ≈ {1} pips, {2} ≈ {3} pips, {4} ≈ {5} pips, {6} ≈ {7} pips · {8} h at most.",
+"{0} ≈ {1} пипс, {2} ≈ {3} пипс, {4} ≈ {5} пипс, {6} ≈ {7} пипс · не дольше {8} ч."
+],
+"{0} ✓ {1} pozitsiyaning yarmini yoping va {2} ni kirish narxiga ({3}) suring.": [
+"{0} ✓ {1} close half of the position and move {2} to the entry price ({3}).",
+"{0} ✓ {1} закройте половину позиции и перенесите {2} на цену входа ({3})."
 ],
 "{0} ✓ {1} pozitsiyaning {2} ini yoping va {3} ni kirish narxiga ({4}) suring.": [
 "{0} ✓ {1} close {2} of the position and move {3} to the entry price ({4}).",
@@ -7950,6 +9918,10 @@
 "{0} ✓ {1}: yana {2} yoping va {3} ni {4} ({5}) ga suring. Qolgani {6} gacha.": [
 "{0} ✓ {1}: close another {2} and move {3} to {4} ({5}). The rest to {6}.",
 "{0} ✓ {1}: закройте ещё {2} и переставьте {3} на {4} ({5}). Остаток — до {6}."
+],
+"{0} ✓ — foyda bilan yopildi": [
+"{0} ✓ — closed in profit",
+"{0} ✓ — закрыто в прибыли"
 ],
 "{0} ✓ — foyda bilan yopildi · {1}": [
 "{0} ✓ — closed in profit · {1}",
@@ -8027,6 +9999,14 @@
 "{0} Oct",
 "{0} окт"
 ],
+"{0}-savdo": [
+"trade {0}",
+"сделка {0}"
+],
+"{0}-savdo · {1} {2} · jami {3}": [
+"trade {0} · {1} {2} · total {3}",
+"сделка {0} · {1} {2} · всего {3}"
+],
 "{0}-sen": [
 "{0} Sep",
 "{0} сен"
@@ -8064,8 +10044,8 @@
 "{0}: лимитный ордер, когда цена откатывает к {1} после поглощения. {2} {3} — достижение {4} (безубыток {5}); по сравнению со входами в случайное время {6} (t={7}); {8} {9} — {10} (безубыток {11}), разница {12}. На {13} от случайного не отличается ({14}, {15})."
 ],
 "{0}: narx {1} kirish zonasiga keldi ({2}–{3}).": [
-"{0}: price reached the entry zone ({2}–{3}).",
-"{0}: цена дошла до зоны входа ({2}–{3})."
+"{0}: price reached the {1} entry zone ({2}–{3}).",
+"{0}: цена пришла в зону входа {1} ({2}–{3})."
 ],
 "{0}: pastga {1}, pastlashayotgan choʻqqilar": [
 "{0}: down {1}, lower highs",
@@ -8106,6 +10086,14 @@
 "«Narx darajasi» — sayt «yetadi» yoki «yetmaydi» deb kamida {0} ishonch bilan aytgan holatlar. Uzoq darajalar uchun «yetmaydi» deyish oson, shuning uchun foiz yuqori.": [
 "“Price level”: cases where the site said “will reach” or “won’t reach” with at least {0} confidence. Saying “won’t reach” is easy for distant levels, so the percentage is high.",
 "«Уровень цены»: случаи, когда сайт с уверенностью от {0} сказал «дойдёт» или «не дойдёт». Для далёких уровней сказать «не дойдёт» легко, поэтому процент высокий."
+],
+"«Spam» papkasini ham tekshiring.": [
+"check the «Spam» folder too.",
+"проверьте и папку «Спам»."
+],
+"«Tarix» (History) → oʻng tugma → «Hisobot» (Report) → {0} sifatida saqlang.": [
+"«History» → right-click → «Report» → save as {0}.",
+"«История» (History) → правая кнопка → «Отчёт» (Report) → сохраните как {0}."
 ],
 "«WebRequest» roʻyxatiga": [
 "“WebRequest” list",
@@ -8155,6 +10143,10 @@
 "· score — · waiting for the zone",
 "· балл — · ждём зону"
 ],
+"· bozor shu oraliqda yopiladi": [
+"· the market closes in this period",
+"· в этот период рынок закрывается"
+],
 "· chiqish {0}": [
 "· exit {0}",
 "· выход {0}"
@@ -8167,6 +10159,14 @@
 "· {0} stops in a row",
 "· {0} стопа подряд"
 ],
+"· koʻproq oʻtib ketgan": [
+"· went through more often",
+"· чаще проходила насквозь"
+],
+"· koʻproq qaytgan": [
+"· bounced more often",
+"· чаще отскакивала"
+],
 "· qoida «{0} sabab» bajarilgan": [
 "· the “{0} reasons” rule is met",
 "· правило «{0} причины» выполнено"
@@ -8178,6 +10178,10 @@
 "· server {0}/{1} kuzatadi, tugma faqat shu qurilmadagi xabar uchun": [
 "· server watches {0}/{1}; this button only controls alerts on this device",
 "· сервер следит {0}/{1}; кнопка управляет только уведомлениями на этом устройстве"
+],
+"· tarix yuklanmoqda…": [
+"· loading history…",
+"· загружается история…"
 ],
 "· {0} ta qurilma": [
 "· {0} devices",
@@ -8231,6 +10235,10 @@
 "— the code above.",
 "— код выше."
 ],
+"— {0} savdo": [
+"— {0} trades",
+"— сделок: {0}"
+],
 "↑ oʻsish": [
 "↑ rising",
 "↑ рост"
@@ -8246,6 +10254,10 @@
 "↓ tushish": [
 "↓ falling",
 "↓ падение"
+],
+"↔ aniq emas": [
+"↔ unclear",
+"↔ неясно"
 ],
 "↔ yon": [
 "↔ sideways",
@@ -8290,5 +10302,17 @@
 "⚡ Limit {0} {1}": [
 "⚡ Limit {0} {1}",
 "⚡ Лимит {0} {1}"
+],
+"⚡ {0} skalp {1}": [
+"⚡ {0} scalp {1}",
+"⚡ {0} скальп {1}"
+],
+"⚡ {0} skalp {1}: narx {2} zonasida ({3}–{4}). {5} da pastga CHoCH kuting.": [
+"⚡ {0} scalp {1}: price is in the {2} zone ({3}–{4}). Wait for a downward CHoCH on {5}.",
+"⚡ {0} скальп {1}: цена в зоне {2} ({3}–{4}). Ждите CHoCH вниз на {5}."
+],
+"⚡ {0} skalp {1}: narx {2} zonasida ({3}–{4}). {5} da yuqoriga CHoCH kuting.": [
+"⚡ {0} scalp {1}: price is in the {2} zone ({3}–{4}). Wait for an upward CHoCH on {5}.",
+"⚡ {0} скальп {1}: цена в зоне {2} ({3}–{4}). Ждите CHoCH вверх на {5}."
 ]
 }

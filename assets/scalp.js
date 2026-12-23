@@ -215,7 +215,7 @@ function manage(tr,c){
   const hold=T.om>0?+T.om:T.mode==='scalp'?60:240;
   if(!T.fl.tmax&&mins>=hold){T.fl.tmax=1;ev.push({k:'tmax',m:T.mode==='scalp'?`Vaqt chegarasi: ${hold} daqiqa oʻtdi — skalp uzoq ushlanmaydi. Bozor narxida yoping (hozir ${Rof(price)>=0?'+':''}${Rof(price).toFixed(2)}R).`:`Vaqt chegarasi: ${Math.round(hold/60)} soat oʻtdi — kun ichi savdosi kunlab ushlanmaydi. Bozor narxida yoping (hozir ${Rof(price)>=0?'+':''}${Rof(price).toFixed(2)}R).`})}
   if(T.mode==='scalp'&&c.kzEnd&&!T.fl.kz){T.fl.kz=1;ev.push({k:'kz',m:'Kill zone tugadi — likvidlik kamayadi. Skalpni yoping yoki SL ni kirishga suring.'})}
-  if(c.news&&c.news.m>=0&&c.news.m<=15&&!T.fl['n'+c.news.t]){T.fl['n'+c.news.t]=1;ev.push({k:'news',m:`${c.news.m} daqiqadan keyin ${(c.news.cur||'')+' '+(c.news.title||'muhim yangilik')}: SL ni kirishga suring yoki foydani oling.`.replace(/\s+/g,' ')})}
+  if(c.news&&c.news.m>=0&&c.news.m<=15&&!T.fl['n'+c.news.t]){T.fl['n'+c.news.t]=1;ev.push({k:'news',m:`${c.news.m} daqiqadan keyin — ${(c.news.cur||'')+' '+(c.news.title||'muhim yangilik')}: SL ni kirishga suring yoki foydani oling.`.replace(/\s+/g,' ')})}
   if(c.fri&&!T.fl.wk){T.fl.wk=1;ev.push({k:'wk',m:'Juma kechasi: savdoni dam olish kunlariga qoldirmang — dushanba narx sakrashi (gap) mumkin.'})}
  }
  T.next=T.st==='closed'?'':T.fl.tp2?`Qolgan ${pct(1-F1-F2)} ${f(last)} gacha. SL ${f(T.sl)} da.`

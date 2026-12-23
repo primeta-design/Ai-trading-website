@@ -68,7 +68,7 @@
   let y1=Y(E[1][1]),y0=Y(E[1][0]);g.push(lab(E[1][1],'t80'),lab(E[1][0],'t80'));if(y0-y1>34)g.push(lab(P.px,'tpx'));
   const ax=[[L,n0-back,'start'],[xn,n0,'middle'],[W-R,T,'end']];for(const[x,t,an]of ax)g.push(`<text x="${q(x)}" y="${Hh-6}" text-anchor="${an}" class="tax">${h===24&&t!==n0?loc(when(t)):hm(t)}</text>`);
   Object.assign(G,{X,Y,xn,W,Hh,R,T,n0,top,bot,f});
-  set('fcc',`<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="Prognoz konusi" translate="no">${g.join('')}<g id="fcx" class="fcx" hidden></g></svg><figcaption class="fckey"><span><i class="k50"></i>50%</span><span><i class="k80"></i>80%</span><span><i class="k90"></i>90%</span>${(P.d.ev||[]).some(e=>e.t/1e3>n0&&e.t/1e3<T)?'<span><i class="knw"></i>kuchli yangilik</span>':''}</figcaption>`);
+  set('fcc',`<svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="${loc('Prognoz konusi')}" translate="no">${g.join('')}<g id="fcx" class="fcx" hidden></g></svg><figcaption class="fckey"><span><i class="k50"></i>50%</span><span><i class="k80"></i>80%</span><span><i class="k90"></i>90%</span>${(P.d.ev||[]).some(e=>e.t/1e3>n0&&e.t/1e3<T)?'<span><i class="knw"></i>kuchli yangilik</span>':''}</figcaption>`);
  }
  function cross(ev){   // barmoq yoki sichqoncha bilan: shu vaqtdagi 80% zona
   const s=el('fcc')&&el('fcc').querySelector('svg'),x=el('fcx');if(!s||!x||!G.f)return;const r=s.getBoundingClientRect(),px=(ev.clientX-r.left)*G.W/r.width;if(px<=G.xn+4||px>G.W-G.R){x.setAttribute('hidden','');return}
@@ -102,7 +102,7 @@
   const n0=now(),h0=Math.floor(n0/3600)*3600,B=[];for(let i=0;i<24;i++){const a=h0+i*3600,v=f.hour(a,a+3600);B.push([a,v,(P.d.ev||[]).some(e=>e.t/1e3>=a&&e.t/1e3<a+3600)])}
   const mx=Math.max(...B.map(b=>b[1]));if(!(mx>0)){set('fch24','<p class="mute">Keyingi 24 soatda bozor yopiq.</p>');txt('fchs','');return}
   const srt=B.slice(1).sort((a,b)=>b[1]-a[1]),tp=new Set(srt.slice(0,3).map(b=>b[0]));
-  set('fch24',`<div class="fhb" role="img" aria-label="Soatlar boʻyicha kutilgan harakat" translate="no">${B.map((b,i)=>`<div class="${tp.has(b[0])?'tp':''}${b[1]?'':' cl'}" title="${hm(b[0])} · ${b[1]?pips(b[1]):'—'}"><i style="height:${Math.max(3,b[1]/mx*100).toFixed(0)}%"></i>${b[2]?'<em></em>':''}<span>${i%6===0?hm(b[0]):''}</span></div>`).join('')}</div>`);
+  set('fch24',`<div class="fhb" role="img" aria-label="${loc('Soatlar boʻyicha kutilgan harakat')}" translate="no">${B.map((b,i)=>`<div class="${tp.has(b[0])?'tp':''}${b[1]?'':' cl'}" title="${hm(b[0])} · ${b[1]?pips(b[1]):'—'}"><i style="height:${Math.max(3,b[1]/mx*100).toFixed(0)}%"></i>${b[2]?'<em></em>':''}<span>${i%6===0?hm(b[0]):''}</span></div>`).join('')}</div>`);
   const t3=srt.slice(0,3).sort((a,b)=>a[0]-b[0]);txt('fchs',`Eng harakatli soatlar: ${t3.map(b=>`${hm(b[0])} (≈${pips(b[1])})`).join(', ')}.`);
  }
  function direction(){
@@ -129,7 +129,7 @@
   hide('fcz',!z);hide('fcc',!z);hide('fcb',!z);hide('fcst',!!z);
   if(!z){txt('fcst','Bu muddatda bozor yopiq. Prognoz bozor ochilganda davom etadi.');hide('fcnw',true);return}
   txt('fczt',`${when(T)} gacha narx 80% ehtimol bilan shu zonadan chiqmaydi`);txt('fclo',fx(z[0]));txt('fchi',fx(z[1]));txt('fczp',`Hozirgi narxdan ±${pips(z[1]-P.px)}`+(r.k<h*4*.6?' · bozor shu oraliqda yopiladi':''));
-  {const y=Y5[P.sym],q=y?y.z[h]:P.d.rep&&P.d.rep.s.z[h];txt('fczq',q&&q[0]>=20?(y?`Tekshirilgan: 5 yilda ${q[0].toLocaleString('en-US')} ta shunday prognozning ${(q[2]/q[0]*100).toFixed(1)}% i toʻgʻri chiqqan`:`Tekshirilgan: ${A().SRV?30:14} kunda ${q[0]} ta shunday prognozning ${(q[2]/q[0]*100).toFixed(1)}% i toʻgʻri chiqqan`):'');hide('fczq',!(q&&q[0]>=20))}
+  {const y=Y5[P.sym],q=y?y.z[h]:P.d.rep&&P.d.rep.s.z[h];txt('fczq',q&&q[0]>=20?(y?`Tekshirilgan: 5 yilda ${q[0].toLocaleString('en-US')} ta shunday prognozning ${(q[2]/q[0]*100).toFixed(1)}% i toʻgʻri chiqqan`:`Tekshirilgan: ${A().SRV?30:14} kunda ${q[0]} ta shunday prognozning ${(q[2]/q[0]*100).toFixed(1)}% i toʻgʻri chiqqan`):'');hide('fczq',!(q&&q[0]>=20));const e=el('fczq');if(e&&q&&q[0])e.classList.toggle('lo',q[2]/q[0]<.76)}
   set('fcb',[.5,.8,.9].map(p=>{const q=f.zone(T,p);return `<div${p===.8?' class="on"':''}><dt>${p*100}%</dt><dd translate="no">${fx(q[0])}–${fx(q[1])}</dd></div>`}).join(''));
   const nw=(P.d.ev||[]).filter(e=>e.t/1e3>now()&&e.t/1e3<T);hide('fcnw',!nw.length);if(nw.length)set('fcnw',`<span>Shu vaqt ichida kuchli yangilik bor</span>: <b translate="no">${esc(nw[0].cur)} · ${esc(nw[0].title)}</b>, <span>${when(nw[0].t/1e3)}</span>. <span>Zona shuning uchun kengroq.</span>`);
   cone(f);

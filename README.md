@@ -83,6 +83,11 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## Tarjimalar toʻliq (v54)
+
+- Kam uchraydigan matnlar — xatolar, ogohlantirishlar, savdo kuzatuvi xabarlari, backtest, jurnal, kirish oynasi — ingliz va rus tillarida ham tarjima qilindi (lugʻat 2,073 → 2,579 yozuv). Tekshiruv: dvigatel chiqaradigan 240 xil haqiqiy matn va 10 ta sahifada oʻzbekcha qoldiq yoʻq.
+- Prognoz: sinovda 80% zona 76% dan kam ushlagan boʻlsa, yashil «✓» belgisi qoʻyilmaydi.
+
 ## Prognoz — hamma juftlik va signal kartalarida (v53)
 
 - **Prognoz sahifasida instrument tanlovi:** oltin, kumush, 8 valyuta juftligi, BTC, ETH. Har biri oʻz 30 kunlik qayta sinovi bilan; 5 yillik jadval faqat oltinda.
