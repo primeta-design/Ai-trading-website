@@ -263,10 +263,6 @@
 "Analyze first or enter the levels.",
 "Сначала проведите анализ или введите уровни."
 ],
-"Aynan daraja narxida (order)": [
-"Exactly at the level (order)",
-"Точно на уровне (ордер)"
-],
 "Backtest": [
 "Backtest",
 "Бэктест"
@@ -3187,9 +3183,9 @@
 "Entry filled — trade open, tracking the result.",
 "Вход исполнен — сделка открыта, результат отслеживается."
 ],
-"Kirish daraja kesilgandan {0} soniya keyin hisoblangan. {1} daqiqa kechiksa oʻrtacha {2} pips, {3} daqiqa kechiksa {4} pips qoladi — tez kiring.": [
-"Counted with entry {0} seconds after the break. If you are {1} minute late, about {2} pips are left on average; {3} minutes late, {4} pips — enter fast.",
-"Расчёт: вход через {0} секунд после пробоя. При опоздании на {1} минуту в среднем остаётся {2} пипсов, на {3} минуты — {4} пипсов: входите быстро."
+"Kirish daraja kesilgandan keyingi {0} soniya ichida deb hisoblangan. {1} daqiqa va undan kech kirilsa, oʻrtacha ≈{2} pips qoladi — tez kiring.": [
+"Counted with entry in the first {0} seconds after the break. If you enter {1} minute late or more, ≈{2} pips are left on average — enter fast.",
+"Расчёт: вход в первые {0} секунд после пробоя. При опоздании на {1} минуту и больше в среднем остаётся ≈{2} пипсов — входите быстро."
 ],
 "Kirish diapazonning {0} qismida": [
 "Entry in the {0} part of the range",
@@ -3454,6 +3450,10 @@
 "Kuchli signal: qancha kech kirilsa": [
 "Strong signal: how late you enter",
 "Сильный сигнал: насколько позже вход"
+],
+"Kuchli signal: {0} {1} soniyalik narxlari, {2}–{3} {4} savdo, tez foyda rejasi, haqiqiy spred ayirilgan (kesilganda oʻrtacha ≈{5} pips). {6} oydan {7} tasi foydali; eng yomon oy {8} pips ({9}-yil fevral). Foydaning deyarli hammasi {10}-yil iyulidan beri: undan oldin natija nolga yaqin edi. {11}–{12}-yillarda ({13} savdo) shu qoida har yili oʻrtacha foydali boʻlgan. Oʻtmish kelajakni kafolatlamaydi. Moliyaviy maslahat emas.": [
+"Strong signal: {0} {1}-second prices, {2}–{3} {4} trades, quick-profit plan, real spread deducted (≈{5} pips on average at the break). {7} of {6} months were profitable; the worst month was {8} pips (February {9}). Almost all of the profit came since July {10}: before that the result was close to zero. In {11}–{12} ({13} trades) the same rule had a positive average every year. The past does not guarantee the future. Not financial advice.",
+"Сильный сигнал: {1}-секундные цены {0}, {2}–{3} {4} сделок, план быстрой прибыли, реальный спред вычтен (при пробое в среднем ≈{5} пипсов). Прибыльны {7} из {6} месяцев; худший месяц {8} пипсов (февраль {9}). Почти вся прибыль получена с июля {10}: до этого результат был около нуля. В {11}–{12} годах ({13} сделок) то же правило каждый год было в среднем в плюсе. Прошлое не гарантирует будущего. Не финансовый совет."
 ],
 "Kuchli signal: {0} · {1}": [
 "Strong signal: {0} · {1}",
@@ -6115,9 +6115,9 @@
 "Send it to this person",
 "Отправьте её этому человеку"
 ],
-"Shu qoida {0}–{1}-yillarda ham ishlagan ({2} savdo).": [
-"The same rule also worked in {0}–{1} ({2} trades).",
-"То же правило работало и в {0}–{1} годах ({2} сделок)."
+"Shu qoida {0}–{1}-yillarda ham ishlagan: {2} savdo, {3} yilning har birida oʻrtacha natija foydali.": [
+"The same rule also worked in {0}–{1}: {2} trades, with a positive average result in each of the {3} years.",
+"То же правило работало и в {0}–{1} годах: {2} сделок, средний результат в плюсе в каждом из {3} лет."
 ],
 "Shu savdolar faqat bitta {0} bilan yopilsa": [
 "The same trades closed at a single {0}",
@@ -6846,6 +6846,10 @@
 "Tarix: {0} narxlari, {1}-mart — {2}-dekabr, {3} {4}–{5} {6} ta savdo. Kelajakda natija boshqacha boʻlishi mumkin. Moliyaviy maslahat emas.": [
 "History: {0} prices, March {1} — December {2}, {3} {4}–{5} {6} trades. Future results may differ. Not financial advice.",
 "История: цены {0}, март {1} — декабрь {2}, {3} {4}–{5} {6} сделок. В будущем результат может быть другим. Не финансовый совет."
+],
+"Tarix: {0} narxlari, {1}–{2} spred ayirilgan. Foydada yopilgan savdolar va oʻrtacha natija (pips)": [
+"History: {0} prices, {1}–{2} spread deducted. Trades closed in profit and the average result (pips)",
+"История: цены {0}, {1}–{2} спред вычтен. Сделки, закрытые в плюсе, и средний результат (пипсов)"
 ],
 "Tarix: {0} narxlari, {1}–{2} spred {3} pips. Foydada yopilgan savdolar va oʻrtacha natija (pips)": [
 "History: {0} prices, {1}–{2} spread {3} pips. Trades closed in profit and the average result (pips)",
@@ -10911,10 +10915,6 @@
 "{0} net profit",
 "Чистая прибыль {0}"
 ],
-"{0} soniya kech": [
-"{0} seconds late",
-"На {0} секунд позже"
-],
 "{0} stopi bilan": [
 "with a {0} stop",
 "со стопом {0}"
@@ -11415,10 +11415,6 @@
 "{0} {1} pullback",
 "откат к {1} на {0}"
 ],
-"{0} {1} soniyalik narxlari, {2}–{3} {4} savdo, tez foyda rejasi, {5} pips xarajat bilan. {6} oydan {7} tasi foydali; eng yomon oy {8} pips ({9}-yil fevral). Foydaning deyarli hammasi {10}-yil iyulidan beri: undan oldin natija nolga yaqin edi. Oʻtmish kelajakni kafolatlamaydi. Moliyaviy maslahat emas.": [
-"{0} {1}-second prices, {2}–{3} {4} trades, quick-profit plan, {5} pips cost included. {7} of {6} months were profitable; the worst month was {8} pips (February {9}). Almost all of the profit came since July {10}: before that the result was close to zero. The past does not guarantee the future. Not financial advice.",
-"{1}-секундные цены {0}, {2}–{3} {4} сделки, план быстрой прибыли, с учётом издержек {5} пипсов. Прибыльны {7} из {6} месяцев; худший месяц {8} пипсов (февраль {9}). Почти вся прибыль получена с июля {10}: до этого результат был около нуля. Прошлое не гарантирует будущего. Не финансовый совет."
-],
 "{0} {1} ta sham": [
 "{0} {1} candles",
 "{0} {1} свечей"
@@ -11787,6 +11783,10 @@
 "{0}: bearish CHoCH on {1}",
 "{0}: CHoCH вниз на {1}"
 ],
+"{0}–{1} daqiqa kech": [
+"{0}–{1} minutes late",
+"На {0}–{1} минуты позже"
+],
 "{0}–{1} ming ta savdo: har savdoga {2}…{3}, yillarning birortasida ham foyda yoʻq.": [
 "{0}–{1} thousand trades: {2}…{3} per trade, not profitable in any year.",
 "{0}–{1} тыс. сделок: {2}…{3} на сделку, ни в одном году нет прибыли."
@@ -11794,6 +11794,14 @@
 "{0}–{1} sabab": [
 "{0}–{1} reasons",
 "{0}–{1} причин"
+],
+"{0}–{1} soniya kech": [
+"{0}–{1} seconds late",
+"На {0}–{1} секунд позже"
+],
+"{0}–{1} soniya kech (yoki order)": [
+"{0}–{1} seconds late (or an order)",
+"На {0}–{1} секунд позже (или ордер)"
 ],
 "{0}–{1} spredsiz": [
 "{0}–{1} without spread",

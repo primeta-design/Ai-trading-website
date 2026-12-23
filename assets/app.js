@@ -131,9 +131,9 @@ function accPl(a){
  const pc=v=>Math.round(v*100),kk=a.k.split(':')[2],lv=kk.length>1,pl=kk.slice(-1),T=(lv?LAB.PLSL:LAB.PLST)[pl],be=a.be!=null?pc(a.be):null,L=[];
  L.push(pl==='p'?'Aniqlik — shu signal foyda bilan yopilish ehtimoli.':`Aniqlik — narx SL ga tegmasdan +${plAt(pl)} pips ga yetish ehtimoli. Shundan keyin savdo kamida +${plLk(pl)} pips foyda bilan yopiladi.`);
  L.push(`Tarixda ${T.n} savdo: oʻrtacha yutuq +${T.w} pips, oʻrtacha zarar −${T.l} pips, har savdoga oʻrtacha +${T.avg} pips (spreddan keyin).`);
- if(lv)L.push('Kirish daraja kesilgandan 20 soniya keyin hisoblangan. 1 daqiqa kechiksa oʻrtacha +13 pips, 2 daqiqa kechiksa +6 pips qoladi — tez kiring.');
+ if(lv)L.push('Kirish daraja kesilgandan keyingi 30 soniya ichida deb hisoblangan. 1 daqiqa va undan kech kirilsa, oʻrtacha ≈8 pips qoladi — tez kiring.');
  L.push(pl==='p'?'Bu rejada koʻp savdo zarar bilan yopiladi, lekin yutuqlari ancha katta.':lv?'Qulf yaqin, SL uzoq: shuning uchun tasodifiy kirishda ham koʻp savdo qulfga yetadi. Farqi — oʻrtacha natijada: tasodifiy narxda u zarar, kuchli darajada foyda.':'Qulf yaqin, SL uzoq: shuning uchun tasodifiy kirishda ham koʻp savdo qulfga yetadi. Signalning ustunligi kichik.');
- if(lv)L.push('Shu qoida 2010–2023-yillarda ham ishlagan (470 savdo).');
+ if(lv)L.push('Shu qoida 2010–2023-yillarda ham ishlagan: 459 savdo, 14 yilning har birida oʻrtacha natija foydali.');
  if(a.ln>0)L.push(`Jonli natijalar ham qoʻshilgan: robot ${a.ln} ta savdo yopdi.`);
  L.push('Qoida shu tarixda tanlangan, shuning uchun kelajakda natija boshqacha boʻlishi mumkin. Kafolat emas, moliyaviy maslahat emas.');
  const sub=[`Tasodifiy kirishda ≈${pc(a.rand)}%`];if(be!=null)sub.push(`zararsiz boʻlish uchun ≈${be}%`);sub.push(`har savdoga oʻrtacha +${T.avg} pips`);
@@ -173,7 +173,7 @@ const plRows=()=>Object.keys(LAB.PLST).map(k=>plRow(PLT[k][0],LAB.PLST[k].g,LAB.
 /* v59: «Signal qanday ishlaydi» — kuchli va oddiy signal yonma-yon */
 const plHow=()=>Object.keys(LAB.PLSL).map(k=>{const c=T=>`<td>${Math.round(T[k].g)}% · <b class="buy">+${T[k].avg.toFixed(1)}</b></td>`;return`<tr${k===planNow()?' class="on"':''}><th scope="row">${PLT[k][0]}</th>${c(LAB.PLSL)}${c(LAB.PLST)}</tr>`}).join('');
 /* v59: 76% qoidasi tekshiruvi (OANDA, 2024-yanvar … 2026-dekabr, 2.5 pips xarajat): [nom, foydada %, oʻrtacha pips] */
-const D76=[['Tasodifiy narx chizigʻi',76,-2.2],['Har qanday $50 daraja, 1 daqiqa kech',75,.8],['$100 daraja, 24 soat tegilmagan',78,24.1]],D76T=[['Aynan daraja narxida (order)',76,20],['10 soniya kech',78,21.7],['30 soniya kech',78,24.8],['1 daqiqa kech',75,13.3],['2 daqiqa kech',74,5.7]];
+const D76=[['Tasodifiy narx chizigʻi',76,-2.2],['Har qanday $50 daraja, 1 daqiqa kech',75,.8],['$100 daraja, 24 soat tegilmagan',78,20.2]],D76T=[['0–5 soniya kech (yoki order)',77,18.9],['10–20 soniya kech',78,22.6],['25–35 soniya kech',77,17.6],['45–60 soniya kech',75,7.6],['2–3 daqiqa kech',73,7.5]];   // yaqin kechikishlar oʻrtachasi: bitta soniyaga qarab xulosa qilinmasin
 function renderTp(){
  const E=document.querySelectorAll('.tpbox');if(!E.length)return;
  const h=`<p>Har safar +10 pips olib yopsangiz, 100 ta savdodan 85 tasi yutadi. Lekin qolgan 15 tasi oʻrtacha 73 pips yoʻqotadi: 850 − 1095 = −245 pips. Yutuq koʻp, hisob esa kamayadi.</p>`
@@ -188,7 +188,7 @@ function render76(){
   +`<table class="st tpt"><caption>Qayerda kirilsa</caption><thead><tr><th scope="col">Kirish</th><th scope="col">Foydada</th><th scope="col">Oʻrtacha</th></tr></thead><tbody>${D76.map((r,i)=>plRow(...r,i===2)).join('')}</tbody></table>`
   +'<p>Haqiqiy ustunlik faqat $100 darajalarda va faqat 24 soatdan beri tegilmagan boʻlsa topildi. U yerda stop orderlar toʻplanadi: narx kesib oʻtganda ular birdan ishlaydi va narxni shu tomonga suradi. ⭐ Kuchli signal shu qoida.</p>'
   +`<table class="st tpt"><caption>Kuchli signal: qancha kech kirilsa</caption><thead><tr><th scope="col">Kirish</th><th scope="col">Foydada</th><th scope="col">Oʻrtacha</th></tr></thead><tbody>${D76T.map(r=>plRow(...r)).join('')}</tbody></table>`
-  +'<p class="mute">OANDA 5 soniyalik narxlari, 2024–2026, 303 savdo, tez foyda rejasi, 2.5 pips xarajat bilan. 34 oydan 21 tasi foydali; eng yomon oy −705 pips (2026-yil fevral). Foydaning deyarli hammasi 2025-yil iyulidan beri: undan oldin natija nolga yaqin edi. Oʻtmish kelajakni kafolatlamaydi. Moliyaviy maslahat emas.</p>';
+  +'<p class="mute">Kuchli signal: OANDA 5 soniyalik narxlari, 2024–2026, 248 savdo, tez foyda rejasi, haqiqiy spred ayirilgan (kesilganda oʻrtacha ≈7 pips). 33 oydan 19 tasi foydali; eng yomon oy −284 pips (2026-yil fevral). Foydaning deyarli hammasi 2025-yil iyulidan beri: undan oldin natija nolga yaqin edi. 2010–2023-yillarda (459 savdo) shu qoida har yili oʻrtacha foydali boʻlgan. Oʻtmish kelajakni kafolatlamaydi. Moliyaviy maslahat emas.</p>';
 }
 function renderAc(){
  const el=$('actab');if(!el)return;
@@ -1422,7 +1422,7 @@ async function btRun(){
   const main=kind==='trend'?d.M5:kind==='intra'?d.M15:d.M1;if(!BT.busy)return;
   if(!main||main.length<400){btStop('Maʼlumot yetarli emas (kamida 400 ta sham kerak).');return}
   $('bts').textContent='Robot oʻtgan shamlarda qadam-baqadam yurmoqda…';
-  BT.w=new Worker('assets/bt.js?v=59');
+  BT.w=new Worker('assets/bt.js?v=60');
   BT.w.onmessage=e=>{const m=e.data||{};
    if(m.p!=null){$('btp').value=m.p;$('bts').textContent=`Hisoblanmoqda… ${Math.round(m.p*100)}%`;return}
    if(m.err){btStop('Backtest xatosi: '+str(m.err,160));return}
@@ -2313,7 +2313,7 @@ $('tgkv').addEventListener('click',()=>{const i=$('tgk'),sh=i.type==='password';
 $('tgwin').addEventListener('change',()=>LS.set('tgwin',$('tgwin').value));
 $('tgsc').addEventListener('change',()=>LS.set('tgsc',$('tgsc').value==='1'));
 $('tgbr').addEventListener('change',()=>LS.set('tgbr',$('tgbr').value));
-$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=59',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
+$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=60',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
 if($('tgcp'))$('tgcp').addEventListener('click',async()=>{
  const tg=$('tgk').value.trim();KEY.set('tg',tg);
  if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}

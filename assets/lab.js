@@ -249,11 +249,11 @@ const RND_TR=.44;
 /* v56 rejalari: 10 376 ta tasodifiy kirish (oltin M1, 2024–26, 4 soat chegarasi) — qulfga yetish 1/(1+a) dan biroz kam, sabrli rejada foyda bilan yopilish 37% */
 const RND_PL={q:.94,b:.88,p:.37};
 /* Qulf rejalarida oʻrtacha yutuq pipsda deyarli doimiy (SL ga bogʻliq emas), zarar esa SL ga mutanosib */
-const PL_W={q:35.7,b:68.9,lvq:56.3,lvb:85.4};   // lv — KUCHLI signal ($100 daraja)
+const PL_W={q:35.7,b:68.9,lvq:54.7,lvb:82.9};   // lv — KUCHLI signal ($100 daraja)
 /* Rejalar tarixi pipsda (Sozlama va «Signal qanday ishlaydi» jadvali): n — savdo, g — foyda bilan yopilgan %, avg — har savdoga oʻrtacha, w / l — oʻrtacha yutuq / zarar, m — qulfgacha odatiy vaqt (daqiqa) */
 const PLST={q:{n:1762,g:69.5,avg:2.2,w:36,l:74,m:11},b:{n:1462,g:58.1,avg:5.7,w:69,l:69,m:29},p:{n:1199,g:38.4,avg:8.2,w:149,l:80,m:null}};
-/* v59: KUCHLI signal — yangi $100 daraja yorilishi. OANDA S5, 2024-yanvar … 2026-dekabr, kesilgandan 20 soniya keyin kirish, spred 2.5 pips (research/rounds) */
-const PLSL={q:{n:303,g:78.2,avg:24.1,w:57,l:95,m:2},b:{n:303,g:69.3,avg:28.7,w:85,l:99,m:5},p:{n:303,g:33.3,avg:17.5,w:269,l:108,m:null}};
+/* v59: KUCHLI signal — yangi $100 daraja yorilishi. OANDA S5, 2024-yanvar … 2026-dekabr, OANDA ning haqiqiy spredi ayirilgan (kesilganda oʻrtacha ≈7 pips), spred SL ning ≤12% i; kirish kesilgandan keyingi 0–30 soniya boʻyicha oʻrtacha (bitta kechikish tasodifga juda sezgir: 5 soniya farq ±7 pips; research/rounds) */
+const PLSL={q:{n:248,g:77.7,avg:20.2,w:52,l:92,m:2},b:{n:248,g:67.8,avg:24.2,w:81,l:96,m:5},p:{n:248,g:35.8,avg:19.6,w:260,l:115,m:null}};
 const rand1=r=>{const R0=Math.abs(r.e-r.sl0),a=r.t1!=null&&R0>0?Math.abs(r.t1-r.e)/R0:0;if(r.eng==='trend')return r.pl==='p'?RND_PL.p:RND_PL[r.pl]&&a>0?RND_PL[r.pl]/(1+a):RND_TR;if(!(a>0))return null;const b=r.be!=null?+r.be:(r.mode==='scalp'?1.5:1);return b>0&&b<a?b/((1+b)*a):1/(1+a)};
 const erfc=x=>{const z=Math.abs(x),t=1/(1+.5*z),y=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));return x>=0?y:2-y};
 const pOne=t=>.5*erfc(t/Math.SQRT2);   /* bir tomonlama p: natija tasodifan shunchalik yaxshi chiqish ehtimoli */
@@ -331,10 +331,10 @@ const PRIOR={
  'swing:gold:q':{n:1762,h:1225,s:452,R:63.92,Q:1830.34,B:1179.4,Rw:555.01,Rl:-491.09},
  'swing:gold:b':{n:1462,h:793,s:520,R:99.61,Q:2361.63,B:735.5,Rw:653.16,Rl:-553.55},
  'swing:gold:p':{n:1199,h:461,s:626,R:108.85,Q:2874.88,B:443.6,Rw:793.72,Rl:-684.88},
- /* v59 KUCHLI signal: $100 daraja, 24 soat tegilmagan (OANDA S5, 2024–2026, 303 savdo). Rejalar bir xil. */
- 'swing:gold:lvq':{n:303,h:240,s:59,R:63.55,Q:390.71,B:215.75,Rw:125.55,Rl:-62},
- 'swing:gold:lvb':{n:303,h:209,s:87,R:72.35,Q:561.25,B:166.61,Rw:164.72,Rl:-92.37},
- 'swing:gold:lvp':{n:303,h:101,s:181,R:48.07,Q:920.28,B:112.11,Rw:242.07,Rl:-194},
+ /* v59 KUCHLI signal: $100 daraja, 24 soat tegilmagan (OANDA S5, 2024–2026, 248 savdo, kirish 0–30 soniya kechikish boʻyicha oʻrtacha). Rejalar bir xil. R — robot hisobidagidek (oʻrta narx, spred 2.5 pips). */
+ 'swing:gold:lvq':{n:248,h:200,s:44,R:50.84,Q:288.09,B:178.66,Rw:96.86,Rl:-46.02},
+ 'swing:gold:lvb':{n:248,h:174,s:67,R:53.35,Q:410.05,B:138.59,Rw:124.47,Rl:-71.12},
+ 'swing:gold:lvp':{n:248,h:89,s:141,R:46.97,Q:717.41,B:91.76,Rw:198.38,Rl:-151.41},
  'swing:gold:trend':{n:1643,h:801,s:688,R:140.91,Q:2113.92,B:722.92,Rw:852.2,Rl:-711.29},   // v51: XAUUSD M5, 2024-mart … 2026-dekabr (research/shorthold), spred $0.25
  'swing:gold:mkt':{n:2899,h:689,s:1374,R:24.5,Q:4594.06,B:726.54,Rw:1402.74,Rl:-1378.24},
  'swing:gold:lim':{n:670,h:230,s:339,R:-13.09,Q:1060.32,B:221.93,Rw:356.44,Rl:-369.53},
@@ -366,7 +366,7 @@ function accMk(live){
  /* daraja: A — 150+ savdoda tasodifdan ishonchli ustun (p<0.5%: qoidalar shu maʼlumotda tanlangani uchun qattiq chegara) va foyda bor;
     B — foyda bor, lekin hali isbotlanmagan; C — foyda ≈0 yoki savdo kam (<30); D — zarar */
  const stat=k=>{const x=P[k]||ZERO(),n=x.n,avg=n?x.R/n:0,sd=n>1?Math.sqrt(Math.max(0,(x.Q-n*avg*avg)/(n-1))):0,t=sd>0?avg/(sd/Math.sqrt(n)):0,pv=n?pOne(t):1;
-  return{n,avg,t,pv,g:k==='weak'?'D':n<30?'C':avg<-.05?'D':avg>.05?(n>=150&&pv<.005&&!/^swing:gold:(trend|q|b|p)$/.test(k)?'A':'B'):'C'}};   // trend va v56 rejalari: qoida shu tarixda tanlangan, foyda davrlar boʻyicha notekis — «isbotlangan» (A) berilmaydi
+  return{n,avg,t,pv,g:k==='weak'?'D':n<30?'C':avg<-.05?'D':avg>.05?(n>=150&&pv<.005&&!/^swing:gold:(trend|q|b|p)$/.test(k)?'A':'B'):'C'}};   // v59 kuchli signali mustaqil davrda (2010–2023, 14 yilning hammasi foydali) ham tasdiqlangan; trend va v56 rejalari: qoida shu tarixda tanlangan, foyda davrlar boʻyicha notekis — «isbotlangan» (A) berilmaydi
  const bev=x=>{if(!(x.h>0&&x.n>x.h))return{be:null,W:null,L:null};const W=x.Rw/x.h,L=-x.Rl/(x.n-x.h);return W>0&&L>0?{be:L/(W+L),W,L}:{be:null,W:null,L:null}};
  const f=sig=>{
   if(!sig||!(sig.e>0)||!(sig.t1>0)||!(sig.sl>0)||sig.e===sig.sl)return null;
@@ -420,7 +420,7 @@ function walkTrend(o){
  let cur=null,cl=null,lastS=0,lastL=0,jm=0,lastP=0;
  /* M5 shami ichida daraja kesildi: kirish — daraja narxi (sham undan narida ochilgan boʻlsa — ochilish). Kesilgandan keyingi yoʻl nomaʼlum: SL shu shamda faqat yopilish narxi boʻyicha tekshiriladi */
  const lvEntry=(i,q,x,t)=>{
-  const d=q.s,e=(x.o-q.L)*d>0?x.o:q.L,v=TR.levels(d,e,at(x.t),o.sym,spr,o.pl);if(!v||v.cost>TR.K.cost||(!o.crypto&&dayOff(new Date(x.t*1000),o.sym)))return null;
+  const d=q.s,e=(x.o-q.L)*d>0?x.o:q.L,v=TR.levels(d,e,at(x.t),o.sym,spr,o.pl);if(!v||v.cost>LQ.cost||(!o.crypto&&dayOff(new Date(x.t*1000),o.sym)))return null;
   const kz=sessAt(new Date(x.t*1000+1),o.crypto),dir=d>0?'buy':'sell',r=mkRec({src:'intra',eng:'trend',key:dir+'|'+x.t+'|lv',sym:o.sym,dir,e,market:true,sl:v.sl,t1:v.t1,t2:null,t3:v.t3,sc:TR.K.score,t:x.t*1000+1,model:LQ.model,dp:o.dp,kz:kz.kz,sp:spr,kd:'lv',L:q.L,...TR.recO(v)}),fx=d>0?x.h:x.l;
   if((fx-v.t3)*d>=0){r.fl={tp1:1};closeAt(r,v.t3,t*1000,1)}
   else{if(r.lk!=null&&(fx-r.t1)*d>=0){r.fl={tp1:1};r.sl=r.lk;r.slAt=x.t*1000}if((x.c-r.sl)*d<=0)closeAt(r,r.sl,t*1000)}

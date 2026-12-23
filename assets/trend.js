@@ -1,7 +1,7 @@
 /* Oltin signali dvigateli. Ikki xil signal, chiqish rejalari bir xil, 4 soatgacha:
    KUCHLI (v59) — yaxlit $100 daraja (3 500, 3 600 …) yorilishi: daraja kamida 24 soat tegilmagan boʻlsa va narx uni kesib oʻtsa — shu tomonga darhol kirish.
-     Katta yaxlit narxlar ortida stop orderlar toʻplanadi; kesilganda narx odatda shu tomonga davom etadi. OANDA 5 soniyalik narxlari, 2024–2026, 20 soniya kechikib kirish,
-     2.5 pips xarajat: 303 savdo, tez rejada 78% foydada, oʻrtacha +24 pips (t 3.3); 2010–2023 da ham ishlagan (470 savdo, t 4.7). 24 soat ichida tegilgan darajada va $50 li
+     Katta yaxlit narxlar ortida stop orderlar toʻplanadi; kesilganda narx odatda shu tomonga davom etadi. OANDA 5 soniyalik narxlari, 2024–2026, kesilgandan keyingi 0–30 soniyada kirish,
+     haqiqiy spred ayirilgan: 248 savdo, tez rejada 78% foydada, oʻrtacha +20 pips (t 2.8); 2010–2023 da ham ishlagan (459 savdo, t 4.6, har yili foydali). 24 soat ichida tegilgan darajada va $50 li
      (3 550) darajalarda ustunlik yoʻq. Tadqiqot: research/rounds.
    ODDIY — «top-down trend + zonaga qaytish (pullback)».
    Qoida: D1, H4 va H1 (tugagan shamlarda EMA20/50) uchalasi bir tomonda → M5 da narx zonaga (EMA20–EMA50) qaytadi va shu tomonga yopiladi → kirish.
@@ -20,8 +20,8 @@
  /* Chiqish rejalari (pips): at — narx shuncha foydaga yurganda SL kirishdan lk pips foydaga suriladi. p — qulflanmaydi. */
  const PLAN = { q: { at: 30, lk: 10 }, b: { at: 60, lk: 10 }, p: null }, DEF = 'q', planOf = v => (PLAN[v] !== undefined ? v : DEF);
 
- /* ---- v59: yaxlit $100 darajalar ---- step — qadam ($), age — necha soniya tegilmagan boʻlsa «kuchli», near — oldindan xabar masofasi (pips), far — darajadan shuncha R uzoqlashgan boʻlsa quvilmaydi */
- const LVL = { step: 100, age: 86400, near: 100, far: .5, model: 'Yaxlit daraja yorilishi ($100)' };
+ /* ---- v59: yaxlit $100 darajalar ---- step — qadam ($), age — necha soniya tegilmagan boʻlsa «kuchli», near — oldindan xabar masofasi (pips), far — darajadan shuncha R uzoqlashgan boʻlsa quvilmaydi, cost — jonli spred SL ning shuncha ulushidan keng boʻlsa signal yoʻq (OANDA tarixida ≤12% guruh foydali, undan kengi — yoʻq) */
+ const LVL = { step: 100, age: 86400, near: 100, far: .5, cost: .12, model: 'Yaxlit daraja yorilishi ($100)' };
  /* L ga oxirgi tegish vaqti (s): M5 shamlari va jonli kuzatuv (touch: {L: s}). null — mavjud tarixda tegilmagan */
  function touchOf(B, L, now, touch) { let t = null; for (let i = (B ? B.length : 0) - 1; i >= 0; i--) if (B[i].l <= L && B[i].h >= L) { t = Math.min(now, B[i].t + SEC.M5); break; } const q = touch && +touch[L]; return q > 0 && (t == null || q > t) ? q : t; }
  /* Bitta daraja holati: {L, s (+1 BUY / −1 SELL), dist (narx birligida), at — oxirgi tegish, age (s), fresh — kuchli, ready — qachon kuchli boʻladi (s)} */
@@ -123,10 +123,10 @@
   return { sc, c, gate: o.gate || null, v: 3 };
  }
  /* KUCHLI signal shartlari (sayt roʻyxati). A — signal yoki kutilayotgan daraja: {L, fresh, age, brk — narx kesib oʻtdi, cost, news, closed} */
- const WL = [['lv', 'Yaxlit $100 daraja', 25], ['age', '24 soatdan beri tegilmagan', 20], ['brk', 'Narx darajani kesib oʻtdi', 10], ['cost', 'Spred SL ning 8% idan kam', 5], ['kz', 'Kill zone vaqti', 0]];
+ const WL = [['lv', 'Yaxlit $100 daraja', 25], ['age', '24 soatdan beri tegilmagan', 20], ['brk', 'Narx darajani kesib oʻtdi', 10], ['cost', 'Spred SL ning 12% idan kam', 5], ['kz', 'Kill zone vaqti', 0]];
  function lvScore(A, o) {
   o = o || {}; const h = A.age > 0 ? Math.floor(A.age / 3600) : 0, tx = h >= 48 ? `${Math.floor(h / 24)} kundan beri tegilmagan` : `${h} soatdan beri tegilmagan`;
-  const c = { lv: ck(true, `${A.s > 0 ? 'BUY' : 'SELL'}: ${o.fmt ? o.fmt(A.L) : A.L}`), age: ck(A.fresh !== false, A.age > 0 ? tx : ''), brk: A.brk ? ck(true, 'Signal berildi') : { ok: false, na: true, note: 'Narx darajaga yetishi kutilmoqda' }, cost: A.cost > 0 ? ck(A.cost <= K.cost, `Spred SL ning ${(A.cost * 100).toFixed(1)}% i`) : { ok: false, na: true, note: '' }, kz: ck(o.kz && o.kz.kz, o.kz ? o.kz.label : '') };
+  const c = { lv: ck(true, `${A.s > 0 ? 'BUY' : 'SELL'}: ${o.fmt ? o.fmt(A.L) : A.L}`), age: ck(A.fresh !== false, A.age > 0 ? tx : ''), brk: A.brk ? ck(true, 'Signal berildi') : { ok: false, na: true, note: 'Narx darajaga yetishi kutilmoqda' }, cost: A.cost > 0 ? ck(A.cost <= LVL.cost, `Spred SL ning ${(A.cost * 100).toFixed(1)}% i`) : { ok: false, na: true, note: '' }, kz: ck(o.kz && o.kz.kz, o.kz ? o.kz.label : '') };
   return { sc: K.score, c, gate: null, v: 3 };
  }
  /* Har vaqt uchun tendensiya (backtest): tugagan sham vaqti → ±1/0. t gacha yopilgan oxirgi shamniki qaytadi */

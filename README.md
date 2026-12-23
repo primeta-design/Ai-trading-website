@@ -82,19 +82,23 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
-## «76% strategiya» tekshiruvi va kuchli darajalar (v59)
+## «76% strategiya» tekshiruvi va kuchli darajalar (v59–v60)
 
 **Savol:** «76% yutadigan strategiyani qoʻshdingmi? Tekshiraylik». **Javob:** birinchi koʻrinishida — yoʻq: har $50 darajani kesish 76% yutgan, lekin tasodifiy narx chiziqlari ham 76% yutadi va zarar beradi (−2.2 pips). Foiz kirishdan emas, chiqishdan edi (nishon yaqin, SL uzoq).
 
 **Ishlaydigan qismi topildi va qoʻshildi — ⭐ kuchli signal:** kamida 24 soat tegilmagan $100 daraja (3,500, 3,600 …) kesilsa, shu tomonga darhol kirish. Tafsilot: `research/rounds`.
 
-| Reja (303 savdo, 2024–2026, 2.5 pips xarajat) | Foydada | Har savdoga oʻrtacha |
+| Reja (248 savdo, 2024–2026, OANDA ning haqiqiy spredi ayirilgan) | Foydada | Har savdoga oʻrtacha |
 | --- | --- | --- |
-| Tez (+30 → SL +10) | 78.2% | +24.1 pips |
-| Muvozanatli (+60 → SL +10) | 69.3% | +28.7 pips |
-| Sabrli (4R) | 33.3% | +17.5 pips |
+| Tez (+30 → SL +10) | 77.7% | +20.2 pips |
+| Muvozanatli (+60 → SL +10) | 67.8% | +24.2 pips |
+| Sabrli (4R) | 35.8% | +19.6 pips |
 
-Zaif tomoni: haftasiga ≈3 ta signal; foydaning deyarli hammasi 2025-yil iyulidan beri; 34 oydan 13 tasi zararli; 1 daqiqa kechiksa ustunlik yarmiga tushadi. Kafolat yoʻq, avval demo.
+Mustaqil davrda (2010–2023, 459 savdo) ham ishlagan: 14 yilning har birida oʻrtacha natija foydali. 24 soat ichida tegilgan darajada esa ustunlik yoʻq.
+
+Zaif tomoni: haftasiga ≈3 ta signal; 2024–2026 dagi foydaning deyarli hammasi 2025-yil iyulidan beri; 33 oydan 14 tasi zararli; 1 daqiqa kechiksa ustunlikning yarmidan koʻpi yoʻqoladi. Kafolat yoʻq, avval demo.
+
+**v60:** raqamlar alohida skript bilan qayta hisoblandi (`research/rounds/rounds.js`) va ehtiyotkorroq qiymatga almashtirildi: v59 dagi +24.1 pips bitta kechikish (20 s) va 2.5 pips xarajat uchun edi, endi 0–30 soniya oʻrtachasi va OANDA ning haqiqiy spredi bilan. Kuchli signal uchun spred chegarasi SL ning 8% idan 12% iga oʻzgardi: 8% da yaxshi signallarning uchdan biri oʻtib ketardi, 12% dan kengida esa ustunlik yoʻq.
 
 **Nima oʻzgardi**
 - **Robot** jonli narxni har 3 soniyada darajalar bilan solishtiradi va kesilgan zahoti signal yozadi (sham yopilishini kutmaydi). Yangilik oynasida, keng spredda, narx 0.5R dan uzoqlashib ketganda yoki narx 2 daqiqadan koʻp kuzatilmagan boʻlsa — signal yoʻq.
