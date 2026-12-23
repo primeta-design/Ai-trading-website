@@ -1423,7 +1423,7 @@ async function btRun(){
   const main=kind==='trend'?d.M5:kind==='intra'?d.M15:d.M1;if(!BT.busy)return;
   if(!main||main.length<400){btStop('Maʼlumot yetarli emas (kamida 400 ta sham kerak).');return}
   $('bts').textContent='Robot oʻtgan shamlarda qadam-baqadam yurmoqda…';
-  BT.w=new Worker('assets/bt.js?v=61');
+  BT.w=new Worker('assets/bt.js?v=62');
   BT.w.onmessage=e=>{const m=e.data||{};
    if(m.p!=null){$('btp').value=m.p;$('bts').textContent=`Hisoblanmoqda… ${Math.round(m.p*100)}%`;return}
    if(m.err){btStop('Backtest xatosi: '+str(m.err,160));return}
@@ -2315,7 +2315,7 @@ $('tgkv').addEventListener('click',()=>{const i=$('tgk'),sh=i.type==='password';
 $('tgwin').addEventListener('change',()=>LS.set('tgwin',$('tgwin').value));
 $('tgsc').addEventListener('change',()=>LS.set('tgsc',$('tgsc').value==='1'));
 $('tgbr').addEventListener('change',()=>LS.set('tgbr',$('tgbr').value));
-$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=61',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
+$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=62',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
 if($('tgcp'))$('tgcp').addEventListener('click',async()=>{
  const tg=$('tgk').value.trim();KEY.set('tg',tg);
  if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}
@@ -2376,6 +2376,6 @@ layBtns();setInterval(liveTick,1000);setInterval(goldTick,3000);
 if(window.CD){const cr=()=>!!ins().c;CD.strip($('tvcd'),{tfs:['M1','M5','M15','H1','H4','D1'],crypto:cr});CD.strip($('stvcd'),{tfs:['M1','M5','M15','H1','H4'],crypto:cr})}
 addEventListener('langchange',()=>{if(ch){ch.timeScale().applyOptions({tickMarkFormatter:tick2});marks()}if(sch)sch.timeScale().applyOptions({tickMarkFormatter:tick2})});
 /* boshqa fayllar (today.js, draw.js …) uchun kichik oyna */
-window.APP={get SRV(){return SRV},normOn,dt,calcL,money,minWarn,curveSVG,alertMe:(m,g)=>alertMe(m,g),td,objBars,hasKey:()=>!!KEY.get('td'),accChip:x=>accChip(accFn()(x)),auCall,auErr,S,$,showTab,get AU(){return AU},chart:()=>({ch,cs,sym:tdSym(),bars:BARS[S.ctf],sec:TFS[S.ctf],tf:S.ctf}),schart:()=>({sch,scs,tf:SC.tf,drawn:sdrawn}),marks:()=>marks(),bars:tf=>{const B=BARS[tf];return B&&B.s===tdSym()?B:null},sym:()=>sym(),act:()=>act()};
+window.APP={get SRV(){return SRV},normOn,dt,calcL,money,minWarn,curveSVG,dtU,fL,alertMe:(m,g)=>alertMe(m,g),td,objBars,hasKey:()=>!!KEY.get('td'),accChip:x=>accChip(accFn()(x)),auCall,auErr,S,$,showTab,get AU(){return AU},chart:()=>({ch,cs,sym:tdSym(),bars:BARS[S.ctf],sec:TFS[S.ctf],tf:S.ctf}),schart:()=>({sch,scs,tf:SC.tf,drawn:sdrawn}),marks:()=>marks(),bars:tf=>{const B=BARS[tf];return B&&B.s===tdSym()?B:null},sym:()=>sym(),act:()=>act()};
 start();
 })();

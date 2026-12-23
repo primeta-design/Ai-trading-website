@@ -1060,7 +1060,7 @@ table.tpt td{white-space:nowrap}#d76 p,#dayhow p.mute{margin:8px 0 0}#d76 table.
 .sgbt td{white-space:nowrap}#v-signallar details.card{margin-bottom:10px}
 /* v61: Skalping sahifasi */
 .scp{display:grid;gap:14px;align-content:start}.scp .fh{align-items:center}.scp .gr{margin:2px 0 0}.scb{margin-top:12px}
-.scp .seg{margin:10px 0}.scp .seg button{flex:1 1 auto;gap:5px;white-space:nowrap}.scp .seg .cnt{color:inherit;opacity:.75;font-weight:500}
+.scp .seg{margin:10px 0}.scp .seg button{flex:1 1 auto;gap:5px;white-space:nowrap}.sct small.jl{color:var(--buy);font-weight:600}.sct tr.dv b{font-weight:650}.scp #sctab>.warn{margin:0 0 6px;font-size:14px;line-height:1.45}.scp .seg .cnt{color:inherit;opacity:.75;font-weight:500}
 .scw{margin:0 -4px}.sct{width:100%;border-collapse:collapse;font-size:14.5px}
 .sct th{padding:6px 4px;font-size:12.5px;font-weight:600;color:var(--mute);text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
 .sct td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.3}.sct td b{font-weight:650;white-space:nowrap}

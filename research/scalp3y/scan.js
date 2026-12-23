@@ -1,8 +1,8 @@
 'use strict';
-/* v61: skalping qoidasining uzoq tekshiruvi — serverda bir marta, fonda. OANDA bid/ask narxlari: M1 2024-yanvardan bugungacha (sahifama-sahifa, oldinga), ≥4 soat tegilmagan darajalarda kirish S5 shamlarida.
+/* v61: skalping qoidasining 3 yillik tekshiruvi (serverda bir marta yurgizilgan, 23-dekabr 2026; natija — result.json, jadval — `node table.js`). OANDA bid/ask narxlari: M1 2024-yanvardan bugungacha (sahifama-sahifa, oldinga), ≥4 soat tegilmagan darajalarda kirish S5 shamlarida.
    Faqat yigʻindilar saqlanadi (kv `sc_long`): kalit → [savdo, foydada, yigʻindi, kvadratlar, haqiqiy spred bilan foydada, haqiqiy spred bilan yigʻindi].
    Har 10 sahifada bazaga yoziladi — server qayta ishga tushsa, oʻsha joydan davom etadi. */
-const SC = require('./sc'), K = SC.K, VER = 1, SYM = 'XAU/USD', FROM = Date.UTC(2024, 0, 1) / 1e3, TAIL = 420;
+const SC = require('../../lib/sc'), K = SC.K, VER = 1, SYM = 'XAU/USD', FROM = Date.UTC(2024, 0, 1) / 1e3, TAIL = 420;
 /* chiqish rejalari (pips): at — qulf narxi, lk — SL shu yerga, f — qulfda yopiladigan ulush. b — saytdagi qoida, a — birinchi sinovdagi (⅓ yopiladi, SL kirishga) */
 const PL = { b: { at: 20, lk: 7.5, f: 0, sl: 100, tp: 300, cap: 120 }, a: { at: 20, lk: 0, f: 1 / 3, sl: 100, tp: 300, cap: 120 }, c: { at: 30, lk: 12.5, f: 0, sl: 100, tp: 300, cap: 120 }, d: { at: 40, lk: 12.5, f: 0, sl: 100, tp: 300, cap: 120 }, e: { at: 20, lk: 7.5, f: 0, sl: 60, tp: 300, cap: 120 }, n: { at: 0, lk: 0, f: 0, sl: 100, tp: 300, cap: 120 } };
 const DEL = { b: [8, 30, 60] };   // kirish kechikishi (s): b — 8, b30, b60
