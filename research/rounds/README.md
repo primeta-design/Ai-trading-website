@@ -33,18 +33,20 @@ Spredi tor brokerda (2.5 pips) shu savdolar: tez 80.9%, +24.7 pips (t 3.5); muvo
 
 **Spred chegarasi** (tez reja, haqiqiy spred bilan): SL ning ≤8% i — 192 savdo, +17.3 pips; 8–12% — 56 savdo, +30.2; 12–20% — 26 savdo, −4.6; >20% — 18 savdo, −31.9. Shuning uchun chegara 12%.
 
-**Tegilmagan vaqt hal qiladi** (tez reja, keyingi sham ochilishida kirish, spred filtrisiz, doimiy xarajat 2.5 pips):
+**Tegilmagan vaqt hal qiladi** (tez reja, keyingi sham ochilishida kirish, haqiqiy spred):
 
 | Oxirgi tegishdan beri | 2024–2026, pips | 2010–2023, R ning % i |
 | --- | --- | --- |
-| < 1 soat | −2.3 | −1.1 |
-| 1–4 soat | −4.5 | −1.6 |
-| 4–24 soat | +10.0 | −1.7 |
-| 24–72 soat | +19.9 | +22.5 |
-| > 72 soat | +18.5 | +32.1 |
+| < 1 soat | −6.8 | −1.1 |
+| 1–4 soat | −7.8 | −1.6 |
+| 4–24 soat | +5.7 | −1.7 |
+| 24–72 soat | +28.1 | +22.5 |
+| > 72 soat | +20.0 | +32.1 |
+
+Faqat M1 shamlar bilan (S5 siz, kirish keyingi daqiqa ochilishida): 249 savdo, 71.5% foydada, +22.8 pips (t 2.6) — S5 dagi natijaga yaqin.
 
 **Mustaqil davr (2010–2023, M5, pipslar R ga masshtablangan):** 459 savdo, 67.3% foydada, +28.6% R (t 4.6); **14 yilning har birida oʻrtacha natija musbat**.
-**Tasodifiy panjara:** $100 qadamli panjara 5 dollardan 20 marta siljitildi — haqiqiy $100 darajalar ikkala davrda ham 1-oʻrinda (2024–26: +19.0, keyingisi +10.0; 2010–23: +28.6, keyingisi +11.0).
+**Tasodifiy panjara:** $100 qadamli panjara 5 dollardan 20 marta siljitildi — haqiqiy $100 darajalar ikkala davrda ham 1-oʻrinda (2024–26: +22.8, keyingisi +5.9; 2010–23: +28.6, keyingisi +11.0).
 
 ## 3. Zaif tomonlari
 - Yarim yillar (tez reja): 2024-I +6.4, 2024-II −0.6, 2025-I −2.1, 2025-II +35.1, 2026-I +30.6, 2026-II +19.3 pips. **2024–2026 dagi foydaning deyarli hammasi 2025-yil iyulidan beri.**
@@ -57,6 +59,6 @@ Spredi tor brokerda (2.5 pips) shu savdolar: tez 80.9%, +24.7 pips (t 3.5); muvo
 Taqqoslash, 2026-yil: $100 darajalar — 145 savdo, jami ≈+3 700 pips; zonaga qaytish (oddiy signal) — 733 savdo, jami +81 pips.
 
 ## Skript
-`node research/rounds/rounds.js m1.json s5.json` va `node research/rounds/rounds.js m5_2010_2023.json old` — shu jadvallarni qayta hisoblaydi (fayl tartibi `research/quick` dagidek). Birlik testlari: `research/rounds_test.js`, robot: `research/robot_test.js`.
+`node research/rounds/rounds.js m1.json s5.json` va `node research/rounds/rounds.js m5_2010_2023.json old` — shu jadvallarni qayta hisoblaydi (fayl tartibi `research/quick` dagidek). Skript SL 30 pips boʻlgan 4 savdoni ham oladi: 252 savdo, tez 77.3% va +20.1 pips, muvozanatli 67.1% va +23.9, sabrli 35.7% va +19.4 — saytdagi raqamlar bilan deyarli bir xil. Birlik testlari: `research/rounds_test.js`, robot: `research/robot_test.js`.
 
 Bu — oʻtmish haqidagi hisob, kelajak vaʼdasi emas. Moliyaviy maslahat emas.
