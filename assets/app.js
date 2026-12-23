@@ -1278,7 +1278,7 @@ async function btRun(){
   const main=kind==='trend'?d.M5:kind==='intra'?d.M15:d.M1;if(!BT.busy)return;
   if(!main||main.length<400){btStop('Maʼlumot yetarli emas (kamida 400 ta sham kerak).');return}
   $('bts').textContent='Robot oʻtgan shamlarda qadam-baqadam yurmoqda…';
-  BT.w=new Worker('assets/bt.js?v=54');
+  BT.w=new Worker('assets/bt.js?v=55');
   BT.w.onmessage=e=>{const m=e.data||{};
    if(m.p!=null){$('btp').value=m.p;$('bts').textContent=`Hisoblanmoqda… ${Math.round(m.p*100)}%`;return}
    if(m.err){btStop('Backtest xatosi: '+str(m.err,160));return}
@@ -2217,7 +2217,7 @@ $('uinb').addEventListener('click',async()=>{const v=String($('uinv').value||'')
  try{const r=await auCall('invite',{email:v,site:location.origin+location.pathname});if(!r.ok)throw r;if(r.link){$('ums').innerHTML=`<b>${esc(v)}</b> uchun taklif havolasi (7 kun). Shu odamga yuboring — u parol oʻylab topib kiradi:<input class="lnk" readonly value="${esc(r.link)}" onclick="this.select()">`;try{navigator.clipboard.writeText(r.link)}catch(x){}}else $('ums').textContent=`Taklif xati yuborildi: ${v}. U faqat shu email bilan kira oladi.`;$('uinv').value='';renderUsers()}
  catch(x){$('ums').textContent=auErr(x)}finally{$('uinb').disabled=false}});
 $('ulist').addEventListener('click',async e=>{const b=e.target.closest('[data-urm]');if(!b)return;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tasdiqlash';setTimeout(()=>{b.dataset.ok='';b.textContent='Olib tashlash'},4000);return}
- try{const r=await auCall('remove',{email:b.dataset.urm});if(!r.ok)throw r;$('ums').textContent=`${b.dataset.urm} olib tashlandi — u endi kira olmaydi.`;renderUsers()}catch(x){$('ums').textContent=auErr(x)}});
+ try{const r=await auCall('remove',{email:b.dataset.urm});if(!r.ok)throw r;$('ums').textContent=`Olib tashlandi: ${b.dataset.urm}. Endi u kira olmaydi.`;renderUsers()}catch(x){$('ums').textContent=auErr(x)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AU.tok&&Date.now()-AU.last>6e4)syncNow()});
 $('jvseg').addEventListener('click',e=>{const b=e.target.closest('[data-jv]');if(b)showJV(b.dataset.jv)});
 $('rsper').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){S.rsper=b.dataset.v;LS.set('rsper',S.rsper);renderRS()}});
@@ -2245,7 +2245,7 @@ $('tgkv').addEventListener('click',()=>{const i=$('tgk'),sh=i.type==='password';
 $('tgwin').addEventListener('change',()=>LS.set('tgwin',$('tgwin').value));
 $('tgsc').addEventListener('change',()=>LS.set('tgsc',$('tgsc').value==='1'));
 $('tgbr').addEventListener('change',()=>LS.set('tgbr',$('tgbr').value));
-$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=54',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
+$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=55',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
 if($('tgcp'))$('tgcp').addEventListener('click',async()=>{
  const tg=$('tgk').value.trim();KEY.set('tg',tg);
  if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}
