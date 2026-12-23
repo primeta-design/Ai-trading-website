@@ -46,7 +46,7 @@ async function main() {
     const rp = +(r.src === 'scalp' ? (v.srisk || v.risk) : v.risk); if (!(rp > 0)) return '';
     let q = 1; if (I.q !== 'USD') { if (I.base) q = 1 / r.e; else { const c = mk.cache.get('USD/' + I.q + '|1min') || mk.cache.get('USD/' + I.q + '|15min'), px = c && c.values && c.values[0] ? +c.values[0].close : 0; if (!(px > 0)) return ''; q = 1 / px; } }
     const x = brain.LAB.lotCore(r.e, r.sl0 != null ? r.sl0 : r.sl, r.t1, r.t2, { bal: +v.bal, rp, cs: I.cs, q }); if (!x || !x.ok) return '';
-    return T(l, 'lot', x.lot.toFixed(2), money(x.real, v.acct === 'USC'), rp) + (x.min ? T(l, 'lotMin') : '');
+    const pc = x.real / +v.bal * 100; return x.min ? T(l, 'lotMin', x.lot.toFixed(2), money(x.real, v.acct === 'USC'), pc >= 10 ? Math.round(pc) : pc.toFixed(1)) : T(l, 'lot', x.lot.toFixed(2), money(x.real, v.acct === 'USC'), rp);
   }
   // Aniqlik: shu turdagi setaplarning tarixiy TP1 ulushi (tarixiy sinov + robotning jonli savdolari), 5 daqiqa keshlanadi
   let ACC = { at: 0, f: null };
@@ -156,7 +156,7 @@ async function main() {
   }
   // v56: zona oldindan — narx zonaga yaqinlashdi (kirish signali emas)
   async function onZone(z) {
-    if (!tg || !tg.me() || z.news) return; const up = z.dir === 'buy', I = INS(z.sym);
+    if (!tg || !tg.me()) return; const up = z.dir === 'buy', I = INS(z.sym);
     for (const c of await chats()) { if (c.p.zn === false) continue;
       await tg.send(c.c, T(c.l, 'zoneSoon', up ? 'BUY' : 'SELL', z.sym, fm(z.lo, z.sym), fm(z.hi, z.sym), fm(z.price, z.sym), z.dist > 0 ? T(c.l, 'zoneAway', Math.max(1, Math.round(z.dist / I.pip))) : T(c.l, 'zoneIn'), fm(z.trg, z.sym), T(c.l, up ? 'above' : 'below'))); }
   }
@@ -203,7 +203,8 @@ async function main() {
       if (!L.length) return T(l, 'statNone', 0);
       return [T(l, 'statHead'), ...Object.keys(g).filter(k => g[k].length).map(k => T(l, 'statSum', T(l, k), g[k].length, g[k].filter(r => r.R > 0).length, pipSum(g[k]))), '', g.gn.length < 30 ? T(l, 'statFew', g.gn.length) : ''].join('\n').trim(); };
     // Hozirgi zona (oxirgi M5 tekshiruvidan): narx, zona chegaralari va masofa
-    const zoneTxt = l => { const s = watch[0], x = brain.st.last[s] || {}, tr = x.tr || {}, z = tr.z, d = tr.d > 0 ? 'BUY' : 'SELL'; if (!tr.d) return T(l, 'zoneNone'); if (!z || !z.ok) return T(l, 'zoneForm', d);
+    const zoneTxt = l => { const n = news.risk(watch[0]); return zoneTx0(l) + (n ? '\n' + T(l, 'newsGate', esc(n.cur + ' ' + n.title), n.m >= 0 ? T(l, 'inM', n.m) : T(l, 'agoM', -n.m), Math.max(1, Math.round((n.until - Date.now()) / 6e4))) : ''); };
+    const zoneTx0 = l => { const s = watch[0], x = brain.st.last[s] || {}, tr = x.tr || {}, z = tr.z, d = tr.d > 0 ? 'BUY' : 'SELL'; if (!tr.d) return T(l, 'zoneNone'); if (!z || !z.ok) return T(l, 'zoneForm', d);
       const away = (x.price - (tr.d > 0 ? z.hi : z.lo)) * tr.d; return T(l, 'zoneNow', d, fm(z.lo, s), fm(z.hi, s), away > 0 ? T(l, 'zoneAway', Math.max(1, Math.round(away / INS(s).pip))) : T(l, 'zoneIn')); };
     const sgState = (o, l) => o.st === 'closed' ? (o.R == null ? T(l, o.res === 'skip' ? 'sgSkip' : o.res === 'exp' ? 'sgExp' : 'whyNo') : (T(l, resKey(o)) || o.res) + ' ' + resTxt(o)) : o.st === 'open' ? T(l, 'sgOpen') : T(l, 'sgWait');
     Object.assign(tg.H.cmd, {

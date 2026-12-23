@@ -359,6 +359,14 @@
 "Balance curve",
 "Кривая баланса"
 ],
+"Balans kichik: eng kichik lot ({0}) bilan ham bitta {1} ≈{2} {3} — balansning {4} i. Sent ({5}) hisobda yoki demoda savdo qiling.": [
+"Small balance: even with the smallest lot ({0}) one {1} costs ≈{2} {3} — {4} of the balance. Trade on a cent ({5}) account or on demo.",
+"Маленький баланс: даже с минимальным лотом ({0}) один {1} стоит ≈{2} {3} — {4} баланса. Торгуйте на центовом ({5}) счёте или на демо."
+],
+"Balans kichik: eng kichik lot ({0}) bilan ham bitta {1} ≈{2} — balansning {3} i. Sent ({4}) hisobda yoki demoda savdo qiling.": [
+"Small balance: even with the smallest lot ({0}) one {1} costs ≈{2} — {3} of the balance. Trade on a cent ({4}) account or on demo.",
+"Маленький баланс: даже с минимальным лотом ({0}) один {1} стоит ≈{2} — {3} баланса. Торгуйте на центовом ({4}) счёте или на демо."
+],
 "Balans va risk foizini kiriting.": [
 "Enter balance and risk percent.",
 "Введите баланс и процент риска."
@@ -7579,6 +7587,10 @@
 "No news found.",
 "Новостей не найдено."
 ],
+"Yangilik vaqti — hozir kirmang": [
+"News time — don’t enter now",
+"Время новостей — сейчас не входите"
+],
 "Yangilik:": [
 "News:",
 "Новость:"
@@ -10966,6 +10978,10 @@
 "{0} xonali kodni kiriting.": [
 "Enter the {0}-digit code.",
 "Введите {0}-значный код."
+],
+"{0} yangiligi {1} da. Yangi signal {2} dan keyin.": [
+"{0} news at {1}. New signals after {2}.",
+"Новость по {0} в {1}. Новые сигналы после {2}."
 ],
 "{0} yaqin boʻlsa savdo oʻzini oqlamaydi.": [
 "if {0} is close, the trade does not pay off.",

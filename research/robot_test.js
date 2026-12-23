@@ -73,5 +73,12 @@ function memDb() {
     const B2 = BRAIN.make({ db: db2, mk: MKT.make({ oanda: src, log: () => {} }), log: () => {}, watch: ['XAUUSD'], plan: () => plan, onNew: async x => n2.push(x), onLock: async () => {}, onResult: async () => {}, onZone: async () => {} });
     for (let t = c0 / 1e3 + 5; t < f.created / 1e3 + 30; t += 3) { NOW = Math.round(t * 1e3); await B2.tick(); }
     T('eski qoidaning ochiq savdosi yangi signalni toʻsmaydi', n2.length === 1 && n2[0].rec.pl === 'q' && !n2[0].rec.dup && db2.R.find(x => x.id === 900).st === 'open', [n2.length, n2[0] && n2[0].rec.dup, db2.R.map(x => [x.id, x.st])]); }
+  // kuchli USD yangiligi oynasida: signal ham, zona xabari ham yoʻq
+  { const f = srt[0].rec, db3 = memDb(), n3 = [], z3 = []; const NW = require('../lib/news').make({ log: () => {}, fetchImpl: async () => ({ json: async () => [{ title: 'Core PCE', country: 'USD', date: new Date(f.created + 40 * 60e3).toISOString(), impact: 'High' }, { title: 'CB Confidence', country: 'USD', date: new Date(f.created + 115 * 60e3).toISOString(), impact: 'High' }, { title: 'GDP', country: 'CAD', date: new Date(f.created - 5 * 60e3).toISOString(), impact: 'High' }] }) });
+    NOW = f.created; await NW.refresh(true); const rk = NW.risk('XAUUSD', f.created);
+    T('yangilik oynasi: ketma-ket yangiliklar birlashadi, boshqa valyuta hisobga olinmaydi', rk && rk.title === 'Core PCE' && rk.m === 40 && rk.until === f.created + 145 * 60e3 && !NW.risk('XAUUSD', f.created - 21 * 60e3) && !NW.risk('XAUUSD', f.created + 146 * 60e3), rk);
+    const B3 = BRAIN.make({ db: db3, mk: MKT.make({ oanda: src, log: () => {} }), news: NW, log: () => {}, watch: ['XAUUSD'], plan: () => 'q', onNew: async x => n3.push(x), onLock: async () => {}, onResult: async () => {}, onZone: async z => z3.push(z) });
+    for (let t = f.created / 1e3 - 15 * 60; t < f.created / 1e3 + 60; t += 3) { NOW = Math.round(t * 1e3); await B3.tick(); }
+    T('yangilik oynasida yangi signal va zona xabari yoʻq', n3.length === 0 && z3.length === 0 && db3.R.length === 0, [n3.length, z3.length]); }
   Date.now = real; console.log(`robot_test: ${ok} PASS, ${bad} FAIL (signal ${n0}, qulf ${ev.lock.length}, zona ${ev.zone.length}, natija ${cl.map(x => Math.round(pn(x.rec))).join(' ')})`); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
