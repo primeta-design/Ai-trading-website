@@ -1,7 +1,7 @@
 /* Chap menyu, sahifa nomi va til tugmalari. app.js showTab() har safar shellTab(t) ni chaqiradi. */
 (function(){
  const $=id=>document.getElementById(id),D=$('drawer'),S=$('scrim'),M=$('menu');if(!D||!M)return;
- const TT={bugun:'Bugun',asosiy:'Day trade',skalping:'Skalping',grafik:'Grafik',signallar:'Signallar tahlili',strategiya:'Strategiyalar',jurnal:'Jurnal',sozlama:'Sozlamalar',ai:'Pullik AI'};
+ const TT={bugun:'Bugun',asosiy:'Day trade',prognoz:'Prognoz',skalping:'Skalping',grafik:'Grafik',signallar:'Signallar tahlili',strategiya:'Strategiyalar',jurnal:'Jurnal',sozlama:'Sozlamalar',ai:'Pullik AI'};
  let back=null,timer=0;
  const isOpen=()=>D.classList.contains('on');
  function open(){clearTimeout(timer);back=document.activeElement;D.hidden=false;S.hidden=false;D.getBoundingClientRect();D.classList.add('on');S.classList.add('on');document.documentElement.classList.add('dopen');M.setAttribute('aria-expanded','true');(D.querySelector('a[aria-current=page]')||D.querySelector('a')).focus({preventScroll:true})}

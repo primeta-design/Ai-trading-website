@@ -1,0 +1,50 @@
+'use strict';
+/* v52: narx prognozi — hisob (assets/forecast.js) va server jurnali (lib/forecast.js) sinovi. Sunʼiy narx: kun vaqti naqshi va oʻzgaruvchan faollik bilan (seed), tarmoqsiz, bazasiz. */
+const { FC, LAB, TREND } = require('../lib/brain').loadLibs(), FCS = require('../lib/forecast');
+let ok = 0, bad = 0; const T = (n, c, x) => { if (c) ok++; else { bad++; console.log('XATO', n, x === undefined ? '' : JSON.stringify(x)); } }, near = (a, b, e) => Math.abs(a - b) <= e;
+let sd = 11; const rnd = () => { sd = (sd + 0x6D2B79F5) | 0; let t = Math.imul(sd ^ (sd >>> 15), 1 | sd); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }, g = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
+// ---- 1 yillik M15 (oltin jadvali bilan) ----
+const t0 = Date.UTC(2025, 8, 1) / 1e3, B = []; { let p = 3600, lv = 0; for (let t = t0; t < t0 + 400 * 86400; t += 900) { if (!FC.isOpen(t, 'm')) continue; lv = lv * .998 + g() * .03; const h = (FC.slotOf(t) / 4) | 0, s = .00018 * (h >= 8 && h < 11 ? 2 : h >= 3 && h < 12 ? 1.2 : .8) * Math.exp(lv); let o = p, hi = p, lo = p; for (let k = 0; k < 15; k++) { p *= Math.exp(g() * s); if (p > hi) hi = p; if (p < lo) lo = p; } B.push({ t, o, h: hi, l: lo, c: p }); } }
+const n = B.length, ev0 = [];
+(async () => {
+  // bozor jadvali va bayramlar
+  const at = (s, k = 'm') => FC.isOpen(Date.parse(s) / 1e3, k);
+  T('24-dekabr 13:45 NY dan keyin oltin yopiq', at('2026-12-24T18:30:00Z') && !at('2026-12-24T18:50:00Z')); T('25-dekabr yopiq (oltin va forex), kripto ochiq', !at('2026-12-25T15:00:00Z') && !at('2026-12-25T15:00:00Z', 'f') && at('2026-12-25T15:00:00Z', 'c'));
+  T('Good Friday 2026-04-03: oltin yopiq, forex ochiq', !at('2026-04-03T14:00:00Z') && at('2026-04-03T14:00:00Z', 'f')); T('dam olish va kunlik tanaffus', !at('2026-12-19T12:00:00Z') && !at('2026-12-15T22:30:00Z') && at('2026-12-15T23:30:00Z')); T('yoz vaqti: NY 17:00 = 21:00 UTC', !at('2026-07-15T21:30:00Z') && at('2026-07-15T20:30:00Z'));
+  T('Mehnat kuni 14:30–18:00 NY oltin yopiq', !at('2026-09-07T19:00:00Z') && at('2026-09-07T22:30:00Z')); T('sessAt: bayram belgisi', LAB.sessAt(new Date('2026-12-25T15:00:00Z'), false, 'XAUUSD').hol === 'Rojdestvo' && !LAB.sessAt(new Date('2026-12-25T15:00:00Z'), true, 'BTCUSD').closed);
+  // moslash va qamrov (koʻrilmagan qismda)
+  const cut = Math.floor(n * .72), m = FC.fit(B.slice(0, cut), 'XAUUSD'); T('model moslandi', !!m && m.co.length === 4 && m.S.length === 96); T('kam maʼlumotda model yoʻq', FC.fit(B.slice(0, 1000), 'XAUUSD') === null); T('model ixcham (<6 KB)', JSON.stringify(m).length < 6000, JSON.stringify(m).length);
+  const L = await FC.replay(B.slice(cut - 9000), m, B[cut].t, { rn: 5 }), s = FC.tally(L), r = (a, b) => a / b;
+  T('qayta sinovda prognozlar bor', s.n > 1200, s.n); for (const h of [1, 4, 24]) { const z = s.z[h]; T(`zona ${h}s: 80% ≈ 80%`, near(r(z[2], z[0]), .8, h === 24 ? .07 : .045), r(z[2], z[0])); T(`zona ${h}s: 50% < 80% < 90%`, z[1] < z[2] && z[2] < z[3]); }
+  T('daraja: ishonchli chaqiriq ≥88% toʻgʻri', [1, 4, 24].every(h => r(s.lv[h][3], s.lv[h][2]) > .88), [1, 4, 24].map(h => r(s.lv[h][3], s.lv[h][2]))); T('sham: H4 va D1 65% dan yuqori', ['H4', 'D1'].every(k => r(s.c[k][1], s.c[k][0]) > .65), ['H4', 'D1'].map(k => r(s.c[k][1], s.c[k][0])));
+  // prognoz xossalari
+  const st = FC.state(m, B.slice(cut, cut + 40)), now = B[cut + 39].t + 900, px = B[cut + 39].c, f = FC.make(m, st, now, px, []);
+  T('holat = uzluksiz davom (bittalab = birdaniga)', (() => { let q = { e: m.e.slice(), t: m.t1, c: m.c1 }; for (const b of B.slice(cut, cut + 40)) q = FC.state(Object.assign({}, m, { e: q.e, t1: q.t, c1: q.c }), [b]); return q.e.every((v, i) => near(v / st.e[i], 1, 1e-9)); })());
+  const z1 = f.zone(now + 3600, .8), z4 = f.zone(now + 14400, .8), z5 = f.zone(now + 14400, .5); T('zona vaqt bilan kengayadi, ishonch bilan ham', z4[1] > z1[1] && z4[0] < z1[0] && z5[1] < z4[1] && z1[0] < px && z1[1] > px);
+  const T4 = now + 14400, rp = [1, 3, 8, 20, 60].map(d => f.reach(px + d, T4)); T('yetish ehtimoli masofa oshsa kamayadi, 0…1 orasida', rp.every((v, i) => v >= 0 && v <= 1 && (!i || v <= rp[i - 1]))); T('hozirgi narx — 100%', f.reach(px, T4) === 1); T('uzoqroq muddat — kattaroq ehtimol', f.reach(px + 15, now + 3600) <= f.reach(px + 15, T4));
+  T('sham ehtimoli: ochilishdan yuqorida — >50%, aks holda <50%', f.up(px - 10, T4) > .5 && f.up(px + 10, T4) < .5 && near(f.up(px, T4), .5, 1e-9)); T('yopiq oyna — zona yoʻq', (() => { const sat = Date.parse('2026-08-15T10:00:00Z') / 1e3; return FC.make(m, st, sat, px, []).zone(sat + 3600, .8) === null; })());
+  // yangilik: zona kengayadi, boshqa valyuta va oʻrta yangilik taʼsir qilmaydi
+  const e = (title, cur = 'USD', imp = 'high') => FC.evs([{ t: (now + 1800) * 1e3, cur, title, imp }], ['USD']), w = x => { const q = FC.make(m, st, now, px, x).zone(now + 3600, .8); return q[1] - q[0]; }, w0 = w([]);
+  T('NFP zonani kengaytiradi, FOMC undan ham koʻp', w(e('Non-Farm Employment Change')) > w0 * 1.25 && w(e('Federal Funds Rate')) > w(e('Non-Farm Employment Change')), [w0, w(e('Non-Farm Employment Change')), w(e('Federal Funds Rate'))]); T('oddiy kuchli yangilik — biroz', w(e('ISM Manufacturing PMI')) > w0 && w(e('ISM Manufacturing PMI')) < w(e('CPI m/m'))); T('begona valyuta va oʻrta yangilik — taʼsirsiz', w(e('CPI m/m', 'JPY')) === w0 && w(e('CPI m/m', 'USD', 'medium')) === w0);
+  // yozuv → tekshiruv: muddat oʻtmaguncha natija yoʻq, keyin bir marta yoziladi
+  const C = B.slice(cut - 700, cut + 40), S1 = FC.snap(m, st, C, now, px, [], null, 5), R = {}; T('yozuvda zona, sham va darajalar', !!S1.z[1] && S1.lv.length >= 4 && !!S1.c.D1);
+  T('muddatdan oldin tekshirilmaydi', !FC.judge(S1, R, B.slice(cut - 10, cut + 43), now + 3599) && Object.keys(R).length === 0); FC.judge(S1, R, B.slice(cut - 10, cut + 44), now + 3600); const w1 = B.slice(cut + 40, cut + 44); T('1 soat: High/Low/yopilish aynan shu oynadan', R[1] && R[1][0] === Math.max(...w1.map(b => b.h)) && R[1][1] === Math.min(...w1.map(b => b.l)) && R[1][2] === w1[3].c && R[4] == null, R);
+  const keep = JSON.stringify(R[1]); FC.judge(S1, R, B.slice(cut - 10, cut + 300).map(b => Object.assign({}, b, { h: b.h + 50 })), now + 90000); T('yozilgan natija keyin oʻzgarmaydi', JSON.stringify(R[1]) === keep);
+  // ---- server jurnali ----
+  const rows = new Map(), kv = new Map(), db = { kvGet: async k => kv.get(k) || null, kvSet: async (k, v) => { kv.set(k, JSON.parse(JSON.stringify(v))); }, q: async (q, p) => {
+    if (/^INSERT INTO fc/.test(q)) { const k = p[0] + p[1]; if (!rows.has(k)) rows.set(k, { sym: p[0], t: p[1], f: JSON.parse(p[2]), r: {}, done: false }); return { rows: [] }; }
+    if (/^SELECT t,f,r FROM fc WHERE sym=\$1 AND NOT done/.test(q)) return { rows: [...rows.values()].filter(x => !x.done).map(x => ({ t: String(x.t), f: x.f, r: JSON.parse(JSON.stringify(x.r)) })) };
+    if (/^SELECT t,f,r FROM fc/.test(q)) return { rows: [...rows.values()].sort((a, b) => b.t - a.t).map(x => ({ t: String(x.t), f: x.f, r: x.r })) };
+    if (/^UPDATE fc SET r=/.test(q)) { const x = rows.get(p[0] + p[1]); x.r = JSON.parse(p[2]); x.done = p[3]; return { rows: [] }; } return { rows: [] }; } };
+  const real = Date.now; let NOW = 0; Date.now = () => NOW; const iso = t => new Date(t * 1e3).toISOString().slice(0, 19).replace('T', ' '), base = B.findIndex((b, i) => i > cut + 200 && new Date(b.t * 1e3).getUTCDay() === 1 && new Date(b.t * 1e3).getUTCHours() === 10);   // dushanba
+  const seen = []; const mk = { free: () => true, series: async (sym, iv, k) => { const nw = NOW / 1e3, o = B.filter(b => b.t < nw).slice(-Math.min(k, 1200)); seen.push(o[o.length - 1].t); return { at: NOW, values: o.map(b => ({ datetime: iso(b.t), open: b.o, high: b.h, low: b.l, close: b.c })).reverse() }; }, bars: e2 => e2.values.map(v => ({ t: Date.parse(v.datetime.replace(' ', 'T') + 'Z') / 1e3, o: v.open, h: v.high, l: v.low, c: v.close })).reverse() };
+  const oanda = { supports: () => true, history: async (sym, iv, k) => ({ values: B.filter(b => b.t + 900 <= NOW / 1e3).slice(-k).map(b => ({ datetime: iso(b.t), open: b.o, high: b.h, low: b.l, close: b.c })).reverse() }) };
+  const F = FCS.make({ db, mk, oanda, FC, LAB, TREND: null, log: () => {}, watch: () => ['XAUUSD'], news: { st: { ev: [] } } });
+  const h0 = Math.ceil(B[base].t / 3600) * 3600; NOW = (h0 + 1200) * 1e3; await F.tick(); T('soatdan 20 daqiqa oʻtib ishga tushsa — orqaga yozilmaydi', rows.size === 0, rows.size);
+  let made = 0; for (let k = 1; k <= 60; k++) { const h = h0 + k * 3600; for (const d of [5, 25, 45, 1700]) { NOW = (h + d) * 1e3; await F.tick(); } if (FC.isOpen(h, 'm') && FC.isOpen(h - 900, 'm')) made++; }
+  T('har ochiq soatda bittadan yozuv', rows.size === made && made > 30, [rows.size, made]); const X = [...rows.values()]; T('prognoz faqat soat boshigacha yopilgan sham narxidan (kelajakni koʻrmaydi)', X.every(x => { const b = B.find(q => q.t === x.t - 900); return b && b.c === x.f.px; }));
+  const done1 = X.filter(x => x.r[1]); T('muddati oʻtganlari tekshirilgan', done1.length >= X.length - 3, [done1.length, X.length]); T('natija haqiqiy shamlarga teng', done1.every(x => { const q = B.filter(b => b.t >= x.t && b.t < x.t + 3600); return !q.length || (x.r[1][0] === Math.max(...q.map(b => b.h)) && x.r[1][2] === q[q.length - 1].c); }));
+  const v = await F.view('XAUUSD'); T('sayt uchun javob toʻliq', v.ok && v.m && v.st.e.length === 5 && v.b.length > 50 && v.live.all.n === rows.size && v.live.last.length <= 40 && v.o.D1 != null && v.x.ph != null); T('30 kunlik qayta sinov bor', v.rep && v.rep.s.n > 300, v.rep && v.rep.s.n); T('javob ixcham (<60 KB)', JSON.stringify(v).length < 60000, JSON.stringify(v).length);
+  const b = await F.brief('XAUUSD'); T('Telegram uchun qisqa javob', b.px > 0 && (!b.open || (b.z[1] && b.z[1][0] < b.px && b.z[1][1] > b.px))); F.stop(); Date.now = real;
+  console.log(bad ? `forecast_test: ${ok} PASS, ${bad} FAIL` : `forecast_test: ${ok} PASS, 0 FAIL`); process.exit(bad ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

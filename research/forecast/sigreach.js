@@ -1,0 +1,11 @@
+// Robot signallarida: TP/SL ga 4 soat ichida yetish ehtimoli kalibrlanganmi (2024-03…2026-12)
+const {FC,bars}=require('./fc.js'),fs=require('fs');const EV=require('./events.js');const J=JSON.parse(fs.readFileSync('/home/claude/research51/ws/trend_025.json'));const B=bars('m15'),M5=bars('m5'),n=B.length;
+const mon=t=>{const d=new Date(t*1e3);return d.getUTCFullYear()*12+d.getUTCMonth()};const idx=(A,t)=>{let lo=0,hi=A.length;while(lo<hi){const k=(lo+hi)>>1;A[k].t<t?lo=k+1:hi=k}return lo};
+let mm=-1,m=null,a=0;const R=[];const ev=FC.evs(EV,['USD']);
+for(const r of J){const now=Math.round(r.created/1e3),i=idx(B,now-899);const q=mon(now);if(q!==mm){mm=q;a=idx(B,Date.UTC(Math.floor(q/12),q%12,1)/1e3);m=FC.fit(B.slice(a-20000,a),'XAUUSD')}
+ const s=FC.state(m,B.slice(a-5,i)),f=FC.make(m,s,now,r.e,ev),T=now+14400;const five=now<M5[M5.length-1].t-15000;const X=five?M5:B,st=idx(X,now);let hi=-1e9,lo=1e9,c=r.e;for(let k=st;k<X.length&&X[k].t<T;k++){hi=Math.max(hi,X[k].h);lo=Math.min(lo,X[k].l);c=X[k].c}
+ const up=r.dir==='buy',t=x=>up?(hi>=x):(lo<=x),sl=up?lo<=r.sl0:hi>=r.sl0;const z=f.zone(T,.8);R.push({y:new Date(now*1e3).getUTCFullYear(),p:[f.reach(r.t1,T),f.reach(r.t2,T),f.reach(r.t3,T),f.reach(r.sl0,T)],h:[t(r.t1),t(r.t2),t(r.t3),sl],in:z&&hi<=z[1]&&lo>=z[0],R:r.R,tp1:!!(r.fl&&r.fl.tp1)})}
+['TP1','TP2','TP3','SL'].forEach((n,k)=>{const o=[];for(let a=0;a<1;a+=.2){const z=R.filter(r=>r.p[k]>=a&&r.p[k]<a+.2);if(z.length>25)o.push(`${(a*100).toFixed(0)}–${(a*100+20).toFixed(0)}%: ${(100*z.filter(r=>r.h[k]).length/z.length).toFixed(0)} (n${z.length})`)}console.log(n,'oʻrt P',(100*R.reduce((s,r)=>s+r.p[k],0)/R.length).toFixed(1),'real',(100*R.filter(r=>r.h[k]).length/R.length).toFixed(1),'|',o.join(' · '))});
+console.log('80% zona ushladi',(100*R.filter(r=>r.in).length/R.length).toFixed(1));
+// P(TP1) boʻyicha R
+const S=R.filter(r=>r.R!=null).sort((x,y)=>x.p[2]-y.p[2]),q=Math.floor(S.length/4);for(let k=0;k<4;k++){const z=S.slice(k*q,(k+1)*q);console.log('P(TP3) kvartil',k+1,(z[0].p[2]*100).toFixed(0)+'–'+(z[z.length-1].p[2]*100).toFixed(0),'R',(z.reduce((s,r)=>s+r.R,0)/z.length).toFixed(3),'TP1',(100*z.filter(r=>r.tp1).length/z.length).toFixed(0),'| 2026',(w=>(w.reduce((s,r)=>s+r.R,0)/w.length).toFixed(3)+' n'+w.length)(z.filter(r=>r.y===2026)))}

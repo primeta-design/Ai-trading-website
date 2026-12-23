@@ -950,3 +950,61 @@ table.tpt td.sell{color:var(--sell)}table.tpt td.buy{color:var(--buy)}
 
 /* v51: «Oltinda Day trade qanday ishlaydi» va skalp tarixi jadvallari */
 #dayhow table.st,.sv2 table.st{width:100%;margin:10px 0 4px}#dayhow table.st caption,.sv2 table.st caption{text-align:left;font-weight:600;font-size:14px;line-height:1.35;padding:6px 0 4px;color:var(--ink)}#dayhow{margin:10px 0 4px}
+
+/* v52: Prognoz sahifasi. Konus ranglari — bitta tus, ishonch oshgani sari ochroq */
+.fcp{display:grid;gap:16px;--fc:light-dark(#1240e0,#7f9bff)}
+/* telefonda bitta ustun (tartib: zona, shamlar, daraja, aniqlik, soatlar, yoʻnalish), kompyuterda ikki mustaqil ustun */
+.fccol{display:contents}.fcp .card{order:2}.fcp .fcm{order:0}.fcp .fck1{order:1}.fcp .fca{order:3}.fcp .fch1{order:4}.fcp #fcdc{order:5}
+@media(min-width:900px){.fcp{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}.fccol{display:grid;gap:16px;align-content:start}}
+#fcir,#fchs{text-wrap:pretty}
+.fcp .card{display:grid;gap:12px}
+.fcp h4{font-size:15px;margin:4px 0 0}
+.fch{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}.fch p{grid-column:1/-1}.fcpx{font-size:22px}
+.fczq{font-size:14px;font-weight:600;color:var(--buy)}.fczq::before{content:"✓ "}
+.fcz{display:grid;gap:4px}
+.fcz>p:first-child{font-size:15px}
+.fczv{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-size:clamp(25px,7.6vw,34px);line-height:1.15;letter-spacing:-.02em}
+.fczv i{font-style:normal;color:var(--mute);font-weight:500}
+.fcc{margin:0;display:grid;gap:8px;min-width:0;touch-action:pan-y}
+.fcc svg{display:block;width:100%;height:auto;overflow:visible}
+.fcc .b90{fill:color-mix(in srgb,var(--fc) 10%,transparent)}.fcc .b80{fill:color-mix(in srgb,var(--fc) 17%,transparent)}.fcc .b50{fill:color-mix(in srgb,var(--fc) 30%,transparent)}
+.fcc .px{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fcc .pd{fill:var(--ink);stroke:var(--bg);stroke-width:2}
+.fcc .now{stroke:var(--line);stroke-width:1}
+.fcc .nw{stroke:var(--i1);stroke-width:1.5;stroke-dasharray:3 4}.fcc .nwd{fill:var(--i1)}
+.fcc text{font:500 12px Inter,sans-serif;fill:var(--mute);font-variant-numeric:tabular-nums}
+.fcc .t80,.fcc .tpx{font-weight:600;fill:var(--ink)}
+.fcx line{stroke:var(--ink);stroke-width:1;opacity:.5}.fcx circle{fill:var(--fc);stroke:var(--bg);stroke-width:2}.fcx text{font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.fckey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
+.fckey span{display:inline-flex;align-items:center;gap:6px}
+.fckey i{width:14px;height:10px;border-radius:3px;background:color-mix(in srgb,var(--fc) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fc) 35%,transparent)}
+.fckey .k80{background:color-mix(in srgb,var(--fc) 26%,transparent)}.fckey .k50{background:color-mix(in srgb,var(--fc) 50%,transparent)}.fckey .knw{width:9px;height:9px;border-radius:50%;background:var(--i1);box-shadow:none}
+.fcb{display:grid;margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fcb div{display:flex;justify-content:space-between;gap:12px;padding:9px 12px}
+.fcb div+div{border-top:1px solid var(--line)}
+.fcb dt{color:var(--mute);font-size:14px}.fcb dd{margin:0;font:600 15px/1.4 "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.fcb .on{background:var(--zone)}.fcb .on dt{color:var(--ink);font-weight:600}
+.fck,.fcd,.fcj{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.fck li{display:grid;gap:6px}
+.fkh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.fkh .mute{font-weight:400}.fkh b:last-child{white-space:nowrap}
+.fkb{height:8px;border-radius:4px;background:var(--zone);overflow:hidden}.fkb i{display:block;height:100%;border-radius:4px}
+.fkb.up i{background:var(--buy)}.fkb.dn i{background:var(--sell);margin-left:auto}
+.fct th small,.fcac th small{display:block;font-weight:400;font-size:12.5px;line-height:1.3;color:var(--mute)}
+.fct{width:100%;border-collapse:separate;border-spacing:0 3px}.fct .lvp{font-family:"Space Grotesk",Inter,sans-serif}
+.fct td.fcp-c{background:color-mix(in srgb,var(--fc) calc(var(--p)*.34),transparent);border-radius:8px;font-weight:600}
+.fct .fcn th,.fct .fcn td{border-block:1px dashed var(--line)}
+.fcac{width:100%;border-collapse:collapse}.fcac thead th{font-size:13px!important;white-space:nowrap}.fcac td{white-space:nowrap}.fcac th:first-child{width:43%}.fcac tbody tr{border-top:1px solid var(--line)}.fcac td{font-weight:600}.fcac .hi td{color:var(--link)}
+.fcp details p{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.fcj{gap:0}.fcj li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+.fjt{color:var(--mute)}.fcj li>:last-child{font-weight:600;text-align:right}
+.fhb{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;height:132px;align-items:end}
+.fhb div{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:20px}
+.fhb i{display:block;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--fc) 32%,transparent)}.fhb .tp i{background:var(--fc)}.fhb .cl i{background:var(--line)}
+.fhb span{position:absolute;bottom:0;left:0;font-size:12px;color:var(--mute);white-space:nowrap}
+.fhb em{position:absolute;top:0;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--i1)}
+.fcd li{display:flex;justify-content:space-between;gap:10px}
+.fcmini{display:grid;gap:8px 14px;align-items:center;text-decoration:none;color:var(--ink)}.fcmini:hover{border-color:var(--link)}
+.fcmini>span{display:grid;gap:2px}.fcmini .fmh{grid-column:1/-1;display:flex;gap:8px;align-items:baseline}.fcmini .fmh::after{content:"›";margin-left:auto;color:var(--link);font-size:20px;line-height:1}
+.fcmini .fmz .n{font-size:21px;letter-spacing:-.01em;white-space:nowrap}.fcmini .mute{font-size:13px}.fcmini .fmd{display:flex;gap:8px;align-items:baseline}
+@media(min-width:900px){.fcmini{grid-template-columns:auto minmax(0,1fr) auto}.fcmini .fmh{grid-column:auto;flex-direction:column;gap:2px}.fcmini .fmh::after{display:none}.fcmini .fmd{display:grid;gap:2px;justify-items:end}}
+.enwr{display:grid;gap:10px;margin-top:10px}.enwr h4{margin:0;font-size:15px}

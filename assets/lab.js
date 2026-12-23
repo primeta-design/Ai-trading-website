@@ -35,19 +35,33 @@ function nyAt(d){
  if(NYF){try{const p=NYF.formatToParts(d),g=k=>(p.find(x=>x.type===k)||{}).value,h=+g('hour'),m=+g('minute');if(Number.isFinite(h)&&Number.isFinite(m)&&g('weekday'))return{wd:g('weekday'),t:(h%24)*60+m}}catch(e){}}
  const x=new Date(d.getTime()+nyOff(d.getTime())*6e4);return{wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getUTCDay()],t:x.getUTCHours()*60+x.getUTCMinutes()};
 }
+/* Bayramlar (NY sanasi va vaqti). OANDA oltin tarixidan olindi: Rojdestvo va Yangi yil — 18:00 gacha yopiq, 24-dekabr metallar 13:45 da yopiladi, Good Friday — metallar kun boʻyi yopiq,
+   AQSh bayramlarida (MLK, Prezidentlar, Memorial, Juneteenth, 4-iyul, Mehnat, Shukronalik) metallar 14:30–18:00 yopiq. Qaytaradi: '' yoki bayram nomi. met — metallmi */
+const HOLC={};
+function holiY(y){
+ if(HOLC[y])return HOLC[y];const o={},nth=(m,w,k)=>1+((w-new Date(Date.UTC(y,m-1,1)).getUTCDay()+7)%7)+7*(k-1),last=(m,w)=>{const d=new Date(Date.UTC(y,m,0));return d.getUTCDate()-((d.getUTCDay()-w+7)%7)};
+ const put=(m,d,n,a,b,met)=>{o[m*100+d]={n,a,b,met}},obs=(m,d)=>{const w=new Date(Date.UTC(y,m-1,d)).getUTCDay();return w===6?d-1:w===0?d+1:d};
+ put(1,nth(1,1,3),'Martin Lyuter King kuni',870,1080,1);put(2,nth(2,1,3),'Prezidentlar kuni',870,1080,1);put(5,last(5,1),'Memorial Day',870,1080,1);put(6,obs(6,19),'Juneteenth',870,1080,1);put(7,obs(7,4),'AQSh Mustaqillik kuni',870,1080,1);put(9,nth(9,1,1),'AQSh Mehnat kuni',870,1080,1);
+ const th=nth(11,4,4);put(11,th,'Shukronalik kuni',870,1080,1);put(11,th+1,'Shukronalik kuni ertasi',825,1440,1);
+ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),em=Math.floor((h+l-7*m+114)/31),ed=(h+l-7*m+114)%31+1,gf=new Date(Date.UTC(y,em-1,ed-2));   // Pasxa (Gregorian) − 2 kun
+ put(gf.getUTCMonth()+1,gf.getUTCDate(),'Good Friday',0,1440,1);
+ put(12,24,'Rojdestvo arafasi',825,1440,1);put(12,25,'Rojdestvo',0,1080,0);put(1,1,'Yangi yil',0,1080,0);
+ return HOLC[y]=o;
+}
+function holi(ms,met){const x=new Date(ms+nyOff(ms)*6e4),q=holiY(x.getUTCFullYear())[(x.getUTCMonth()+1)*100+x.getUTCDate()];if(!q||(q.met&&!met))return'';const t=x.getUTCHours()*60+x.getUTCMinutes();return t>=q.a&&t<q.b?q.n:''}
 const sesKeyT=t=>t>=1200||t<120?'as':t<420?'lo':t<720?'ny':'x';
 const SES={as:'Osiyo',lo:'London',ny:'New York',x:'Boshqa vaqt'};
 function sesKey(ms){const p=nyAt(new Date(ms));return p?sesKeyT(p.t):'x'}
-function sessAt(d,crypto){
+function sessAt(d,crypto,sym){
  d=d||new Date();const p=nyAt(d);if(!p)return{kz:false,label:'—',closed:false,next:null,ny:'',key:'x',t:0,wd:''};
- const t=p.t,wd=p.wd;
- const closed=!crypto&&(wd==='Sat'||(wd==='Sun'&&t<1020)||(wd==='Fri'&&t>=1020));
+ const t=p.t,wd=p.wd,hol=crypto?'':holi(d.getTime(),/^XA[UG]/i.test(sym||''));
+ const closed=!crypto&&(!!hol||wd==='Sat'||(wd==='Sun'&&t<1020)||(wd==='Fri'&&t>=1020));
  const z=[['London kill zone',120,300,1],['New York kill zone',420,600,1],['London close',600,720,0],['Osiyo sessiyasi',1200,1440,0]].find(x=>t>=x[1]&&t<x[2]);
  const sb=[[180,240],[600,660],[840,900]].some(x=>t>=x[0]&&t<x[1]);
  const kz=!closed&&(!!(z&&z[3])||sb);
- const label=closed?'Bozor yopiq (dam olish)':z?z[0]+(sb?' · Silver Bullet':''):sb?'Silver Bullet oynasi':'Sessiyalar oraligʻi';
+ const label=hol?'Bozor yopiq (bayram)':closed?'Bozor yopiq (dam olish)':z?z[0]+(sb?' · Silver Bullet':''):sb?'Silver Bullet oynasi':'Sessiyalar oraligʻi';
  const nx=[[120,'London kill zone'],[420,'New York kill zone']].map(([a,n])=>({n,m:(((a-t)%1440)+1440)%1440||1440})).sort((a,b)=>a.m-b.m)[0];
- return{kz,label,closed,next:{n:nx.n,at:d.getTime()+nx.m*6e4},ny:String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),key:sesKeyT(t),t,wd};
+ return{kz,label,closed,hol,next:{n:nx.n,at:d.getTime()+nx.m*6e4},ny:String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),key:sesKeyT(t),t,wd};
 }
 /* Kirish usuli (v2). Real maʼlumot: ishonch bali ≥75 boʻlgan setaplarda narx zonaga deyarli qaytmaydi, lekin kutmasdan
    bozor narxida kirish 3 ta alohida davrda ham musbat chiqdi (+0.40 / +0.14 / +0.11 R har savdoga). Shuning uchun:
@@ -60,8 +74,11 @@ function entry(A,sc,price){
 /* Bozor yopiq payti (NY vaqti): dam olish kunlari, metallarda esa har kungi 17:15–18:00 tanaffusi ham.
    Twelve Data bu paytda ham deyarli harakatsiz "tekis" shamlar beradi — ular tuzilma va zonalarni buzadi, shuning uchun olib tashlanadi. */
 function shut(sec,sym){const p=nyAt(new Date(sec*1000));if(!p)return false;const t=p.t,w=p.wd,met=/^XA[UG]/i.test(sym||'');
- if(w==='Sat')return true;if(w==='Fri')return t>=1035;if(w==='Sun')return t<(met?1080:1020);return met&&t>=1035&&t<1080}
+ if(w==='Sat')return true;if(w==='Fri'&&t>=1035)return true;if(w==='Sun')return t<(met?1080:1020);return(met&&t>=1035&&t<1080)||!!holi(sec*1e3,met)}
 function clean(bars,tf,sym,crypto){if(crypto||!Array.isArray(bars)||!bars.length)return bars;const out=bars.filter(b=>!(shut(b.t,sym)&&shut(b.t+tf-60,sym)));return out.length?out:bars}
+/* v52: maʼlumot olingan paytda (at, ms) oxirgi sham hali yopilmagan, hozir esa vaqti oʻtgan boʻlsa — uning High/Low/yopilishi yakuniy emas. Bunday sham olib tashlanadi,
+   aks holda robot uni «yopilgan» deb oʻqiydi va yolgʻon signal chiqishi mumkin. Hozir shakllanayotgan sham (joriy narx uchun) qoladi. */
+function fin(bars,sec,at,now){now=now||Date.now();if(!(at>0)||!bars||!bars.length)return bars;const bad=b=>{const e=(b.t+sec)*1e3;return e>at&&e<=now};for(let i=bars.length-1;i>=0&&i>bars.length-4;i--)if(bad(bars[i]))return bars.filter(b=>!bad(b));return bars}
 /* Himoyalangan darajalar (intraday M15). 23 haftalik real XAU/USD sinovi koʻrsatdi: SL zonaga juda yaqin boʻlsa
    (1.5×ATR dan kam) koʻpincha shovqindan uriladi, struktura TP1 esa oʻrtacha 2.4R uzoqda edi va kam yetardi.
    Shuning uchun: SL kamida 1.5×ATR(14, M15), TP1 koʻpi bilan 2R; struktura nishoni TP2 boʻlib qoladi.
@@ -257,7 +274,7 @@ function summary(recs){
  const all=(recs||[]).filter(Boolean),grp=fn=>{const m={};for(const r of all){const k=fn(r);(m[k]=m[k]||[]).push(r)}const o={};for(const k in m)o[k]=aggr(m[k]);return o};
  const seq=all.filter(r=>r.st==='closed'&&r.R!=null).sort((a,b)=>(a.xt||0)-(b.xt||0));
  let eq=0,pk=0,dd=0,run=0,streak=0,cs=0;const curve=[];for(const r of seq){eq+=r.R;pk=Math.max(pk,eq);dd=Math.max(dd,pk-eq);curve.push([r.xt,+eq.toFixed(2)]);if(r.R<-.05){run++;streak=Math.max(streak,run)}else run=0;cs+=r.cs||0}
- return{all:aggr(all),dd:+dd.toFixed(2),streak,cs:+cs.toFixed(2),curve,byB:grp(bucket),byS:grp(r=>r.ses||'x'),bySrc:grp(r=>r.src),byModel:grp(r=>(r.model||'—').replace(/\s*\+\s*/g,' + '))};
+ return{all:aggr(all),dd:+dd.toFixed(2),streak,cs:+cs.toFixed(2),curve,byB:grp(bucket),byS:grp(r=>r.ses||'x'),bySrc:grp(r=>r.src),byG:grp(r=>r.sym==='XAUUSD'?(r.src==='scalp'?'gs':r.eng==='trend'?'gt':'go'):'ot'),byModel:grp(r=>(r.model||'—').replace(/\s*\+\s*/g,' + '))};
 }
 
 /* ---------- Aniqlik: shu turdagi setaplar tarixda TP1 ga qanchalik yetgan ----------
@@ -397,5 +414,5 @@ function walkScalp(o){
  return recs;
 }
 
-G.LAB={INS,TD,EXPM,HOLD,PLIM,limOf,pipsOf,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,shut,clean,guard,nyToday,scoreCore,lotCore,swapUnits,costCalc,vplOf,mkRec,advance,summary,bucket,accMk,accCls,PRIOR,walkIntra,walkScalp,walkTrend,scalpOff,dayOff,dupMark,newAlerts,badRec,counted};
+G.LAB={INS,TD,EXPM,HOLD,PLIM,limOf,pipsOf,W,WI,entry,SES,fmtN,nyAt,sesKey,sessAt,holi,shut,clean,fin,guard,nyToday,scoreCore,lotCore,swapUnits,costCalc,vplOf,mkRec,advance,summary,bucket,accMk,accCls,PRIOR,walkIntra,walkScalp,walkTrend,scalpOff,dayOff,dupMark,newAlerts,badRec,counted};
 })(typeof window!=='undefined'?window:typeof self!=='undefined'?self:globalThis);

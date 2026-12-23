@@ -83,6 +83,31 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## Narx prognozi va jonli aniqlik; yarim sham xatosi tuzatildi (v52)
+
+**Prognoz sahifasi (`#prognoz`)** — 5 yillik koʻrilmagan sinovda (2022–2026, oltin) tekshirilgan. Toʻliq: [research/forecast/README.md](research/forecast/README.md).
+
+| Prognoz | Toʻgʻri chiqqani |
+| --- | --- |
+| 80% zona: narx 1 / 4 / 24 soat ichida oraliqdan chiqmaydi | 79.7 / 79.7 / 81.6% |
+| 90% zona | 90.0 / 90.0 / 90.6% |
+| «Shu darajaga yetadi / yetmaydi» (ishonch ≥80%) | 96.6 / 94.0 / 90.9% |
+| Hozirgi H4 / D1 / W1 shami yashil yoki qizil yopiladi | 75.9 / 76.4 / 77.3% |
+| Keyingi 1 / 4 soat yoʻnalishi | 51.6 / 51.8% — deyarli tanga, signal emas |
+
+- Server har soat boshida prognozni bazaga yozadi (`fc` jadvali) va muddati oʻtgach tekshiradi: «Jonli» boʻlimi. Kuchli yangilik oldidan zona kengayadi. Telegramda `/prognoz` (`/forecast`), kunlik xulosada keyingi 24 soat zonasi.
+- Kod: `assets/forecast.js` (hisob, sayt va server bir xil), `lib/forecast.js` (model, jurnal), `assets/prognoz.js` (sahifa). Serversiz nusxada model brauzerda moslanadi.
+
+**Topilgan va tuzatilgan xato.** Sayt brauzerda ochiq turganda server robot **hali yopilmagan shamni yopilgan deb** oʻqirdi (M5 tekshiruvlarining 73% ida): yolgʻon yoki kech signal. 22-dekabrdagi oltin #154 SELL (−1.02R) shundan chiqqan, #161 esa 5 daqiqa kechikkan. Endi server ham, brauzer ham faqat yopilgan shamlarda qaror qiladi (`LAB.fin`, `market.js` da manbaga qarab kechikish). Sinov: `node research/fresh_test.js`.
+
+**Boshqa oʻzgarishlar**
+
+- **Faqat oltinda signal.** Boshqa 11 juftlikda qoida ustunligi isbotlanmagan (18–22 dekabr jonli: 74 savdo, −33R), shuning uchun u yerda savdo yozilmaydi — faqat tahlil va prognoz. Egasi Sozlama → «Boshqa juftliklarda sinov signallari» dan yoqishi mumkin.
+- **Bayram kalendari** (`LAB.holi`): Rojdestvo, Yangi yil, Good Friday, AQSh bayramlarida erta yopilish — «Bozor yopiq (bayram)».
+- **Tezroq:** OANDA / Bitstamp / MT5 manbasida hamma taymfreym birga yuklanadi (Day kartasi 21 s oʻrniga 2–3 s) va har sham yopilishi bilan yangilanadi.
+- **Signallar sahifasi:** natija qoida va instrument boʻyicha alohida (yangi qoida, eski qoida, skalping, boshqa juftliklar).
+- **Himoya:** Content-Security-Policy va HSTS. Telegram dagi bir martalik tarmoq uzilishi endi xato boʻlib osilib turmaydi.
+
 ## Qisqa ushlash: skalp 1 soatgacha, Day trade 4 soatgacha, SL kichik (v51)
 
 Shikoyat: «Day trade kunlab emas, 3–4 soat; SL 200–300 pips juda katta; skalp tez kirib tez chiqish». Tekshiruv buni tasdiqladi: 2026-yil iyul–dekabrda Day signallarining SL i oʻrtacha 238 pips, TP1 i 476 pips edi, 68% i 4 soatdan uzoq ushlangan. Toʻliq tadqiqot: [research/shorthold/README.md](research/shorthold/README.md).
