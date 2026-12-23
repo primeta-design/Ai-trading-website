@@ -25,7 +25,7 @@ BTC va ETH da 1 va 4 soatlik zona 79–80%, 24 soatlik 70–72% (tarix qisqa edi
 
 ## Fayllar
 
-- `eval5y.js`, `rep.js` — sayt kodi bilan 5 yillik sinov (`out/hist_2022_2026.json` — saytdagi «5 yil» jadvali shundan); `fc.js`, `events.js`, `dirx.js`, `others.js`, `sigreach.js` — yordamchilar.
+- `eval5y.js`, `rep.js` — sayt kodi bilan 5 yillik sinov (`out/hist_2022_2026.json` — saytdagi «5 yil» jadvali shundan); `fc.js`, `events.js`, `dirx.js`, `others.js`, `sigreach.js`, `screach.js` (TP ga yetish ehtimoli: Day va skalp signallarida) — yordamchilar.
 - `vol*.py`, `cone.py`, `news*.py`, `lvl1.py`, `candle.py`, `model.py` — zona, konus, yangilik, daraja va sham tadqiqoti; `feat.py`, `dir1–4.py`, `sigdir.py` — yoʻnalish.
 - Skriptlar mahalliy `/home/claude/research52` va `research51` papkalaridagi shamlarni oʻqiydi (repoda yoʻq).
 

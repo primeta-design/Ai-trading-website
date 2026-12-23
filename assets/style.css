@@ -959,7 +959,7 @@ table.tpt td.sell{color:var(--sell)}table.tpt td.buy{color:var(--buy)}
 #fcir,#fchs{text-wrap:pretty}
 .fcp .card{display:grid;gap:12px}
 .fcp h4{font-size:15px;margin:4px 0 0}
-.fch{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}.fch p{grid-column:1/-1}.fcpx{font-size:22px}
+.fch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}.fch select{font-weight:600}.fch p{grid-column:1/-1}.fcpx{font-size:22px}
 .fczq{font-size:14px;font-weight:600;color:var(--buy)}.fczq::before{content:"✓ "}
 .fcz{display:grid;gap:4px}
 .fcz>p:first-child{font-size:15px}

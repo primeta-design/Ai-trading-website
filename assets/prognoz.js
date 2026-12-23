@@ -21,7 +21,7 @@
 
  /* ---------- maʼlumot ---------- */
  async function load(force){
-  const a=A(),s=a.sym?a.sym():'XAUUSD';if(P.busy)return;if(s!==P.sym){P.sym=s;P.d=null;P.px=null;P.err='';P.at=0;render()}
+  const a=A(),s=a.sym?a.sym():'XAUUSD';if(P.busy){if(s!==P.sym)P.again=true;return}if(s!==P.sym){P.sym=s;P.d=null;P.px=null;P.err='';P.at=0;P.own='';const q=el('fcin');if(q)q.value='';render()}
   if(!force&&P.d&&Date.now()-P.at<(P.err?15e3:55e3))return;P.busy=true;
   try{
    if(a.SRV){const r=await a.auCall('forecast',{sym:s});if(!r.ok)throw r;if(s!==P.sym)return;r.evs=null;P.d=r;if(P.px==null||Date.now()-P.pt>2e4)P.px=r.px}
@@ -29,7 +29,7 @@
    P.err='';P.at=Date.now();
   }catch(e){P.err=e&&e.err==='src'?'Bu instrument uchun prognoz yoʻq: uzun narx tarixi OANDA yoki Bitstamp dan olinadi.':e&&e.err==='calc'?'Prognoz modeli tayyorlanmoqda — bir daqiqadan keyin yana urinib koʻring.':e&&e.err==='key'?'Prognoz uchun ⚙ Sozlamada bepul Twelve Data API kalitini kiriting.':a.auErr&&e&&e.err?a.auErr(e):'Prognoz olinmadi — internetni tekshiring.';P.at=Date.now()}
   finally{P.busy=false}
-  render();
+  render();if(P.again){P.again=false;load(true)}
  }
  /* serversiz: 5000 ta M15 sham → model, oxirgi 14 kun qayta sinovi */
  async function local(s){
@@ -54,7 +54,7 @@
  /* ---------- grafik: oxirgi soatlar va kelajak konusi ---------- */
  const G={};
  function cone(f){
-  const box=el('fcc');if(!box)return;const W=Math.max(300,Math.round(box.clientWidth||340)),Hh=W<520?230:280,h=P.h,n0=now(),T=n0+h*3600,back=(h===1?3:h===4?9:26)*3600,R=54,L=6,top=12,bot=24;
+  const box=el('fcc');if(!box)return;const W=Math.max(300,Math.round(box.clientWidth||340)),Hh=W<520?230:280,h=P.h,n0=now(),T=n0+h*3600,back=(h===1?3:h===4?9:26)*3600,R=Math.max(54,Math.round(fx(P.px).length*6.4)+8),L=6,top=12,bot=24;
   const hist=(P.d.b||[]).filter(b=>b[0]>=n0-back-900).map(b=>[Math.min(b[0]+900,n0),b[1]]);hist.push([n0,P.px]);
   const xn=L+(W-L-R)*.42,X=t=>t<=n0?L+(xn-L)*(1-(n0-t)/back):xn+(W-R-xn)*(t-n0)/(T-n0),N=24,pts=[];
   for(let i=0;i<=N;i++){const t=n0+(T-n0)*Math.pow(i/N,1.35),z=i?[.5,.8,.9].map(p=>f.zone(t,p)):[[P.px,P.px],[P.px,P.px],[P.px,P.px]];pts.push([t,z.map((q,k)=>q||(pts.length?pts[pts.length-1][1][k]:[P.px,P.px]))])}
@@ -89,6 +89,7 @@
  function levels(f){
   const x=P.d.x||{},px=P.px,L=[],add=(p,n)=>{if(p!=null&&isFinite(p)&&Math.abs(p/px-1)>2e-5&&!L.some(q=>Math.abs(q.p-p)<(I().pip||.1)*5))L.push({p,n})},rn=I().rn||0;
   add(x.h,LN.dh);add(x.l,LN.dl);add(x.ph,LN.ph);add(x.pl,LN.pl);if(rn)for(const k of[2,10]){const g=rn*k;add(Math.ceil(px/g+1e-9)*g,'Yaxlit narx');add(Math.floor(px/g-1e-9)*g,'Yaxlit narx')}
+  {const q=el('fcin'),g=rn*2;if(q&&g)q.placeholder=fx(Math.round(px/g)*g)}
   const T=[1,4,24].map(h=>now()+h*3600),ok=[1,4,24].map((h,i)=>f.sig(T[i]).k>=h*4*.6),row=q=>`<tr><th scope="row"><span class="lvp" translate="no">${fx(q.p)}</span><small>${q.n}</small></th>${T.map((t,i)=>cell(ok[i]?f.reach(q.p,t):null)).join('')}</tr>`;
   L.sort((a,b)=>b.p-a.p);const up=L.filter(q=>q.p>px),dn=L.filter(q=>q.p<px);
   set('fclv',up.map(row).join('')+`<tr class="fcn"><th scope="row"><span class="lvp" translate="no">${fx(px)}</span><small>Hozirgi narx</small></th><td></td><td></td><td></td></tr>`+dn.map(row).join(''));
@@ -110,12 +111,12 @@
  }
  const rate=(a,b)=>!b?'<td>—</td>':b<20?`<td>${a} / ${b}</td>`:`<td>${(a/b*100).toFixed(1)}%</td>`;
  function accuracy(){
-  const y=Y5[P.sym],rp=P.d.rep,lv=P.d.live;for(const b of el('fcper').children){const k=b.dataset.p;b.setAttribute('aria-pressed',String(k===P.per));if(k==='d30')b.textContent=A().SRV?'30 kun':'14 kun';b.hidden=k==='y5'?!y:k==='live'?!A().SRV:false}
-  let per=P.per;if(per==='y5'&&!y)per='d30';const s=per==='y5'?y:per==='d30'?rp&&rp.s:lv&&lv.all;
+  const y=Y5[P.sym],rp=P.d.rep,lv=P.d.live;let per=P.per;if(per==='y5'&&!y)per='d30';for(const b of el('fcper').children){const k=b.dataset.p;b.setAttribute('aria-pressed',String(k===per));if(k==='d30')b.textContent=A().SRV?'30 kun':'14 kun';b.hidden=k==='y5'?!y:k==='live'?!A().SRV:false}
+  const s=per==='y5'?y:per==='d30'?rp&&rp.s:lv&&lv.all;
   txt('fcpd',per==='y5'?'2022-yil yanvar — 2026-yil dekabr, oltin. Model har oy faqat oldingi shamlarda moslandi va oʻzi koʻrmagan keyingi oyda tekshirildi: 27,916 prognoz.':per==='d30'?(rp?`Qayta sinov: ${when(rp.from).split(' ')[0]} dan beri har soat boshidagi prognoz, model shu davrni koʻrmagan (${rp.s.n} ta).`:'Qayta sinov hali tayyor emas.'):lv&&lv.all&&lv.all.n?`Jonli: ${lv.all.n} ta prognoz oldindan yozib qoʻyilgan va keyin haqiqiy narx bilan tekshirilgan. Yozuvlar oʻzgartirilmaydi.`:'Jonli hisob hozirgina boshlandi: har soat boshida prognoz yoziladi va muddati oʻtgach tekshiriladi.');
   if(!s||!s.z){set('fcac','');set('fcac2','');return}
   const H=[1,4,24],Z=k=>H.map(h=>rate(s.z[h][k],s.z[h][0])).join('');
-  set('fcac',`<thead><tr><th scope="col">Prognoz</th><th scope="col">1 soat</th><th scope="col">4 soat</th><th scope="col">24 soat</th></tr></thead><tbody><tr class="hi"><th scope="row">80% zona<small>narx zonadan chiqmadi</small></th>${Z(2)}</tr><tr><th scope="row">90% zona<small>narx zonadan chiqmadi</small></th>${Z(3)}</tr><tr class="hi"><th scope="row">Narx darajasi<small>«yetadi / yetmaydi», ishonch 80%+</small></th>${H.map(h=>rate(s.lv[h][3],s.lv[h][2])).join('')}</tr><tr><th scope="row">Yoʻnalish<small>yuqoriga / pastga</small></th>${H.map(h=>s.d&&s.d[h]?rate(s.d[h][1],s.d[h][0]):'<td>—</td>').join('')}</tr></tbody>`);
+  set('fcac',`<thead><tr><th scope="col">Prognoz</th><th scope="col">1 soat</th><th scope="col">4 soat</th><th scope="col">24 soat</th></tr></thead><tbody><tr class="hi"><th scope="row">80% zona<small>narx zonadan chiqmadi</small></th>${Z(2)}</tr><tr><th scope="row">90% zona<small>narx zonadan chiqmadi</small></th>${Z(3)}</tr><tr class="hi"><th scope="row">Narx darajasi<small>«yetadi / yetmaydi», ishonch 80%+</small></th>${H.map(h=>rate(s.lv[h][3],s.lv[h][2])).join('')}</tr>${s.d&&H.some(h=>s.d[h]&&s.d[h][0])?`<tr><th scope="row">Yoʻnalish<small>yuqoriga / pastga</small></th>${H.map(h=>s.d[h]?rate(s.d[h][1],s.d[h][0]):'<td>—</td>').join('')}</tr>`:''}</tbody>`);
   set('fcac2',`<thead><tr><th scope="col">Sham rangi</th><th scope="col">H4</th><th scope="col">D1</th><th scope="col">W1</th></tr></thead><tbody><tr class="hi"><th scope="row">Hamma prognoz</th>${['H4','D1','W1'].map(k=>rate(s.c[k][1],s.c[k][0])).join('')}</tr><tr><th scope="row">Ishonch 80%+</th>${['H4','D1','W1'].map(k=>rate(s.c[k][3],s.c[k][2])).join('')}</tr></tbody>`);
  }
  function journal(){
@@ -139,7 +140,7 @@
  }
  const vis=()=>!!(el('v-prognoz')&&!el('v-prognoz').hidden);
  function render(){
-  mini();if(!vis())return;txt('fcsym',P.sym||'XAUUSD');txt('fcpx',P.px==null?'—':fx(P.px));
+  mini();if(!vis())return;txt('fcpx',P.px==null?'—':fx(P.px));
   const f=FCm(),ok=!!f;for(const id of['fcz','fcc','fcb'])hide(id,!ok);for(const c of document.querySelectorAll('#v-prognoz .fcdep'))c.hidden=!ok;
   if(!ok){hide('fcst',false);hide('fcnw',true);txt('fcst',P.err||'Prognoz hisoblanmoqda…');return}
   main(f);candles(f);levels(f);hours(f);direction();accuracy();journal();txt('fcup',`Yangilandi ${hm(P.at/1e3)}. Har soat boshida yangi prognoz yoziladi va keyin tekshiriladi.`);
@@ -150,10 +151,13 @@
   const o=P.d.o||{},Td=FC.cStart('D1',now())+86400,pd=o.D1!=null&&Td-now()>120?f.up(o.D1,Td):null;
   set('fcmini',`<span class="fmh"><b>Prognoz</b><span class="mute">keyingi 4 soat</span></span><span class="fmz"><b class="n" translate="no">${fx(z[0])}–${fx(z[1])}</b><span class="mute">80% ehtimol: narx shu zonada qoladi</span></span>${pd==null?'':`<span class="fmd"><b class="${pd>=.5?'buy':'sell'}">${pd>=.5?'▲':'▼'} <span>${pc(Math.max(pd,1-pd))}</span></b><span class="mute">${pd>=.5?'kunlik sham yashil yopiladi':'kunlik sham qizil yopiladi'}</span></span>`}`);
  }
+ /* signal kartasi uchun: darajalarga h soat ichida yetish ehtimoli, % (model shu instrument uchun yuklangan boʻlsa) */
+ window.prognozReach=(L,h)=>{if(!(h>.1))return null;const f=P.d&&P.sym===(A().sym&&A().sym())?FCm():null;if(!f)return null;const T=now()+h*3600;if(f.sig(T).k<h*4*.5)return null;return L.filter(v=>v!=null&&isFinite(v)).map(v=>Math.max(1,Math.min(99,Math.round(f.reach(v,T)*100))))};
  /* ---------- ishga tushirish ---------- */
  window.prognozOpen=function(){load(!P.d);render();clearInterval(P.t);clearInterval(P.tk);P.t=setInterval(()=>{if(!vis()){clearInterval(P.t);clearInterval(P.tk);P.t=P.tk=null;return}if(!document.hidden)load()},15e3);P.tk=setInterval(tick,3e3)};
  window.prognozMini=function(){if(vis())return;if(!P.d||P.sym!==A().sym()||Date.now()-P.at>3*60e3)load(true);else{const x=A().bars&&A().bars('M15');if(x&&x.bars&&x.bars.length&&Date.now()-P.pt>5e3)P.px=x.bars[x.bars.length-1].c;mini()}};
  const on=(id,ev,fn)=>{const e=el(id);if(e)e.addEventListener(ev,fn)};
+ on('fsym','change',()=>setTimeout(()=>load(true),0));   // tanlov app.js da #sym ga koʻchiriladi
  on('fchz','click',e=>{const b=e.target.closest('button[data-h]');if(!b)return;P.h=+b.dataset.h;LSS('fch',P.h);render()});
  on('fcper','click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;P.per=b.dataset.p;LSS('fcper',P.per);if(P.d)accuracy()});
  on('fcin','input',e=>{P.own=e.target.value;const f=FCm();if(f)levels(f)});

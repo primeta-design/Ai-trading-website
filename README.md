@@ -83,6 +83,19 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## Prognoz — hamma juftlik va signal kartalarida (v53)
+
+- **Prognoz sahifasida instrument tanlovi:** oltin, kumush, 8 valyuta juftligi, BTC, ETH. Har biri oʻz 30 kunlik qayta sinovi bilan; 5 yillik jadval faqat oltinda.
+- **Signal kartasida TP larga yetish ehtimoli** (Day trade — 4 soat, skalping — 1 soat). Oʻtgan signallarda tekshirildi, foizlar ehtiyotkor tomonda:
+
+| Yetdi (SL hisobga olinmagan) | TP1 model / haqiqiy | TP2 | TP3 |
+| --- | --- | --- | --- |
+| Day trade, 4 soat (1,643 signal) | 56 / 61% | 30 / 34% | 16 / 20% |
+| Skalping, 1 soat (70 signal — kam) | 51 / 64% | 26 / 40% | 11 / 23% |
+
+- **Tezroq yuklash:** maʼlumot manbai aniqlanishi bilan qolgan taymfreymlar darhol soʻraladi (oldin 4 soniyalik navbat kutilardi); bitta taymfreym 3 soniyadan tez qayta soʻralmaydi.
+- Telegram holati matnlari toʻliq tarjima qilindi.
+
 ## Narx prognozi va jonli aniqlik; yarim sham xatosi tuzatildi (v52)
 
 **Prognoz sahifasi (`#prognoz`)** — 5 yillik koʻrilmagan sinovda (2022–2026, oltin) tekshirilgan. Toʻliq: [research/forecast/README.md](research/forecast/README.md).
@@ -104,7 +117,7 @@ Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorag
 
 - **Faqat oltinda signal.** Boshqa 11 juftlikda qoida ustunligi isbotlanmagan (18–22 dekabr jonli: 74 savdo, −33R), shuning uchun u yerda savdo yozilmaydi — faqat tahlil va prognoz. Egasi Sozlama → «Boshqa juftliklarda sinov signallari» dan yoqishi mumkin.
 - **Bayram kalendari** (`LAB.holi`): Rojdestvo, Yangi yil, Good Friday, AQSh bayramlarida erta yopilish — «Bozor yopiq (bayram)».
-- **Tezroq:** OANDA / Bitstamp / MT5 manbasida hamma taymfreym birga yuklanadi (Day kartasi 21 s oʻrniga 2–3 s) va har sham yopilishi bilan yangilanadi.
+- **Tezroq:** OANDA / Bitstamp / MT5 manbasida hamma taymfreym birga yuklanadi (jonli saytda Day kartasi 21 s oʻrniga 6.6–8 s; v53 da yana tezlashdi) va har sham yopilishi bilan yangilanadi.
 - **Signallar sahifasi:** natija qoida va instrument boʻyicha alohida (yangi qoida, eski qoida, skalping, boshqa juftliklar).
 - **Himoya:** Content-Security-Policy va HSTS. Telegram dagi bir martalik tarmoq uzilishi endi xato boʻlib osilib turmaydi.
 

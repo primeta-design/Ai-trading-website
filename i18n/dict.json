@@ -500,7 +500,7 @@
 "Скопировать код бота"
 ],
 "Bot tayyor: {0}. «Botni ulash» ni bosing.": [
-"Bot ready: {0}. Press \"Connect the bot\".",
+"Bot ready: {0}. Press «Connect the bot».",
 "Бот готов: {0}. Нажмите «Подключить бота»."
 ],
 "Bot tili saytdagi til bilan bir xil": [
@@ -1970,6 +1970,10 @@
 "Jonli yangiliklar (TradingView)": [
 "Live news (TradingView)",
 "Новости онлайн (TradingView)"
+],
+"Jonli: 1 ta prognoz oldindan yozib qoʻyilgan va keyin haqiqiy narx bilan tekshirilgan. Yozuvlar oʻzgartirilmaydi.": [
+"Live: 1 forecast was saved in advance and is checked against the real price. Records are never changed.",
+"Вживую: 1 прогноз сохранён заранее и сверяется с реальной ценой. Записи не меняются."
 ],
 "Jonli: {0} ta prognoz oldindan yozib qoʻyilgan va keyin haqiqiy narx bilan tekshirilgan. Yozuvlar oʻzgartirilmaydi.": [
 "Live: {0} forecasts were saved in advance and then checked against the real price. Records are never changed.",
@@ -3743,6 +3747,10 @@
 "Forecast {0}K · Previous {1}K",
 "Прогноз {0}K · Пред. {1}K"
 ],
+"Prognoz:": [
+"Forecast:",
+"Прогноз:"
+],
 "Pullback boshlangan: foydani himoya qiling.": [
 "Pullback started: protect the profit.",
 "Начался откат: защитите прибыль."
@@ -4214,6 +4222,10 @@
 "Server {0}/{1} kuzatadi · bu tugma faqat shu qurilmadagi yangilanish va xabar uchun": [
 "The server watches {0}/{1} · this button only controls updates and alerts on this device",
 "Сервер следит {0}/{1} · эта кнопка управляет только обновлением и уведомлениями на этом устройстве"
+],
+"Serverda TG_TOKEN yoʻq — Railway Variables ga bot tokenini qoʻshing.": [
+"No TG_TOKEN on the server — add the bot token in Railway Variables.",
+"На сервере нет TG_TOKEN — добавьте токен бота в Railway Variables."
 ],
 "Servis → Sozlamalar → Bildirishnomalar": [
 "Tools → Options → Notifications",
@@ -5238,6 +5250,10 @@
 "Uchalasi bir tomonga qaraganda signal qidiriladi.": [
 "A signal is searched for once all three point the same way.",
 "Сигнал ищется, когда все три смотрят в одну сторону."
+],
+"Ulangan ✅ {0} · {1} ta chat": [
+"Connected ✅ {0} · chats: {1}",
+"Подключено ✅ {0} · чатов: {1}"
 ],
 "Ulangan.": [
 "Connected.",
@@ -6323,6 +6339,14 @@
 "price above {0} ({1})",
 "цена выше {0} ({1})"
 ],
+"narx {0} soat ichida yetish ehtimoli — {1} {2}, {3} {4} ({5} hisobga olinmagan).": [
+"chance price gets there within {0} h — {1} {2}, {3} {4} (ignoring {5}).",
+"вероятность дойти за {0} ч. — {1} {2}, {3} {4} (без учёта {5})."
+],
+"narx {0} soat ichida yetish ehtimoli — {1} {2}, {3} {4}, {5} {6} ({7} hisobga olinmagan).": [
+"chance price gets there within {0} h — {1} {2}, {3} {4}, {5} {6} (ignoring {7}).",
+"вероятность дойти за {0} ч. — {1} {2}, {3} {4}, {5} {6} (без учёта {7})."
+],
 "narxni quvmang.": [
 "don’t chase the price.",
 "не догоняйте цену."
@@ -6538,6 +6562,18 @@
 "savdo ochiq": [
 "trade open",
 "сделка открыта"
+],
+"savdo yopilish vaqtigacha yetish ehtimoli — {0} {1} ({2} hisobga olinmagan).": [
+"chance price gets there before the trade closes — {0} {1} (ignoring {2}).",
+"вероятность дойти до закрытия сделки — {0} {1} (без учёта {2})."
+],
+"savdo yopilish vaqtigacha yetish ehtimoli — {0} {1}, {2} {3} ({4} hisobga olinmagan).": [
+"chance price gets there before the trade closes — {0} {1}, {2} {3} (ignoring {4}).",
+"вероятность дойти до закрытия сделки — {0} {1}, {2} {3} (без учёта {4})."
+],
+"savdo yopilish vaqtigacha yetish ehtimoli — {0} {1}, {2} {3}, {4} {5} ({6} hisobga olinmagan).": [
+"chance price gets there before the trade closes — {0} {1}, {2} {3}, {4} {5} (ignoring {6}).",
+"вероятность дойти до закрытия сделки — {0} {1}, {2} {3}, {4} {5} (без учёта {6})."
 ],
 "sayt manzili": [
 "site address",
