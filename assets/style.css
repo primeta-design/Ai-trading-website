@@ -255,9 +255,9 @@ tr.past{opacity:.55}tr.nx td{background:var(--warn);color:var(--wink)}
 
 /* ---------- Grafik va Skalping ---------- */
 #v-grafik,#v-skalping,#v-tradingview{padding-top:16px}
-.gbar{display:grid;gap:10px 12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"s r" "t t";align-items:end;margin-bottom:12px}
+.gbar{display:grid;gap:10px 12px;grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "r";align-items:end;margin-bottom:12px}
 .a-s{grid-area:s}.a-r{grid-area:r}.a-t{grid-area:t}
-@media(min-width:900px){.gbar{grid-template-columns:minmax(0,2fr) auto minmax(0,1fr);grid-template-areas:"s t r"}.a-t .seg{min-width:260px}}
+@media(min-width:900px){.gbar{grid-template-columns:auto minmax(0,220px);grid-template-areas:"t r";justify-content:start}.a-t .seg{min-width:420px}}
 #chart,#schart{position:relative;height:clamp(360px,60vh,660px);border:1px solid var(--line);border-radius:var(--rc);overflow:hidden;background:var(--bg)}
 #cmsg,#smsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:var(--bg);z-index:3}
 #cmsg>div,#smsg>div{max-width:440px;display:grid;gap:12px;justify-items:center}
@@ -689,7 +689,7 @@ table.sgbt th,table.sgbt td{padding:5px 6px;font-size:13.5px}
 .sgses>summary{cursor:pointer;font-weight:600;font-size:14px;padding:4px 0;color:var(--link)}.sgses[open]>summary{color:var(--ink)}.sgses table caption{display:none}
 @media(max-width:699px){
  .sgbar .sgseg{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.sgbar .sgseg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:44px;padding:3px 2px;font-size:13px;line-height:1.2}.sgbar .sgseg .cnt{margin:0;font-size:11.5px}
- .sgsels{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.sgsel select{width:100%;padding:0 4px;font-size:13px}
+ .sgsels{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sgsel select{width:100%;padding:0 8px}
  .sgview{display:none}
 }
 /* jadval */
@@ -792,7 +792,7 @@ td .acp{margin-left:6px}
 .acxr small{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
 @media(min-width:760px){.acx{grid-template-columns:repeat(3,minmax(0,1fr))}.acxd{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}}
 .acw{font-weight:600}.acw.gA{color:var(--buy)}.acw.gD{color:var(--sell)}
-#tpbox p{margin:8px 0}.tpseg{margin:10px 0 4px}.tpseg button{font-size:13.5px;padding:4px 6px;white-space:nowrap}
+.tpbox p{margin:8px 0}.tpseg{margin:10px 0 4px}.tpseg button{font-size:13.5px;padding:4px 6px;white-space:nowrap}
 table.tpt{width:100%;margin:2px 0 4px}table.tpt caption{text-align:left;font-weight:600;font-size:14px;padding:6px 0 2px;color:var(--ink)}
 table.tpt th[scope=col]{font-size:12.5px;font-weight:600;color:var(--mute);line-height:1.25;vertical-align:bottom}
 @media (max-width:480px){table.tpt th[scope=col]{font-size:11.5px;overflow-wrap:anywhere;hyphens:auto}table.tpt th,table.tpt td{padding-left:3px;padding-right:3px}}
@@ -1008,3 +1008,38 @@ table.tpt td.sell{color:var(--sell)}table.tpt td.buy{color:var(--buy)}
 .fcmini .fmz .n{font-size:21px;letter-spacing:-.01em;white-space:nowrap}.fcmini .mute{font-size:13px}.fcmini .fmd{display:flex;gap:8px;align-items:baseline}
 @media(min-width:900px){.fcmini{grid-template-columns:auto minmax(0,1fr) auto}.fcmini .fmh{grid-column:auto;flex-direction:column;gap:2px}.fcmini .fmh::after{display:none}.fcmini .fmd{display:grid;gap:2px;justify-items:end}}
 .enwr{display:grid;gap:10px;margin-top:10px}.enwr h4{margin:0;font-size:15px}
+
+/* ---------- v56: oltin zonasi bloki, narx chizigʻi, qadamlar, reja tanlovi ---------- */
+.znb{display:grid;gap:8px;padding:14px;border-radius:12px;background:var(--zone)}
+.znh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
+.znt{font:700 16px/1.3 Inter,sans-serif}
+.znt.buy,.znv.buy{color:var(--buy)}.znt.sell,.znv.sell{color:var(--sell)}
+.znv{font-size:clamp(23px,6.9vw,30px);line-height:1.1;letter-spacing:-.02em}
+.znd{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0;color:var(--mute);font-size:15px}
+.znd b{color:var(--ink)}
+.znbar{position:relative;height:12px;margin:10px 9px 2px;border-radius:99px;background:var(--line)}
+.znbar i{position:absolute;top:0;bottom:0;background:var(--line)}
+.znbar i.buy,.znbar i.g{background:color-mix(in srgb,var(--buy) 62%,var(--zone))}
+.znbar i.sell,.znbar i.r{background:color-mix(in srgb,var(--sell) 62%,var(--zone))}
+.znbar i.m{background:color-mix(in srgb,var(--buy) 26%,var(--zone))}
+.znbar i.buy,.znbar i.sell{border-radius:99px}
+.znbar i:first-child:not(.buy):not(.sell){border-radius:99px 0 0 99px}
+.znbar i:nth-last-child(2):not(.buy):not(.sell){border-radius:0 99px 99px 0}
+.znbar b{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);transition:left .6s ease}
+.znx{position:relative;height:18px;margin:0 9px;color:var(--mute);font-size:12.5px;line-height:18px}
+.znx span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.znx span.l{transform:translateX(-9px)}.znx span.r{transform:translateX(calc(-100% + 9px))}
+.zns{display:grid;gap:5px;margin:4px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--mute)}
+.zns li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px;align-items:baseline}
+.zns li::before{content:"";width:9px;height:9px;border:2px solid var(--mute);border-radius:50%;justify-self:center}
+.zns li.ok::before{content:"✓";width:auto;height:auto;border:0;color:var(--buy);font-weight:700}
+.zns li.cur{color:var(--ink);font-weight:600}.zns li.cur::before{background:var(--cob);border-color:var(--cob)}
+@media(prefers-reduced-motion:reduce){.znbar b{transition:none}}
+.fcs{font:700 17px/1.2 "Space Grotesk",Inter,sans-serif}
+.plo{display:grid;gap:10px}
+.plo button{display:grid;gap:3px;justify-items:start;align-content:start;height:auto;min-height:var(--h);padding:12px 14px;border:2px solid transparent;border-radius:12px;background:var(--zone);color:var(--ink);text-align:left;white-space:normal;font-weight:500}
+.plo button:hover:not(:disabled){background:var(--zone2)}
+.plo button[aria-checked=true]{border-color:var(--cob);background:var(--bg)}
+.plo b{font-size:16px}.plo span{font-size:14.5px;line-height:1.4}.plo small{font-size:13px;color:var(--mute);line-height:1.4}
+@media(min-width:900px){.plo{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.st tr.on th,.st tr.on td{font-weight:700}

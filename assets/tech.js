@@ -142,7 +142,7 @@
      <div class="txfam">${fam}</div>${spl}
      <ul class="txfl">${rows}</ul>${atl}${evSum(M, sym)}
      <p class="mute txnote">Bu — hozirgi holatning tavsifi, bashorat emas. Bir oiladagi indikatorlar bir xil narsani oʻlchaydi, shuning uchun «9 ta oʻsish» 9 ta mustaqil tasdiq emas.</p>
-     <p class="mute txnote">Robotning 2026-yil iyul–dekabrdagi 208 ta Day trade va 124 ta skalp savdosida kirish paytidagi kelishuv TP1 ehtimolini ishonchli oshirmadi (koʻp sinov nazorati bilan tekshirildi), shuning uchun ballga qoʻshilmaydi.</p>`;
+     <p class="mute txnote">Kirish paytidagi kelishuv natijani ishonchli yaxshilamadi (2026-yil iyul–dekabr savdolarida tekshirildi), shuning uchun signalga taʼsir qilmaydi.</p>`;
   }
   function card() {
     const box = $('texnik'); if (!box || !IND) return;

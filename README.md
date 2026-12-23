@@ -1,38 +1,38 @@
 # AI treyding tahlilchisi
 
-Forex, oltin va kripto uchun jonli grafik va tahlil paneli. Telefonda ham, kompyuterda ham ishlaydi, ilova sifatida bosh ekranga oʻrnatiladi.
+Faqat **oltin (XAUUSD)** uchun signal: kirish zonasi oldindan, signal, foydani qulflash xabari, jonli grafik va narx prognozi. Telefonda ham, kompyuterda ham ishlaydi, ilova sifatida bosh ekranga oʻrnatiladi.
 
 **Sayt:** https://primeta-design.github.io/Ai-trading-website/
 
 ## Boʻlimlar
 
-| Tab | Nima bor |
+| Sahifa | Nima bor |
 | --- | --- |
-| **Asosiy** | Birinchi ochilishda 3 qadamli sozlash (kalit, balans va risk, bildirishnoma). Keyin: ochiq savdolar, «Bugun» kartasi (kunlik natija va zarar limiti), ikki robot (Intraday M15 va Skalp M1), skaner (3–4 juftlik), bugungi reja, oxirgi xabarlar, iqtisodiy taqvim va yangiliklar. |
-| **Grafik** | Intraday robot: M15/H1/H4/D1 jonli grafik, indikator qatlamlari, «Texnik oʻqish» kartasi, setap, lot va konfluens. «TradingView» tugmasi bilan TradingViewʼning toʻliq grafigiga oʻtiladi. |
-| **Skalping** | Skalp robot: M1/M5 grafik, Fibonacci OTE setapi, lot, uchta TP. «TradingView» koʻrinishi ham bor. |
-| **AI tahlil** | Claude bilan skrinshot tahlili, «Signal va lot» kalkulyatori (kalitsiz ham ishlaydi), fundamental tahlil. |
-| **Jurnal** | Toʻrt boʻlim: **Savdolarim** (jurnal, balans egri chizigʻi, sessiya/kun/tur boʻyicha natija, MT5 hisobotini import qilish), **Robot** (robot topgan har setapning avtomatik natijasi), **Backtest** (robotni oʻtgan shamlarda sinash), **Mashq** (oʻtgan kunni sham-sham ochib, pulsiz BUY/SELL mashqi). |
-| **Sozlama** (tepadagi ⚙ tugma) | Twelve Data va Claude kalitlari, balans, risk va kunlik himoya, ogohlantirish chegaralari, skalp sozlamalari, skaner juftliklari, Telegram bot, MT5 koʻrsatkichi, ilovani oʻrnatish. |
+| **Oltin signali** (birinchi sahifa) | Kelayotgan BUY/SELL zonasi va masofa, signal, SL, foydani qulflash narxi, nishon, lot va xarajat, ochiq savdolar kuzatuvi, kunlik himoya. |
+| **Bugun** | Oltinga taʼsir qiladigan (USD) yangiliklar va ssenariylar, kun yoʻnalishi, robotning ochiq savdolari. |
+| **Prognoz** | Narx 1/4/24 soatda chiqmaydigan zona, darajaga yetish ehtimoli, sham qanday yopilishi va shu prognozlarning tekshirilgan aniqligi. |
+| **Grafik** | M1–D1 jonli grafik: zona va savdo darajalari, xohlasangiz OB/FVG/likvidlik qatlamlari, indikatorlar, TradingView koʻrinishi. |
+| **Signallar tahlili** | Har signal va natijasi (pips), qoida boʻyicha hisob, «nega 10 pips olib yopib boʻlmaydi». |
+| **Strategiyalar** | Oltin tadqiqotlari va strategiyalar laboratoriyasi. |
+| **Jurnal** | Savdolaringiz, backtest, mashq, MT5 hisobotini import qilish. |
+| **Sozlama** | Balans, risk, foydani olish rejasi, broker xarajatlari, xabarlar, Telegram, MT5, til. |
 
-Eski havolalar ishlayveradi: `#signal` → AI tahlil, `#tradingview` → Grafik (TradingView koʻrinishi).
+Eski havolalar ishlayveradi: `#tradingview` → Grafik (TradingView koʻrinishi), `#skalping` → Oltin signali.
 
 ## Nima qiladi
 
 - **Jonli grafik** — Twelve Data narxlari bilan TradingView Lightweight Charts™ shamli grafigi (M15, H1, H4, D1).
 - **Avto-tahlil (SMC / ICT / SNR / CRT)** — bozor tuzilmasi (BOS, CHoCH), order block, FVG, likvidlik (EQH/EQL, PDH/PDL, Osiyo high/low), sweep, premium/discount, OTE, CRT va kill zone grafikda avtomatik chiziladi va konfluens bali hisoblanadi.
-- **Skalping tabi** — M1/M5 grafikda Fibonacci OTE (0.618–0.79) va M1 CHoCH tasdigʻi, EMA 9/21/50, qaytish chuqurligi va spred xarajati boʻyicha sifat filtri bilan skalp setapi: kirish, SL, uchta TP (Fib 0, −0.27, −0.618 yoki olinmagan likvidlik), bal (80 dan oshmaydi), lot, marja va kunlik zarar limiti. Sweep, OB/FVG, kill zone, yumaloq daraja va R:R maʼlumot uchun koʻrsatiladi.
 - **Ochiq savdoni kuzatish** — «Savdoga kirdim» bosilgach (yoki «+ Savdo qoʻshish» bilan oʻz savdongizni qoʻshsangiz) robot savdoni kuzatadi: limit order ochildimi, BE, TP1 da yarmini yopish, TP2, trailing stop, teskari CHoCH, vaqt stopi, kill zone tugashi, yangilik — har biri boʻyicha xabar beradi va «keyin nima boʻladi» tahlilini koʻrsatadi. Yopilgan savdo jurnalga yoziladi.
 - **Lot va risk kalkulyatori** — balans va risk foiziga qarab lot, SL/TP masofasi, foyda va R:R. Cent (USC) hisoblar ham qoʻllanadi.
 - **Claude AI tahlili (ixtiyoriy)** — jonli shamlar yoki TradingView/MT5 skrinshotini Claude tekshiradi, internetdan iqtisodiy taqvim va yangiliklarni qidiradi.
 - **TradingView** — Grafik va Skalping tablarida TradingViewʼning toʻliq grafigi, Asosiy tabda iqtisodiy taqvim va jonli yangiliklar.
-- **Ogohlantirishlar** — bal chegaradan oshsa, narx kirish zonasiga kelsa, skalp tasdigʻi chiqsa, ochiq savdoda biror narsa oʻzgarsa, kill zone boshlansa yoki muhim yangilikka 15 daqiqa qolsa: ovoz va telefon bildirishnomasi.
+- **Ogohlantirishlar** — narx zonaga yaqinlashsa, signal chiqsa, foydani qulflash (SL ni surish) vaqti kelsa, ochiq savdoda biror narsa oʻzgarsa, kill zone boshlansa yoki muhim yangilikka 15 daqiqa qolsa: ovoz va telefon bildirishnomasi.
 - **Claudesiz ham ishlaydi** — grafik, avto-tahlil, skalping, savdo kuzatuvi va lot hisobi uchun faqat bepul Twelve Data kaliti kerak. Fundamental tahlil boʻlmasa, bal texnik shartlardan hisoblanadi.
 - **Jurnal** — savdo natijalarini belgilab, haqiqiy yutuq foizini koʻrasiz. Faylga yuklab olish va tiklash mumkin.
 - **Robot statistikasi** — robot topgan har setap virtual savdo sifatida sinaladi (limit kirish, robotning boshqaruv rejasi bilan chiqish): bal, sessiya va robot boʻyicha TP1 foizi va oʻrtacha R.
 - **Backtest** — robot oʻtgan shamlarda qadam-baqadam yuradi (fon oqimida, sahifa qotmaydi): intraday 5000 tagacha M15, skalp 5000 tagacha M1 sham (serverda ulangan juftliklarda 12 000–28 000 tagacha). Har savdodan spred ayiriladi; natija «Natijani toʻgʻri oʻqish» blokida tasodifiy kirish bilan solishtiriladi.
 - **Kunlik himoya** — kunlik zarar limiti (%), kuniga savdo soni, ketma-ket stopdan keyin tanaffus. Limitga yetsangiz ogohlantiradi.
-- **Skaner** — tanlangan 3 tagacha juftlik M15 da kuzatiladi; bal chegaradan oshsa xabar beradi.
 - **Bugungi reja** — H4/H1/M15 trendi, kechagi va Osiyo high/low, premium/discount, sessiyalar vaqti, muhim yangiliklar.
 - **Mashq** — oʻtgan kunning tasodifiy joyi ochiladi, keyingi shamlar yashirin: BUY/SELL qilib, natijani koʻrasiz.
 - **MT5 importi** — MT5 «Tarix → Hisobot (HTML)» faylidan yopilgan pozitsiyalar jurnalga qoʻshiladi.
@@ -45,8 +45,7 @@ Eski havolalar ishlayveradi: `#signal` → AI tahlil, `#tradingview` → Grafik 
 1. [twelvedata.com](https://twelvedata.com/register) da bepul hisob oching va API kalitini nusxalang.
 2. Saytni oching: **Asosiy** tabdagi sozlash kartasiga kalitni joylang va «Saqlash va tekshirish»ni bosing. Intraday robot oʻzi yoqiladi.
 3. Balans va riskni kiriting («Davom etish»), soʻng bildirishnomalarni yoqing.
-4. Skalp robotni xohlasangiz Asosiy tabda «Yoqish» bilan yoqing.
-5. Ixtiyoriy: [platform.claude.com](https://platform.claude.com/) da Claude API kaliti yarating va ⚙ Sozlamada kiriting — AI tahlil va yangiliklar yoqiladi.
+4. Ixtiyoriy: [platform.claude.com](https://platform.claude.com/) da Claude API kaliti yarating va ⚙ Sozlamada kiriting — AI tahlil va yangiliklar yoqiladi.
 
 Telefonda ilova sifatida oʻrnatish: Android (Chrome) — menyu ⋮ → «Ilovani oʻrnatish»; iPhone (Safari) — Ulashish → «Bosh ekranga».
 
@@ -82,6 +81,35 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 ## Maxfiylik
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
+
+## Faqat oltin: zona oldindan va foydani qulflash (v56)
+
+Foydalanuvchi savoli: «faqat oltin kerak, zona berilsin, foydani 10 pips boʻlsa ham olaylik, faqat yutqazyapmiz». Jonli jurnalni tekshirganda: 15 ta oltin savdosining 12 tasi bir paytda +10 pips va undan koʻp foydada boʻlgan, lekin robot buni qulflashni aytmagan.
+
+**Nima oʻzgardi**
+- **Faqat XAUUSD.** Boshqa instrumentlar, skaner va «sinov signallari» sayt, robot va Telegramdan olib tashlandi (eski yozuvlar bazada qoladi, koʻrsatilmaydi).
+- **Zona oldindan.** D1/H4/H1 bir tomonda boʻlsa, M5 EMA20–EMA50 oraligʻi zona sifatida koʻrsatiladi: chegaralar, masofa (jonli narx, 3 soniyada bir) va qaysi narxda yopilsa kirish boʻlishi. Narx yaqinlashganda sayt va Telegram oldindan xabar beradi (`/zona off` bilan oʻchadi).
+- **Foydani qulflash.** Narx +30 pips boʻlishi bilan (server narxni 3 soniyada bir tekshiradi, sham yopilishini kutmaydi) «SL ni kirishdan +10 pips ga suring» xabari keladi. «Savdoga kirdim» bosilgan savdoda ham shunday.
+- **Uch reja** (Sozlama → Foydani olish rejasi, egasi tanlaydi): tez (+30 → SL +10, sukut), muvozanatli (+60 → SL +10), sabrli (SL surilmaydi). Hammasida nishon 4R, eng koʻpi 4 soat.
+- **Yorilishda kirish va skalping oʻchirildi**: haqiqiy OANDA narxlarida ustunligi yoʻq (skalp: 497 savdo, −0.06R).
+- Natijalar pipsda; halqada doim 90 chiqadigan «bal» oʻrniga shu signalning tarixiy ehtimoli.
+
+**Halol raqamlar** (OANDA M1 bid/ask, 2024-mart … 2026-dekabr, 2.5 pips xarajat; `research/quick`)
+
+| Reja | Savdo | Foydada | Har savdoga oʻrtacha |
+| --- | --- | --- | --- |
+| Tez (+30 → SL +10) | 1 762 | 69.5% | +2.2 pips |
+| Muvozanatli (+60 → SL +10) | 1 462 | 58.1% | +5.7 pips |
+| Sabrli (4R) | 1 199 | 38.4% | +8.2 pips |
+| Har safar +10 pips da yopish | 2 332 | 84.6% | **−2.8 pips** |
+
+Tez reja koʻp yutadi, lekin foydasi kichik va isbotlanmagan (t ≈ 1; 2026-yil ikkinchi yarmi −3.4 pips). 100% ishlaydigan qoida topilmadi va yoʻq.
+
+**Bayram oldi:** bozor bayram sabab 4 soat ichida yopilsa (masalan 24-dekabr NY 13:45, 31-dekabr NY 17:00) yangi savdo ochilmaydi; bozor yopiq paytda sahifa keyingi ochilish vaqtini koʻrsatadi.
+
+**Tuzatilgan xatolar:** spred kengayganda signal toʻxtatadigan filtr aslida ishlamagan (narx notoʻgʻri belgi bilan soʻralgan) — tuzatildi; saytga yangi kirgandan keyin shamlar sekin yangilanardi — tuzatildi; brauzer endi robot yozmagan signalni «hozir kiring» deb koʻrsatmaydi.
+
+Testlar: `research/trend_test.js`, `research/robot_test.js` (soxta bozor bilan toʻliq aylanish: qulf xabari 3 soniya ichida, qulflangan savdo zarar bermaydi, keng spredda signal yoʻq).
 
 ## Tarjimalar toʻliq (v54–v55)
 
@@ -378,7 +406,7 @@ Roʻyxatdagi 248 ta strategiyaning har biri yo alohida qoida (173 ta detektor), 
 - Sahifa: ☰ → **Strategiyalar**. Telegram xabarida «Strategiyalar (tarixda isbotlangan)» qatori.
 - `STRATS=0` — laboratoriyani oʻchirish; `STRATS_DELAY` — birinchi ishga tushish kechikishi (ms, standart 90 000).
 
-## Kripto: Bitstamp (v25)
+## Kripto: Bitstamp (v25, v56 da olib tashlangan)
 
 BTC/USD va ETH/USD shamlari Bitstamp’ning ochiq API’sidan olinadi: kalit kerak emas, limit amalda yoʻq, narx TradingView’dagi `BITSTAMP:BTCUSD` bilan bir xil. OANDA (forex, metall) + Bitstamp (kripto) bilan Twelve Data kerak emas — `TD_KEY` endi ixtiyoriy zaxira. Kriptoni yana Twelve Data’dan olish kerak boʻlsa: `CRYPTO=td`.
 
@@ -422,7 +450,7 @@ Server (`server.js`, `lib/`) saytni ham beradi, shuning uchun Railway manzili as
 
 1. Railway → **New Project → Deploy from GitHub repo** → `Ai-trading-website`.
 2. Shu loyihada **+ New → Database → PostgreSQL**. Sayt servisida **Variables → Add Reference → DATABASE_URL**.
-3. Variables: `TD_KEY` (Twelve Data), `TG_TOKEN` (BotFather), `APP_SECRET` (uzun tasodifiy satr, keyin oʻzgartirmang), `WATCH=XAUUSD`, `SCALP=1`. Batafsil: `env.example`.
+3. Variables: `TD_KEY` (Twelve Data), `TG_TOKEN` (BotFather), `APP_SECRET` (uzun tasodifiy satr, keyin oʻzgartirmang), oʻzgaruvchilar roʻyxati: `env.example`. `WATCH` va `SCALP` v56 dan beri kerak emas — robot faqat oltinni kuzatadi.
 4. **Settings → Networking → Generate Domain**.
 5. **Deployments → View logs** → `BIRINCHI KIRISH KODI` → saytni oching → «Birinchi sozlash».
 6. Eski Apps Script botida `toxtatish` funksiyasini ishga tushiring (bitta token bilan ikki bot ishlay olmaydi).

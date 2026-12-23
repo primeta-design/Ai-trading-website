@@ -1,10 +1,10 @@
 'use strict';
 // AI treyding tahlilchisi — 24/7 server (Railway). Sayt + kirish tizimi + Twelve Data keshi + robot + Telegram bot.
 const express = require('express'), path = require('path'), crypto = require('crypto'), STRAT = require('./lib/strat'), STRATLAB = require('./lib/stratlab');
-const db = require('./lib/db'), S = require('./lib/sec'), BL = require('./lib/botlang'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), FEED = require('./lib/feed'), BITSTAMP = require('./lib/bitstamp'), TODAY = require('./lib/today'), FORECAST = require('./lib/forecast');
+const db = require('./lib/db'), S = require('./lib/sec'), BL = require('./lib/botlang'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), FEED = require('./lib/feed'), TODAY = require('./lib/today'), FORECAST = require('./lib/forecast');
 const ROOT = __dirname, PORT = +process.env.PORT || 8080;
 const log = (...a) => console.log(new Date().toISOString().slice(5, 19).replace('T', ' '), ...a);
-const watch = String(process.env.WATCH || 'XAUUSD').toUpperCase().split(/[,\s]+/).filter(Boolean);
+const watch = ['XAUUSD'];   // v56: robot faqat oltinni kuzatadi (eski WATCH oʻzgaruvchisi va bazadagi roʻyxat eʼtiborga olinmaydi)
 const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
 async function main() {
@@ -24,16 +24,15 @@ async function main() {
   const news = NEWS.make({ log }); news.refresh(true).catch(() => {}); setInterval(() => news.refresh().catch(() => {}), 10 * 60e3).unref();
   // MT5 koʻprigi: kompyuterdagi MT5 ichidagi AITT_Feed EA shamlarni yuboradi. Kalitni sayt egasi Sozlama → MT5 dan yaratadi (bazada faqat xeshi).
   let brain = null, feedHash = await db.kvGet('feed_key'), feedNew = 0;
-  const feedSeed = () => { const w = watch.slice(); if (w.some(x => /^XA[UG]/.test(x))) w.push('EURUSD'); return w; };   // oltin uchun dollar kuchi ham kerak
+  const feedSeed = () => [...watch, 'EURUSD'];   // oltin uchun dollar kuchi (EUR/USD) ham kerak
   async function feedSigs(base) {   // EA grafikda chizadigan faol setaplar
     const rows0 = (await db.q("SELECT id,src,dir,sc,st,rec,feat FROM signals WHERE sym=$1 AND st<>'closed' ORDER BY created_at DESC LIMIT 12", [base])).rows;
     const dd = brain ? brain.LAB.dupMark(rows0.map(x => x.rec)) : new Set(), rows = rows0.filter(x => !dd.has(x.rec) && !(brain && brain.LAB.badRec(x.rec))).slice(0, 6);   // takror va mantiqsiz setaplar grafikda chizilmaydi
     const dp = INS(base).dp, f = v => v == null || !Number.isFinite(+v) || +v <= 0 ? '0' : (+v).toFixed(dp);
     return rows.map(x => { const r = x.rec || {}, ft = x.feat || {}; return [x.id, x.src, x.dir, x.st, x.sc == null ? -1 : x.sc, f(r.e), f(r.sl), f(r.t1), f(r.t2), f(r.t3), f(ft.el), f(ft.eh)].join(' '); });
   }
-  const feed = FEED.make({ log, syms: () => brain ? brain.LAB.TD : {}, seed: feedSeed, sigs: feedSigs });
-  const bits = process.env.CRYPTO === 'td' ? null : BITSTAMP.make();
-  const mk = MKT.make({ key: process.env.TD_KEY, daily: +process.env.TD_DAILY || 800, perMin: +process.env.TD_PER_MIN || 8, log, init: tdInit, oanda, crypto: bits, feed,
+  const feed = FEED.make({ log, syms: () => brain ? Object.assign({ EURUSD: 'EUR/USD' }, brain.LAB.TD) : {}, seed: feedSeed, sigs: feedSigs });
+  const mk = MKT.make({ key: process.env.TD_KEY, daily: +process.env.TD_DAILY || 800, perMin: +process.env.TD_PER_MIN || 8, log, init: tdInit, oanda, feed,
     onCount: v => { if (Date.now() - tdSave > 3e4 || v.n % 10 === 0) { tdSave = Date.now(); db.kvSet('td_budget', v).catch(() => {}); } } });
 
   // ---------- signal matnlari (har foydalanuvchiga oʻz tilida: users.prefs.lang) ----------
@@ -56,15 +55,38 @@ async function main() {
     try { const { rows } = await brain.stats(); ACC = { at: Date.now(), f: brain.LAB.accMk(rows.filter(x => !x.dup && !x.bad).map(x => x.rec)) }; }
     catch (e) { ACC.at = Date.now() - 24e4; if (!ACC.f) ACC.f = brain.LAB.accMk([]); }
   }
-  const accOf = r => { const f = ACC.f || (brain ? brain.LAB.accMk([]) : null); return f ? f({ e: r.e, sl: r.sl0 != null ? r.sl0 : r.sl, t1: r.t1, mode: r.src === 'scalp' ? 'scalp' : 'swing', sym: r.sym, mkt: r.opened != null && r.opened === r.created, eng: r.eng }) : null; };
+  const accOf = r => { const f = ACC.f || (brain ? brain.LAB.accMk([]) : null); return f ? f({ e: r.e, sl: r.sl0 != null ? r.sl0 : r.sl, t1: r.t1, mode: r.src === 'scalp' ? 'scalp' : 'swing', sym: r.sym, mkt: r.opened != null && r.opened === r.created, eng: r.eng, pl: r.pl }) : null; };
   function accLine(r, l) {
     const a = accOf(r); if (!a) return '';
+    if (r.pl) return T(l, r.pl === 'p' ? 'accP' : 'accL', Math.round(a.p * 100), a.n, Math.round(a.rand * 100), a.be != null ? Math.round(a.be * 100) : '—');
     return a.n && a.be != null ? T(l, 'acc', Math.round(a.p * 100), a.g, T(l, 'acc' + a.g), a.n, Math.round(a.rand * 100), Math.round(a.be * 100)) : a.n ? T(l, 'acc', Math.round(a.p * 100), a.g, T(l, 'acc' + a.g), a.n, Math.round(a.rand * 100), '—') : T(l, 'accNo', Math.round(a.p * 100), a.g, T(l, 'acc' + a.g));
   }
   // v51: masofa pipsda (indeks va kriptoda — punktda) va ushlash chegarasi
   const pps = (r, x, l) => { const I = INS(r.sym), d = x == null ? null : Math.abs(x - r.e); return d == null || !(I.pip > 0) ? '' : ` (${I.pt ? fm(d, r.sym) + ' ' + T(l, 'pts') : (d / I.pip >= 10 ? Math.round(d / I.pip) : (d / I.pip).toFixed(1)) + ' pips'})`; };
   const holdLine = (r, l) => !(r.om > 0) ? '' : T(l, 'hold', r.om === 60 ? T(l, 'hr1') : r.om > 60 && r.om % 60 === 0 ? T(l, 'hrs', r.om / 60) : T(l, 'mins', r.om));
+  // v56: natija pipsda ham (spred ayirilgan) — savdogar uchun R dan tushunarliroq
+  const pipsR = r => { const I = INS(r.sym); if (r.R == null || !(I.pip > 0) || I.pt || !brain) return ''; const v = brain.LAB.pipsNet(r); return (v >= 0 ? '+' : '−') + Math.round(Math.abs(v)) + ' pips'; };
+  const resTxt = r => { const p = pipsR(r); return p ? `${p} (${rfm(r.R)})` : rfm(r.R); };
+  const resKey = r => 'res_' + (r.pl && r.res === 'tp1' ? 'lock' : r.res);
+  const PL = r => (brain && brain.TREND.PLAN[r.pl]) || { at: 30, lk: 10 };
+  // v56: oltin signali matni — zona, SL, foydani qulflash narxi va nishon
+  function goldText(id, r, f, l, v, p) {
+    const s = r.sym, sl0 = r.sl0 != null ? r.sl0 : r.sl;
+    return [
+      `${T(l, r.dir === 'buy' ? 'buy' : 'sell')} <b>${s}</b> · ${T(l, 'gold')}`,
+      T(l, 'entMkt', fm(r.e, s)) + (f && f.el != null ? T(l, 'zone', fm(f.el, s), fm(f.eh, s)) : ''),
+      `SL <b>${fm(sl0, s)}</b>${pps(r, sl0, l)}`,
+      r.lk != null ? T(l, 'lockAt', fm(r.t1, s), fm(r.lk, s), PL(r).at, PL(r).lk) : '',
+      T(l, 'target', fm(r.t3 != null ? r.t3 : r.t1, s), pps(r, r.t3 != null ? r.t3 : r.t1, l)) + (r.om > 0 ? ' · ' + T(l, 'holdMax', r.om % 60 === 0 ? T(l, r.om === 60 ? 'hr1' : 'hrs', r.om / 60) : T(l, 'mins', r.om)) : ''),
+      p.lot === false ? '' : lotLine(r, v, l),
+      T(l, 'whyZone'), accLine(r, l),
+      f && f.news ? T(l, 'news', esc(f.news.cur + ' ' + f.news.title), f.news.m >= 0 ? T(l, 'inM', f.news.m) : T(l, 'agoM', -f.news.m)) : '',
+      f && f.usd ? T(l, 'usd', T(l, f.usd.eur === 'up' ? 'usdUp' : 'usdDn'), T(l, f.usd.ok ? 'fit' : 'nofit')) : '',
+      `${esc(BL.ses(l, (f && f.ses) || ''))} · #${id}`,
+    ].filter(Boolean).join('\n');
+  }
   function sigText(id, r, f, l = 'uz', v = null, p = {}) {
+    if (r.pl) return goldText(id, r, f, l, v, p);
     const s = r.sym, up = r.dir === 'buy';
     return [
       `${T(l, up ? 'buy' : 'sell')} <b>${s}</b> · ${T(l, r.src === 'scalp' ? 'scalp' : 'intra')} · ${T(l, 'score')} <b>${r.sc == null ? '—' : Math.round(r.sc)}</b>`,
@@ -83,11 +105,11 @@ async function main() {
   }
   const why = (r, l) => T(l, r.res === 'exp' ? 'whyExp' : r.res === 'nodata' ? 'whyNo' : 'whySkip');
   // Telegram xabarida holat qatori: zona faol / narx zonaga kirdi / bekor / yopildi — xabar oʻzi tahrirlanib boradi
-  const stLine = (r, l = 'uz') => r.st === 'pending' ? T(l, 'stPend') : r.st === 'open' ? T(l, r.opened === r.created ? 'stOpenMkt' : 'stOpen') : r.R == null ? T(l, 'stMiss', why(r, l)) : T(l, 'stDone', T(l, 'res_' + r.res) || r.res, rfm(r.R));
+  const stLine = (r, l = 'uz') => r.st === 'pending' ? T(l, 'stPend') : r.st === 'open' ? (r.lk != null && r.fl && r.fl.tp1 ? T(l, 'stLock', fm(r.sl, r.sym)) : T(l, r.opened === r.created ? 'stOpenMkt' : 'stOpen')) : r.R == null ? T(l, 'stMiss', why(r, l)) : T(l, 'stDone', T(l, resKey(r)) || r.res, resTxt(r));
   // Telegramga ulangan foydalanuvchilar: til, chegara, xabar sozlamalari va saytdagi balans/risk
   async function chats() {
     const rows = (await db.q("SELECT t.chat_id, u.id AS uid, u.prefs, d.data->'set'->'v'->'v' AS v FROM tg t JOIN users u ON u.id=t.user_id LEFT JOIN docs d ON d.user_id=u.id")).rows;
-    return rows.map(x => { const p = Object.assign({ thr: 90, sthr: 75, lot: true, cx: true, all: false }, x.prefs || {}); return { c: String(x.chat_id), uid: x.uid, p, l: BL.lang(p.lang), v: x.v && typeof x.v === 'object' ? x.v : null }; });
+    return rows.map(x => { const p = Object.assign({ thr: 90, sthr: 75, lot: true, cx: true, all: false, zn: true }, x.prefs || {}); return { c: String(x.chat_id), uid: x.uid, p, l: BL.lang(p.lang), v: x.v && typeof x.v === 'object' ? x.v : null }; });
   }
   // v44: shu chatga shu instrument/manba/yoʻnalishda allaqachon yuborilgan va hali yopilmagan signal bormi (foydalanuvchi «Kirmadim» yoki «Oʻtkazib yubordim» deb belgilamagan boʻlsa).
   // Boʻlsa yangisi takror: yuborilmaydi — bir yoʻnalishda xavf ikki-uch baravar yigʻilmasin. Yuborilmagan (chegaradan past) signal yangisini toʻsmaydi.
@@ -99,8 +121,8 @@ async function main() {
     const msgs = [];
     for (const c of await chats()) {   // saytdagi «Ogohlantirishlar» chegarasi boʻyicha: intraday — thr, skalp — sthr
       const lim = rec.src === 'scalp' ? Math.min(80, +c.p.sthr) : rec.eng === 'trend' ? Math.min(90, +c.p.thr) : +c.p.thr; if ((rec.sc || 0) < lim) continue;
-      const a = accOf(rec);   // ustunligi koʻrinmagan (C, D) setaplar saytda saqlanadi; Telegramga faqat «hammasi» yoqilgan boʻlsa
-      if (c.p.all !== true && a && (a.g === 'C' || a.g === 'D')) {
+      const a = accOf(rec);   // ustunligi koʻrinmagan (C, D) setaplar saytda saqlanadi; Telegramga faqat «hammasi» yoqilgan boʻlsa. v56: oltin signali (reja bilan) doim yuboriladi — yangilik xavfi boʻlsa ball 50 bilan toʻsiladi
+      if (!rec.pl && c.p.all !== true && a && (a.g === 'C' || a.g === 'D')) {
         if (!c.p.hn) { c.p.hn = true; await db.q('UPDATE users SET prefs = prefs || $2::jsonb WHERE id=$1', [c.uid, JSON.stringify({ hn: true })]); await tg.send(c.c, T(c.l, 'held')); }
         continue;
       }
@@ -122,60 +144,81 @@ async function main() {
     if (!tg || !tg.me() || !msgs || !msgs.length) return; const C = new Map((await chats()).map(x => [x.c, x]));
     for (const m of msgs) { const c = C.get(String(m.c)), l = c ? c.l : 'uz', [d, s] = head(rec, l); await tg.send(m.c, T(l, 'fill', id, d, s, fm(rec.e, rec.sym), fm(rec.sl, rec.sym)), undefined, m.m); }
   }
+  // v56: foyda qulflandi — «SL ni suring» xabari (savdoga kirmaganini belgilaganlarga yuborilmaydi)
+  async function onLock({ id, rec, msgs, feat, marks }) {
+    await editStatus(id, rec, feat, msgs, marks);
+    if (!tg || !tg.me() || !msgs || !msgs.length) return;
+    const C = new Map((await chats()).map(x => [x.c, x])), P = PL(rec);
+    for (const m of msgs) {
+      const c = C.get(String(m.c)), l = c ? c.l : 'uz', mk2 = c && marks && marks[c.uid] ? marks[c.uid].m : ''; if (mk2 === 'no' || mk2 === 'miss') continue;
+      const [d, s] = head(rec, l); await tg.send(m.c, T(l, 'lockNow', id, d, s, P.at, fm(rec.sl, rec.sym), P.lk), undefined, m.m);
+    }
+  }
+  // v56: zona oldindan — narx zonaga yaqinlashdi (kirish signali emas)
+  async function onZone(z) {
+    if (!tg || !tg.me() || z.news) return; const up = z.dir === 'buy', I = INS(z.sym);
+    for (const c of await chats()) { if (c.p.zn === false) continue;
+      await tg.send(c.c, T(c.l, 'zoneSoon', up ? 'BUY' : 'SELL', z.sym, fm(z.lo, z.sym), fm(z.hi, z.sym), fm(z.price, z.sym), z.dist > 0 ? T(c.l, 'zoneAway', Math.max(1, Math.round(z.dist / I.pip))) : T(c.l, 'zoneIn'), fm(z.trg, z.sym), T(c.l, up ? 'above' : 'below'))); }
+  }
   async function onResult({ id, rec, msgs, feat, marks }) {
     await editStatus(id, rec, feat, msgs, marks);
     if (!tg || !tg.me() || !msgs || !msgs.length) return;
     const C = new Map((await chats()).map(x => [x.c, x]));
     for (const m of msgs) {
       const c = C.get(String(m.c)), l = c ? c.l : 'uz', [d, s] = head(rec, l);
-      if (rec.opened && rec.R != null) await tg.send(m.c, T(l, 'result', id, d, s, T(l, 'res_' + rec.res) || rec.res, rfm(rec.R)), undefined, m.m);
+      if (rec.opened && rec.R != null) await tg.send(m.c, T(l, 'result', id, d, s, T(l, resKey(rec)) || rec.res, resTxt(rec)), undefined, m.m);
       else if (!rec.opened && (!c || c.p.cx !== false)) await tg.send(m.c, T(l, 'cancel', id, d, s, why(rec, l)), undefined, m.m);   // zona bekor — limit orderni oʻchirish uchun
     }
   }
+  // Kunlik xulosa: bugungi oltin signallari (pips) + yangi qoidaning boshidan hisobi + keyingi 24 soat zonasi
+  const pipSum = a => { const v = Math.round(a.reduce((x, r) => x + brain.LAB.pipsNet(r), 0)); return (v >= 0 ? '+' : '−') + Math.abs(v) + ' pips'; };
   async function onDigest() {
     if (!tg || !tg.me()) return;
-    const { rows, sum } = await brain.stats(), b = sum.byB, since = Date.now() - 864e5, d24 = rows.filter(x => !x.dup && !x.bad && +new Date(x.created_at) >= since);
-    const day = { n: d24.length, f: d24.filter(x => x.rec.opened != null).length, s: d24.reduce((a, x) => a + (+x.r || 0), 0) };
-    let fz = null; try { const s0 = watch.includes('XAUUSD') ? 'XAUUSD' : watch[0], q = await forecast.brief(s0); if (q.z[24]) fz = [s0, fm(q.z[24][0], s0), fm(q.z[24][1], s0)]; } catch (e) {}   // v52: kunlik xulosada keyingi 24 soat zonasi
-    for (const c of await chats()) {
-      const l = c.l, line = k => b[k] && b[k].done ? T(l, 'digRow', k, b[k].done, Math.round(b[k].win * 100), rfm(b[k].sum)) : null;
-      await tg.send(c.c, [T(l, 'digest', day.n, day.f, rfm(+day.s)), T(l, 'digest2', sum.all.done, rfm(sum.all.sum), sum.dd), ...['90+', '75–89', '60–74', '60 dan past'].map(line).filter(Boolean), ...(fz ? [T(l, 'digFc', ...fz)] : [])].join('\n'));
-    }
+    const { rows } = await brain.stats(), since = Date.now() - 864e5, L = rows.filter(x => !x.dup && !x.bad).map(x => x.rec), done = r => r.st === 'closed' && r.R != null, won = r => r.R > 0;
+    const d1 = L.filter(r => done(r) && r.xt >= since), G = L.filter(r => r.pl && done(r)), n = L.filter(r => r.created >= since).length;
+    let fz = null; try { const s0 = watch[0], q = await forecast.brief(s0); if (q.z[24]) fz = [s0, fm(q.z[24][0], s0), fm(q.z[24][1], s0)]; } catch (e) {}   // v52: kunlik xulosada keyingi 24 soat zonasi
+    for (const c of await chats()) { const l = c.l;
+      await tg.send(c.c, [T(l, 'digest', n, d1.length, pipSum(d1), d1.filter(won).length), G.length ? T(l, 'digest2', G.length, G.filter(won).length, pipSum(G)) : '', ...(fz ? [T(l, 'digFc', ...fz)] : [])].filter(Boolean).join('\n')); }
   }
-  { const w = await db.kvGet('watch'); if (Array.isArray(w) && w.length) watch.splice(0, watch.length, ...w); }
-  let entryMode = (await db.kvGet('entry_mode')) === 'zone' ? 'zone' : 'auto';   // Day trade kirish usuli: auto — bal ≥75 boʻlsa darhol, zone — doim zonani kutadi
-  let testSig = (await db.kvGet('test_sig')) === true;   // v52: ustunligi isbotlanmagan juftliklarda (oltindan boshqa) robot savdo yozadimi — sukut boʻyicha yoʻq
-  brain = BRAIN.make({ db, mk, news, log, watch, scalp: process.env.SCALP !== '0', entry: () => entryMode, test: () => testSig, onNew, onResult, onFill, onDigest });
+  let goldPlan = String((await db.kvGet('gold_plan')) || 'q');   // v56: chiqish rejasi — q (tez foyda, sukut), b (muvozanatli), p (sabrli); egasi Sozlamada tanlaydi
+  brain = BRAIN.make({ db, mk, news, log, watch, scalp: process.env.SCALP_RESEARCH === '1', plan: () => goldPlan, onNew, onResult, onFill, onLock, onZone, onDigest });
   const today = TODAY.make({ mk, news, db, LAB: brain.LAB, log, watch: () => watch });
   // v52: narx prognozi (zona, darajaga yetish, sham yopilishi) va uning jonli tekshiruvi
-  const forecast = FORECAST.make({ db, mk, oanda, crypto: bits, news, curOf: s => NEWS.CUR[s] || ['USD'], FC: brain.FC, LAB: brain.LAB, TREND: brain.TREND, log, watch: () => watch });
+  const forecast = FORECAST.make({ db, mk, oanda, news, curOf: s => NEWS.CUR[s] || ['USD'], FC: brain.FC, LAB: brain.LAB, TREND: brain.TREND, log, watch: () => watch });
   // Strategiyalar laboratoriyasi: limitsiz manbadagi hamma instrumentlar + kuzatuvdagilar (Twelve Data hisobidan ham)
-  const strat = STRATLAB.make({ db, mk, oanda, crypto: bits, LAB: brain.LAB, log, list: () => Object.keys(brain.LAB.TD).filter(s => mk.free(brain.LAB.TD[s]) || watch.includes(s)) });
+  const strat = STRATLAB.make({ db, mk, oanda, LAB: brain.LAB, log, list: () => watch.slice() });
   brain.setStrats(strat);
 
   async function mark(id, uid, m, l = 'uz') {
     await db.q(`UPDATE signals SET marks = CASE WHEN $3='' THEN marks - $2 ELSE marks || jsonb_build_object($2::text, jsonb_build_object('m',$3::text,'at',$4::bigint)) END WHERE id=$1`, [id, String(uid), m, Date.now()]);
     return T(l, { in: 'mkIn', no: 'mkNo', miss: 'mkMiss', '': 'mkOff' }[m]);
   }
-  const sigOut = (x, uid) => { const r = x.rec, f = x.feat || {}; return { id: x.id, key: r.key, web: !!f.web, src: x.src, sym: x.sym, dir: x.dir, sc: x.sc, st: x.st, res: x.res, R: x.r, e: r.e, sl: r.sl, sl0: r.sl0, t1: r.t1, t2: r.t2, t3: r.t3, t: r.created, opened: r.opened, xt: r.xt, exit: r.exit, mk: r.opened != null && r.opened === r.created, em: f.em || null, eng: r.eng || null, om: r.om || null, pm: r.pm || null, el: f.el != null ? f.el : null, eh: f.eh != null ? f.eh : null, model: r.model, ses: f.ses || '', kz: r.kz, fl: r.fl || {}, ind: f.ind ? [f.ind.n_ok, f.ind.n_all] : null, stb: f.st ? { b: f.st.b, a: f.st.a || [], o: f.st.o || [], m: f.st.m || [], sc0: f.st.sc0, nm: Object.fromEntries([...(f.st.a || []), ...(f.st.o || [])].map(id => [id, STRAT.CAT[id] ? STRAT.CAT[id].name : id])) } : null, mark: x.marks && x.marks[uid] ? x.marks[uid].m : '', dup: !!x.dup, bad: !!x.bad }; };
+  const sigOut = (x, uid) => { const r = x.rec, f = x.feat || {}; return { id: x.id, key: r.key, web: !!f.web, src: x.src, sym: x.sym, dir: x.dir, sc: x.sc, st: x.st, res: x.res, R: x.r, e: r.e, sl: r.sl, sl0: r.sl0, t1: r.t1, t2: r.t2, t3: r.t3, t: r.created, opened: r.opened, xt: r.xt, exit: r.exit, mk: r.opened != null && r.opened === r.created, em: f.em || null, eng: r.eng || null, pl: r.pl || null, lk: r.lk != null ? r.lk : null, om: r.om || null, pm: r.pm || null, el: f.el != null ? f.el : null, eh: f.eh != null ? f.eh : null, model: r.model, ses: f.ses || '', kz: r.kz, fl: r.fl || {}, ind: f.ind ? [f.ind.n_ok, f.ind.n_all] : null, stb: f.st ? { b: f.st.b, a: f.st.a || [], o: f.st.o || [], m: f.st.m || [], sc0: f.st.sc0, nm: Object.fromEntries([...(f.st.a || []), ...(f.st.o || [])].map(id => [id, STRAT.CAT[id] ? STRAT.CAT[id].name : id])) } : null, mark: x.marks && x.marks[uid] ? x.marks[uid].m : '', dup: !!x.dup, bad: !!x.bad }; };
   if (tg) {
     tg.H.kb = KB; tg.H.onMark = mark;
     const prefsOf = async uid => Object.assign({ thr: 90, sthr: 75 }, ((await db.q('SELECT prefs FROM users WHERE id=$1', [uid])).rows[0] || {}).prefs || {});
     const setPref = (uid, o) => db.q('UPDATE users SET prefs = prefs || $2::jsonb WHERE id=$1', [uid, JSON.stringify(o)]);
-    const statTxt = async l => { const { sum } = await brain.stats(), a = sum.all, b = sum.byB;
-      if (!a.done) return T(l, 'statNone', a.n);
-      return [T(l, 'statHead', a.n, a.done), T(l, 'statSum', rfm(a.sum), rfm(a.avg), Math.round(a.win * 100), sum.dd), '', ...['90+', '75–89', '60–74', '60 dan past'].map(k => b[k] ? T(l, 'statRow', k, b[k].done, b[k].done ? Math.round(b[k].win * 100) : 0, b[k].done ? rfm(b[k].sum) : '—') : null).filter(Boolean), '', a.done < 30 ? T(l, 'statFew', a.done) : ''].join('\n'); };
-    const sgState = (o, l) => o.st === 'closed' ? (o.R == null ? T(l, o.res === 'skip' ? 'sgSkip' : o.res === 'exp' ? 'sgExp' : 'whyNo') : (T(l, 'res_' + o.res) || o.res) + ' ' + rfm(o.R)) : o.st === 'open' ? T(l, 'sgOpen') : T(l, 'sgWait');
+    const statTxt = async l => { const L = (await brain.stats()).rows.filter(x => !x.dup && !x.bad).map(x => x.rec).filter(r => r.st === 'closed' && r.R != null), g = { gn: [], gt: [], go: [], gs: [] };
+      for (const r of L) g[r.src === 'scalp' ? 'gs' : r.pl ? 'gn' : r.eng === 'trend' ? 'gt' : 'go'].push(r);
+      if (!L.length) return T(l, 'statNone', 0);
+      return [T(l, 'statHead'), ...Object.keys(g).filter(k => g[k].length).map(k => T(l, 'statSum', T(l, k), g[k].length, g[k].filter(r => r.R > 0).length, pipSum(g[k]))), '', g.gn.length < 30 ? T(l, 'statFew', g.gn.length) : ''].join('\n').trim(); };
+    // Hozirgi zona (oxirgi M5 tekshiruvidan): narx, zona chegaralari va masofa
+    const zoneTxt = l => { const s = watch[0], x = brain.st.last[s] || {}, tr = x.tr || {}, z = tr.z, d = tr.d > 0 ? 'BUY' : 'SELL'; if (!tr.d) return T(l, 'zoneNone'); if (!z || !z.ok) return T(l, 'zoneForm', d);
+      const away = (x.price - (tr.d > 0 ? z.hi : z.lo)) * tr.d; return T(l, 'zoneNow', d, fm(z.lo, s), fm(z.hi, s), away > 0 ? T(l, 'zoneAway', Math.max(1, Math.round(away / INS(s).pip))) : T(l, 'zoneIn')); };
+    const sgState = (o, l) => o.st === 'closed' ? (o.R == null ? T(l, o.res === 'skip' ? 'sgSkip' : o.res === 'exp' ? 'sgExp' : 'whyNo') : (T(l, resKey(o)) || o.res) + ' ' + resTxt(o)) : o.st === 'open' ? T(l, 'sgOpen') : T(l, 'sgWait');
     Object.assign(tg.H.cmd, {
-      '/yordam': async ({ link, lang }) => { const p = await prefsOf(link.user_id); return T(lang, 'help', p.thr, p.sthr, T(lang, p.all === true ? 'on' : 'off')); },
+      '/yordam': async ({ link, lang }) => { const p = await prefsOf(link.user_id); return T(lang, 'help', T(lang, p.zn === false ? 'off' : 'on')); },
       '/start': ({ lang }) => T(lang, 'started'),
       '/holat': ({ lang: l }) => { const s = brain.status(), b = s.budget, pv = s.provider || {};
-        return [`🕒 ${esc(BL.ses(l, s.ses.label))} · NY ${s.ses.ny}`, ...watch.map(w => s.last[w] ? `${w}: <b>${fm(s.last[w].price, w)}</b>` : `${w}: ${T(l, 'waitData')}`),
+        return [`🕒 ${esc(BL.ses(l, s.ses.label))} · NY ${s.ses.ny}`, ...watch.map(w => s.last[w] ? `${w}: <b>${fm(s.last[w].price, w)}</b>` : `${w}: ${T(l, 'waitData')}`), s.last[watch[0]] && s.last[watch[0]].tr && !s.ses.closed ? zoneTxt(l) : '', T(l, 'planNow', T(l, 'pl' + s.plan.toUpperCase())),
           pv.name === 'MT5' ? T(l, 'srcMt5', esc(pv.acct || 'broker'), b.used, b.daily) : pv.name === 'OANDA' ? T(l, 'srcOanda') + (pv.err ? ' ⚠️ ' + esc(pv.err) : '') + (pv.crypto ? T(l, 'srcCrypto') + (pv.cerr ? ' ⚠️ ' + esc(pv.cerr) : '') : '') : T(l, 'srcTd', b.used, b.daily) + (feedHash ? T(l, 'mt5Off') : ''),
-          s.sc ? (() => { const a = Math.max(0, Math.round((Date.now() - s.sc.at) / 1000)); return a < 120 ? T(l, 'scanS', a, s.sc.ok, s.sc.n) : T(l, 'scanM', Math.round(a / 60), s.sc.ok, s.sc.n); })() : '',   // skalp har daqiqada, bozor ochiq HAR QANDAY vaqtda — oxirgi aylanish
+          s.sc ? (() => { const a = Math.max(0, Math.round((Date.now() - s.sc.at) / 1000)); return a < 120 ? T(l, 'scanS', a) : T(l, 'scanM', Math.round(a / 60)); })() : '',
           s.err ? '⚠️ ' + esc(s.err) : ''].filter(Boolean).join('\n'); },
       '/signallar': async ({ link, lang: l }) => { const r = (await brain.stats()).rows.filter(x => !x.dup && !x.bad).slice(0, 5); if (!r.length) return T(l, 'noSig');
-        return r.map(x => { const o = sigOut(x, link.user_id); return `#${o.id} ${o.dir === 'buy' ? '🟢' : '🔴'} ${o.sym} · ${T(l, 'score')} ${o.sc == null ? '—' : o.sc} · ${sgState(o, l)}`; }).join('\n'); },
+        return r.map(x => { const o = sigOut(x, link.user_id); return `#${o.id} ${o.dir === 'buy' ? '🟢 BUY' : '🔴 SELL'} ${fm(o.e, o.sym)} · ${sgState(o, l)}`; }).join('\n'); },
+      '/zona': async ({ link, args, lang: l }) => { const a = String(args[0] || '').toLowerCase(), on = ['on', '1', 'yoq', 'yoqish', 'вкл'].includes(a), off = ['off', '0', 'ochir', 'oʻchir', 'выкл'].includes(a), p = await prefsOf(link.user_id);
+        if (on || off) await setPref(link.user_id, { zn: on }); const v = on ? true : off ? false : p.zn !== false;
+        return [zoneTxt(l), T(l, 'zoneSet', T(l, v ? 'on' : 'off'))].join('\n'); },
       '/stat': ({ lang }) => statTxt(lang),
       '/prognoz': async ({ args, lang: l }) => {   // v52: zona, sham yopilishi, yangilik va tekshirilgan aniqlik
         const s = String(args[0] || watch[0] || 'XAUUSD').toUpperCase().replace(/[^A-Z]/g, ''); if (!brain.LAB.TD[s] || !forecast.free(s)) return T(l, 'strBad').replace(/\/[a-z]+/, l === 'uz' ? '/prognoz' : '/forecast');
@@ -186,11 +229,7 @@ async function main() {
           ['H4', 'D1'].filter(k => b.c[k]).map(k => T(l, 'fcCandle', k, T(l, b.c[k].p >= .5 ? 'fcUp' : 'fcDn'), Math.round(Math.max(b.c[k].p, 1 - b.c[k].p) * 100))).join('\n'),
           b.ev ? T(l, 'fcNews', esc(b.ev.cur + ' ' + b.ev.title), m < 60 ? T(l, 'mins', m) : T(l, 'hmi', Math.floor(m / 60), m % 60)) : '',
           z30 && z30[0] >= 50 ? T(l, 'fcAcc', z30[0], (z30[2] / z30[0] * 100).toFixed(0)) : '', T(l, 'fcNote')].filter(Boolean).join('\n'); },
-      '/bal': async ({ link, args, lang: l }) => { const v = Math.round(+args[0]); if (!(v >= 0 && v <= 100) || args[0] == null) { const p = await prefsOf(link.user_id); return T(l, 'thrAsk', p.thr, p.sthr); } await setPref(link.user_id, { thr: v }); return T(l, 'thrSet', v); },
-      '/skalp': async ({ link, args, lang: l }) => { const v0 = Math.round(+args[0]); if (!(v0 >= 0 && v0 <= 100) || args[0] == null) { const p = await prefsOf(link.user_id); return T(l, 'thrAsk', p.thr, p.sthr); } const v = Math.min(80, v0); await setPref(link.user_id, { sthr: v }); return T(l, 'sthrSet', v); },   // skalp bali 80 dan oshmaydi
-      '/hammasi': async ({ link, args, lang: l }) => { const a = String(args[0] || '').toLowerCase(), on = ['on', '1', 'yoq', 'yoqish', 'вкл'].includes(a), off = ['off', '0', 'ochir', 'oʻchir', 'выкл'].includes(a);
-        if (!on && !off) { const p = await prefsOf(link.user_id); return T(l, p.all === true ? 'allAskOn' : 'allAskOff'); }
-        await setPref(link.user_id, { all: on }); return T(l, on ? 'allOn' : 'allOff'); },
+      '/bal': ({ lang: l }) => T(l, 'oldCmd'), '/skalp': ({ lang: l }) => T(l, 'oldCmd'), '/hammasi': ({ lang: l }) => T(l, 'oldCmd'),
       '/til': async ({ link, args, lang: l }) => { const v = String(args[0] || '').toLowerCase().slice(0, 2); if (!['uz', 'en', 'ru'].includes(v)) return T(l, 'langAsk'); await setPref(link.user_id, { lang: v }); return T(v, 'langSet'); },
       '/strategiya': async ({ args, lang: l }) => {
         const sym = String(args[0] || watch[0] || 'XAUUSD').toUpperCase().replace(/[^A-Z]/g, ''); if (!brain.LAB.TD[sym]) return T(l, 'strBad');
@@ -211,11 +250,11 @@ async function main() {
       const why = f.why || (r.src === 'intra' ? await brain.backfillWhy(id, r) : null);   // eski Day signal: sabablar signal yozilgan paytdagi shamlardan qayta hisoblanadi (bir marta, saqlanadi)
       return { ok: true, id, src: r.src, sc: r.sc, ck: f.ck || null, why: why || null }; } },
     recs: { need: 'full', fn: async () => { const { rows } = await brain.stats(); return { ok: true, recs: rows.map(x => Object.assign({}, x.rec, { sid: x.id, dup: x.dup ? 1 : undefined, bad: x.bad ? 1 : undefined })) }; } },
-    report: { need: 'full', rl: ['rep', 900, 36e5], fn: async ({ b, u }) => brain.report(b, u.id) },
+    report: { need: 'full', fn: async () => ({ ok: true, skip: 'server' }) },   // v56: signalni faqat server yozadi (eski ochiq sahifalar uchun qoldirilgan)
     prefs: { need: 'full', fn: async ({ b, u }) => {   // Telegram uchun: chegara, til, lot va bekor xabarlari
       const c = (v, lo, d) => Number.isFinite(+v) ? Math.max(lo, Math.min(100, Math.round(+v))) : d, p = {};
       if (b.thr != null) p.thr = c(b.thr, 0, 90); if (b.sthr != null) p.sthr = Math.min(80, c(b.sthr, 0, 75)); if (['uz', 'en', 'ru'].includes(b.lang)) p.lang = b.lang;
-      if (typeof b.lot === 'boolean') p.lot = b.lot; if (typeof b.cx === 'boolean') p.cx = b.cx; if (typeof b.all === 'boolean') p.all = b.all;
+      if (typeof b.lot === 'boolean') p.lot = b.lot; if (typeof b.cx === 'boolean') p.cx = b.cx; if (typeof b.all === 'boolean') p.all = b.all; if (typeof b.zn === 'boolean') p.zn = b.zn;
       await db.q("UPDATE users SET prefs = prefs || $2::jsonb WHERE id=$1", [u.id, JSON.stringify(p)]); return { ok: true, prefs: Object.assign({}, u.prefs || {}, p) }; } },
     mark: { need: 'full', rl: ['mark', 300, 36e5], fn: async ({ b, u }) => { const m = ['in', 'no', 'miss', ''].includes(b.m) ? b.m : null; if (m == null) return { ok: false, err: 'bad' }; await mark(+b.id, u.id, m); return { ok: true }; } },
     tg_link: { need: 'full', rl: ['tgl', 20, 36e5], fn: async ({ u }) => {
@@ -224,13 +263,7 @@ async function main() {
       return { ok: true, code, bot: tg.me().username, link: `https://t.me/${tg.me().username}?start=${code}` };
     } },
     tg_status: { need: 'full', fn: async ({ u }) => ({ ok: true, on: !!tg, bot: tg && tg.me() ? tg.me().username : null, err: tg ? tg.err() : '', chats: (await db.q('SELECT chat_id,prefs,linked_at FROM tg WHERE user_id=$1', [u.id])).rows.map(x => ({ id: String(x.chat_id), prefs: x.prefs, at: +new Date(x.linked_at) })) }) },
-    entry_mode: { need: 'owner', fn: async ({ b, u, req }) => { const m = b.m === 'zone' ? 'zone' : 'auto'; entryMode = m; await db.kvSet('entry_mode', m); await db.audit(u.id, 'entry_mode', m, req.ip); return { ok: true, entry: m }; } },
-    test_sig: { need: 'owner', fn: async ({ b, u, req }) => { testSig = b.on === true; await db.kvSet('test_sig', testSig); await db.audit(u.id, 'test_sig', testSig ? 'on' : 'off', req.ip); return { ok: true, test: testSig }; } },
-    watch: { need: 'owner', fn: async ({ b }) => {   // qaysi juftliklar 24/7 kuzatiladi. OANDA/MT5 beradiganlari limitsiz; Twelve Data hisobidagilar (har biri ~130 soʻrov/kun) koʻpi bilan 4 ta
-      const a = [...new Set((Array.isArray(b.watch) ? b.watch : []).map(x => String(x).toUpperCase()))].filter(x => brain.LAB.TD[x]);
-      if (!a.length) return { ok: false, err: 'bad' };
-      if (a.filter(x => !mk.free(brain.LAB.TD[x])).length > 4) return { ok: false, err: 'td4', msg: 'Twelve Data hisobidan koʻpi bilan 4 ta juftlik. OANDA va Bitstamp beradiganlari limitsiz.' }; brain.setWatch(a); await db.kvSet('watch', a); return { ok: true, watch: a };
-    } },
+    gold_plan: { need: 'owner', fn: async ({ b, u, req }) => { if (brain.TREND.PLAN[b.pl] === undefined) return { ok: false, err: 'bad' }; goldPlan = b.pl; await db.kvSet('gold_plan', goldPlan); await db.audit(u.id, 'gold_plan', goldPlan, req.ip); return { ok: true, plan: goldPlan }; } },   // faqat yangi signallarga; ochiq savdo oʻz rejasi bilan tugaydi
     news: { need: 'full', fn: async () => ({ ok: true, events: news.upcoming(), err: news.st.err, at: news.st.at }) },
     today: { need: 'full', fn: async () => Object.assign({ ok: true }, await today.get()) },
     forecast: { need: 'full', rl: ['fc', 1200, 36e5], fn: async ({ b }) => { const sym = String(b.sym || 'XAUUSD').toUpperCase(); if (!brain.LAB.TD[sym]) return { ok: false, err: 'sym' }; if (!forecast.free(sym)) return { ok: false, err: 'src' };

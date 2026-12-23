@@ -4,7 +4,7 @@
  'use strict';
  const A=()=>window.APP||{},el=id=>document.getElementById(id);
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const ORDER=['XAUUSD','EURUSD','GBPUSD','USDJPY','XAGUSD','AUDUSD','USDCAD','USDCHF','GBPJPY','EURJPY','BTCUSD','ETHUSD'];
+ const ORDER=['XAUUSD'];   /* v56: faqat oltin */
  const FAMN={pa:'Price action',ict:'ICT',smc:'SMC',ind:'Indikatorlar',fib:'Fibonachchi',harm:'Garmonik naqshlar',chart:'Grafik naqshlari',vol:'Hajm',liq:'Likvidlik',trend:'Trend',mr:'Oʻrtachaga qaytish',news:'Yangiliklar va fundamental',ses:'Sessiyalar',quant:'Kvant va ilgʻor usullar',other:'Boshqalar'};
  const STN={proven:'Isbotlangan',maybe:'Istiqbolli',none:'Ustunligi yoʻq',bad:'Zararli',few:'Kam savdo',na:'Sinab boʻlmadi'};
  const NAR={vol:'Hajm maʼlumoti yoʻq',partner:'Juftlik instrumentining tarixi yoʻq',err:'Hisoblashda xato'};
@@ -32,7 +32,7 @@
   const rep=d&&d.rep,st=d&&d.st||{},own=A().AU&&A().AU.role==='owner',cur=T.sym+' '+T.mode,run=st.cur===cur||(st.queue||[]).includes(cur);
   const btn=own?`<button type="button" class="sm" id="strun"${run?' disabled':''}>${run?'Tekshirilmoqda…':'Qayta tekshirish'}</button>`:'';
   if(!rep||!rep.rows||!rep.rows.length){
-   return `<p><b>Bu instrument hali tekshirilmagan.</b></p><p class="mute">${rep&&rep.err?esc(rep.err):st.busy?'Server hozir strategiyalarni sinamoqda — bir necha daqiqada tayyor boʻladi.':'Server har kuni barcha instrumentlarni tekshiradi.'}${(st.queue||[]).length?` Navbatda: ${st.queue.length} ta.`:''}</p>${btn}`;
+   return `<p><b>Oltin hali tekshirilmagan.</b></p><p class="mute">${rep&&rep.err?esc(rep.err):st.busy?'Server hozir strategiyalarni sinamoqda — bir necha daqiqada tayyor boʻladi.':'Server oltinni har kuni tekshiradi.'}${(st.queue||[]).length?` Navbatda: ${st.queue.length} ta.`:''}</p>${btn}`;
   }
   const c=s=>rep.rows.filter(r=>r.st===s).length,tested=rep.rows.filter(r=>r.st!=='na').length,pv=c('proven');
   const tf=T.mode==='s'?'M5':'M15';

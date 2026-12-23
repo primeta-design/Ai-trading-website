@@ -1,16 +1,19 @@
-/* v51: Day trade dvigateli (oltin) — «top-down trend + M5 tasdiq», 4 soatgacha.
-   Qoida: D1, H4 va H1 (tugagan shamlarda EMA20/50) uchalasi bir tomonda → shu tomonga M5 da ikkita kirish turidan biri:
-     pb  — EMA20 ga qaytib, trend tomonga yopilgan sham (pullback);
-     mom — oxirgi 20 sham choʻqqisi/pastligi yopilish bilan buzildi va RSI(14) ≥70 / ≤30 (kuchli davom).
-   Kirish — sham yopilgan narxda (bozor). SL = 1.5×ATR(M15), TP1/TP2/TP3 = 1R/2R/3R (30% / 40% / 30%), TP1 dan keyin SL kirishda.
-   Tarix (research/shorthold, 2024-mart … 2026-dekabr, oltin M5, spred hisobga olingan) va cheklovlari — research/shorthold/README.md.
+/* Oltin signali dvigateli — «top-down trend + zonaga qaytish (pullback)», 4 soatgacha.
+   Qoida: D1, H4 va H1 (tugagan shamlarda EMA20/50) uchalasi bir tomonda → M5 da narx zonaga (EMA20–EMA50) qaytadi va shu tomonga yopiladi → kirish.
+   Kirish — sham yopilgan narxda (bozor). SL = 1.5×ATR(M15). Chiqish — uch rejadan biri (PLAN):
+     q (tez foyda, sukut) — narx +30 pips yurishi bilan SL kirishdan +10 pips ga suriladi: foyda qulflanadi;
+     b (muvozanatli) — xuddi shu, lekin +60 pips da;   p (sabrli) — SL surilmaydi.   Uchalasida nishon 4R, eng koʻpi 4 soat.
+   v56: «mom» (yorilishda kirish) olib tashlandi — 14 yillik OANDA tarixida ustunligi yoʻq, 14–23-dekabrda 6 tadan 6 tasi zarar bergan.
+   Tarix: research/quick/README.md (OANDA M1 bid/ask, 2024–2026, 1 288 signal; 2010–2023, 4 523 signal).
    Toza funksiyalar: brauzer, server va testlar bir xil kodni ishlatadi (window.TREND). */
 (function (G) {
  'use strict';
  const SEC = { M5: 300, M15: 900, H1: 3600, H4: 14400, D1: 86400 };
  /* Pips chegaralari (narx birligida emas, pipsda): foydalanuvchi qoidasi — day TP 30–500 pips. */
  const LIM = { XAUUSD: { pip: .1, slMin: 30, slMax: 150, tpMin: 30, tpMax: 500 } };
- const K = { sl: 1.5, tp: [1, 2, 3], f1: .3, f2: .4, om: 240, look: 20, rsi: 70, cool: 30, cost: .08, fresh: 600, score: 90 };   // cool — signallar orasidagi tanaffus (daq); cost — spred SL ning 8% idan oshsa signal yoʻq; score — barcha shartlar bajarilganda ball
+ const K = { sl: 1.5, tp: 4, om: 240, cool: 30, cost: .08, fresh: 600, score: 90 };   // tp — nishon (R); cool — signallar orasidagi tanaffus (daq); cost — spred SL ning 8% idan oshsa signal yoʻq; score — barcha shartlar bajarilganda ball
+ /* Chiqish rejalari (pips): at — narx shuncha foydaga yurganda SL kirishdan lk pips foydaga suriladi. p — qulflanmaydi. */
+ const PLAN = { q: { at: 30, lk: 10 }, b: { at: 60, lk: 10 }, p: null }, DEF = 'q', planOf = v => (PLAN[v] !== undefined ? v : DEF);
 
  const emaArr = (c, p) => { const o = new Float64Array(c.length), k = 2 / (p + 1); let e = c.length ? c[0] : 0; for (let i = 0; i < c.length; i++) { e = i ? c[i] * k + e * (1 - k) : c[0]; o[i] = e; } return o; };
  const rsiArr = (c, p) => { const n = c.length, o = new Float64Array(n).fill(50); let g = 0, l = 0; for (let i = 1; i < n; i++) { const d = c[i] - c[i - 1]; g += (Math.max(d, 0) - g) / p; l += (Math.max(-d, 0) - l) / p; o[i] = l > 0 ? 100 - 100 / (1 + g / l) : g > 0 ? 100 : 50; } return o; };
@@ -21,56 +24,68 @@
  function atr15(M, now) { const n = done(M, SEC.M15, now); if (n < 16) return 0; let s = 0; for (let k = n - 14; k < n; k++) { const x = M[k], p = M[k - 1]; s += Math.max(x.h - x.l, Math.abs(x.h - p.c), Math.abs(x.l - p.c)); } return s / 14; }
  /* M5 koʻrsatkichlari (bir marta hisoblanadi) */
  function prep(B) { const n = B.length, c = new Array(n); for (let i = 0; i < n; i++) c[i] = B[i].c; return { B, n, e9: emaArr(c, 9), e20: emaArr(c, 20), e50: emaArr(c, 50), rsi: rsiArr(c, 14) }; }
- /* i-sham yopilganda trigger bormi: {d: ±1, k: 'mom'|'pb'} yoki null */
+ /* i-sham yopilganda trigger bormi: {d: ±1, k: 'pb'} yoki null. Oldingi sham EMA20 ga tegdi, bu sham trend tomonga EMA9 dan nariga yopildi. */
  function trig(P, i) {
   if (i < 60) return null; const B = P.B, x = B[i], p = B[i - 1];
-  let h = -Infinity, l = Infinity; for (let j = i - K.look; j < i; j++) { if (B[j].h > h) h = B[j].h; if (B[j].l < l) l = B[j].l; }
-  if (x.c > h && P.rsi[i] >= K.rsi) return { d: 1, k: 'mom' };
-  if (x.c < l && P.rsi[i] <= 100 - K.rsi) return { d: -1, k: 'mom' };
   if (P.e9[i] > P.e20[i] && P.e20[i] > P.e50[i] && p.l <= P.e20[i - 1] && x.c > P.e9[i] && x.c > x.o) return { d: 1, k: 'pb' };
   if (P.e9[i] < P.e20[i] && P.e20[i] < P.e50[i] && p.h >= P.e20[i - 1] && x.c < P.e9[i] && x.c < x.o) return { d: -1, k: 'pb' };
   return null;
  }
- /* Darajalar: d — ±1, e — kirish, atr — ATR(M15). Pips chegaralari instrument uchun berilgan boʻlsa — qoʻllanadi. */
- function levels(d, e, atr, sym, sp) {
+ /* Qulf: kirish e, nishon t3 → {t1 — narx shu yerga yetsa, lk — SL shu yerga suriladi}. Nishon qulfdan yaqin boʻlsa yoki p rejada — qulf yoʻq (t1 = nishon). */
+ function lockOf(d, e, t3, sym, sp, pl) {
+  const q = PLAN[planOf(pl)], pip = (LIM[sym] || {}).pip || 0, s = sp > 0 ? sp : 0, on = !!q && pip > 0 && q.at * pip + s < Math.abs(t3 - e);
+  return { t1: on ? e + d * (q.at * pip + s) : t3, lk: on ? e + d * (q.lk * pip + s) : null };
+ }
+ /* Darajalar: d — ±1, e — kirish (oʻrta narx), atr — ATR(M15), sp — spred, pl — reja. t1 — qulflash narxi (+at pips), lk — SL suriladigan narx (+lk pips), t3 — nishon (4R).
+    Spred t1 va lk ga qoʻshiladi: «+10 pips» — savdogar qoʻliga tegadigan sof foyda. p rejada t1 = t3 (qulf yoʻq). */
+ function levels(d, e, atr, sym, sp, pl) {
   const L = LIM[sym] || null; let R = K.sl * atr; if (L) R = Math.min(L.slMax * L.pip, Math.max(L.slMin * L.pip, R));
   if (!(R > 0)) return null;
-  const cap = L ? L.tpMax * L.pip : Infinity, tp = K.tp.map(a => e + d * Math.min(a * R, cap));
-  return { sl: e - d * R, t1: tp[0], t2: tp[1], t3: tp[2] !== tp[1] ? tp[2] : null, R, cost: sp > 0 ? sp / R : 0 };
+  const t3 = e + d * Math.min(K.tp * R, L ? L.tpMax * L.pip : Infinity), q = lockOf(d, e, t3, sym, sp, pl);
+  return { sl: e - d * R, t1: q.t1, t2: null, t3, lk: q.lk, R, cost: sp > 0 ? sp / R : 0, pl: planOf(pl) };
  }
- const modelOf = g => 'D1/H4/H1 ' + (g.d > 0 ? '▲' : '▼') + ' + M5 ' + (g.k === 'pb' ? 'EMA20 pullback' : 'impuls (RSI)');
- /* Jonli holat. B: {M5, M15, H1, H4, D1 — sham massivlari}, o: {now (s), sym, fmt, hm (vaqt matni), spread (narx birligida), off (yangi savdo ochilmaydi — sabab matni)}.
+ /* mkRec uchun reja maydonlari: qulf narxi, reja nomi, 1R da SL→kirish oʻchirilgan (sinovda ham shunday) */
+ const recO = v => ({ om: K.om, be: 0, pl: v.pl, lk: v.lk });
+ const modelOf = g => 'D1/H4/H1 ' + (g.d > 0 ? '▲' : '▼') + ' + M5 EMA20 pullback';
+ /* Jonli holat. B: {M5, M15, H1, H4, D1 — sham massivlari}, o: {now (s), sym, fmt, hm (vaqt matni), spread (narx birligida), off (yangi savdo ochilmaydi — sabab matni), pl (chiqish rejasi)}.
+    zone — kirish zonasi OLDINDAN: M5 EMA20–EMA50 oraligʻi {lo, hi, ok (EMA lar tartibda), dist (narx zonaga necha birlik yetmadi), in, past, trg (tasdiq narxi — EMA9)}.
     state: go — hozirgina tasdiqlangan signal (≤10 daqiqa, narx 0.3R dan uzoqlashmagan), late — signal bor edi, narx ketib qoldi, wait — 3/3 mos, M5 tasdiq kutilmoqda,
     none — taymfreymlar kelishmagan, off — bozor/hafta sababli yangi savdo yoʻq, nodata — maʼlumot yetarli emas. */
  const AR = v => (v > 0 ? '▲' : v < 0 ? '▼' : '–');
  function build(B, o) {
-  o = o || {}; const now = o.now, f = o.fmt || (v => String(+(+v).toFixed(5))), hm = o.hm || (() => ''), sp = o.spread > 0 ? +o.spread : 0, sym = o.sym || null, M = B.M5 || [];
+  o = o || {}; const now = o.now, f = o.fmt || (v => String(+(+v).toFixed(5))), hm = o.hm || (() => ''), sp = o.spread > 0 ? +o.spread : 0, sym = o.sym || null, pl = planOf(o.pl), M = B.M5 || [];
   const n = done(M, SEC.M5, now), td = { d1: dirOf(B.D1, SEC.D1, now), h4: dirOf(B.H4, SEC.H4, now), h1: dirOf(B.H1, SEC.H1, now) }, atr = atr15(B.M15, now);
   const out = { eng: 'trend', sym, dir: 'none', state: 'nodata', d: 0, td, atr, price: M.length ? M[M.length - 1].c : null, checks: {}, wait: '', model: '', trigger: '', inval: '' };
   if (n < 120 || !(atr > 0) || !td.d1 || !td.h4 || !td.h1) { out.wait = 'Maʼlumot yetarli emas: D1, H4, H1 va M5 shamlari yuklanmoqda.'; return out; }
   const sum = td.d1 + td.h4 + td.h1, d = sum === 3 ? 1 : sum === -3 ? -1 : 0, P = prep(M.slice(Math.max(0, n - 500), n)), i = P.n - 1; out.d = d;
-  const lv0 = levels(d || 1, P.B[i].c, atr, sym, sp); out.R = lv0 ? lv0.R : null; out.cost = lv0 ? lv0.cost : 0; out.e20 = P.e20[i]; out.rsi = P.rsi[i];
-  let h = -Infinity, l = Infinity; for (let j = i - K.look + 1; j <= i; j++) { if (P.B[j].h > h) h = P.B[j].h; if (P.B[j].l < l) l = P.B[j].l; } out.hi = h; out.lo = l;
+  const lv0 = levels(d || 1, P.B[i].c, atr, sym, sp, pl), pip = (LIM[sym] || {}).pip || 0; out.pl = pl; out.R = lv0 ? lv0.R : null; out.cost = lv0 ? lv0.cost : 0; out.e20 = P.e20[i]; out.rsi = P.rsi[i];
   if (!d) { out.state = 'none'; out.wait = `Yoʻnalish kelishmagan: D1 ${AR(td.d1)} · H4 ${AR(td.h4)} · H1 ${AR(td.h1)}. Uchalasi bir tomonga qaraganda signal qidiriladi.`; return out; }
   if (o.off) { out.state = 'off'; out.wait = o.off; return out; }
   if (out.cost > K.cost) { out.state = 'off'; out.wait = `Spred SL ning ${Math.round(out.cost * 100)}% ini yeydi — bunday tinch bozorda savdo ochilmaydi.`; return out; }
-  const up = d > 0, name = up ? 'BUY' : 'SELL';
+  const up = d > 0, name = up ? 'BUY' : 'SELL', a9 = P.e9[i], a20 = P.e20[i], a50 = P.e50[i], px0 = out.price;
+  const z = out.zone = { lo: Math.min(a20, a50), hi: Math.max(a20, a50), ok: up ? a9 > a20 && a20 > a50 : a9 < a20 && a20 < a50, dist: (px0 - a20) * d, in: px0 >= Math.min(a20, a50) && px0 <= Math.max(a20, a50), past: (px0 - a50) * d < 0, trg: a9 };
   /* oxirgi 30 daqiqadagi signal: yangi boʻlsa — kirish, aks holda «kech» */
   let sig = null; for (let j = i; j >= Math.max(60, i - 5); j--) { const t = P.B[j].t + SEC.M5; if (now - t > K.cool * 60) break; const g = trig(P, j); if (g && g.d === d && dirOf(B.H1, SEC.H1, t) === d && dirOf(B.H4, SEC.H4, t) === d) { sig = { j, t, k: g.k, d }; break; } }
   if (sig) {
-   const e0 = P.B[sig.j].c, px = out.price, a0 = atr15(B.M15, sig.t) || atr, L0 = levels(d, e0, a0, sym, sp), run = (px - e0) * d / L0.R, age = now - sig.t;
-   const e = age <= 120 ? e0 : px, v = levels(d, e, a0, sym, sp);
+   const e0 = P.B[sig.j].c, px = out.price, a0 = atr15(B.M15, sig.t) || atr, L0 = levels(d, e0, a0, sym, sp, pl), run = (px - e0) * d / L0.R, age = now - sig.t;
+   const e = age <= 120 ? e0 : px, v = levels(d, e, a0, sym, sp, pl);
    Object.assign(out, { sig: sig.t, k: sig.k, run });
    if (age <= K.fresh && Math.abs(run) <= .3) {
-    Object.assign(out, { dir: up ? 'buy' : 'sell', state: 'go', st: sig.t, e, sl: v.sl, t1: v.t1, t2: v.t2, t3: v.t3, R: v.R, cost: v.cost, model: modelOf(sig),
+    Object.assign(out, { dir: up ? 'buy' : 'sell', state: 'go', st: sig.t, e, sl: v.sl, t1: v.t1, t2: v.t2, t3: v.t3, lk: v.lk, R: v.R, cost: v.cost, model: modelOf(sig), ez: [e0 - .15 * L0.R, e0 + .15 * L0.R],
      trigger: 'M5 shami tasdiqladi — hozirgi narxda (bozor) kiring.', inval: `${f(v.sl)} (SL) ga tegsa yoki ${K.om / 60} soat ichida natija boʻlmasa — yoping.` });
    } else { out.state = 'late'; out.wait = `${name} signali ${hm(sig.t)} da chiqqan edi, hozir kirish uchun kech — narxni quvmang. Keyingi M5 tasdiq kutilmoqda.`; }
   }
-  if (out.state === 'nodata') { out.state = 'wait'; out.wait = `D1, H4 va H1 — ${name} tomonda (3/3). M5 tasdigʻi kutilmoqda: narx EMA20 (${f(out.e20)}) ga qaytib, ${up ? 'yuqoriga' : 'pastga'} yopilsa yoki ${f(up ? h : l)} dan ${up ? 'yuqorida' : 'pastda'} kuchli yopilsa.`; }
+  if (out.state === 'nodata') {
+   out.state = 'wait'; const trg = `M5 shami ${f(z.trg)} dan ${up ? 'yuqorida' : 'pastda'} yopilsa — kirish.`;
+   out.wait = !z.ok ? `${name} tomon (3/3), lekin zona hali yoʻq: M5 da trend tiklanishini kuting.`
+    : z.past ? `Narx ${name} zonasidan oʻtib ketdi. Shoshilmang: ${trg}`
+    : z.in ? `Narx ${name} zonasida. Hali kirmang: ${trg}`
+    : `${name} zonasi: ${f(z.lo)}–${f(z.hi)}. Narx zonaga qaytishini kuting${pip ? ` (yana ${Math.max(1, Math.round(z.dist / pip))} pips)` : ''}.`;
+  }
   return out;
  }
  /* Shartlar roʻyxati va ball (30 asosiy + quyidagilar = 90). Ball — shartlar toʻliqligi, EHTIMOL EMAS. */
- const W = [['d1', 'D1 trendi shu tomonda (EMA20/50)', 10], ['h4', 'H4 trendi shu tomonda (EMA20/50)', 10], ['h1', 'H1 trendi shu tomonda (EMA20/50)', 15], ['trg', 'M5 tasdiq: EMA20 dan qaytish yoki kuchli davom', 20], ['cost', 'Spred SL ning 8% idan kam', 5], ['kz', 'Kill zone vaqti', 0]];
+ const W = [['d1', 'D1 trendi shu tomonda (EMA20/50)', 10], ['h4', 'H4 trendi shu tomonda (EMA20/50)', 10], ['h1', 'H1 trendi shu tomonda (EMA20/50)', 15], ['trg', 'M5 tasdiq: zonadan (EMA20) qaytib yopildi', 20], ['cost', 'Spred SL ning 8% idan kam', 5], ['kz', 'Kill zone vaqti', 0]];
  const ck = (ok, note) => ({ ok: !!ok, note: note || '' }), nm = v => (v > 0 ? 'yuqoriga' : v < 0 ? 'pastga' : 'aniq emas');
  /* Signal yoʻq paytda roʻyxat: qaysi shart tayyor, qaysi biri kutilmoqda (ball berilmaydi) */
  function preview(A, o) {
@@ -87,5 +102,5 @@
  function dirSeries(B, sec) { const c = B.map(x => x.c), a = emaArr(c, 20), b = emaArr(c, 50), n = B.length; return t => { let lo = 0, hi = n; while (lo < hi) { const m = (lo + hi) >> 1; if (B[m].t + sec <= t) lo = m + 1; else hi = m; } return lo >= 61 ? Math.sign(a[lo - 1] - b[lo - 1]) : 0; }; }
  function atrSeries(M) { const n = M.length, s = new Float64Array(n + 1); for (let i = 0; i < n; i++) s[i + 1] = s[i] + (i ? Math.max(M[i].h - M[i].l, Math.abs(M[i].h - M[i - 1].c), Math.abs(M[i].l - M[i - 1].c)) : 0); return t => { let lo = 0, hi = n; while (lo < hi) { const m = (lo + hi) >> 1; if (M[m].t + SEC.M15 <= t) lo = m + 1; else hi = m; } return lo >= 16 ? (s[lo] - s[lo - 14]) / 14 : 0; }; }
 
- G.TREND = { K, LIM, SEC, emaArr, rsiArr, done, dirOf, atr15, prep, trig, levels, modelOf, build, W, score, preview, dirSeries, atrSeries };
+ G.TREND = { K, LIM, SEC, PLAN, DEF, planOf, recO, lockOf, emaArr, rsiArr, done, dirOf, atr15, prep, trig, levels, modelOf, build, W, score, preview, dirSeries, atrSeries };
 })(typeof window !== 'undefined' ? window : globalThis);
