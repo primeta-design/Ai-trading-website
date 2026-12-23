@@ -263,6 +263,10 @@
 "Analyze first or enter the levels.",
 "Сначала проведите анализ или введите уровни."
 ],
+"Aynan daraja narxida (order)": [
+"Exactly at the level (order)",
+"Точно на уровне (ордер)"
+],
 "Backtest": [
 "Backtest",
 "Бэктест"
@@ -551,6 +555,10 @@
 "Tap the first point.",
 "Нажмите первую точку."
 ],
+"Birinchi sinovda har {0} darajani kesish {1} yutgan edi. Tekshiruv koʻrsatdi: bu foiz kirishdan emas, chiqishdan — nishon yaqin, {2} uzoq. Tasodifiy narx chizigʻida ham {3} chiqadi, lekin har savdo oʻrtacha zarar beradi.": [
+"In the first test, entering on every {0} level break won {1} of the time. The check showed that this comes from the exit, not from the entry: the target is near and {2} is far. Random price lines also win {3}, but the average trade loses money.",
+"В первом тесте вход на пробое каждого уровня {0} давал {1} выигрышей. Проверка показала: дело не во входе, а в выходе — цель близко, {2} далеко. Случайные линии цены тоже дают {3}, но средняя сделка убыточна."
+],
 "Birinchi sozlash": [
 "First setup",
 "Первая настройка"
@@ -702,6 +710,10 @@
 "Bot {0}/{1} ishlaydi: zona, signal va «{2} ni suring» xabarlarini yuboradi. Har signal ostida": [
 "The bot works {0}/{1}: it sends zone, signal and “move {2}” messages. Under each signal there are",
 "Бот работает {0}/{1}: присылает сообщения о зоне, сигнале и «переставьте {2}». Кнопки под каждым сигналом:"
+],
+"Bot {0}/{1} ishlaydi: ⭐ kuchli daraja, signal va «{2} ni suring» xabarlarini yuboradi. Har signal ostida": [
+"The bot works {0}/{1}: it sends ⭐ strong-level, signal and “move {2}” messages. Under each signal there are",
+"Бот работает {0}/{1}: присылает сообщения о ⭐ сильном уровне, сигнале и «переставьте {2}». Кнопки под каждым сигналом:"
 ],
 "BotFather bergan «{0}{1}…» koʻrinishidagi matnni toʻliq joylang.": [
 "Paste the full text from BotFather that looks like «{0}{1}…».",
@@ -1323,9 +1335,17 @@
 "A level is a place to watch, not an entry signal. In a {0}-year test on gold, bounces from Fibonacci, swing, round-number and day/week levels did not differ from a random line (calculations: Signals page).",
 "Уровень — место для наблюдения, а не сигнал входа. В {0}-летнем тесте на золоте отскоки от уровней Фибоначчи, свингов, круглых чисел и уровней дня/недели не отличались от случайной линии (расчёты: страница «Сигналы»)."
 ],
-"Daraja: isbotlangan — {0}+ savdoda tasodifdan ishonchli ustun; umidli — foyda bor, lekin hali isbotlanmagan; noaniq — foyda deyarli yoʻq yoki savdo kam; zaif — tarixda zarar bergan.": [
-"Grade: proven — a reliable edge over chance with {0}+ trades; promising — profitable, but not proven yet; unclear — profit close to zero or too few trades; weak — lost money historically.",
-"Класс: доказано — надёжное превосходство над случайностью при {0}+ сделках; перспективно — есть прибыль, но пока не доказано; неясно — прибыль около нуля или мало сделок; слабо — исторически приносил убыток."
+"Daraja, kirish, foydani qulflash": [
+"Level, entry, profit lock",
+"Уровень, вход, фиксация прибыли"
+],
+"Daraja: tarixda tasdiqlangan — oʻtmishdagi {0}+ savdoda tasodifdan ishonchli ustun, jonli savdoda hali tekshirilmoqda; umidli — foyda bor, lekin hali isbotlanmagan; noaniq — foyda deyarli yoʻq yoki savdo kam; zaif — tarixda zarar bergan.": [
+"Grade: confirmed in past data — a reliable edge over chance in {0}+ past trades, still being checked live; promising — profitable, but not proven yet; unclear — profit close to zero or too few trades; weak — lost money historically.",
+"Класс: подтверждено на истории — надёжное превосходство над случайностью на {0}+ прошлых сделках, вживую ещё проверяется; перспективно — есть прибыль, но пока не доказано; неясно — прибыль около нуля или мало сделок; слабо — исторически приносил убыток."
+],
+"Darajaga oxirgi {0} soatda tegilmagan boʻlishi shart. Tegilgan boʻlsa — kutamiz.": [
+"The level must not have been touched in the last {0} hours. If it was, we wait.",
+"Уровня не должны были касаться последние {0} часа. Если касались — ждём."
 ],
 "Darajalar": [
 "Levels",
@@ -1334,6 +1354,10 @@
 "Darajalar tahlildan keyin shu yerda chiziladi": [
 "Levels will be drawn here after the analysis",
 "Уровни появятся здесь после анализа"
+],
+"Darajalar va savdo": [
+"Levels and trade",
+"Уровни и сделка"
 ],
 "Darajalar:": [
 "Levels:",
@@ -1607,9 +1631,17 @@
 "{0} hours at most. One trade at a time; no new trades on Friday after {1} {2}.",
 "Не дольше {0} часов. Одна сделка за раз; в пятницу после {1} {2} новых сделок нет."
 ],
+"Eng koʻpi {0} soat. Kuchli {1} yangiligi atrofida, juma kuni {2} {3} dan keyin va bayram oldidan yangi savdo yoʻq.": [
+"{0} hours at most. No new trades around strong {1} news, on Friday after {2} {3} and before holidays.",
+"Не дольше {0} часов. Новых сделок нет возле сильных новостей по {1}, в пятницу после {2} {3} и перед праздниками."
+],
 "Eng koʻpi {0} soat: natija boʻlmasa, bozor narxida yopiladi. Bir vaqtda bitta savdo; juma kuni {1} {2} dan keyin yangi savdo yoʻq.": [
 "{0} hours at most: with no result it is closed at market. One trade at a time; no new trades on Friday after {2} {1}.",
 "Не дольше {0} ч.: если результата нет, закрывается по рынку. Одна сделка за раз; в пятницу после {2} {1} новых сделок нет."
+],
+"Eng yaqini: {0} {1} — yana {2} pips.": [
+"The nearest: {0} {1} — {2} pips away.",
+"Ближайший: {0} {1} — ещё {2} пипсов."
 ],
 "Eng yaxshi": [
 "Best",
@@ -2131,6 +2163,10 @@
 "The actual result is close to the historical expectation (the difference is within chance): the cause is not a bug but a property of the strategy.",
 "Фактический результат близок к исторически ожидаемому (разница в пределах случайности): причина не в ошибке, а в свойстве стратегии."
 ],
+"Haqiqiy ustunlik faqat {0} darajalarda va faqat {1} soatdan beri tegilmagan boʻlsa topildi. U yerda stop orderlar toʻplanadi: narx kesib oʻtganda ular birdan ishlaydi va narxni shu tomonga suradi. ⭐ Kuchli signal shu qoida.": [
+"A real edge was found only at {0} levels, and only if they were not touched for {1} hours. Stop orders gather there: when price breaks through, they all fire at once and push price further the same way. The ⭐ Strong signal is this rule.",
+"Настоящее преимущество нашлось только на уровнях {0} и только если их не касались {1} часа. Там скапливаются стоп-ордера: при пробое они срабатывают разом и толкают цену дальше в ту же сторону. На этом правиле и построен ⭐ сильный сигнал."
+],
 "Haqiqiy {0}": [
 "Actual {0}",
 "Факт {0}"
@@ -2150,6 +2186,10 @@
 "Har bir {0} daqiqalik vaqt oraligʻi ({1} ta)": [
 "Every {0}-minute time slot ({1} of them)",
 "Каждый {0}-минутный интервал (всего {1})"
+],
+"Har qanday {0} daraja, {1} daqiqa kech": [
+"Any {0} level, {1} minute late",
+"Любой уровень {0}, на {1} минуту позже"
 ],
 "Har safar {0} pips olib yopsangiz, {1} ta savdodan {2} tasi yutadi. Lekin qolgan {3} tasi oʻrtacha {4} pips yoʻqotadi: {5} − {6} = {7} pips. Yutuq koʻp, hisob esa kamayadi.": [
 "If you close at {0} pips every time, {2} of {1} trades win. But the other {3} lose {4} pips on average: {5} − {6} = {7} pips. Many wins, yet the account shrinks.",
@@ -2274,6 +2314,10 @@
 "Hozir faol setap yoʻq. Robot topishi bilan shu yerda va Telegramda chiqadi.": [
 "No active setups now. As soon as the robot finds one, it appears here and in Telegram.",
 "Активных сетапов сейчас нет. Как только робот найдёт, он появится здесь и в Telegram."
+],
+"Hozir kuchli daraja yoʻq": [
+"No strong level right now",
+"Сейчас сильного уровня нет"
 ],
 "Hozir kutilmoqda": [
 "Waiting now",
@@ -2999,6 +3043,10 @@
 "Next candle",
 "Следующая свеча"
 ],
+"Keyingi signalni kuting.": [
+"Wait for the next signal.",
+"Ждите следующий сигнал."
+],
 "Keyingi {0} soat": [
 "Next {0} hours",
 "Следующие {0} ч."
@@ -3138,6 +3186,10 @@
 "Kirish bajarildi — savdo ochiq, natija kuzatilmoqda.": [
 "Entry filled — trade open, tracking the result.",
 "Вход исполнен — сделка открыта, результат отслеживается."
+],
+"Kirish daraja kesilgandan {0} soniya keyin hisoblangan. {1} daqiqa kechiksa oʻrtacha {2} pips, {3} daqiqa kechiksa {4} pips qoladi — tez kiring.": [
+"Counted with entry {0} seconds after the break. If you are {1} minute late, about {2} pips are left on average; {3} minutes late, {4} pips — enter fast.",
+"Расчёт: вход через {0} секунд после пробоя. При опоздании на {1} минуту в среднем остаётся {2} пипсов, на {3} минуты — {4} пипсов: входите быстро."
 ],
 "Kirish diapazonning {0} qismida": [
 "Entry in the {0} part of the range",
@@ -3387,9 +3439,25 @@
 "Strong S/R level",
 "Сильный уровень S/R"
 ],
+"Kuchli darajani kuting": [
+"Wait for a strong level",
+"Ждите сильный уровень"
+],
 "Kuchli pastda": [
 "Strongly low",
 "Сильно ниже нормы"
+],
+"Kuchli signal": [
+"Strong signal",
+"Сильный сигнал"
+],
+"Kuchli signal: qancha kech kirilsa": [
+"Strong signal: how late you enter",
+"Сильный сигнал: насколько позже вход"
+],
+"Kuchli signal: {0} · {1}": [
+"Strong signal: {0} · {1}",
+"Сильный сигнал: {0} · {1}"
 ],
 "Kuchli trend, +{0} > −{1}": [
 "Strong trend, +{0} > −{1}",
@@ -3935,6 +4003,22 @@
 "When price touches a level for the first time, what came first: a move back of {0} {1}, or a break through by {2} {3}? Gold {4}–{5}, more than {6} thousand touches. Random lines also give ≈{7} on this measure — that is the benchmark. The table is for {8} level types ({9} is similar). Red — clearly below the random line: price broke through more often.",
 "Когда цена впервые касается уровня, что случилось раньше: откат на {0} {1} или пробой на {2} {3}? Золото {4}–{5}, более {6} тыс. касаний. Случайные линии по этой мере тоже дают ≈{7} — это эталон. Таблица — для типов уровней {8} (для {9} похоже). Красный — заметно ниже случайной линии: цену пробивали чаще."
 ],
+"Narx darajaga yetishi kutilmoqda": [
+"Waiting for price to reach the level",
+"Ждём, когда цена дойдёт до уровня"
+],
+"Narx darajani kesib oʻtdi": [
+"Price broke the level",
+"Цена пробила уровень"
+],
+"Narx darajani kesib oʻtsa, shu tomonga signal keladi: bozor narxida darhol kiring. {0} = {1}×{2}({3}), {4}–{5} pips oraligʻida.": [
+"When price breaks the level, a signal comes in that direction: enter at market at once. {0} = {1}×{2}({3}), between {4}–{5} pips.",
+"Когда цена пробивает уровень, приходит сигнал в ту же сторону: сразу входите по рынку. {0} = {1}×{2}({3}), в пределах {4}–{5} пипсов."
+],
+"Narx darajani kesib oʻtsa, «Hozir kiring» xabari darhol keladi.": [
+"When price breaks a level, the “Enter now” alert comes at once.",
+"Когда цена пробьёт уровень, сразу придёт сообщение «Входите сейчас»."
+],
 "Narx darajasi": [
 "Price level",
 "Уровень цены"
@@ -3986,6 +4070,10 @@
 "Narx kirishga qaytmasdan {0} ({1}) ga yetdi — limit orderni bekor qiling.": [
 "Price reached {0} ({1}) without returning to the entry — cancel the limit order.",
 "Цена дошла до {0} ({1}), не вернувшись ко входу — отмените лимитный ордер."
+],
+"Narx kuchli darajaga yaqinlashganda oldindan xabar berish": [
+"Warn me in advance when price is close to a strong level",
+"Предупреждать заранее, когда цена близко к сильному уровню"
 ],
 "Narx kun diapazonining oʻrtasida": [
 "Price is in the middle of the day's range",
@@ -4327,6 +4415,10 @@
 "Why this exact percentage?",
 "Почему именно этот процент?"
 ],
+"Nega ishlaydi: katta yaxlit narxlar ortida koʻp stop order turadi. Narx kesib oʻtganda ular birdan ishlaydi va narxni shu tomonga suradi. Oddiy signal — {0}, {1} va {2} bir tomonda, narx {3} zonasidan qaytadi: uning foydasi isbotlanmagan. Kafolat yoʻq, moliyaviy maslahat emas: avval demo hisobda sinang.": [
+"Why it works: many stop orders sit behind big round prices. When price breaks through, they all fire at once and push price further the same way. The normal signal — {0}, {1} and {2} agree and price turns back from the {3} zone — has no proven profit. No guarantee and not financial advice: test it on a demo account first.",
+"Почему это работает: за крупными круглыми ценами стоит много стоп-ордеров. При пробое они срабатывают разом и толкают цену дальше в ту же сторону. Обычный сигнал — {0}, {1} и {2} смотрят в одну сторону, цена отходит от зоны {3} — доказанной прибыли не имеет. Гарантий нет, это не финансовый совет: сначала попробуйте на демо-счёте."
+],
 "Nega koʻpchiligi muvaffaqiyatsiz?": [
 "Why did most of them fail?",
 "Почему большинство сигналов не сработало?"
@@ -4478,6 +4570,46 @@
 "Ochiq savdolar ({0})": [
 "Open trades ({0})",
 "Открытые сделки ({0})"
+],
+"Oddiy": [
+"Normal",
+"Обычный"
+],
+"Oddiy signal": [
+"Normal signal",
+"Обычный сигнал"
+],
+"Oddiy signal kuniga {0}–{1} ta chiqadi, lekin foydasi isbotlanmagan. Shuning uchun sukut boʻyicha oʻchirilgan (⚙ Sozlamada yoqiladi); natijasi shu sahifada baribir hisoblanadi.": [
+"Normal signals come {0}–{1} times a day, but they have no proven profit. So they are off by default (turn them on in ⚙ Settings); their results are still counted on this page.",
+"Обычные сигналы приходят {0}–{1} раза в день, но их прибыль не доказана. Поэтому по умолчанию они отключены (включаются в ⚙ Настройках); их результаты всё равно считаются на этой странице."
+],
+"Oddiy signal shartlari": [
+"Normal signal conditions",
+"Условия обычного сигнала"
+],
+"Oddiy signal · foydasi isbotlanmagan": [
+"Normal signal · no proven profit",
+"Обычный сигнал · прибыль не доказана"
+],
+"Oddiy signallar": [
+"Normal signals",
+"Обычные сигналы"
+],
+"Oddiy signallar: {0} ta savdo yopildi, {1} tasi foyda bilan, jami {2} pips. Tarixda oʻrtacha {3} pips — foydasi isbotlanmagan.": [
+"Normal signals: {0} closed, {1} in profit, total {2} pips. In the past the average was {3} pips — no proven profit.",
+"Обычные сигналы: закрыто сделок {0}, в плюсе {1}, всего {2} пипсов. В истории в среднем {3} пипса — прибыль не доказана."
+],
+"Oddiy signallarni ham koʻrsatish — saytda va Telegramda (kuniga {0}–{1} ta, foydasi isbotlanmagan)": [
+"Also show normal signals — on the site and in Telegram ({0}–{1} a day, no proven profit)",
+"Показывать и обычные сигналы — на сайте и в Telegram ({0}–{1} в день, прибыль не доказана)"
+],
+"Oddiy: zona": [
+"Normal: zone",
+"Обычный: зона"
+],
+"Oddiy: {0} tadan ≈{1} tasi foydada, oʻrtacha {2} pips": [
+"Normal: ≈{1} of {0} in profit, avg {2} pips",
+"Обычный: ≈{1} из {0} в плюсе, в среднем {2} пипса"
 ],
 "Ogohlantirishlar": [
 "Alerts",
@@ -5135,6 +5267,10 @@
 "Hawkish tone",
 "Жёсткий тон (hawkish)"
 ],
+"Qayerda kirilsa": [
+"Where you enter",
+"Где вход"
+],
 "Qaysi biri tarixda ishlaydi": [
 "Which ones work historically",
 "Какие работают на истории"
@@ -5278,6 +5414,10 @@
 "Qulf narxi ✓": [
 "Lock price ✓",
 "Цена фиксации ✓"
+],
+"Qulf yaqin, {0} uzoq: shuning uchun tasodifiy kirishda ham koʻp savdo qulfga yetadi. Farqi — oʻrtacha natijada: tasodifiy narxda u zarar, kuchli darajada foyda.": [
+"The lock is near and {0} is far, so even random entries often reach the lock. The difference is the average result: a loss at a random price, a profit at a strong level.",
+"Фиксация близко, {0} далеко, поэтому даже случайные входы часто доходят до фиксации. Разница — в среднем результате: при случайной цене убыток, на сильном уровне прибыль."
 ],
 "Qulf yaqin, {0} uzoq: shuning uchun tasodifiy kirishda ham koʻp savdo qulfga yetadi. Signalning ustunligi kichik.": [
 "The lock is near and {0} is far, so even a random entry reaches the lock often. The signal’s edge is small.",
@@ -5450,6 +5590,10 @@
 "Robot setaplari va real foiz trendi ({0})": [
 "Robot setups and the real-yield trend ({0})",
 "Сетапы робота и тренд реальной доходности ({0})"
+],
+"Robot signalni yozmoqda (bir necha soniya).": [
+"The robot is writing the signal (a few seconds).",
+"Робот записывает сигнал (несколько секунд)."
 ],
 "Robot tahlili": [
 "Robot analysis",
@@ -5971,6 +6115,10 @@
 "Send it to this person",
 "Отправьте её этому человеку"
 ],
+"Shu qoida {0}–{1}-yillarda ham ishlagan ({2} savdo).": [
+"The same rule also worked in {0}–{1} ({2} trades).",
+"То же правило работало и в {0}–{1} годах ({2} сделок)."
+],
 "Shu savdolar faqat bitta {0} bilan yopilsa": [
 "The same trades closed at a single {0}",
 "Те же сделки с одним {0}"
@@ -6023,6 +6171,10 @@
 "Low quality — skip",
 "Низкое качество — пропустить"
 ],
+"Signal berildi": [
+"Signal given",
+"Сигнал дан"
+],
 "Signal bir xil — faqat foydani qachon qulflash farq qiladi. Yangi signallarga amal qiladi, ochiq savdo oʻz rejasi bilan tugaydi.": [
 "The signal is the same — only the moment when profit is locked differs. It applies to new signals; an open trade finishes with its own plan.",
 "Сигнал один и тот же — отличается только момент фиксации прибыли. Действует для новых сигналов; открытая сделка завершится по своему плану."
@@ -6055,6 +6207,10 @@
 "Signal volume",
 "Количество сигналов"
 ],
+"Signal turi boʻyicha": [
+"By signal type",
+"По типу сигнала"
+],
 "Signal va lot": [
 "Signal and lot",
 "Сигнал и лот"
@@ -6062,6 +6218,10 @@
 "Signal yopildi — yangi zonani kuting": [
 "Signal closed — wait for a new zone",
 "Сигнал закрыт — ждите новую зону"
+],
+"Signal yopildi. Keyingi signalni kuting.": [
+"Signal closed. Wait for the next one.",
+"Сигнал закрыт. Ждите следующий."
 ],
 "Signal yopildi: {0} pips": [
 "Signal closed: {0} pips",
@@ -6687,6 +6847,10 @@
 "History: {0} prices, March {1} — December {2}, {3} {4}–{5} {6} trades. Future results may differ. Not financial advice.",
 "История: цены {0}, март {1} — декабрь {2}, {3} {4}–{5} {6} сделок. В будущем результат может быть другим. Не финансовый совет."
 ],
+"Tarix: {0} narxlari, {1}–{2} spred {3} pips. Foydada yopilgan savdolar va oʻrtacha natija (pips)": [
+"History: {0} prices, {1}–{2} spread {3} pips. Trades closed in profit and the average result (pips)",
+"История: цены {0}, {1}–{2} спред {3} пипсов. Сделки, закрытые в плюсе, и средний результат (пипсов)"
+],
 "Tarix: {0}-yil mart — {1}-yil dekabr, spred {2}": [
 "History: March {0} — December {1}, spread {2}",
 "История: март {0} — декабрь {1}, спред {2}"
@@ -6726,6 +6890,10 @@
 "Tarixda kichik foyda bor, lekin hali isbotlanmagan.": [
 "A small profit historically, but not proven yet.",
 "В истории есть небольшая прибыль, но она пока не доказана."
+],
+"Tarixda kuchli signallarning {0} tadan ≈{1} tasi foyda bilan yopilgan, har savdoga oʻrtacha {2} pips.": [
+"In the past, ≈{1} of {0} strong signals closed in profit, {2} pips per trade on average.",
+"В истории ≈{1} из {0} сильных сигналов закрылись в плюсе, в среднем {2} пипса на сделку."
 ],
 "Tarixda shu rejada {0} ta savdodan ≈{1} tasi foyda bilan yopilgan, har savdoga oʻrtacha {2} pips.": [
 "In the past ≈{1} of {0} trades with this plan closed in profit, {2} pips per trade on average.",
@@ -6846,6 +7014,10 @@
 "Tasodifiy kirishda ≈{0} · tarixda {1} savdoga · {2} savdo": [
 "Random entry ≈{0} · history {1} per trade · {2} trades",
 "Случайный вход ≈{0} · в истории {1} на сделку · {2} сделок"
+],
+"Tasodifiy narx chizigʻi": [
+"Random price line",
+"Случайная линия цены"
 ],
 "Taxminiy oraliq {0}–{1}.": [
 "Rough range {0}–{1}.",
@@ -7363,6 +7535,10 @@
 "Messages come when there is a gold signal and when it is time to lock profit (move {0}): on the device where the site is open, and in Telegram.",
 "Сообщения приходят, когда есть сигнал по золоту и когда пора зафиксировать прибыль (переставить {0}): на устройстве с открытым сайтом и в Telegram."
 ],
+"Xabarlar: ⭐ kuchli daraja yaqinlashganda, signal chiqqanda va foydani qulflash ({0} ni surish) vaqti kelganda. Sayt ochiq turgan qurilmada va Telegramda keladi.": [
+"Alerts: when a ⭐ strong level is close, when a signal comes and when it is time to lock the profit (move {0}). They come on the device where the site is open and in Telegram.",
+"Уведомления: когда близко ⭐ сильный уровень, когда приходит сигнал и когда пора зафиксировать прибыль (переставить {0}). Приходят на устройство с открытым сайтом и в Telegram."
+],
 "Xarajat (jami)": [
 "Cost (total)",
 "Расходы (всего)"
@@ -7426,6 +7602,22 @@
 "Yalpi": [
 "Gross",
 "Валовая"
+],
+"Yana {0} pips. Oldindan order qoʻysa ham boʻladi: Buy Stop {1}": [
+"{0} pips to go. You can also place the order in advance: Buy Stop {1}",
+"Осталось {0} пипсов. Можно поставить ордер заранее: Buy Stop {1}"
+],
+"Yana {0} pips. Oldindan order qoʻysa ham boʻladi: Buy Stop {1} {2} {3} {4} {5}": [
+"{0} pips to go. You can also place the order in advance: Buy Stop {1} {2} {3} {4} {5}",
+"Осталось {0} пипсов. Можно поставить ордер заранее: Buy Stop {1} {2} {3} {4} {5}"
+],
+"Yana {0} pips. Oldindan order qoʻysa ham boʻladi: Sell Stop {1}": [
+"{0} pips to go. You can also place the order in advance: Sell Stop {1}",
+"Осталось {0} пипсов. Можно поставить ордер заранее: Sell Stop {1}"
+],
+"Yana {0} pips. Oldindan order qoʻysa ham boʻladi: Sell Stop {1} {2} {3} {4} {5}": [
+"{0} pips to go. You can also place the order in advance: Sell Stop {1} {2} {3} {4} {5}",
+"Осталось {0} пипсов. Можно поставить ордер заранее: Sell Stop {1} {2} {3} {4} {5}"
 ],
 "Yana {0} ta urinish qoldi.": [
 "Attempts left: {0}.",
@@ -7623,6 +7815,10 @@
 "No untouched levels nearby.",
 "Поблизости нет нетронутых уровней."
 ],
+"Yaqin darajalarga oxirgi {0} soatda tegilgan. Kuting.": [
+"The nearby levels were touched in the last {0} hours. Wait.",
+"Ближайших уровней касались за последние {0} часа. Ждите."
+],
 "Yaqin kunlarda kuchli yangilik yoʻq.": [
 "No high-impact news in the coming days.",
 "В ближайшие дни важных новостей нет."
@@ -7639,6 +7835,10 @@
 "Hide",
 "Скрыть"
 ],
+"Yaxlit daraja yorilishi ({0})": [
+"Round-level break ({0})",
+"Пробой круглого уровня ({0})"
+],
 "Yaxlit narx": [
 "Round number",
 "Круглое число"
@@ -7650,6 +7850,10 @@
 "Yaxlit narx · {0} ning karralisi": [
 "Round number · multiples of {0}",
 "Круглое число · кратное {0}"
+],
+"Yaxlit {0} daraja": [
+"Round {0} level",
+"Круглый уровень {0}"
 ],
 "Yaxshi savdo!": [
 "Good trade!",
@@ -8402,6 +8606,10 @@
 "foyda saqlandi": [
 "profit kept",
 "прибыль сохранена"
+],
+"foydasi isbotlanmagan": [
+"no proven profit",
+"прибыль не доказана"
 ],
 "ga qoʻying": [
 "— put it there",
@@ -9463,6 +9671,10 @@
 "loading history…",
 "загружается история…"
 ],
+"tarixda tasdiqlangan": [
+"confirmed in past data",
+"подтверждено на истории"
+],
 "tarixda {0} qaytgan · tasodifiy chiziqda {1}": [
 "bounced {0} historically · random line {1}",
 "отскок в истории {0} · у случайной линии {1}"
@@ -9478,6 +9690,10 @@
 "tarixda {0} savdoga": [
 "historically {0} per trade",
 "в истории {0} на сделку"
+],
+"tarixda {0} tadan ≈{1} tasi foydada": [
+"in the past ≈{1} of {0} in profit",
+"в истории ≈{1} из {0} в плюсе"
 ],
 "tarixiy sinov yoʻq": [
 "no historical test",
@@ -9583,6 +9799,10 @@
 "{0} min left",
 "ещё {0} мин"
 ],
+"yana {0} pips": [
+"{0} pips away",
+"ещё {0} пипсов"
+],
 "yana {0} ta nuqta": [
 "{0} more points",
 "ещё точек: {0}"
@@ -9634,6 +9854,10 @@
 "yangisini soʻrang.": [
 "request a new one.",
 "запросите новый."
+],
+"yaqin atrofda yoʻq": [
+"none nearby",
+"рядом нет"
 ],
 "yashil {0}": [
 "green {0}",
@@ -10095,6 +10319,10 @@
 "It is valid for {0} minutes.",
 "Действует {0} минут."
 ],
+"{0} daqiqa kech": [
+"{0} min late",
+"На {0} мин позже"
+],
 "{0} daqiqa oldin chiqdi": [
 "released {0} min ago",
 "вышла {0} мин назад"
@@ -10131,6 +10359,10 @@
 "Average move of a {0}-minute candle, New York time. Between {1}–{2} the move is ≈{4}× larger than at {3}; in the first {6} minutes of {5} it is ≈{7}× the usual. The direction, however, cannot be known in advance.",
 "Средний ход {0}-минутной свечи, время Нью-Йорка. В {1}–{2} движение примерно в {4} раза больше, чем в {3}; в первые {6} минут {5} — примерно в {7} раза больше обычного. Направление же заранее не предсказать."
 ],
+"{0} daraja, {1} soat tegilmagan": [
+"{0} level, not touched for {1} hours",
+"Уровень {0}, не касались {1} часа"
+],
 "{0} darajalari ishonchsiz (kirish": [
 "{0} levels are unreliable (entry",
 "Уровни {0} ненадёжны (вход"
@@ -10146,6 +10378,26 @@
 "{0} darajalari ishonchsiz ({1} yoki {2} kirish zonasiga nisbatan notoʻgʻri tomonda) — savdo bekor qilindi, qayta tahlil qiling.": [
 "{0} levels are unreliable ({1} or {2} is on the wrong side of the entry zone) — the trade was cancelled, run the analysis again.",
 "Уровни {0} ненадёжны ({1} или {2} не с той стороны от зоны входа) — сделка отменена, повторите анализ."
+],
+"{0} darajasi kamida {1} soat tegilmagan edi, narx uni kesib oʻtdi — shu tomonga bozor narxida kirish.": [
+"the {0} level had not been touched for at least {1} hours and price broke it — enter at market in the same direction.",
+"уровня {0} не касались минимум {1} часа, цена его пробила — вход по рынку в ту же сторону."
+],
+"{0} darajasi kesildi": [
+"The {0} level is broken",
+"Уровень {0} пробит"
+],
+"{0} darajasi kesildi — signal": [
+"The {0} level was broken — signal",
+"Уровень {0} пробит — сигнал"
+],
+"{0} darajasi kesildi — tekshirilmoqda": [
+"The {0} level is broken — checking",
+"Уровень {0} пробит — проверяем"
+],
+"{0} darajasi kesildi. Bozor narxida kiring, {1} va nishonni darhol {2} ga qoʻying.": [
+"The {0} level is broken. Enter at market price and set the {1} and the target in {2} right away.",
+"Уровень {0} пробит. Входите по рынку и сразу поставьте {1} и цель в {2}."
 ],
 "{0} ehtimol: narx shu zonada qoladi": [
 "{0} chance price stays in this zone",
@@ -10354,6 +10606,10 @@
 "{0} kun {1} soat": [
 "{0} d {1} h",
 "{0} дн. {1} ч."
+],
+"{0} kundan beri tegilmagan": [
+"Not touched for {0} days",
+"Не касались {0} дн."
 ],
 "{0} kursi": [
 "{0} rate",
@@ -10639,6 +10895,10 @@
 "No movement for {0} hours — the setup may have lost its strength.",
 "Движения нет уже {0} ч — сетап мог потерять силу."
 ],
+"{0} soatdan beri tegilmagan": [
+"Not touched for {0} hours",
+"Не касались {0} ч."
+],
 "{0} soatdan keyin": [
 "in {0} h",
 "через {0} ч"
@@ -10651,6 +10911,10 @@
 "{0} net profit",
 "Чистая прибыль {0}"
 ],
+"{0} soniya kech": [
+"{0} seconds late",
+"На {0} секунд позже"
+],
 "{0} stopi bilan": [
 "with a {0} stop",
 "со стопом {0}"
@@ -10658,6 +10922,10 @@
 "{0} stopi bilan edi": [
 "It used an {0} stop",
 "Это был стоп по {0}"
+],
+"{0} strategiya: tekshiruv natijasi": [
+"The {0} strategy: what the check showed",
+"Стратегия {0}: что показала проверка"
 ],
 "{0} support {1}": [
 "{0} support {1}",
@@ -10987,6 +11255,10 @@
 "if {0} is close, the trade does not pay off.",
 "если {0} близко, сделка не окупается."
 ],
+"{0} yaqinda tegilgan: qayta tegilmasa, {1} {2} dan keyin kuchli boʻladi.": [
+"{0} was touched recently. If it is not touched again, it becomes strong after {1} {2}.",
+"Уровня {0} недавно касались. Если не коснутся снова, он станет сильным после {1} {2}."
+],
 "{0} yigʻilish: {1}–{2} da harakat {3} bp (odatda {4} bp), lekin keyingi yoʻnalish tasodifiy (|t|≤{5}).": [
 "{0} meetings: the move at {1}–{2} is {3} bp (usually {4} bp), but the direction afterwards is random (|t|≤{5}).",
 "Заседаний: {0}; движение в {1}–{2} — {3} б.п. (обычно {4} б.п.), но дальнейшее направление случайно (|t|≤{5})."
@@ -11143,6 +11415,10 @@
 "{0} {1} pullback",
 "откат к {1} на {0}"
 ],
+"{0} {1} soniyalik narxlari, {2}–{3} {4} savdo, tez foyda rejasi, {5} pips xarajat bilan. {6} oydan {7} tasi foydali; eng yomon oy {8} pips ({9}-yil fevral). Foydaning deyarli hammasi {10}-yil iyulidan beri: undan oldin natija nolga yaqin edi. Oʻtmish kelajakni kafolatlamaydi. Moliyaviy maslahat emas.": [
+"{0} {1}-second prices, {2}–{3} {4} trades, quick-profit plan, {5} pips cost included. {7} of {6} months were profitable; the worst month was {8} pips (February {9}). Almost all of the profit came since July {10}: before that the result was close to zero. The past does not guarantee the future. Not financial advice.",
+"{1}-секундные цены {0}, {2}–{3} {4} сделки, план быстрой прибыли, с учётом издержек {5} пипсов. Прибыльны {7} из {6} месяцев; худший месяц {8} пипсов (февраль {9}). Почти вся прибыль получена с июля {10}: до этого результат был около нуля. Прошлое не гарантирует будущего. Не финансовый совет."
+],
 "{0} {1} ta sham": [
 "{0} {1} candles",
 "{0} {1} свечей"
@@ -11262,6 +11538,10 @@
 "{0} · {1} savdo": [
 "{0} · {1} trades",
 "{0} · {1} сделок"
+],
+"{0} · {1} yaqin — tayyor turing": [
+"{0} · {1} is close — get ready",
+"{0} · {1} близко — приготовьтесь"
 ],
 "{0} · {1} · {2} ta indikator · oxirgi yopilgan sham": [
 "{0} · {1} · {2} indicators · last closed candle",
@@ -11647,6 +11927,10 @@
 "· the “{0} reasons” rule is not met yet",
 "· правило «{0} причины» ещё не выполнено"
 ],
+"· qulf {0}": [
+"· lock {0}",
+"· фиксация {0}"
+],
 "· savdo ochiq": [
 "· trade open",
 "· сделка открыта"
@@ -11802,5 +12086,61 @@
 "⚡ {0} skalp {1}: narx {2} zonasida ({3}–{4}). {5} da yuqoriga CHoCH kuting.": [
 "⚡ {0} scalp {1}: price is in the {2} zone ({3}–{4}). Wait for an upward CHoCH on {5}.",
 "⚡ {0} скальп {1}: цена в зоне {2} ({3}–{4}). Ждите CHoCH вверх на {5}."
+],
+"⭐ Kuchli": [
+"⭐ Strong",
+"⭐ Сильный"
+],
+"⭐ Kuchli daraja — har {0} da: {1} {2} {3} U oldindan koʻrinib turadi.": [
+"⭐ A strong level is every {0}: {1} {2} {3} You see it in advance.",
+"⭐ Сильный уровень — каждые {0}: {1} {2} {3} Его видно заранее."
+],
+"⭐ Kuchli darajalar": [
+"⭐ Strong levels",
+"⭐ Сильные уровни"
+],
+"⭐ Kuchli signal": [
+"⭐ Strong signal",
+"⭐ Сильный сигнал"
+],
+"⭐ Kuchli signal haftasiga odatda {0} ta ({1}-yilda {2} tadan {3} tagacha). Narx har kuni yangi {4} darajaga yetmaydi, shuning uchun signalsiz kunlar — xato emas.": [
+"⭐ Strong signals usually come {0} times a week (in {1}: from {2} to {3}). Price does not reach a fresh {4} level every day, so days without a signal are not an error.",
+"⭐ Сильных сигналов обычно {0} в неделю (в {1} году — от {2} до {3}). Цена не каждый день доходит до свежего уровня {4}, поэтому дни без сигнала — не ошибка."
+],
+"⭐ Kuchli signal {0}: {1} {2} — kirish {3} {4} {5} ({6} pips). Narx {7} ga yetsa, {8} ni {9} ga suring. Nishon {10}": [
+"⭐ Strong signal {0}: {1} {2} — entry {3} {4} {5} ({6} pips). When price reaches {7}, move {8} to {9}. Target {10}",
+"⭐ Сильный сигнал {0}: {1} {2} — вход {3} {4} {5} ({6} пипсов). Когда цена дойдёт до {7}, переставьте {8} на {9}. Цель {10}"
+],
+"⭐ Kuchli signal {0}: {1} {2} — kirish {3} {4} {5} ({6} pips). Nishon {7}": [
+"⭐ Strong signal {0}: {1} {2} — entry {3} {4} {5} ({6} pips). Target {7}",
+"⭐ Сильный сигнал {0}: {1} {2} — вход {3} {4} {5} ({6} пипсов). Цель {7}"
+],
+"⭐ Kuchli signal: {0} darajasi kesildi. {1} {2} — hozir kiring: {3} {4} {5} ({6} pips). Narx {7} ga yetsa, {8} ni {9} ga suring. Nishon {10}": [
+"⭐ Strong signal: the {0} level is broken. {1} {2} — enter now: {3} {4} {5} ({6} pips). When price reaches {7}, move {8} to {9}. Target {10}",
+"⭐ Сильный сигнал: уровень {0} пробит. {1} {2} — входите сейчас: {3} {4} {5} ({6} пипсов). Когда цена дойдёт до {7}, переставьте {8} на {9}. Цель {10}"
+],
+"⭐ Kuchli signal: {0} darajasi kesildi. {1} {2} — hozir kiring: {3} {4} {5} ({6} pips). Nishon {7}": [
+"⭐ Strong signal: the {0} level is broken. {1} {2} — enter now: {3} {4} {5} ({6} pips). Target {7}",
+"⭐ Сильный сигнал: уровень {0} пробит. {1} {2} — входите сейчас: {3} {4} {5} ({6} пипсов). Цель {7}"
+],
+"⭐ Kuchli signallar boʻyicha hali savdo yopilmadi (haftasiga odatda {0} ta).": [
+"⭐ No strong-signal trade has closed yet (usually {0} a week).",
+"⭐ По сильным сигналам закрытых сделок пока нет (обычно {0} в неделю)."
+],
+"⭐ Kuchli signallar: {0} ta savdo yopildi, {1} tasi foyda bilan, jami {2} pips.": [
+"⭐ Strong signals: {0} closed, {1} in profit, total {2} pips.",
+"⭐ Сильные сигналы: закрыто сделок {0}, в плюсе {1}, всего {2} пипсов."
+],
+"⭐ Kuchli: {0} daraja": [
+"⭐ Strong: {0} level",
+"⭐ Сильный: уровень {0}"
+],
+"⭐ Kuchli: {0} tadan ≈{1} tasi foydada, oʻrtacha {2} pips": [
+"⭐ Strong: ≈{1} of {0} in profit, avg {2} pips",
+"⭐ Сильный: ≈{1} из {0} в плюсе, в среднем {2} пипса"
+],
+"⭐ {0} · {1} darajasi yaqin: yana {2} pips. Narx kesib oʻtsa, signal darhol keladi.": [
+"⭐ {0} · level {1} is close: {2} pips to go. If price breaks it, the signal comes at once.",
+"⭐ {0} · уровень {1} близко: осталось {2} пипсов. Если цена его пробьёт, сигнал придёт сразу."
 ]
 }

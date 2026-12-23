@@ -1,7 +1,7 @@
 {
   "name": "AI treyding tahlilchisi",
   "short_name": "AI Treyding",
-  "description": "Oltin (XAUUSD) signali: kirish zonasi oldindan, foydani qulflash xabari, jonli grafik, narx prognozi, lot va risk hisobi, savdo jurnali.",
+  "description": "Oltin (XAUUSD) signali: kuchli daraja oldindan, foydani qulflash xabari, jonli grafik, narx prognozi, lot va risk hisobi, savdo jurnali.",
   "lang": "uz",
   "start_url": "./#asosiy",
   "scope": "./",

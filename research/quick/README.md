@@ -28,7 +28,7 @@ Bir xil signallar, hammasi +N pips da yopiladi: +5 — 90%, −2.6 pips; **+10 �
 - **Skalping**: 2025-iyul … 2026-dekabr, 497 mustaqil savdo: TP1 42% (tasodifiy 44%), −0.06R, −3 pips. Signallar oʻchirildi.
 
 ## Sinalib, qoʻshilmagan
-- $50 yaxlit narx, kechagi High/Low, Osiyo va London diapazoni yorilishi: M1 da +6 pips/savdo va 76% yutuq koʻringan edi, lekin 5 soniyalik shamlarda tekshirilganda ustunlik yorilishning birinchi 5 soniyasida ekani chiqdi — real toʻldirishda −0.5 … −3 pips.
+- (v59 da toʻliq qayta tekshirildi: `research/rounds`) $50 yaxlit narx, kechagi High/Low, Osiyo va London diapazoni yorilishi: M1 da +6 pips/savdo va 76% yutuq koʻringan edi, lekin 5 soniyalik shamlarda tekshirilganda ustunlik yorilishning birinchi 5 soniyasida ekani chiqdi — real toʻldirishda −0.5 … −3 pips.
 - Vaqt bilan chiqish (20–120 daqiqa), kichikroq/kattaroq SL (1–2 ATR), soat filtri, qisman yopish — natijani barqaror yaxshilamadi.
 - 5–60 daqiqalik yoʻnalishni model bilan bashorat qilish: IC 0.01–0.03 — spredni qoplamaydi.
 

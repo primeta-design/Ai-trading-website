@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI treyding tahlilchisi</title>
-<meta name="description" content="Oltin (XAUUSD) signali: kirish zonasi oldindan, foydani qulflash xabari, jonli grafik, narx prognozi, lot va risk hisobi, savdo jurnali.">
+<meta name="description" content="Oltin (XAUUSD) signali: kuchli daraja oldindan, foydani qulflash xabari, jonli grafik, narx prognozi, lot va risk hisobi, savdo jurnali.">
 <meta name="theme-color" content="#1240e0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=58">
+<link rel="stylesheet" href="assets/style.css?v=59">
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -52,7 +52,7 @@
 <div id="scrim" class="scrim" hidden></div>
 <nav id="drawer" class="drawer" aria-label="Boʻlimlar" hidden>
  <div class="dh"><b>AI treyding</b><button id="dclose" class="dclose" type="button" aria-label="Menyuni yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button></div>
- <a data-nav="asosiy" href="#asosiy"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></g></svg><span>Oltin signali</span><small>Zona, kirish, foydani qulflash</small></a>
+ <a data-nav="asosiy" href="#asosiy"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></g></svg><span>Oltin signali</span><small>Daraja, kirish, foydani qulflash</small></a>
  <a data-nav="bugun" href="#bugun"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><span>Bugun</span><small>Oltin yoʻnalishi va yangiliklar</small></a>
  <p class="dsec">Savdo</p>
  <a data-nav="prognoz" href="#prognoz"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l4-4 4 3"/><path d="M11 14l10-8M11 14l10 5"/><path d="M11 14h10" stroke-dasharray="2.5 3"/></g></svg><span>Prognoz</span><small>Narx zonasi, ehtimollar, aniqlik</small></a>
@@ -134,9 +134,9 @@
    <ul id="ck2" class="ck"></ul>
    <div id="sum2"></div>
    <details id="dayhow"><summary>Signal qanday ishlaydi</summary>
-    <ol class="steps"><li>D1, H4 va H1 yoʻnalishi (tugagan shamlarda EMA 20/50) bir tomonda boʻlishi shart — 3/3.</li><li>Zona oldindan koʻrsatiladi: M5 dagi EMA20–EMA50 oraligʻi. Narx zonaga qaytishini kuting.</li><li>M5 shami zonadan trend tomonga yopilsa — signal: bozor narxida kiring. SL = 1.5×ATR(M15), 30–150 pips oraligʻida.</li><li>Narx +30 pips ga yetsa, SL ni kirishdan +10 pips ga suring (rejani ⚙ Sozlamada tanlaysiz). Shundan keyin SL ishlasa ham savdo foydada yopiladi (narx keskin sakragan paytdan tashqari).</li><li>Eng koʻpi 4 soat. Bir vaqtda bitta savdo; juma kuni NY 13:00 dan keyin yangi savdo yoʻq.</li></ol>
-    <table class="st plt"><caption>Tarix: OANDA narxlari, 2024-mart — 2026-dekabr, spred 2.5 pips</caption><thead><tr><th scope="col">Reja</th><th scope="col">Foydada</th><th scope="col">Oʻrtacha</th></tr></thead><tbody id="plhow"></tbody></table>
-    <p class="mute">«Foydada» — shuncha foiz savdo foyda bilan yopilgan. «Oʻrtacha» — zararlar ham hisobga olingandan keyin har savdoga qoladigani. Tez reja koʻp yutadi, lekin bitta SL (oʻrtacha −74 pips) ikkita yutuqni yeb qoʻyadi, shuning uchun oʻrtacha foydasi kichik va hali isbotlanmagan. Kafolat yoʻq, moliyaviy maslahat emas: avval demo hisobda sinang.</p>
+    <ol class="steps"><li>⭐ Kuchli daraja — har $100 da: 3,500, 3,600, 3,700. U oldindan koʻrinib turadi.</li><li>Darajaga oxirgi 24 soatda tegilmagan boʻlishi shart. Tegilgan boʻlsa — kutamiz.</li><li>Narx darajani kesib oʻtsa, shu tomonga signal keladi: bozor narxida darhol kiring. SL = 1.5×ATR(M15), 30–150 pips oraligʻida.</li><li>Narx +30 pips ga yetsa, SL ni kirishdan +10 pips ga suring (rejani ⚙ Sozlamada tanlaysiz). Shundan keyin SL ishlasa ham savdo foydada yopiladi (narx keskin sakragan paytdan tashqari).</li><li>Eng koʻpi 4 soat. Kuchli USD yangiligi atrofida, juma kuni NY 13:00 dan keyin va bayram oldidan yangi savdo yoʻq.</li></ol>
+    <table class="st plt"><caption>Tarix: OANDA narxlari, 2024–2026, spred 2.5 pips. Foydada yopilgan savdolar va oʻrtacha natija (pips)</caption><thead><tr><th scope="col">Reja</th><th scope="col">⭐ Kuchli</th><th scope="col">Oddiy</th></tr></thead><tbody id="plhow"></tbody></table>
+    <p class="mute">Nega ishlaydi: katta yaxlit narxlar ortida koʻp stop order turadi. Narx kesib oʻtganda ular birdan ishlaydi va narxni shu tomonga suradi. Oddiy signal — D1, H4 va H1 bir tomonda, narx M5 zonasidan qaytadi: uning foydasi isbotlanmagan. Kafolat yoʻq, moliyaviy maslahat emas: avval demo hisobda sinang.</p>
    </details>
    <details id="lvmore"><summary>Qoʻshimcha tahlil: sabablar va darajalar</summary>
     <div id="td2" class="tdw" hidden></div>
@@ -226,7 +226,7 @@
  </div>
  <div class="seg vseg" id="gview" role="group" aria-label="Grafik koʻrinishi"><button data-v="robot" aria-pressed="true">Robot tahlili</button><button data-v="tv" aria-pressed="false">TradingView</button></div>
  <div id="gtools" class="gtools">
-  <div class="chips lay" id="glay" role="group" aria-label="Grafik qatlamlari"><button type="button" data-l="set">Zona va savdo</button><button type="button" data-l="ob">OB</button><button type="button" data-l="fvg">FVG</button><button type="button" data-l="gz">Golden zone</button><button type="button" data-l="liq">Likvidlik</button><button type="button" data-l="st">Struktura</button><button type="button" data-l="pd">Premium / Discount</button></div>
+  <div class="chips lay" id="glay" role="group" aria-label="Grafik qatlamlari"><button type="button" data-l="set">Darajalar va savdo</button><button type="button" data-l="ob">OB</button><button type="button" data-l="fvg">FVG</button><button type="button" data-l="gz">Golden zone</button><button type="button" data-l="liq">Likvidlik</button><button type="button" data-l="st">Struktura</button><button type="button" data-l="pd">Premium / Discount</button></div>
   <details class="gindw" id="gindw"><summary>Indikatorlar <b class="gindn" id="gindn"></b></summary>
    <div class="chips lay gind" id="gind" role="group" aria-label="Indikator qatlamlari"><button type="button" data-i="e20" style="--ic:var(--i1)">EMA 20</button><button type="button" data-i="e50" style="--ic:var(--i2)">EMA 50</button><button type="button" data-i="e200" style="--ic:var(--i3)">EMA 200</button><button type="button" data-i="bb" style="--ic:var(--mute)">Bollinger</button><button type="button" data-i="st" style="--ic:linear-gradient(90deg,var(--buy) 50%,var(--sell) 50%)">Supertrend</button><button type="button" data-i="vwap" style="--ic:var(--i4)">VWAP</button><button type="button" data-i="don" style="--ic:var(--mute)">Donchian</button><button type="button" data-i="as" style="--ic:var(--cob)">Osiyo diapazoni</button></div>
    <p id="gindh" class="mute ghint" hidden></p>
@@ -298,6 +298,7 @@
   <div id="sgoff" class="card" hidden><p style="margin:0">Signallar 24/7 serverda yigʻiladi. Sayt Railway serveridan ochilganda shu yerda har bir setap va uning natijasi koʻrinadi.</p></div>
   <div id="sgsum" class="card sgsum"></div>
   <div id="sgdiag"></div>
+  <details class="card" id="d76w"><summary><span class="h3">76% strategiya: tekshiruv natijasi</span></summary><div id="d76"></div></details>
   <details class="card" id="tpwhy"><summary><span class="h3">Nega 10 pips olib yopib boʻlmaydi?</span></summary><div class="tpbox"></div></details>
   <details class="card" id="lvwhy"><summary><span class="h3">Haftasiga nechta signal?</span></summary><div id="lvbox"></div></details>
   <details class="card" id="fbwhy"><summary><span class="h3">Fibonachchi va SNR haqiqatan ishlaydimi?</span></summary><div id="fbbox"></div></details>
@@ -541,15 +542,17 @@
   <div class="card">
    <h3>Ogohlantirishlar</h3>
    <div hidden><b id="thv">90</b><input id="thr" type="range" min="60" max="100" step="1" value="90" aria-label="Bal"><b id="sthv">75</b><input id="sthr" type="range" min="50" max="80" step="1" value="75" aria-label="Bal"></div>
+   <label class="chk" id="nsl" hidden><input id="tgns" type="checkbox"> Oddiy signallarni ham koʻrsatish — saytda va Telegramda (kuniga 2–3 ta, foydasi isbotlanmagan)</label>
    <label class="chk"><input id="snd" type="checkbox"> Ovozli ogohlantirish</label>
    <div class="row"><button id="ntf">Telefon bildirishnomalarini yoqish</button><span id="ntfs" class="mute" aria-live="polite"></span></div>
-   <p class="mute">Xabarlar: oltin signali chiqqanda va foydani qulflash (SL ni surish) vaqti kelganda. Sayt ochiq turgan qurilmada va Telegramda keladi.</p>
+   <p class="mute">Xabarlar: ⭐ kuchli daraja yaqinlashganda, signal chiqqanda va foydani qulflash (SL ni surish) vaqti kelganda. Sayt ochiq turgan qurilmada va Telegramda keladi.</p>
   </div>
   <div class="card" id="tgcard">
-   <h3>Telegram bot — 24/7 xabar</h3><div id="tgsrv" hidden><p class="mute">Bot 24/7 ishlaydi: zona, signal va «SL ni suring» xabarlarini yuboradi. Har signal ostida <b>Kirdim / Kirmadim / Oʻtkazib yubordim</b> tugmalari bor.</p><p id="tgss" class="tag">Holat tekshirilmoqda…</p><div class="row"><button type="button" id="tglink" class="p">Botni ulash</button><button type="button" id="tgun" class="q" hidden>Uzish</button></div><p id="tgl" class="mute" hidden></p>
+   <h3>Telegram bot — 24/7 xabar</h3><div id="tgsrv" hidden><p class="mute">Bot 24/7 ishlaydi: ⭐ kuchli daraja, signal va «SL ni suring» xabarlarini yuboradi. Har signal ostida <b>Kirdim / Kirmadim / Oʻtkazib yubordim</b> tugmalari bor.</p><p id="tgss" class="tag">Holat tekshirilmoqda…</p><div class="row"><button type="button" id="tglink" class="p">Botni ulash</button><button type="button" id="tgun" class="q" hidden>Uzish</button></div><p id="tgl" class="mute" hidden></p>
     <label class="chk"><input id="tglot" type="checkbox" checked> Xabarda lot hajmini koʻrsatish (balans va risk boʻyicha)</label>
-    <label class="chk"><input id="tgzn" type="checkbox" checked> Narx zonaga yaqinlashganda oldindan xabar berish</label><input id="tgcx" type="checkbox" checked hidden><input id="tgall" type="checkbox" hidden>
-    <p class="mute">Bot tili saytdagi til bilan bir xil. Telegramda: <b translate="no">/holat</b>, <b translate="no">/zona</b>, <b translate="no">/signallar</b>, <b translate="no">/stat</b>, <b translate="no">/prognoz</b>, <b translate="no">/til en</b>.</p></div>
+    <label class="chk"><input id="tgzn" type="checkbox" checked> Narx kuchli darajaga yaqinlashganda oldindan xabar berish</label>
+    <input id="tgcx" type="checkbox" checked hidden><input id="tgall" type="checkbox" hidden>
+    <p class="mute">Bot tili saytdagi til bilan bir xil. Telegramda: <b translate="no">/holat</b>, <b translate="no">/zona</b>, <b translate="no">/oddiy</b>, <b translate="no">/signallar</b>, <b translate="no">/stat</b>, <b translate="no">/prognoz</b>, <b translate="no">/til en</b>.</p></div>
    <p class="mute">Sayt yopiq, telefon qulflangan boʻlsa ham setap, ertalabki reja va kuzatilayotgan savdo xabarlari Telegramga keladi. Bot sizning Google hisobingizda (Apps Script) har daqiqada bepul ishlaydi. Shu kodning oʻzida kirish tizimi ham bor. Oʻrnatish kompyuterda qulayroq — taxminan 5 daqiqa.</p>
    <ol class="steps">
     <li>Telegramda <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> → <b>/newbot</b> → botga nom bering. U bergan <b>token</b>ni pastga joylang.</li>
@@ -681,29 +684,29 @@
 </dialog>
 <div id="toast" role="alert" hidden><div class="tb"><p id="ttm" class="ttm"></p><p id="tt"></p><p id="tts" class="tts" hidden></p></div><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=58"></script>
-<script defer src="assets/engine.js?v=58"></script>
-<script defer src="assets/levels.js?v=58"></script>
-<script defer src="assets/scalp.js?v=58"></script>
-<script defer src="assets/trend.js?v=58"></script>
-<script defer src="assets/config.js?v=58"></script>
-<script defer src="assets/lab.js?v=58"></script>
-<script defer src="assets/forecast.js?v=58"></script>
-<script defer src="assets/cd.js?v=58"></script>
-<script src="assets/i18n-dict.js?v=58"></script>
-<script src="assets/i18n.js?v=58"></script>
-<script defer src="assets/ind.js?v=58"></script>
-<script defer src="assets/topdown.js?v=58"></script>
-<script defer src="assets/playbook-data.js?v=58"></script>
-<script defer src="assets/app.js?v=58"></script>
-<script defer src="assets/shell.js?v=58"></script>
-<script defer src="assets/today.js?v=58"></script>
-<script defer src="assets/prognoz.js?v=58"></script>
-<script defer src="assets/draw.js?v=58"></script>
-<script defer src="assets/strats.js?v=58"></script>
-<script defer src="assets/goldrep-data.js?v=58"></script>
-<script defer src="assets/goldrep.js?v=58"></script>
-<script defer src="assets/playbook.js?v=58"></script>
-<script defer src="assets/tech.js?v=58"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=59"></script>
+<script defer src="assets/engine.js?v=59"></script>
+<script defer src="assets/levels.js?v=59"></script>
+<script defer src="assets/scalp.js?v=59"></script>
+<script defer src="assets/trend.js?v=59"></script>
+<script defer src="assets/config.js?v=59"></script>
+<script defer src="assets/lab.js?v=59"></script>
+<script defer src="assets/forecast.js?v=59"></script>
+<script defer src="assets/cd.js?v=59"></script>
+<script src="assets/i18n-dict.js?v=59"></script>
+<script src="assets/i18n.js?v=59"></script>
+<script defer src="assets/ind.js?v=59"></script>
+<script defer src="assets/topdown.js?v=59"></script>
+<script defer src="assets/playbook-data.js?v=59"></script>
+<script defer src="assets/app.js?v=59"></script>
+<script defer src="assets/shell.js?v=59"></script>
+<script defer src="assets/today.js?v=59"></script>
+<script defer src="assets/prognoz.js?v=59"></script>
+<script defer src="assets/draw.js?v=59"></script>
+<script defer src="assets/strats.js?v=59"></script>
+<script defer src="assets/goldrep-data.js?v=59"></script>
+<script defer src="assets/goldrep.js?v=59"></script>
+<script defer src="assets/playbook.js?v=59"></script>
+<script defer src="assets/tech.js?v=59"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # AI treyding tahlilchisi
 
-Faqat **oltin (XAUUSD)** uchun signal: kirish zonasi oldindan, signal, foydani qulflash xabari, jonli grafik va narx prognozi. Telefonda ham, kompyuterda ham ishlaydi, ilova sifatida bosh ekranga oʻrnatiladi.
+Faqat **oltin (XAUUSD)** uchun signal: kuchli daraja oldindan, signal, foydani qulflash xabari, jonli grafik va narx prognozi. Telefonda ham, kompyuterda ham ishlaydi, ilova sifatida bosh ekranga oʻrnatiladi.
 
 **Sayt:** https://primeta-design.github.io/Ai-trading-website/
 
@@ -8,7 +8,7 @@ Faqat **oltin (XAUUSD)** uchun signal: kirish zonasi oldindan, signal, foydani q
 
 | Sahifa | Nima bor |
 | --- | --- |
-| **Oltin signali** (birinchi sahifa) | Kelayotgan BUY/SELL zonasi va masofa, signal, SL, foydani qulflash narxi, nishon, lot va xarajat, ochiq savdolar kuzatuvi, kunlik himoya. |
+| **Oltin signali** (birinchi sahifa) | Eng yaqin kuchli BUY/SELL darajasi va masofa, signal, SL, foydani qulflash narxi, nishon, lot va xarajat, ochiq savdolar kuzatuvi, kunlik himoya. |
 | **Bugun** | Oltinga taʼsir qiladigan (USD) yangiliklar va ssenariylar, kun yoʻnalishi, robotning ochiq savdolari. |
 | **Prognoz** | Narx 1/4/24 soatda chiqmaydigan zona, darajaga yetish ehtimoli, sham qanday yopilishi va shu prognozlarning tekshirilgan aniqligi. |
 | **Grafik** | M1–D1 jonli grafik: zona va savdo darajalari, xohlasangiz OB/FVG/likvidlik qatlamlari, indikatorlar, TradingView koʻrinishi. |
@@ -81,6 +81,29 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 ## Maxfiylik
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
+
+## «76% strategiya» tekshiruvi va kuchli darajalar (v59)
+
+**Savol:** «76% yutadigan strategiyani qoʻshdingmi? Tekshiraylik». **Javob:** birinchi koʻrinishida — yoʻq: har $50 darajani kesish 76% yutgan, lekin tasodifiy narx chiziqlari ham 76% yutadi va zarar beradi (−2.2 pips). Foiz kirishdan emas, chiqishdan edi (nishon yaqin, SL uzoq).
+
+**Ishlaydigan qismi topildi va qoʻshildi — ⭐ kuchli signal:** kamida 24 soat tegilmagan $100 daraja (3,500, 3,600 …) kesilsa, shu tomonga darhol kirish. Tafsilot: `research/rounds`.
+
+| Reja (303 savdo, 2024–2026, 2.5 pips xarajat) | Foydada | Har savdoga oʻrtacha |
+| --- | --- | --- |
+| Tez (+30 → SL +10) | 78.2% | +24.1 pips |
+| Muvozanatli (+60 → SL +10) | 69.3% | +28.7 pips |
+| Sabrli (4R) | 33.3% | +17.5 pips |
+
+Zaif tomoni: haftasiga ≈3 ta signal; foydaning deyarli hammasi 2025-yil iyulidan beri; 34 oydan 13 tasi zararli; 1 daqiqa kechiksa ustunlik yarmiga tushadi. Kafolat yoʻq, avval demo.
+
+**Nima oʻzgardi**
+- **Robot** jonli narxni har 3 soniyada darajalar bilan solishtiradi va kesilgan zahoti signal yozadi (sham yopilishini kutmaydi). Yangilik oynasida, keng spredda, narx 0.5R dan uzoqlashib ketganda yoki narx 2 daqiqadan koʻp kuzatilmagan boʻlsa — signal yoʻq.
+- **SL, qulf va nishon ham har 3 soniyada** tekshiriladi (oldin faqat M1 sham yopilganda): natija xabari darhol keladi.
+- **Sayt:** birinchi sahifada har ikki tomondagi eng yaqin kuchli daraja va masofa, ≤100 pips qolganda «tayyor turing» va oldindan qoʻyish mumkin boʻlgan Buy/Sell Stop (SL, TP bilan), oxirgi signal natijasi; grafikda ⭐ chiziqlar; Signallar sahifasida «76% strategiya: tekshiruv natijasi».
+- **Telegram:** sukut boʻyicha faqat ⭐ kuchli signallar va «daraja yaqin» xabari. Oddiy signallar (zonaga qaytish, foydasi isbotlanmagan) saytda ham, Telegramda ham oʻchiq; yoqish: ⚙ Sozlama → Ogohlantirishlar yoki `/oddiy on` (`/normal on`). Ularning natijasi «Signallar tahlili»da baribir hisoblanadi.
+- Statistika, aniqlik va backtest ikki turni alohida koʻrsatadi.
+
+Testlar: `research/rounds_test.js` (38), `research/robot_test.js` (29: yangi daraja kesilsa 3 soniyada signal, 24 soat ichida tegilgan daraja / yangilik / keng spredda — yoʻq, shamlar aynan kesilish paytida yangilansa ham signal oʻtib ketmaydi).
 
 ## Faqat oltin: zona oldindan va foydani qulflash (v56–v58)
 

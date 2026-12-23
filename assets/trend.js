@@ -1,4 +1,9 @@
-/* Oltin signali dvigateli — «top-down trend + zonaga qaytish (pullback)», 4 soatgacha.
+/* Oltin signali dvigateli. Ikki xil signal, chiqish rejalari bir xil, 4 soatgacha:
+   KUCHLI (v59) — yaxlit $100 daraja (3 500, 3 600 …) yorilishi: daraja kamida 24 soat tegilmagan boʻlsa va narx uni kesib oʻtsa — shu tomonga darhol kirish.
+     Katta yaxlit narxlar ortida stop orderlar toʻplanadi; kesilganda narx odatda shu tomonga davom etadi. OANDA 5 soniyalik narxlari, 2024–2026, 20 soniya kechikib kirish,
+     2.5 pips xarajat: 303 savdo, tez rejada 78% foydada, oʻrtacha +24 pips (t 3.3); 2010–2023 da ham ishlagan (470 savdo, t 4.7). 24 soat ichida tegilgan darajada va $50 li
+     (3 550) darajalarda ustunlik yoʻq. Tadqiqot: research/rounds.
+   ODDIY — «top-down trend + zonaga qaytish (pullback)».
    Qoida: D1, H4 va H1 (tugagan shamlarda EMA20/50) uchalasi bir tomonda → M5 da narx zonaga (EMA20–EMA50) qaytadi va shu tomonga yopiladi → kirish.
    Kirish — sham yopilgan narxda (bozor). SL = 1.5×ATR(M15). Chiqish — uch rejadan biri (PLAN):
      q (tez foyda, sukut) — narx +30 pips yurishi bilan SL kirishdan +10 pips ga suriladi: foyda qulflanadi;
@@ -14,6 +19,25 @@
  const K = { sl: 1.5, tp: 4, om: 240, cool: 30, cost: .08, fresh: 600, score: 90 };   // tp — nishon (R); cool — signallar orasidagi tanaffus (daq); cost — spred SL ning 8% idan oshsa signal yoʻq; score — barcha shartlar bajarilganda ball
  /* Chiqish rejalari (pips): at — narx shuncha foydaga yurganda SL kirishdan lk pips foydaga suriladi. p — qulflanmaydi. */
  const PLAN = { q: { at: 30, lk: 10 }, b: { at: 60, lk: 10 }, p: null }, DEF = 'q', planOf = v => (PLAN[v] !== undefined ? v : DEF);
+
+ /* ---- v59: yaxlit $100 darajalar ---- step — qadam ($), age — necha soniya tegilmagan boʻlsa «kuchli», near — oldindan xabar masofasi (pips), far — darajadan shuncha R uzoqlashgan boʻlsa quvilmaydi */
+ const LVL = { step: 100, age: 86400, near: 100, far: .5, model: 'Yaxlit daraja yorilishi ($100)' };
+ /* L ga oxirgi tegish vaqti (s): M5 shamlari va jonli kuzatuv (touch: {L: s}). null — mavjud tarixda tegilmagan */
+ function touchOf(B, L, now, touch) { let t = null; for (let i = (B ? B.length : 0) - 1; i >= 0; i--) if (B[i].l <= L && B[i].h >= L) { t = Math.min(now, B[i].t + SEC.M5); break; } const q = touch && +touch[L]; return q > 0 && (t == null || q > t) ? q : t; }
+ /* Bitta daraja holati: {L, s (+1 BUY / −1 SELL), dist (narx birligida), at — oxirgi tegish, age (s), fresh — kuchli, ready — qachon kuchli boʻladi (s)} */
+ function levelOf(B, L, s, px, now, touch) { const at = touchOf(B, L, now, touch), age = at == null ? (B && B.length ? now - B[0].t : 0) : now - at; return { L, s, dist: (L - px) * s, at, age, fresh: age >= LVL.age, ready: at == null ? null : at + LVL.age }; }
+ /* Narxga eng yaqin darajalar, har tomonda n ta: {up: [...], dn: [...]} — yaqinidan uzogʻiga */
+ function rounds(B, px, now, o) {
+  o = o || {}; const st = LVL.step, out = { up: [], dn: [] }, n = o.n || 3; if (!(px > 0) || !B || !B.length) return out;
+  const u = Math.floor(px / st) * st + st, d = Math.ceil(px / st) * st - st;
+  for (let i = 0; i < n; i++) { out.up.push(levelOf(B, u + i * st, 1, px, now, o.touch)); if (d - i * st > 0) out.dn.push(levelOf(B, d - i * st, -1, px, now, o.touch)); }
+  return out;
+ }
+ /* Kesilish paytida «oldin tegilganmi» savoli faqat oldingi narx vaqtigacha (t, s) yopilgan shamlarga qaraydi: shakllanayotgan shamda shu kesilishning oʻzi bor va daraja «tegilgan» boʻlib koʻrinardi.
+    from — jonli kuzatuv boshlangan vaqt: undan oldin boshlangan sham qoldiriladi (undagi tegishni touch bilmaydi). */
+ function before(B, t, from) { let n = B.length; while (n && B[n - 1].t + SEC.M5 > t && (from == null || B[n - 1].t >= from)) n--; return n === B.length ? B : B.slice(0, n); }
+ /* Narx p0 dan keyin yaxlit darajaga yetdimi: {L, s} yoki null. hi / lo — shu orada koʻrilgan eng yuqori va eng past narx */
+ function hit(p0, hi, lo) { const st = LVL.step; if (!(p0 > 0)) return null; const u = Math.floor(p0 / st) * st + st, d = Math.ceil(p0 / st) * st - st; return hi >= u ? { L: u, s: 1 } : lo <= d && d > 0 ? { L: d, s: -1 } : null; }
 
  const emaArr = (c, p) => { const o = new Float64Array(c.length), k = 2 / (p + 1); let e = c.length ? c[0] : 0; for (let i = 0; i < c.length; i++) { e = i ? c[i] * k + e * (1 - k) : c[0]; o[i] = e; } return o; };
  const rsiArr = (c, p) => { const n = c.length, o = new Float64Array(n).fill(50); let g = 0, l = 0; for (let i = 1; i < n; i++) { const d = c[i] - c[i - 1]; g += (Math.max(d, 0) - g) / p; l += (Math.max(-d, 0) - l) / p; o[i] = l > 0 ? 100 - 100 / (1 + g / l) : g > 0 ? 100 : 50; } return o; };
@@ -59,9 +83,9 @@
   if (n < 120 || !(atr > 0) || !td.d1 || !td.h4 || !td.h1) { out.wait = 'Maʼlumot yetarli emas: D1, H4, H1 va M5 shamlari yuklanmoqda.'; return out; }
   const sum = td.d1 + td.h4 + td.h1, d = sum === 3 ? 1 : sum === -3 ? -1 : 0, P = prep(M.slice(Math.max(0, n - 500), n)), i = P.n - 1; out.d = d;
   const lv0 = levels(d || 1, P.B[i].c, atr, sym, sp, pl), pip = (LIM[sym] || {}).pip || 0; out.pl = pl; out.R = lv0 ? lv0.R : null; out.cost = lv0 ? lv0.cost : 0; out.e20 = P.e20[i]; out.rsi = P.rsi[i];
-  if (!d) { out.state = 'none'; out.wait = `Yoʻnalish kelishmagan: D1 ${AR(td.d1)} · H4 ${AR(td.h4)} · H1 ${AR(td.h1)}. Uchalasi bir tomonga qaraganda signal qidiriladi.`; return out; }
   if (o.off) { out.state = 'off'; out.wait = o.off; return out; }
   if (out.cost > K.cost) { out.state = 'off'; out.wait = `Spred SL ning ${Math.round(out.cost * 100)}% ini yeydi — bunday tinch bozorda savdo ochilmaydi.`; return out; }
+  if (!d) { out.state = 'none'; out.wait = `Yoʻnalish kelishmagan: D1 ${AR(td.d1)} · H4 ${AR(td.h4)} · H1 ${AR(td.h1)}. Uchalasi bir tomonga qaraganda signal qidiriladi.`; return out; }
   const up = d > 0, name = up ? 'BUY' : 'SELL', a9 = P.e9[i], a20 = P.e20[i], a50 = P.e50[i], px0 = out.price;
   const z = out.zone = { lo: Math.min(a20, a50), hi: Math.max(a20, a50), ok: up ? a9 > a20 && a20 > a50 : a9 < a20 && a20 < a50, dist: (px0 - a20) * d, in: px0 >= Math.min(a20, a50) && px0 <= Math.max(a20, a50), past: (px0 - a50) * d < 0, trg: a9 };
   /* oxirgi 30 daqiqadagi signal: yangi boʻlsa — kirish, aks holda «kech» */
@@ -98,9 +122,16 @@
   let sc = 30 + W.reduce((a, [k, , w]) => a + (c[k].ok ? w : 0), 0); if (o.gate) sc = Math.min(sc, 50);
   return { sc, c, gate: o.gate || null, v: 3 };
  }
+ /* KUCHLI signal shartlari (sayt roʻyxati). A — signal yoki kutilayotgan daraja: {L, fresh, age, brk — narx kesib oʻtdi, cost, news, closed} */
+ const WL = [['lv', 'Yaxlit $100 daraja', 25], ['age', '24 soatdan beri tegilmagan', 20], ['brk', 'Narx darajani kesib oʻtdi', 10], ['cost', 'Spred SL ning 8% idan kam', 5], ['kz', 'Kill zone vaqti', 0]];
+ function lvScore(A, o) {
+  o = o || {}; const h = A.age > 0 ? Math.floor(A.age / 3600) : 0, tx = h >= 48 ? `${Math.floor(h / 24)} kundan beri tegilmagan` : `${h} soatdan beri tegilmagan`;
+  const c = { lv: ck(true, `${A.s > 0 ? 'BUY' : 'SELL'}: ${o.fmt ? o.fmt(A.L) : A.L}`), age: ck(A.fresh !== false, A.age > 0 ? tx : ''), brk: A.brk ? ck(true, 'Signal berildi') : { ok: false, na: true, note: 'Narx darajaga yetishi kutilmoqda' }, cost: A.cost > 0 ? ck(A.cost <= K.cost, `Spred SL ning ${(A.cost * 100).toFixed(1)}% i`) : { ok: false, na: true, note: '' }, kz: ck(o.kz && o.kz.kz, o.kz ? o.kz.label : '') };
+  return { sc: K.score, c, gate: null, v: 3 };
+ }
  /* Har vaqt uchun tendensiya (backtest): tugagan sham vaqti → ±1/0. t gacha yopilgan oxirgi shamniki qaytadi */
  function dirSeries(B, sec) { const c = B.map(x => x.c), a = emaArr(c, 20), b = emaArr(c, 50), n = B.length; return t => { let lo = 0, hi = n; while (lo < hi) { const m = (lo + hi) >> 1; if (B[m].t + sec <= t) lo = m + 1; else hi = m; } return lo >= 61 ? Math.sign(a[lo - 1] - b[lo - 1]) : 0; }; }
  function atrSeries(M) { const n = M.length, s = new Float64Array(n + 1); for (let i = 0; i < n; i++) s[i + 1] = s[i] + (i ? Math.max(M[i].h - M[i].l, Math.abs(M[i].h - M[i - 1].c), Math.abs(M[i].l - M[i - 1].c)) : 0); return t => { let lo = 0, hi = n; while (lo < hi) { const m = (lo + hi) >> 1; if (M[m].t + SEC.M15 <= t) lo = m + 1; else hi = m; } return lo >= 16 ? (s[lo] - s[lo - 14]) / 14 : 0; }; }
 
- G.TREND = { K, LIM, SEC, PLAN, DEF, planOf, recO, lockOf, emaArr, rsiArr, done, dirOf, atr15, prep, trig, levels, modelOf, build, W, score, preview, dirSeries, atrSeries };
+ G.TREND = { K, LIM, SEC, PLAN, DEF, LVL, WL, lvScore, touchOf, levelOf, rounds, before, hit, planOf, recO, lockOf, emaArr, rsiArr, done, dirOf, atr15, prep, trig, levels, modelOf, build, W, score, preview, dirSeries, atrSeries };
 })(typeof window !== 'undefined' ? window : globalThis);
