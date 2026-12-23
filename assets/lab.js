@@ -269,7 +269,7 @@ function newAlerts(list,o){
 function dupMark(recs){
  const out=new Set(),act=new Map(),L=(recs||[]).filter(r=>r&&r.sym&&r.dir).slice().sort((a,b)=>(a.created||a.t||0)-(b.created||b.t||0));
  for(const r of L){
-  const k=r.sym+'|'+(r.src||'')+'|'+r.dir+(r.eng?'|'+r.eng:''),t=r.created||r.t||0;   // v51: yangi dvigatel (trend) eski (3 kunlik) ochiq yozuvga takror hisoblanmaydi
+  const k=r.sym+'|'+(r.src||'')+'|'+r.dir+(r.eng?'|'+r.eng:'')+(r.pl?'|p':''),t=r.created||r.t||0;   // v51/v56: yangi qoida signali eski qoidadan qolgan ochiq yozuvga takror hisoblanmaydi
   if(r.dup||(act.get(k)||0)>t){out.add(r);continue}
   act.set(k,r.st==='closed'?(r.xt||t):Infinity);
  }

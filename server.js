@@ -113,8 +113,8 @@ async function main() {
   }
   // v44: shu chatga shu instrument/manba/yoʻnalishda allaqachon yuborilgan va hali yopilmagan signal bormi (foydalanuvchi «Kirmadim» yoki «Oʻtkazib yubordim» deb belgilamagan boʻlsa).
   // Boʻlsa yangisi takror: yuborilmaydi — bir yoʻnalishda xavf ikki-uch baravar yigʻilmasin. Yuborilmagan (chegaradan past) signal yangisini toʻsmaydi.
-  const holds = async (id, rec, c) => (await db.q("SELECT 1 FROM signals WHERE sym=$1 AND src=$2 AND dir=$3 AND st<>'closed' AND id<>$4 AND msgs @> $5::jsonb AND coalesce(marks->($6::text)->>'m','') NOT IN ('no','miss') LIMIT 1",
-    [rec.sym, rec.src, rec.dir, id, JSON.stringify([{ c: c.c }]), String(c.uid)])).rows.length > 0;
+  const holds = async (id, rec, c) => (await db.q("SELECT 1 FROM signals WHERE sym=$1 AND src=$2 AND dir=$3 AND st<>'closed' AND id<>$4 AND msgs @> $5::jsonb AND coalesce(marks->($6::text)->>'m','') NOT IN ('no','miss') AND (rec->>'pl' IS NOT NULL)=$7::boolean LIMIT 1",
+    [rec.sym, rec.src, rec.dir, id, JSON.stringify([{ c: c.c }]), String(c.uid), !!rec.pl])).rows.length > 0;
   async function onNew({ id, rec, feat }) {
     if (!tg || !tg.me()) return;
     await accPool();

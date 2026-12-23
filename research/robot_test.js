@@ -24,7 +24,7 @@ function memDb() {
     if (/^UPDATE signals SET rec=\$2 WHERE/.test(s)) { R.find(v => v.id === p[0]).rec = JSON.parse(p[1]); return rows([]); }
     if (/WHERE uk=\$1/.test(s)) return rows(R.filter(x => x.uk === p[0]));
     if (/rec->>'lk' IS NOT NULL/.test(s)) return rows(R.filter(x => x.sym === p[0] && x.st === 'open' && x.rec.lk != null && !(x.rec.fl && x.rec.fl.tp1)).map(x => ({ ...x, rec: JSON.parse(JSON.stringify(x.rec)) })));
-    if (/::numeric > \$2/.test(s)) return rows(R.filter(x => x.sym === p[0] && x.src === 'intra' && x.rec.eng === 'trend' && (x.st !== 'closed' || x.rec.created > p[1])).slice(0, 1));
+    if (/::numeric > \$2/.test(s)) return rows(R.filter(x => x.sym === p[0] && x.src === 'intra' && x.rec.eng === 'trend' && (!/'pl' IS NOT NULL/.test(s) || x.rec.pl) && (x.st !== 'closed' || x.rec.created > p[1])).slice(0, 1));
     if (/rec->>'eng'='trend' LIMIT 1/.test(s)) return rows(R.filter(x => x.sym === p[0] && x.src === 'intra' && x.st !== 'closed' && x.rec.eng === 'trend').slice(0, 1));
     if (/st<>'closed' AND sym=\$1 AND src=\$2/.test(s)) return rows(R.filter(x => x.st !== 'closed' && x.sym === p[0] && x.src === p[1]).map(x => ({ ...x, rec: JSON.parse(JSON.stringify(x.rec)) })));
     if (/created_at > now\(\) - interval/.test(s)) return rows(R.filter(x => x.sym === p[0] && x.src === p[1] && x.dir === p[2]).map(x => ({ rec: x.rec })));
@@ -67,5 +67,11 @@ function memDb() {
   // sabrli reja: qulf yoʻq
   SPR = .2; plan = 'p'; const n1 = S.length; for (let t = a0 + 7 * 86400; t < a0 + 9 * 86400; t += 60) for (const d of [3, 9]) { NOW = (t + d) * 1e3; await B.tick(); }
   const P = S.slice(n1); T('sabrli reja: yangi signallarda qulf yoʻq, eskilariga taʼsir qilmaydi', P.length >= 1 && P.every(x => x.rec.pl === 'p' && x.rec.lk == null && x.rec.t1 === x.rec.t3) && S.slice(0, n0).every(x => x.rec.pl === 'q'), P.length);
+  // v55 dan qolgan eski qoida savdosi ochiq turganda ham yangi qoida signali keladi (takror hisoblanmaydi), eskisi oʻz qoidasi bilan kuzatiladi
+  { const f = srt[0].rec, db2 = memDb(), n2 = []; plan = 'q'; const c0 = f.created - 10 * 60e3, e0 = at(c0 / 1e3), s2 = f.dir === 'buy' ? 1 : -1, old = Object.assign(JSON.parse(JSON.stringify(f)), { key: 'intra|XAUUSD|eski', created: c0, t: c0, opened: c0, e: e0, sl: e0 - s2 * 40, sl0: e0 - s2 * 40, t1: e0 + s2 * 60, t2: null, t3: null, st: 'open', fl: {}, lt: Math.floor(c0 / 1e3), R: null, res: null, xt: null }); delete old.pl; delete old.lk;
+    db2.R.push({ id: 900, uk: 'eski', src: 'intra', sym: 'XAUUSD', dir: f.dir, sc: 90, st: 'open', rec: old, feat: {}, msgs: [], marks: {} });
+    const B2 = BRAIN.make({ db: db2, mk: MKT.make({ oanda: src, log: () => {} }), log: () => {}, watch: ['XAUUSD'], plan: () => plan, onNew: async x => n2.push(x), onLock: async () => {}, onResult: async () => {}, onZone: async () => {} });
+    for (let t = c0 / 1e3 + 5; t < f.created / 1e3 + 30; t += 3) { NOW = Math.round(t * 1e3); await B2.tick(); }
+    T('eski qoidaning ochiq savdosi yangi signalni toʻsmaydi', n2.length === 1 && n2[0].rec.pl === 'q' && !n2[0].rec.dup && db2.R.find(x => x.id === 900).st === 'open', [n2.length, n2[0] && n2[0].rec.dup, db2.R.map(x => [x.id, x.st])]); }
   Date.now = real; console.log(`robot_test: ${ok} PASS, ${bad} FAIL (signal ${n0}, qulf ${ev.lock.length}, zona ${ev.zone.length}, natija ${cl.map(x => Math.round(pn(x.rec))).join(' ')})`); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

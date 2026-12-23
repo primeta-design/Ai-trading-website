@@ -338,7 +338,7 @@ const isTr=(k=sym())=>!!(window.TREND&&TREND.LIM[k]);
 const planNow=()=>TREND.planOf(SRV?SGL.eng&&SGL.eng.plan:LS.get('gplan'));
 const PLT={q:['Tez foyda','Narx +30 pips ga yetsa, SL kirishdan +10 pips ga suriladi'],b:['Muvozanatli','Narx +60 pips ga yetsa, SL kirishdan +10 pips ga suriladi'],p:['Sabrli','SL surilmaydi: nishon 4R yoki 4 soat']};
 const plAt=pl=>(TREND.PLAN[pl]||{}).at||0,plLk=pl=>(TREND.PLAN[pl]||{}).lk||0;
-const trRec=k=>(SRV?SGL.act:RS.recs).filter(x=>x&&x.src==='intra'&&x.sym===k&&x.eng==='trend'&&x.st!=='closed'&&!x.dup).sort((a,b)=>(b.t||0)-(a.t||0))[0]||null;
+const trRec=k=>(SRV?SGL.act:RS.recs).filter(x=>x&&x.src==='intra'&&x.sym===k&&x.eng==='trend'&&x.pl&&x.st!=='closed'&&!x.dup).sort((a,b)=>(b.t||0)-(a.t||0))[0]||null;
 function sgSoon(){if(LP.soon)return;LP.soon=1;setTimeout(()=>{LP.soon=0;sgLoad(true)},4e3)}
 function trendA(b,s){
  const k=sym(),g=t=>{const c=CACHE[s+'|'+t];return c&&c.bars?LAB.fin(c.bars,TFS[t],c.at,SNOW()):null},se=sess();   /* v52: yarim sham yopilgan deb olinmaydi */
@@ -348,7 +348,7 @@ function trendA(b,s){
  if(rc){const sl0=rc.sl0!=null?rc.sl0:rc.sl;put(rc.dir,rc.e,sl0,rc.t1,rc.t2,rc.t3,+String(rc.key).split('|').pop(),rc.lk,rc.pl);A.rec=rc;A.model=rc.model||A.model;A.wait='';A.trigger='';A.inval=''}
  else if(T.state==='go'){
   /* Serverda signalni faqat robot yozadi (bitta savdo, 30 daqiqa tanaffus, spred): yozuv kelguncha «tekshirilmoqda», 45 soniyada kelmasa — robot bu tasdiqni olmagan, kutishda davom etiladi */
-  const z=recFor('intra',k,T.dir+'|'+T.st),cool=!SRV&&RS.recs.some(r=>r.eng==='trend'&&r.sym===k&&r.key!=='intra|'+k+'|'+T.dir+'|'+T.st&&Date.now()-r.t<TREND.K.cool*6e4);
+  const z=recFor('intra',k,T.dir+'|'+T.st),cool=!SRV&&RS.recs.some(r=>r.eng==='trend'&&r.pl&&r.sym===k&&r.key!=='intra|'+k+'|'+T.dir+'|'+T.st&&Date.now()-r.t<TREND.K.cool*6e4);
   if((z&&z.st==='closed')||(!SRV&&!cool)){put(T.dir,T.e,T.sl,T.t1,T.t2,T.t3,T.st,T.lk,T.pl);if(z&&z.st==='closed')A.rec=z}
   else if(SRV&&SNOW()/1e3-T.st<45){A.state='chk';A.wait='Tasdiq keldi — robot signalni yozmoqda (bir necha soniya).';sgSoon()}
   else{A.state='wait';A.wait='Bu tasdiqda yangi savdo ochilmadi: oxirgi signaldan 30 daqiqa oʻtmagan yoki spred keng.'}
@@ -1258,7 +1258,7 @@ function rsAdd(o){
 /* v51: trend (Day, oltin) signali. Server rejimida uni server yozadi (brain.js trendRun); serversiz nusxada — shu brauzer. Bir vaqtda bitta savdo, 30 daqiqa tanaffus. */
 function rsTrend(k,tds,A,sc){
  if(SRV||!A||A.rec||A.dir==='none'||A.st==null||!tds||LAB.sessAt(new Date(),!!(INS[k]||{}).c,k).closed)return;
- const now=Date.now();if(RS.recs.some(r=>r.eng==='trend'&&r.sym===k&&(r.st!=='closed'||now-r.t<TREND.K.cool*6e4)))return;
+ const now=Date.now();if(RS.recs.some(r=>r.eng==='trend'&&r.pl&&r.sym===k&&(r.st!=='closed'||now-r.t<TREND.K.cool*6e4)))return;
  rsAdd({src:'intra',eng:'trend',key:A.dir+'|'+A.st,sym:k,tds,dir:A.dir,e:A.me,market:true,sl:A.sl,t1:A.t1,t2:A.t2,t3:A.t3,sc,t:now,model:A.model,dp:INS[k]?INS[k].dp:dpOf(),kz:sess().kz,...TREND.recO(A)});
  rsSave();
 }
@@ -1356,7 +1356,7 @@ async function btRun(){
   const main=kind==='trend'?d.M5:kind==='intra'?d.M15:d.M1;if(!BT.busy)return;
   if(!main||main.length<400){btStop('Maʼlumot yetarli emas (kamida 400 ta sham kerak).');return}
   $('bts').textContent='Robot oʻtgan shamlarda qadam-baqadam yurmoqda…';
-  BT.w=new Worker('assets/bt.js?v=56');
+  BT.w=new Worker('assets/bt.js?v=57');
   BT.w.onmessage=e=>{const m=e.data||{};
    if(m.p!=null){$('btp').value=m.p;$('bts').textContent=`Hisoblanmoqda… ${Math.round(m.p*100)}%`;return}
    if(m.err){btStop('Backtest xatosi: '+str(m.err,160));return}
@@ -1644,7 +1644,7 @@ const SGRS={tp2:'TP2 ✓',tp1:'TP1 ✓',be:'Zararsiz (BE)',sl:'SL',time:'Vaqt tu
 const SGMK=[['','—'],['in','Kirdim'],['no','Kirmadim'],['miss','Oʻtkazib yubordim']];
 function sgWhy(x){if(!x.mk)return'';if(x.src==='scalp')return'Tasdiq shami keldi — darhol kirildi';if(x.eng==='trend')return x.pl?'Narx zonadan qaytdi — signal':'M5 tasdiqladi — darhol kirildi';return (x.em||((x.sc||0)>=75?'market':'in'))==='in'?'Narx zonada edi — darhol kirildi':'Bal ≥75 — zona kutilmadi, darhol kirildi'}
 function sgEnt(x,lab){const s=x.sym,z=x.el!=null&&x.eh!=null;if(lab)return x.mk?`Kirish <b>${f2(x.e,s)}</b> <small class="mute">darhol</small>`:z?`Zona <b>${f2(x.el,s)}–${f2(x.eh,s)}</b>`:`Limit <b>${f2(x.e,s)}</b>`;return x.mk?`<b>${f2(x.e,s)}</b> <small class="mute">darhol</small>`:z?`<b>${f2(x.el,s)}–${f2(x.eh,s)}</b> <small class="mute">zona</small>`:`<b>${f2(x.e,s)}</b> <small class="mute">limit</small>`}
-function sgStat(x){const k=sgK(x);if(k==='wait')return'Narx kutilmoqda'+sgLeft(x);if(k==='live')return'Savdo ochiq'+(x.fl&&x.fl.tp1?(x.pl?' · foyda qulflangan':' · TP1 ✓, SL kirishda'):'');if(k==='done')return x.R!=null?((x.pl?SGPL:SGRS)[x.res]||x.res):'Maʼlumot yetmadi';return x.res==='skip'?'Kirilmadi — kirmasdan TP1 ga ketdi':x.res==='exp'?'Kirilmadi — narx kelmadi':'Kirilmadi — maʼlumot yetmadi'}
+function sgStat(x){const k=sgK(x);if(k==='wait')return'Narx kutilmoqda'+sgLeft(x);if(k==='live')return'Savdo ochiq'+(x.fl&&x.fl.tp1?(x.pl?' · foyda qulflangan':' · TP1 ✓, SL kirishda'):'')+(x.pl?'':' · eski qoida');if(k==='done')return x.R!=null?((x.pl?SGPL:SGRS)[x.res]||x.res):'Maʼlumot yetmadi';return x.res==='skip'?'Kirilmadi — kirmasdan TP1 ga ketdi':x.res==='exp'?'Kirilmadi — narx kelmadi':'Kirilmadi — maʼlumot yetmadi'}
 const sgDp=x=>x.dup?' <span class="sgdp" title="Shu yoʻnalishda ochiq savdo bor paytda yozilgan — hisobga olinmaydi">Takror</span>':'';
 const sgScC=x=>{const sc=x.sc,thr=+$(x.src==='scalp'?'sthr':'thr').value;return sc==null?'':sc>=thr?' hi':sc>=60?' mid':''};
 const sgPp=(x,p)=>p==null||x.e==null?'':` <small class="mute">(${ppOf(p-x.e,x.sym)})</small>`;
@@ -1790,7 +1790,7 @@ async function sgLoad(quiet){
   if(S.auto){if(isTr()&&BARS.M15&&BARS.M15.s===tdSym())recompute();else renderLive();renderHome();renderPlan()}renderPlanCfg();
   if(r.prefs){if(typeof r.prefs.lot==='boolean')$('tglot').checked=r.prefs.lot;if(typeof r.prefs.cx==='boolean')$('tgcx').checked=r.prefs.cx;$('tgzn').checked=r.prefs.zn!==false;if(+r.prefs.thr!==+$('thr').value||+r.prefs.sthr!==+$('sthr').value||r.prefs.lang!==(window.I18N?I18N.lang:'uz'))prefsPush()}
   const top=Math.max(0,...r.list.map(x=>x.id),...SGL.act.map(x=>x.id));
-  if(SGL.seen&&quiet&&!flt){const q=LAB.newAlerts(r.list,{seen:SGL.seen,al:SGL.al,thr:+$('thr').value,sthr:+$('sthr').value,rep:SGL.rep});for(const x of q.n)alertMe(`Yangi signal #${x.id}: ${x.dir==='buy'?'BUY':'SELL'} ${x.sym} — kirish ${f2(x.e,x.sym)}, SL ${f2(x.sl0,x.sym)} (${ppOf(x.sl0-x.e,x.sym)})${x.lk!=null?`. Narx ${f2(x.t1,x.sym)} ga yetsa, SL ni ${f2(x.lk,x.sym)} ga suring`:''}. Nishon ${f2(x.t3!=null?x.t3:x.t1,x.sym)}.`,{src:x.src,sym:x.sym,key:x.key,t:x.t})}
+  if(SGL.seen&&quiet&&!flt){const q=LAB.newAlerts(r.list,{seen:SGL.seen,al:SGL.al,thr:+$('thr').value,sthr:+$('sthr').value,rep:SGL.rep});for(const x of q.n)if(x.pl)alertMe(`Yangi signal #${x.id}: ${x.dir==='buy'?'BUY':'SELL'} ${x.sym} — kirish ${f2(x.e,x.sym)}, SL ${f2(x.sl0,x.sym)} (${ppOf(x.sl0-x.e,x.sym)})${x.lk!=null?`. Narx ${f2(x.t1,x.sym)} ga yetsa, SL ni ${f2(x.lk,x.sym)} ga suring`:''}. Nishon ${f2(x.t3!=null?x.t3:x.t1,x.sym)}.`,{src:x.src,sym:x.sym,key:x.key,t:x.t})}
   if(quiet&&!flt&&top>SGL.al){SGL.al=top;_lsSet('sgal',top)}   /* xabar berilgan oxirgi id: har bir signal bir marta xabar beradi */
   if(S.tab==='signallar'||!SGL.seen){SGL.seen=top;_lsSet('sgseen',top);if(top>SGL.al){SGL.al=top;_lsSet('sgal',top)}}
   if(!bg)renderSignals()}
@@ -2245,7 +2245,7 @@ $('tgkv').addEventListener('click',()=>{const i=$('tgk'),sh=i.type==='password';
 $('tgwin').addEventListener('change',()=>LS.set('tgwin',$('tgwin').value));
 $('tgsc').addEventListener('change',()=>LS.set('tgsc',$('tgsc').value==='1'));
 $('tgbr').addEventListener('change',()=>LS.set('tgbr',$('tgbr').value));
-$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=56',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
+$('tgcode2').addEventListener('click',async()=>{const tg=$('tgk').value.trim();KEY.set('tg',tg);if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}if(!/^\d{5,}:[\w-]{20,}$/.test(tg)){$('tgs').textContent='Avval BotFather bergan bot tokenini toʻliq joylang.';return}$('tgs').textContent='Kod tayyorlanmoqda…';try{const r=await fetch('bot/Code.gs?v=57',{cache:'no-store'});if(!r.ok)throw 0;const t="var AITT_BOT_CFG='"+tgBlob()+"'; // sizning sozlamangiz — bu faylni hech kimga bermang\n"+(await r.text());await navigator.clipboard.writeText(t);$('tgs').textContent=`Bot kodi nusxalandi (${Math.round(t.length/1024)} KB). Unda tokeningiz va sozlamangiz bor. script.google.com da yangi loyihaga joylang, saqlang va «ornatish» ni Run qiling.`}catch{$('tgs').textContent='Nusxalab boʻlmadi — pastdagi «Code.gs» havolasidan yuklab oling va matnini joylang.'}});
 if($('tgcp'))$('tgcp').addEventListener('click',async()=>{
  const tg=$('tgk').value.trim();KEY.set('tg',tg);
  if(!KEY.get('td')){$('tgs').textContent='Avval Twelve Data kalitini ulang (yuqorida).';return}

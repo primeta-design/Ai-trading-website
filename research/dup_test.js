@@ -12,6 +12,10 @@ const mk = (o) => Object.assign({ src: 'intra', sym: 'XAUUSD', dir: 'buy', key: 
 
 // --- sintetik: takror qoidasi ---
 {
+  const a = mk({ id: 1, created: 1 * H, st: 'open', opened: 1 * H, eng: 'trend' }), b = mk({ id: 2, created: 2 * H, st: 'open', opened: 2 * H, eng: 'trend', pl: 'q' }), c = mk({ id: 3, created: 3 * H, eng: 'trend', pl: 'b' });
+  const dp = L.dupMark([a, b, c]); T(!dp.has(a) && !dp.has(b) && dp.has(c), 'v56: eski qoidadan qolgan ochiq savdo yangi qoida signalini takror qilmaydi; yangi qoida ichida — takror');
+}
+{
   const a = mk({ id: 1, created: 1 * H, st: 'open', opened: 1 * H }), b = mk({ id: 2, created: 2 * H });                       // a faol, b shu yoʻnalishda — takror
   const dp = L.dupMark([a, b]); T(!dp.has(a) && dp.has(b), 'faol signal bor paytda yozilgan shu yoʻnalishdagi signal takror');
 }

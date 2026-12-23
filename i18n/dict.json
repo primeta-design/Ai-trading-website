@@ -5631,6 +5631,10 @@
 "Trade open",
 "Сделка открыта"
 ],
+"Savdo ochiq · eski qoida": [
+"Trade open · old rule",
+"Сделка открыта · старое правило"
+],
 "Savdo ochiq · {0} ✓, {1} kirishda": [
 "Trade open · {0} ✓, {1} at entry",
 "Сделка открыта · {0} ✓, {1} на входе"
@@ -8322,6 +8326,10 @@
 "ertaga toza bosh bilan davom eting.": [
 "continue tomorrow with a clear head.",
 "продолжите завтра со свежей головой."
+],
+"eski qoida": [
+"old rule",
+"старое правило"
 ],
 "eski sinov savdosi ochiq": [
 "old test trade open",

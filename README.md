@@ -82,7 +82,7 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
-## Faqat oltin: zona oldindan va foydani qulflash (v56)
+## Faqat oltin: zona oldindan va foydani qulflash (v56–v57)
 
 Foydalanuvchi savoli: «faqat oltin kerak, zona berilsin, foydani 10 pips boʻlsa ham olaylik, faqat yutqazyapmiz». Jonli jurnalni tekshirganda: 15 ta oltin savdosining 12 tasi bir paytda +10 pips va undan koʻp foydada boʻlgan, lekin robot buni qulflashni aytmagan.
 
@@ -106,6 +106,8 @@ Foydalanuvchi savoli: «faqat oltin kerak, zona berilsin, foydani 10 pips boʻls
 Tez reja koʻp yutadi, lekin foydasi kichik va isbotlanmagan (t ≈ 1; 2026-yil ikkinchi yarmi −3.4 pips). 100% ishlaydigan qoida topilmadi va yoʻq.
 
 **Bayram oldi:** bozor bayram sabab 4 soat ichida yopilsa (masalan 24-dekabr NY 13:45, 31-dekabr NY 17:00) yangi savdo ochilmaydi; bozor yopiq paytda sahifa keyingi ochilish vaqtini koʻrsatadi.
+
+**v57:** yangilanish paytida eski qoida (v55) bilan ochiq qolgan savdo «hozir kiring» deb koʻrsatilmaydi va yangi signalni toʻsmaydi — «eski qoida» belgisi bilan oʻz qoidasi boʻyicha tugaydi.
 
 **Tuzatilgan xatolar:** spred kengayganda signal toʻxtatadigan filtr aslida ishlamagan (narx notoʻgʻri belgi bilan soʻralgan) — tuzatildi; saytga yangi kirgandan keyin shamlar sekin yangilanardi — tuzatildi; brauzer endi robot yozmagan signalni «hozir kiring» deb koʻrsatmaydi.
 
