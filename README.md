@@ -10,6 +10,7 @@ Faqat **oltin (XAUUSD)** uchun signal: kuchli daraja oldindan, signal, foydani q
 | --- | --- |
 | **Oltin signali** (birinchi sahifa) | Eng yaqin kuchli BUY/SELL darajasi va masofa, signal, SL, foydani qulflash narxi, nishon, lot va xarajat, ochiq savdolar kuzatuvi, kunlik himoya. |
 | **Bugun** | Oltinga taʼsir qiladigan (USD) yangiliklar va ssenariylar, kun yoʻnalishi, robotning ochiq savdolari. |
+| **Skalping** (sinov) | 76% qoidasining oʻz signallar jadvali: vaqt, BUY/SELL, kirish, SL, nishon, natija; keyingi darajalar va ochiq savdo. |
 | **Prognoz** | Narx 1/4/24 soatda chiqmaydigan zona, darajaga yetish ehtimoli, sham qanday yopilishi va shu prognozlarning tekshirilgan aniqligi. |
 | **Grafik** | M1–D1 jonli grafik: zona va savdo darajalari, xohlasangiz OB/FVG/likvidlik qatlamlari, indikatorlar, TradingView koʻrinishi. |
 | **Signallar tahlili** | Har signal va natijasi (pips), qoida boʻyicha hisob, «nega 10 pips olib yopib boʻlmaydi». |
@@ -81,6 +82,20 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 ## Maxfiylik
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
+
+## Skalping sahifasi va uning signallar jadvali (v61)
+
+Foydalanuvchi: «Skalping sahifasining alohida jadvali boʻlsin, unda shu sahifa beradigan signallar tursin». Menyuda **Skalping** (`#skalping`) — faqat serverda (Railway) ishlaydi.
+
+**Qoida (sinov rejimi).** Narx yaxlit $50 darajani (3 550, 3 600 …) kesib oʻtsa — shu tomonga bozor narxida darhol kirish. SL 100 pips, nishon +300 pips, eng koʻpi 2 soat, bir vaqtda bitta savdo. Narx +20 pips ga yetsa, SL kirishdan +7.5 pips ga suriladi: spreddan (2.5 pips) keyin 5 pips sof foyda qulflanadi. Juma kechqurun, bayram oldidan, kuchli USD yangiligi oynasida va spred 12 pips dan keng boʻlsa — signal yoʻq.
+
+**Nega SL suriladi, ⅓ qism yopilmaydi.** 76.4% chiqqan sinovda (OANDA 2024–2026, 3 477 savdo, `research/rounds`) +20 pips da ⅓ qism yopilib, SL kirishga surilgan. 0.01 lotni boʻlib yopib boʻlmaydi. SL ni surish har qanday lotda bajariladi, yutish sharti oʻzgarmaydi (+20 ga SL dan oldin yetish), qulflangan sof foyda ham deyarli bir xil (+5 / +4.2 pips). Oʻrtacha natija shu koʻrinishda uch yillik tarixda alohida hisoblanmagan — uni jadvalning oʻzi koʻrsatadi.
+
+**Halol raqam.** Oʻsha sinovda oʻrtacha foyda aynan darajada +3.6, bir daqiqa kech kirilsa +0.8 pips edi; tasodifiy narx chiziqlarida ham 76% chiqadi. Shuning uchun sahifa «sinov» deb belgilangan, natijasi ⭐ kuchli signallar hisobiga qoʻshilmaydi va Telegramga sukut boʻyicha yuborilmaydi (sahifadagi tugma yoki `/skalp on`).
+
+**Sahifada:** (1) hozirgi holat — keyingi BUY va SELL darajasi, unga masofa va necha soat tegilmagani; signal chiqsa kirish, SL, qulf narxi, nishon, lot va jonli pips; (2) **signallar jadvali** — vaqt, tomon, kirish, SL, qulf, nishon, chiqish, natija; Hammasi / Foydada / Zararda filtri; (3) natija — oxirgi 24 soat, jonli boshidan, oldingi 4 hafta, jami egri chiziq; (4) daraja oldin necha vaqt tegilmaganiga qarab natija: $100 darajalar tarixida aynan shu narsa foydani hal qilgan.
+
+**Texnik.** `lib/sc.js` — qoida, robot (3 soniyada bir narx, `brain.levelWatch` bilan bir xil manba) va tarix. Yozuvlar alohida `sc` jadvalida (`signals` ga aralashmaydi). Birinchi ishga tushishda oxirgi ≈4 hafta OANDA M1 shamlarida, kirish esa kesilgandan 8 soniya keyingi S5 narxida qayta hisoblanadi va jadvalda alohida ajratib koʻrsatiladi (`rec.h`). RPC: `scalp` (yengil holat har 4 s, jadval faqat yangilik boʻlganda). Testlar: `node research/sc_test.js`.
 
 ## «76% strategiya» tekshiruvi va kuchli darajalar (v59–v60)
 

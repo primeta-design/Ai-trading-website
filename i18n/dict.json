@@ -731,6 +731,10 @@
 "Entered at market price",
 "Вход по рыночной цене"
 ],
+"Bozor narxida kiring, {0} va nishonni darhol qoʻying.": [
+"Enter at market price and set the {0} and target right away.",
+"Входите по рынку и сразу поставьте {0} и цель."
+],
 "Bozor narxida kiring, {0} va nishonni darhol {1} ga qoʻying.": [
 "Enter at market price and set the {0} and the target in {1} right away.",
 "Входите по рынку и сразу поставьте {0} и цель в {1}."
@@ -1047,6 +1051,10 @@
 "This describes the current state, not a forecast. Indicators in one family measure the same thing, so “{0} rising” is not {1} independent confirmations.",
 "Это описание текущего состояния, а не прогноз. Индикаторы одной группы измеряют одно и то же, поэтому «{0} растут» — это не {1} независимых подтверждений."
 ],
+"Bu — sinov. {0} tarixida ({1}–{2} {3} savdo) har {4} daraja va {5} pips qoidasi {6} savdodan {7} tasini foydada yopgan, lekin har savdoga oʻrtacha foyda atigi {8} dan {9} pips gacha. Tasodifiy narx chiziqlarida ham {10} chiqadi: yuqori foiz kirishdan emas, yaqin qulf va uzoq {11} dan.": [
+"This is a test. In {0} history ({1}–{2} {3} trades) the {4} levels with the {5} pips rule closed {7} of {6} trades in profit, but the average profit per trade was only {8} to {9} pips. Random price lines also give {10}: the high rate comes from the near lock and the far {11}, not from the entry.",
+"Это тест. В истории {0} ({1}–{2} {3} сделок) уровни по {4} с правилом {5} пипсов закрыли в плюсе {7} из {6} сделок, но средняя прибыль на сделку — всего от {8} до {9} пипсов. Случайные линии цены тоже дают {10}: высокий процент даёт близкая фиксация и далёкий {11}, а не вход."
+],
 "Buferda matn yoʻq — kalitni nusxalab keling.": [
 "Clipboard is empty — copy the key first.",
 "Буфер пуст — сначала скопируйте ключ."
@@ -1122,6 +1130,10 @@
 "Bullish — oʻsish": [
 "Bullish — up",
 "Бычий — рост"
+],
+"Bunday savdo hali yoʻq.": [
+"No such trades yet.",
+"Таких сделок пока нет."
 ],
 "Bunday skalplar tarixda foyda bermagan": [
 "Such scalps have not made a profit in the past",
@@ -1311,6 +1323,10 @@
 "Grade",
 "Класс"
 ],
+"Daraja oldin necha vaqt tegilmagan edi": [
+"How long the level had been untouched",
+"Сколько времени уровня не касались"
+],
 "Daraja ustida yopilgach davom etishga kirish: {0} da {1}, tasodifiy chiziqdan {2} yaxshiroq (t={3}; {4} yilning {5} tasida), lekin oʻzi hali manfiy.": [
 "Entering for continuation after a close beyond a level: {1} on {0}, {2} better than a random line (t={3}; in {5} of {4} years), but still negative on its own.",
 "Вход на продолжение после закрытия за уровнем: на {0} {1}, лучше случайной линии на {2} (t={3}; в {5} из {4} лет), но сам по себе всё ещё отрицательный."
@@ -1326,6 +1342,10 @@
 "Daraja yopilish bilan buzilib, orqaga qaytganda kirish: {0} da {1} ({2} ta), tasodifiy chiziqda ham shunday (farq {3}, t={4}); {5} da {6}.": [
 "Entry when a level is broken by a close and price comes back: {1} on {0} ({2} trades), the same on a random line (difference {3}, t={4}); {6} on {5}.",
 "Вход, когда уровень пробит закрытием и цена возвращается: на {0} {1} ({2} шт.), на случайной линии так же (разница {3}, t={4}); на {5} {6}."
+],
+"Daraja — har {0} da: {1} {2} {3}": [
+"A level is every {0}: {1} {2} {3}",
+"Уровень — каждые {0}: {1} {2} {3}"
 ],
 "Daraja — kuzatish joyi, kirish signali emas. Oltinda {0} yillik sinovda Fibonachchi, swing, yaxlit narx va kecha/hafta darajalaridan qaytish tasodifiy chiziqdan farq qilmagan (hisob-kitob: Signallar sahifasi).": [
 "A level is a place to watch, not an entry signal. In a {0}-year test on gold, bounces from Fibonacci, swing, round-number and day/week levels did not differ from a random line (calculations: Signals page).",
@@ -1386,6 +1406,10 @@
 "Davr ({0})": [
 "Period ({0})",
 "Период ({0})"
+],
+"Davr boʻyicha": [
+"By period",
+"По периодам"
 ],
 "Davr: {0} — {1}; shu davrda {2} {3} ga tushgan. {4}–{5} ta strategiyadan hech biri statistik sinovdan oʻtmadi (koʻp sinovga tuzatish bilan). Natija kelajakda boshqacha boʻlishi mumkin, moliyaviy maslahat emas. Foizga emas, oʻrtacha natijaga (R) qarang; kamida {6} ta savdoda barqaror musbat boʻlmaguncha demo hisobda kuzating.": [
 "Period: {0} — {1}; during it {2} fell {3}. None of {4}–{5} strategies passed the statistical test (with the correction for many tests). The result may differ in the future; this is not financial advice. Look at the average result (R), not the percentage; watch on a demo account until it is steadily positive over at least {6} trades.",
@@ -1678,6 +1702,10 @@
 "Eski qoidalar: {0} ta savdo, jami {1} pips. Zarar bergan qismlari oʻchirildi: yorilishda kirish va skalping.": [
 "Old rules: {0} trades, total {1} pips. The losing parts are turned off: breakout entries and scalping.",
 "Старые правила: {0} сделок, итого {1} пипсов. Убыточные части отключены: входы на пробое и скальпинг."
+],
+"Eski skalping": [
+"Old scalping",
+"Старый скальпинг"
 ],
 "Eskirgan": [
 "Expired",
@@ -2075,6 +2103,10 @@
 "No setups recorded yet. If the intraday or scalp robot is on, every setup it finds is added here by itself and its result is tracked.",
 "Сетапов пока нет. Если включён робот интрадей или скальпинга, каждый найденный сетап сам попадёт сюда, и его результат будет отслежен."
 ],
+"Hali signal yoʻq. Birinchi signal shu yerga oʻzi tushadi.": [
+"No signals yet. The first one will appear here by itself.",
+"Сигналов пока нет. Первый появится здесь сам."
+],
 "Hali signal yoʻq. Kuzatuv yoqilgan boʻlsa, har signal shu yerga oʻzi tushadi va natijasi kuzatiladi.": [
 "No signals yet. While tracking is on, every signal is added here by itself and its result is followed.",
 "Сигналов пока нет. Если слежение включено, каждый сигнал попадёт сюда сам, и его результат отследят."
@@ -2342,6 +2374,10 @@
 "Hozir yangi savdo yoʻq": [
 "No new trades right now",
 "Сейчас новых сделок нет"
+],
+"Hozir yangi signal yoʻq": [
+"No new signals now",
+"Сейчас новых сигналов нет"
 ],
 "Hozir zona yoʻq — kuting": [
 "No zone now — wait",
@@ -2711,6 +2747,10 @@
 "Live news (TradingView)",
 "Новости онлайн (TradingView)"
 ],
+"Jonli, boshidan": [
+"Live since the start",
+"Вживую, с начала"
+],
 "Jonli: 1 ta prognoz oldindan yozib qoʻyilgan va keyin haqiqiy narx bilan tekshirilgan. Yozuvlar oʻzgartirilmaydi.": [
 "Live: 1 forecast was saved in advance and is checked against the real price. Records are never changed.",
 "Вживую: 1 прогноз сохранён заранее и сверяется с реальной ценой. Записи не меняются."
@@ -3038,6 +3078,10 @@
 "Keyingi sham": [
 "Next candle",
 "Следующая свеча"
+],
+"Keyingi signal kutilmoqda": [
+"Waiting for the next signal",
+"Ждём следующий сигнал"
 ],
 "Keyingi signalni kuting.": [
 "Wait for the next signal.",
@@ -3474,6 +3518,10 @@
 "Kuchli yuqorida": [
 "Strongly high",
 "Сильно выше нормы"
+],
+"Kuchli {0} yangiligi vaqti: robot kutadi.": [
+"High-impact {0} news time: the robot waits.",
+"Время важной новости по {0}: робот ждёт."
 ],
 "Kun": [
 "Day",
@@ -4011,6 +4059,10 @@
 "Price broke the level",
 "Цена пробила уровень"
 ],
+"Narx darajani kesib oʻtsa, shu tomonga bozor narxida darhol kirish.": [
+"When price crosses a level, enter in that direction at market price right away.",
+"Когда цена пересекает уровень — сразу вход по рынку в ту же сторону."
+],
 "Narx darajani kesib oʻtsa, shu tomonga signal keladi: bozor narxida darhol kiring. {0} = {1}×{2}({3}), {4}–{5} pips oraligʻida.": [
 "When price breaks the level, a signal comes in that direction: enter at market at once. {0} = {1}×{2}({3}), between {4}–{5} pips.",
 "Когда цена пробивает уровень, приходит сигнал в ту же сторону: сразу входите по рынку. {0} = {1}×{2}({3}), в пределах {4}–{5} пипсов."
@@ -4147,6 +4199,10 @@
 "Will price reach this level?",
 "Дойдёт ли цена до уровня?"
 ],
+"Narx shu darajalardan birini kesib oʻtsa, signal jadvalga tushadi.": [
+"When price crosses one of these levels, a signal appears in the table.",
+"Когда цена пересечёт один из этих уровней, сигнал появится в таблице."
+],
 "Narx zonada edi — darhol kirildi": [
 "Price was in the zone — entered at market",
 "Цена была в зоне — вход по рынку"
@@ -4247,6 +4303,10 @@
 "When price reaches {0}, move {1} to {2}.",
 "Когда цена дойдёт до {0}, переставьте {1} на {2}."
 ],
+"Narx {0} ga yetsa, {1} ni {2} ga suring: {3} pips qulflanadi.": [
+"If price reaches {0}, move {1} to {2}: {3} pips locked.",
+"Когда цена дойдёт до {0}, переставьте {1} на {2}: так фиксируется {3} пипсов."
+],
 "Narx {0} pips ga yetsa, {1} kirishdan {2} pips ga suriladi": [
 "At {0} pips, {1} moves to {2} pips from the entry",
 "При {0} пипсов {1} переставляется на {2} пипсов от входа"
@@ -4258,6 +4318,10 @@
 "Narx {0} pips ga yetsa, {1} kirishdan {2} pips ga suriladi. Eng koʻpi {3} soat.": [
 "At {0} pips, {1} moves to {2} pips from the entry. {3} hours at most.",
 "При {0} пипсов {1} переставляется на {2} пипсов от входа. Не дольше {3} часов."
+],
+"Narx {0} pips ga yetsa, {1} kirishdan {2} pips ga suriladi: spreddan keyin {3} pips sof foyda qulflanadi.": [
+"When price reaches {0} pips, {1} moves to {2} pips from entry: {3} pips of net profit are locked after spread.",
+"Когда цена доходит до {0} пипсов, {1} переносится на {2} пипсов от входа: после спреда фиксируется {3} пипсов чистой прибыли."
 ],
 "Narx {0} pips ga yetsa, {1} ni kirishdan {2} pips ga suring (rejani ⚙ Sozlamada tanlaysiz). Shundan keyin savdo foydada yopiladi.": [
 "When price is {0} pips in profit, move {1} to {2} pips from the entry (you choose the plan in ⚙ Settings). After that the trade closes in profit.",
@@ -4323,9 +4387,17 @@
 "Result",
 "Результат"
 ],
+"Natija boʻyicha": [
+"By result",
+"По результату"
+],
 "Natija egri chizigʻi: {0} ta savdo, oxiri {1}": [
 "Equity curve: {0} trades, last {1}",
 "Кривая доходности: {0} сделок, итог {1}"
+],
+"Natija egri chizigʻi: {0} ta savdo, oxiri {1} pips": [
+"Result curve: {0} trades, ending at {1} pips",
+"Кривая результата: сделок {0}, итог {1} пипсов"
 ],
 "Natija har kuni yangilanadi. Oʻtmishdagi natija kelajakni kafolatlamaydi. Bu moliyaviy maslahat emas.": [
 "Results update daily. Past results do not guarantee the future. This is not financial advice.",
@@ -4366,6 +4438,14 @@
 "Natijalar filtri": [
 "Results filter",
 "Фильтр результатов"
+],
+"Natijalardan {0} pips spred ayirilgan. Brokeringiz spredi kengroq boʻlsa, natija shuncha yomonroq boʻladi. Bu signallar ⭐ kuchli signallar hisobiga qoʻshilmaydi. Bir darajada ikkalasi ham chiqsa, faqat bittasiga kiring. Moliyaviy maslahat emas: faqat demo hisobda sinang.": [
+"Results are after a {0} pips spread. If your broker’s spread is wider, results are that much worse. These signals are not counted with the ⭐ strong signals. If both come at the same level, take only one. Not financial advice: test on a demo account only.",
+"Результаты — после спреда {0} пипсов. Если спред у вашего брокера шире, результат хуже на столько же. Эти сигналы не входят в счёт ⭐ сильных сигналов. Если на одном уровне пришли оба, входите только по одному. Не финансовый совет: проверяйте только на демо-счёте."
+],
+"Natijalardan {0} pips spred ayirilgan. Brokeringiz spredi kengroq boʻlsa, natija shuncha yomonroq boʻladi. Bu signallar ⭐ kuchli signallar hisobiga qoʻshilmaydi. Moliyaviy maslahat emas: faqat demo hisobda sinang.": [
+"Results are after a {0} pips spread. If your broker’s spread is wider, results are that much worse. These signals are not counted with the ⭐ strong signals. Not financial advice: test on a demo account only.",
+"Результаты — после спреда {0} пипсов. Если спред у вашего брокера шире, результат хуже на столько же. Эти сигналы не входят в счёт ⭐ сильных сигналов. Не финансовый совет: проверяйте только на демо-счёте."
 ],
 "Natijani qanday oʻqish kerak": [
 "How to read the result",
@@ -4667,6 +4747,10 @@
 "Previous {0}",
 "Пред. {0}"
 ],
+"Oldingi {0} hafta (qayta hisob)": [
+"{0} weeks before (recalculated)",
+"{0} недели до этого (пересчёт)"
+],
 "Oldingi {0}K": [
 "Previous {0}K",
 "Пред. {0}K"
@@ -4919,6 +5003,10 @@
 "Latest alerts",
 "Последние уведомления"
 ],
+"Oxirgi {0} hafta hisoblanmoqda — {1}–{2} daqiqa kuting.": [
+"Calculating the last {0} weeks. Please wait {1}–{2} minutes.",
+"Считаем последние {0} недели. Подождите {1}–{2} минуты."
+],
 "Oxirgi {0} kun": [
 "Last {0} days",
 "Последние {0} дн."
@@ -4926,6 +5014,10 @@
 "Oxirgi {0} setap {1} ga yetdi. Keyin nima boʻladi:": [
 "The last {0} setup reached {1}. What happens next:",
 "Последний сетап {0} дошёл до {1}. Что дальше:"
+],
+"Oxirgi {0} soat": [
+"Last {0} hours",
+"Последние {0} часа"
 ],
 "Oxirgi {0} ta yopilgan shamda hech bir strategiya signal bermadi.": [
 "No strategy signalled in the last {0} closed candles.",
@@ -5027,6 +5119,10 @@
 "Up days",
 "Дни роста"
 ],
+"Oʻsha sinovda {0} pips da ⅓ qismi yopilgan. {1} lotni boʻlib yopib boʻlmaydi, shuning uchun bu yerda oʻrniga {2} suriladi.": [
+"In that test ⅓ was closed at {0} pips. A {1} lot cannot be closed in parts, so here {2} is moved instead.",
+"В том тесте на {0} пипсов закрывали ⅓. Лот {1} нельзя закрыть частично, поэтому здесь вместо этого переносится {2}."
+],
 "Oʻshanda {0}": [
 "{0} goes to",
 "{0} ставим на"
@@ -5122,6 +5218,10 @@
 "Pastdagi": [
 "Press",
 "Нажмите"
+],
+"Pastdagilar — robot yoqilishidan oldingi {0} hafta: haqiqiy narxlarda shu qoida bilan qayta hisoblangan": [
+"Below: the {0} weeks before the robot started, recalculated with the same rule on real prices",
+"Ниже — {0} недели до запуска робота, пересчитаны по тому же правилу на реальных ценах"
 ],
 "Pauza": [
 "Pause",
@@ -5318,6 +5418,10 @@
 "Qaytishda likvidlik olinmagan": [
 "No liquidity was taken on the pullback",
 "На откате ликвидность не снята"
+],
+"Qoida": [
+"Rule",
+"Правило"
 ],
 "Qoida boʻyicha": [
 "By rule",
@@ -5903,6 +6007,10 @@
 "The server did not answer.",
 "Сервер не ответил."
 ],
+"Server jonli narxni hozircha olmadi.": [
+"The server has no live price yet.",
+"Сервер пока не получил живую цену."
+],
 "Server kuzatmoqda:": [
 "Server is watching:",
 "Сервер следит:"
@@ -6171,6 +6279,10 @@
 "Low quality — skip",
 "Низкое качество — пропустить"
 ],
+"Signal": [
+"Signal",
+"Сигнал"
+],
 "Signal berildi": [
 "Signal given",
 "Сигнал дан"
@@ -6259,9 +6371,17 @@
 "Signals",
 "Сигналы"
 ],
+"Signallar bozor ochilganda davom etadi.": [
+"Signals continue when the market opens.",
+"Сигналы продолжатся, когда рынок откроется."
+],
 "Signallar filtri": [
 "Signal filter",
 "Фильтр сигналов"
+],
+"Signallar jadvali": [
+"Signals table",
+"Таблица сигналов"
 ],
 "Signallar tahlili": [
 "Signal analysis",
@@ -6443,6 +6563,14 @@
 "Scalping chart timeframe",
 "Таймфрейм графика скальпинга"
 ],
+"Skalping signallari alohida jadvalda": [
+"Scalping signals have their own table",
+"Сигналы скальпинга — в отдельной таблице"
+],
+"Skalping signallari haqida xabar berish — sayt va Telegram": [
+"Alert me about scalping signals — site and Telegram",
+"Сообщать о сигналах скальпинга — сайт и Telegram"
+],
 "Skalping uchun jonli tekshiruv {0}, Bitstamp yoki {1} bilan ishlaydi (Twelve Data limitini yemaslik uchun).": [
 "Live scalping checks work with {0}, Bitstamp or {1} (to save the Twelve Data limit).",
 "Живая проверка для скальпинга работает с {0}, Bitstamp или {1} (чтобы не тратить лимит Twelve Data)."
@@ -6486,6 +6614,10 @@
 "Sof, oʻrtacha": [
 "Net, average",
 "Чистая, в среднем"
+],
+"Soni": [
+"Count",
+"Кол-во"
 ],
 "Sotuvchi bosimi": [
 "Selling pressure",
@@ -7135,6 +7267,10 @@
 "Quick risk choice",
 "Быстрый выбор риска"
 ],
+"Tez signallar jadvali (sinov)": [
+"Table of quick signals (test)",
+"Таблица быстрых сигналов (тест)"
+],
 "Tiklash kodlari — faqat hozir koʻrinadi, yozib qoʻying (telefon yoʻqolsa shular bilan kirasiz):": [
 "Recovery codes — shown only now, write them down (you sign in with them if you lose the phone):",
 "Коды восстановления — видны только сейчас, запишите их (с ними вы войдёте, если потеряете телефон):"
@@ -7607,6 +7743,10 @@
 "Gross",
 "Валовая"
 ],
+"Yana koʻrsatish": [
+"Show more",
+"Показать ещё"
+],
 "Yana {0} pips. Oldindan order qoʻysa ham boʻladi: Buy Stop {1}": [
 "{0} pips to go. You can also place the order in advance: Buy Stop {1}",
 "Осталось {0} пипсов. Можно поставить ордер заранее: Buy Stop {1}"
@@ -7907,6 +8047,10 @@
 "Retest after a close ({0})",
 "Ретест после закрытия ({0})"
 ],
+"Yopilishiga": [
+"Closes in",
+"До закрытия"
+],
 "Yopiq bozor (tanaffus, dam olish)": [
 "Closed market (daily break, weekend)",
 "Закрытый рынок (перерыв, выходные)"
@@ -8074,6 +8218,10 @@
 "Zarar rejadagi chegarada qoldi.": [
 "The loss stayed within the plan.",
 "Убыток в пределах плана."
+],
+"Zararda": [
+"In loss",
+"В минусе"
 ],
 "Zararli": [
 "Losing",
@@ -8602,6 +8750,10 @@
 "foyda bor": [
 "there is profit",
 "есть прибыль"
+],
+"foyda qulflandi": [
+"profit locked",
+"прибыль закреплена"
 ],
 "foyda qulflangan": [
 "profit locked",
@@ -9171,6 +9323,10 @@
 "target {0}",
 "цель {0}"
 ],
+"nishon ✓": [
+"target ✓",
+"цель ✓"
+],
 "noaniq": [
 "unclear",
 "неясно"
@@ -9326,6 +9482,10 @@
 "pastga {0}": [
 "down {0}",
 "вниз {0}"
+],
+"pips": [
+"pips",
+"пипсов"
 ],
 "platform.claude.com": [
 "platform.claude.com",
@@ -9611,6 +9771,10 @@
 "tested",
 "проверено"
 ],
+"sinov": [
+"test",
+"тест"
+],
 "siqilish": [
 "squeeze",
 "сжатие"
@@ -9618,6 +9782,10 @@
 "skalp tekshiruvi {0}": [
 "scalp check {0}",
 "проверка скальпа {0}"
+],
+"skalping": [
+"scalping",
+"скальпинг"
 ],
 "skaner oʻchiq": [
 "scanner off",
@@ -10287,6 +10455,10 @@
 "Waiting for an upward impulse ({1}/CHoCH) on {0}.",
 "Ждём импульс вверх ({1}/CHoCH) на {0}."
 ],
+"{0} da {1}": [
+"at {0} {1}",
+"по {0} {1}"
+],
 "{0} da {1} CHoCH yoki {2} kutilmoqda (oldin qarama-qarshi likvidlik olinsa yaxshi).": [
 "Waiting for a {1} CHoCH or {2} on {0} (better if opposite liquidity is taken first).",
 "Ждём CHoCH {1} или {2} на {0} (лучше, если сначала снимут противоположную ликвидность)."
@@ -10311,9 +10483,17 @@
 "Below {0}",
 "Ниже {0}"
 ],
+"{0} daq": [
+"{0} min",
+"{0} мин"
+],
 "{0} daq oldin": [
 "{0} min ago",
 "{0} мин назад"
+],
+"{0} daq oldin tegilgan": [
+"touched {0} min ago",
+"касание {0} мин назад"
 ],
 "{0} daqiqa": [
 "{0} minutes",
@@ -10546,6 +10726,10 @@
 "{0} impulsi juda kichik — kuchliroq harakat kutilmoqda.": [
 "The {0} impulse is too small — waiting for a stronger move.",
 "Импульс {0} слишком мал — ждём более сильного движения."
+],
+"{0} ishladi": [
+"{0} hit",
+"сработал {0}"
 ],
 "{0} ishlatildi": [
 "{0} used",
@@ -10803,6 +10987,10 @@
 "Import {0} trades",
 "Импорт сделок {0}"
 ],
+"{0} savdosi ochiq": [
+"{0} trade is open",
+"Сделка {0} открыта"
+],
 "{0} seans, ≈{1} ming sham ({2}), aylanma spred {3}/unsiya, {4}–{5} yillar. Davrlar oldindan belgilangan: {6}–{7} {8} {9}–{10} Oʻtmishdagi natija kelajakni kafolatlamaydi. Bu moliyaviy maslahat emas.": [
 "{0} sessions, ≈{1} thousand candles ({2}), round-trip spread {3}/oz, years {4}–{5}. Periods fixed in advance: {6}–{7} {8} {9}–{10} Past results do not guarantee the future. This is not financial advice.",
 "{0} сессий, ≈{1} тыс. свечей ({2}), спред за круг {3}/унция, годы {4}–{5}. Периоды заданы заранее: {6}–{7} {8} {9}–{10} Прошлые результаты не гарантируют будущих. Это не финансовый совет."
@@ -10875,6 +11063,10 @@
 "updated {0} h ago",
 "обновлено {0} ч назад"
 ],
+"{0} soat tegilmagan": [
+"untouched for {0} h",
+"не касались {0} ч"
+],
 "{0} soat tugadi": [
 "{0} hours passed",
 "прошло {0} часа"
@@ -10886,6 +11078,10 @@
 "{0} soat tugadi — yopildi · {1} pips": [
 "{0} hours passed — closed · {1} pips",
 "Прошло {0} часа — закрыто · {1} пипсов"
+],
+"{0} soat {1} daq": [
+"{0} h {1} min",
+"{0} ч {1} мин"
 ],
 "{0} soat {1} daqiqa": [
 "{0} h {1} min",
@@ -10903,9 +11099,17 @@
 "Not touched for {0} hours",
 "Не касались {0} ч."
 ],
+"{0} soatdan kam": [
+"Under {0} hour",
+"Меньше {0} часа"
+],
 "{0} soatdan keyin": [
 "in {0} h",
 "через {0} ч"
+],
+"{0} soatdan koʻp": [
+"Over {0} hours",
+"Больше {0} часов"
 ],
 "{0} soatlik sham": [
 "{0}-hour candle",
@@ -11411,6 +11615,10 @@
 "{0} {1} down (target {2})",
 "{0} {1} вниз (цель {2})"
 ],
+"{0} {1} pips, nishon {2} pips. Eng koʻpi {3} soat, bir vaqtda bitta savdo.": [
+"{0} {1} pips, target {2} pips. {3} hours at most, one trade at a time.",
+"{0} {1} пипсов, цель {2} пипсов. Не дольше {3} часов, одна сделка за раз."
+],
 "{0} {1} pullback": [
 "{0} {1} pullback",
 "откат к {1} на {0}"
@@ -11519,6 +11727,10 @@
 "{0} · last target",
 "{0} · последняя цель"
 ],
+"{0} · skalping": [
+"{0} · scalping",
+"{0} · скальпинг"
+],
 "{0} · tez kirish": [
 "{0} · fast entry",
 "{0} · быстрый вход"
@@ -11607,6 +11819,10 @@
 "{0} — {1} above the entry",
 "{0} — {1} выше входа"
 ],
+"{0} → {1} pips": [
+"{0} → {1} pips",
+"{0} → {1} пипсов"
+],
 "{0} ≈ {1} pips": [
 "{0} ≈ {1} pips",
 "{0} ≈ {1} пипс"
@@ -11646,6 +11862,10 @@
 "{0}+ sabab": [
 "{0}+ reasons",
 "{0}+ причин"
+],
+"{0}+ soat tegilmagan": [
+"untouched for {0}+ h",
+"не касались {0}+ ч"
 ],
 "{0}+ spredsiz": [
 "{0}+ without spread",
@@ -11795,6 +12015,10 @@
 "{0}–{1} reasons",
 "{0}–{1} причин"
 ],
+"{0}–{1} soat": [
+"{0}–{1} hours",
+"{0}–{1} часа"
+],
 "{0}–{1} soniya kech": [
 "{0}–{1} seconds late",
 "На {0}–{1} секунд позже"
@@ -11862,6 +12086,10 @@
 "«Yangilash» ni bosing": [
 "Press \"Refresh\"",
 "Нажмите «Обновить»"
+],
+"«Yutuq» yuqori boʻlsa ham «Jami» manfiy boʻlishi mumkin: bitta {0} {1} pips, qulflangan savdo esa {2} pips. Hal qiluvchi ustun — «Oʻrtacha».": [
+"“Wins” can be high while “Total” is negative: one {0} is {1} pips, a locked trade is only {2} pips. The column that decides is “Average”.",
+"«Выигрыши» могут быть высокими, а «Итого» — отрицательным: один {0} — это {1} пипсов, а сделка с закреплённой прибылью — только {2} пипсов. Главный столбец — «Среднее»."
 ],
 "«Zararsiz» — oʻrtacha natija nolga teng boʻlishi uchun kerak boʻlgan ulush. Haqiqiy ulush undan past boʻlsa, savdo oʻrtacha zarar beradi.": [
 "“Break-even” is the share needed for the average result to be zero. If the real share is below it, the average trade loses money.",
@@ -12082,6 +12310,30 @@
 "⚡ Limit {0} {1}": [
 "⚡ Limit {0} {1}",
 "⚡ Лимит {0} {1}"
+],
+"⚡ Skalping (sinov): {0} pips ✓ {1} ni {2} ga suring: {3} pips qulflanadi.": [
+"⚡ Scalping (test): {0} pips ✓ Move {1} to {2}: {3} pips locked.",
+"⚡ Скальпинг (тест): {0} пипсов ✓ Переставьте {1} на {2}: так фиксируется {3} пипсов."
+],
+"⚡ Skalping (sinov): {0} {1} yopildi — {2} pips, foyda qulflandi.": [
+"⚡ Scalping (test): {0} {1} closed — {2} pips, profit locked.",
+"⚡ Скальпинг (тест): {0} {1} закрыта — {2} пипсов, прибыль закреплена."
+],
+"⚡ Skalping (sinov): {0} {1} yopildi — {2} pips, nishon ✓.": [
+"⚡ Scalping (test): {0} {1} closed — {2} pips, target ✓.",
+"⚡ Скальпинг (тест): {0} {1} закрыта — {2} пипсов, цель ✓."
+],
+"⚡ Skalping (sinov): {0} {1} yopildi — {2} pips, {3} ishladi.": [
+"⚡ Scalping (test): {0} {1} closed — {2} pips, {3} hit.",
+"⚡ Скальпинг (тест): {0} {1} закрыта — {2} пипсов, сработал {3}."
+],
+"⚡ Skalping (sinov): {0} {1} yopildi — {2} pips, {3} soat tugadi.": [
+"⚡ Scalping (test): {0} {1} closed — {2} pips, {3} hours passed.",
+"⚡ Скальпинг (тест): {0} {1} закрыта — {2} пипсов, прошло {3} часа."
+],
+"⚡ Skalping (sinov): {0} {1} — hozir kiring: {2} {3} {4} nishon {5}": [
+"⚡ Scalping (test): {0} {1} — enter now: {2} {3} {4} target {5}",
+"⚡ Скальпинг (тест): {0} {1} — входите сейчас: {2} {3} {4} цель {5}"
 ],
 "⚡ {0} skalp {1}": [
 "⚡ {0} scalp {1}",

@@ -1,7 +1,7 @@
 'use strict';
 // AI treyding tahlilchisi — 24/7 server (Railway). Sayt + kirish tizimi + Twelve Data keshi + robot + Telegram bot.
 const express = require('express'), path = require('path'), crypto = require('crypto'), STRAT = require('./lib/strat'), STRATLAB = require('./lib/stratlab');
-const db = require('./lib/db'), S = require('./lib/sec'), BL = require('./lib/botlang'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), FEED = require('./lib/feed'), TODAY = require('./lib/today'), FORECAST = require('./lib/forecast');
+const db = require('./lib/db'), S = require('./lib/sec'), BL = require('./lib/botlang'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), FEED = require('./lib/feed'), TODAY = require('./lib/today'), SC = require('./lib/sc'), FORECAST = require('./lib/forecast');
 const ROOT = __dirname, PORT = +process.env.PORT || 8080;
 const log = (...a) => console.log(new Date().toISOString().slice(5, 19).replace('T', ' '), ...a);
 const watch = ['XAUUSD'];   // v56: robot faqat oltinni kuzatadi (eski WATCH oʻzgaruvchisi va bazadagi roʻyxat eʼtiborga olinmaydi)
@@ -110,7 +110,7 @@ async function main() {
   // Telegramga ulangan foydalanuvchilar: til, chegara, xabar sozlamalari va saytdagi balans/risk
   async function chats() {
     const rows = (await db.q("SELECT t.chat_id, u.id AS uid, u.prefs, d.data->'set'->'v'->'v' AS v FROM tg t JOIN users u ON u.id=t.user_id LEFT JOIN docs d ON d.user_id=u.id")).rows;
-    return rows.map(x => { const p = Object.assign({ thr: 90, sthr: 75, lot: true, cx: true, all: false, zn: true, ns: false }, x.prefs || {}); /* ns — oddiy (zona) signallar ham kelsinmi: sukut boʻyicha faqat KUCHLI signallar */ return { c: String(x.chat_id), uid: x.uid, p, l: BL.lang(p.lang), v: x.v && typeof x.v === 'object' ? x.v : null }; });
+    return rows.map(x => { const p = Object.assign({ thr: 90, sthr: 75, lot: true, cx: true, all: false, zn: true, ns: false, sk: false }, x.prefs || {}); /* ns — oddiy (zona) signallar ham kelsinmi: sukut boʻyicha faqat KUCHLI signallar */ return { c: String(x.chat_id), uid: x.uid, p, l: BL.lang(p.lang), v: x.v && typeof x.v === 'object' ? x.v : null }; });
   }
   // v44: shu chatga shu instrument/manba/yoʻnalishda allaqachon yuborilgan va hali yopilmagan signal bormi (foydalanuvchi «Kirmadim» yoki «Oʻtkazib yubordim» deb belgilamagan boʻlsa).
   // Boʻlsa yangisi takror: yuborilmaydi — bir yoʻnalishda xavf ikki-uch baravar yigʻilmasin. Yuborilmagan (chegaradan past) signal yangisini toʻsmaydi.
@@ -190,6 +190,11 @@ async function main() {
   }
   let goldPlan = String((await db.kvGet('gold_plan')) || 'q');   // v56: chiqish rejasi — q (tez foyda, sukut), b (muvozanatli), p (sabrli); egasi Sozlamada tanlaydi
   brain = BRAIN.make({ db, mk, news, log, watch, scalp: process.env.SCALP_RESEARCH === '1', plan: () => goldPlan, onNew, onResult, onFill, onLock, onZone, onLevel, onDigest });
+  // v61: «Skalping» sahifasi (76% qoidasi, sinov rejimi, lib/sc.js) — alohida jadval va hisob; Telegramga faqat yoqqanlarga (prefs.sk, /skalp on)
+  const scP = v => (v >= 0 ? '+' : '−') + String(Math.abs(v) < 10 ? +Math.abs(v).toFixed(1) : Math.round(Math.abs(v))) + ' pips', scF = v => fm(v, 'XAUUSD'), scD = (r, l) => T(l, r.s > 0 ? 'buy' : 'sell'), scR = (r, l) => T(l, r.res === 'time' ? 'scTime' : r.res === 'lk' ? 'scLk' : r.res === 'tp' ? 'scTg' : 'scSl');
+  const sc = SC.make({ db, mk, oanda, LAB: brain.LAB, TREND: brain.TREND, news, log,
+    onNew: async ({ id, rec: r }) => { if (!tg || !tg.me()) return; const ms = []; for (const c of await chats()) { if (c.p.sk !== true) continue; const q = await tg.send(c.c, T(c.l, 'scNew', id, scD(r, c.l), scF(r.e), scF(r.sl0), scF(r.t3), scF(r.t1), scF(r.lk))); if (q && q.ok) ms.push({ c: c.c, m: q.result.message_id }); } if (ms.length) await db.q('UPDATE sc SET msgs=$2 WHERE id=$1', [id, JSON.stringify(ms)]); },
+    onStep: async ({ id, rec: r, ev }) => { if (!tg || !tg.me()) return; const ms = ((await db.q('SELECT msgs FROM sc WHERE id=$1', [id])).rows[0] || {}).msgs || []; if (!ms.length) return; const C = new Map((await chats()).map(x => [x.c, x])); for (const m of ms) { const l = (C.get(String(m.c)) || { l: 'uz' }).l; await tg.send(m.c, ev === 'lock' ? T(l, 'scLock', id, scF(r.lk)) : T(l, 'scEnd', id, scD(r, l), scP(r.p), scR(r, l)), undefined, m.m); } } });
   const today = TODAY.make({ mk, news, db, LAB: brain.LAB, log, watch: () => watch });
   // v52: narx prognozi (zona, darajaga yetish, sham yopilishi) va uning jonli tekshiruvi
   const forecast = FORECAST.make({ db, mk, oanda, news, curOf: s => NEWS.CUR[s] || ['USD'], FC: brain.FC, LAB: brain.LAB, TREND: brain.TREND, log, watch: () => watch });
@@ -244,7 +249,9 @@ async function main() {
           ['H4', 'D1'].filter(k => b.c[k]).map(k => T(l, 'fcCandle', k, T(l, b.c[k].p >= .5 ? 'fcUp' : 'fcDn'), Math.round(Math.max(b.c[k].p, 1 - b.c[k].p) * 100))).join('\n'),
           b.ev ? T(l, 'fcNews', esc(b.ev.cur + ' ' + b.ev.title), m < 60 ? T(l, 'mins', m) : T(l, 'hmi', Math.floor(m / 60), m % 60)) : '',
           z30 && z30[0] >= 50 ? T(l, 'fcAcc', z30[0], (z30[2] / z30[0] * 100).toFixed(0)) : '', T(l, 'fcNote')].filter(Boolean).join('\n'); },
-      '/bal': ({ lang: l }) => T(l, 'oldCmd'), '/skalp': ({ lang: l }) => T(l, 'oldCmd'), '/hammasi': ({ lang: l }) => T(l, 'oldCmd'),
+      '/skalp': async ({ link, args, lang: l }) => { const a = String(args[0] || '').toLowerCase(), on = ['on', '1', 'yoq', 'yoqish', 'вкл'].includes(a), off = ['off', '0', 'ochir', 'oʻchir', 'выкл'].includes(a), p = await prefsOf(link.user_id); if (on || off) await setPref(link.user_id, { sk: on });
+        const v = await sc.view(true, 5), q = v.sum.live; return [T(l, 'scHead'), ...v.list.map(r => `#S${r.id} ${scD(r, l)} ${LVN(r.L)} @ ${scF(r.e)} · ${r.st === 'open' ? T(l, 'sgOpen') : `${scP(r.p)} (${scR(r, l)})`}`), q.n ? T(l, 'scSum', q.n, q.w, scP(q.p)) : '', T(l, 'scSet', T(l, (on ? true : off ? false : p.sk === true) ? 'on' : 'off'))].filter(Boolean).join('\n'); },
+      '/bal': ({ lang: l }) => T(l, 'oldCmd'), '/hammasi': ({ lang: l }) => T(l, 'oldCmd'),
       '/til': async ({ link, args, lang: l }) => { const v = String(args[0] || '').toLowerCase().slice(0, 2); if (!['uz', 'en', 'ru'].includes(v)) return T(l, 'langAsk'); await setPref(link.user_id, { lang: v }); return T(v, 'langSet'); },
       '/strategiya': async ({ args, lang: l }) => {
         const sym = String(args[0] || watch[0] || 'XAUUSD').toUpperCase().replace(/[^A-Z]/g, ''); if (!brain.LAB.TD[sym]) return T(l, 'strBad');
@@ -259,6 +266,7 @@ async function main() {
   const ACT = Object.assign({}, auth.ACT, {
     signals: { need: 'full', fn: async ({ b, u }) => { const per = [7, 30].includes(+b.per) ? +b.per : 0, src = ['intra', 'scalp'].includes(b.src) ? b.src : '', sym = brain.LAB.TD[String(b.sym || '').toUpperCase()] ? String(b.sym).toUpperCase() : '';
       const { rows, act, sum } = await brain.stats({ per, src, sym }), n = Math.max(20, Math.min(500, +b.n || 150)); return { ok: true, list: rows.slice(0, n).map(x => sigOut(x, u.id)), act: act.slice(0, 60).map(x => sigOut(x, u.id)), total: rows.length, sum, eng: brain.status(), prefs: u.prefs || {} }; } },
+    scalp: { need: 'full', fn: async ({ b, u }) => Object.assign({ ok: true, sk: (u.prefs || {}).sk === true }, await sc.view(b.full === true, Math.max(5, Math.min(1000, +b.n || 300)))) },   // v61: Skalping sahifasi — holat, xulosa va jadval
     // v45: signal sabablari (^ tugmasi ochilganda): shartlar izohi + kirish atrofidagi va TP1 yoʻlidagi darajalar. Roʻyxat yengil qoladi, bu alohida olinadi.
     why: { need: 'full', rl: ['why', 240, 6e4], fn: async ({ b }) => { const id = Math.floor(+b.id); if (!(id > 0 && id < 2e9)) return { ok: false, err: 'bad' };
       const r = (await db.q('SELECT src,sym,dir,sc,rec,feat,created_at FROM signals WHERE id=$1', [id])).rows[0]; if (!r) return { ok: false, err: 'none' }; const f = r.feat || {};
@@ -269,7 +277,7 @@ async function main() {
     prefs: { need: 'full', fn: async ({ b, u }) => {   // Telegram uchun: chegara, til, lot va bekor xabarlari
       const c = (v, lo, d) => Number.isFinite(+v) ? Math.max(lo, Math.min(100, Math.round(+v))) : d, p = {};
       if (b.thr != null) p.thr = c(b.thr, 0, 90); if (b.sthr != null) p.sthr = Math.min(80, c(b.sthr, 0, 75)); if (['uz', 'en', 'ru'].includes(b.lang)) p.lang = b.lang;
-      if (typeof b.lot === 'boolean') p.lot = b.lot; if (typeof b.cx === 'boolean') p.cx = b.cx; if (typeof b.all === 'boolean') p.all = b.all; if (typeof b.zn === 'boolean') p.zn = b.zn; if (typeof b.ns === 'boolean') p.ns = b.ns;
+      if (typeof b.lot === 'boolean') p.lot = b.lot; if (typeof b.cx === 'boolean') p.cx = b.cx; if (typeof b.all === 'boolean') p.all = b.all; if (typeof b.zn === 'boolean') p.zn = b.zn; if (typeof b.ns === 'boolean') p.ns = b.ns; if (typeof b.sk === 'boolean') p.sk = b.sk;
       await db.q("UPDATE users SET prefs = prefs || $2::jsonb WHERE id=$1", [u.id, JSON.stringify(p)]); return { ok: true, prefs: Object.assign({}, u.prefs || {}, p) }; } },
     mark: { need: 'full', rl: ['mark', 300, 36e5], fn: async ({ b, u }) => { const m = ['in', 'no', 'miss', ''].includes(b.m) ? b.m : null; if (m == null) return { ok: false, err: 'bad' }; await mark(+b.id, u.id, m); return { ok: true }; } },
     tg_link: { need: 'full', rl: ['tgl', 20, 36e5], fn: async ({ u }) => {
@@ -308,7 +316,9 @@ async function main() {
     res.set({ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'X-Frame-Options': 'SAMEORIGIN', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'Content-Security-Policy': CSP });
     if (req.secure) res.set('Strict-Transport-Security', 'max-age=31536000'); next();
   });
-  app.get('/healthz', (req, res) => res.json({ ok: true }));
+  // ?s=1 — skalping robotining umumiy hisobi (shaxsiy maʼlumotsiz): yangi versiya ishlayotganini kirmasdan tekshirish uchun
+  const VER = ((require('fs').readFileSync(path.join(ROOT, 'sw.js'), 'utf8').match(/aitt-v(\d+)/) || [])[1]) || '';
+  app.get('/healthz', async (req, res) => { let s = null; if (req.query.s === '1') { try { s = await Promise.race([sc.view(false), new Promise(r => setTimeout(() => r(null), 1500))]); } catch (e) { s = null; } } res.json({ ok: true, v: VER, ...(s ? { sc: { at: s.at, hist: s.hist, err: !!s.err, stop: s.stop, open: !!s.open, sum: s.sum, age: s.age } } : {}) }); });
   app.get('/assets/config.js', (req, res) => res.type('application/javascript').set('Cache-Control', 'no-store').send("window.AITT_SERVER=true;window.AITT_API='';"));
   const stat = (dir, maxAge) => express.static(path.join(ROOT, dir), { index: false, maxAge, setHeaders: r => r.setHeader('Cache-Control', maxAge ? 'public, max-age=86400' : 'no-cache') });
   app.use('/assets', stat('assets', 0)); app.use('/icons', stat('icons', 1)); app.use('/mt5', stat('mt5', 0));
@@ -369,13 +379,13 @@ async function main() {
 
   const srv = app.listen(PORT, () => log(`Server ${PORT}-portda ishga tushdi · kuzatuv: ${watch.join(', ')} · maʼlumot: MT5 koʻprigi (${feedHash ? 'kalit bor, EA kutilmoqda' : 'kalit yoʻq — saytda yarating'}) → ${oanda ? 'OANDA (' + (process.env.OANDA_ENV || 'practice') + ')' : 'Twelve Data'} · kripto: ${process.env.CRYPTO === 'td' ? 'Twelve Data' : 'Bitstamp'} · Twelve Data: ${process.env.TD_KEY ? 'bor' : "yoʻq"} · Telegram: ${tg ? 'bor' : "yoʻq (TG_TOKEN qoʻshing)"}`));
   if (tg) tg.start().catch(e => log('tg:', e.message));
-  if (process.env.ROBOT !== '0') brain.start();
+  if (process.env.ROBOT !== '0') { brain.start(); sc.start(); }
   if (process.env.FORECAST !== '0') forecast.start(+process.env.FORECAST_DELAY || 15e3);
   if (process.env.STRATS !== '0') strat.start(+process.env.STRATS_DELAY || 90e3);
   setInterval(() => db.q("DELETE FROM sessions WHERE expires_at < now(); DELETE FROM invites WHERE expires_at < now() - interval '30 days'; DELETE FROM kv WHERE k LIKE 'tgc:%' AND updated_at < now() - interval '1 day'").catch(() => {}), 36e5).unref();
-  const bye = () => { log('toʻxtatilmoqda…'); brain.stop(); forecast.stop(); if (tg) tg.stop(); srv.close(() => db.end().then(() => process.exit(0))); setTimeout(() => process.exit(0), 5e3).unref(); };
+  const bye = () => { log('toʻxtatilmoqda…'); brain.stop(); sc.stop(); forecast.stop(); if (tg) tg.stop(); srv.close(() => db.end().then(() => process.exit(0))); setTimeout(() => process.exit(0), 5e3).unref(); };
   process.on('SIGTERM', bye); process.on('SIGINT', bye);
-  return { app, srv, brain, mk, tg, auth, feed, fw, strat, forecast };
+  return { app, srv, brain, sc, mk, tg, auth, feed, fw, strat, forecast };
 }
 if (require.main === module) main().catch(e => { console.error('Ishga tushmadi:', e.message || e); process.exit(1); });
 module.exports = { main };

@@ -1058,3 +1058,17 @@ table.tpt td{white-space:nowrap}#d76 p,#dayhow p.mute{margin:8px 0 0}#d76 table.
 @media(min-width:900px) and (max-width:1199px){.sgsum{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.sgsum>:nth-child(2){grid-column:1}.sgsum>:nth-child(3){grid-column:2;grid-row:1/span 2}}
 .st tr.on th,.st tr.on td{font-weight:700}
 .sgbt td{white-space:nowrap}#v-signallar details.card{margin-bottom:10px}
+/* v61: Skalping sahifasi */
+.scp{display:grid;gap:14px;align-content:start}.scp .fh{align-items:center}.scp .gr{margin:2px 0 0}.scb{margin-top:12px}
+.scp .seg{margin:10px 0}.scp .seg button{flex:1 1 auto;gap:5px;white-space:nowrap}.scp .seg .cnt{color:inherit;opacity:.75;font-weight:500}
+.scw{margin:0 -4px}.sct{width:100%;border-collapse:collapse;font-size:14.5px}
+.sct th{padding:6px 4px;font-size:12.5px;font-weight:600;color:var(--mute);text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.sct td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.3}.sct td b{font-weight:650;white-space:nowrap}
+.sct small{display:block;font-weight:400;color:var(--mute);font-size:12.5px;line-height:1.35}.sct time{display:block;white-space:nowrap}
+.sct .r{text-align:right}.sct td.r small{max-width:104px;margin-left:auto}.sct .w{display:none}
+.sct tr.op td{background:var(--zone)}.sct tr.dv td{padding:10px 6px;font-size:13px;color:var(--mute);background:var(--zone);line-height:1.4}
+.sct+button,.scw+button{margin-top:10px}
+table.scs td{white-space:nowrap}table.scs th[scope=col]{overflow-wrap:normal;white-space:nowrap}table.scs{margin-top:10px}table.scs th small{display:block;font-weight:500;font-size:11.5px;line-height:1.2}.scp .lvls{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.scb .lzl small{display:grid;justify-items:end;gap:1px;line-height:1.3}.scp .lvls .sub{white-space:nowrap}.scp .eqw{margin:12px 0 4px}
+@media(min-width:700px){.sct .w{display:table-cell}.sct .m{display:none}.sct td,.sct th{padding-left:10px;padding-right:10px}.sct td.r small{max-width:none;white-space:nowrap}}
+@media(min-width:1000px){.scp{grid-template-columns:minmax(300px,380px) minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:start}#scnow{grid-column:1;grid-row:1}#sctab{grid-column:2;grid-row:1/4}#scsum{grid-column:1;grid-row:2}#scinfo{grid-column:1;grid-row:3}}
+.sgsk{margin:0;font-size:14px}.sgsk a{display:inline-flex;align-items:center;min-height:32px;color:var(--link);font-weight:600}
