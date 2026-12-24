@@ -8,10 +8,10 @@ Faqat **oltin (XAUUSD)** uchun signal: kuchli daraja oldindan, signal, foydani q
 
 | Sahifa | Nima bor |
 | --- | --- |
-| **Day trade** (birinchi sahifa) | Signal kartasi (keyingi kuchli darajalar yoki «hozir kiring», kirish, SL, qulf, nishon, lot); **«Robot signallari» jadvali** — tepasida keyingi setap yoki yangi signal, pastida robot bergan signallar; signal shartlari, prognoz, kunlik himoya. |
+| **Bugun** (birinchi sahifa) | Oltinga taʼsir qiladigan (USD) yangiliklar va ssenariylar, kun yoʻnalishi, robotning ochiq savdolari. |
+| **Day trade** | Ball halqali signal kartasi: ochiq signal yoki eng yaqin kuchli daraja toʻliq setap koʻrinishida (kirish, SL, qulf, nishon, lot, xarajat); konfluens, reaksiya xaritasi, prognoz, kunlik himoya; **«Robot signallari» jadvali**. |
+| **Skalping** (sinov) | Jonli M1/M5 grafik (signal chiziqlari, TradingView koʻrinishi) va shu karta tezroq chiqish bilan: SL 100 pips, +20 da qulf, eng koʻpi 2 soat; oʻzining «Robot signallari» jadvali. |
 | **Signallar** | Faqat robot bergan signallar, Day trade va Skalping birga: tepada hozirgilari (ochiq savdo yoki narx kutayotgan order), pastida oldin berilganlari. Tahlil yoʻq. |
-| **Bugun** | Oltinga taʼsir qiladigan (USD) yangiliklar va ssenariylar, kun yoʻnalishi, robotning ochiq savdolari. |
-| **Skalping** (sinov) | Xuddi shu darajalar tezroq chiqish bilan: SL 100 pips, +20 da qulf, eng koʻpi 2 soat; oʻzining «Robot signallari» jadvali. |
 | **Prognoz** | Narx 1/4/24 soatda chiqmaydigan zona, darajaga yetish ehtimoli, sham qanday yopilishi va shu prognozlarning tekshirilgan aniqligi. |
 | **Grafik** | M1–D1 jonli grafik: zona va savdo darajalari, xohlasangiz OB/FVG/likvidlik qatlamlari, indikatorlar, TradingView koʻrinishi. |
 | **Signallar tahlili** | Statistika va izohlar: har signal tafsiloti, qoida boʻyicha hisob, «nega 10 pips olib yopib boʻlmaydi». |
@@ -19,7 +19,7 @@ Faqat **oltin (XAUUSD)** uchun signal: kuchli daraja oldindan, signal, foydani q
 | **Jurnal** | Savdolaringiz, backtest, mashq, MT5 hisobotini import qilish. |
 | **Sozlama** | Balans, risk, foydani olish rejasi, broker xarajatlari, xabarlar, Telegram, MT5, til. |
 
-Eski havolalar ishlayveradi: `#tradingview` → Grafik (TradingView koʻrinishi), `#skalping` → Skalping.
+Eski havolalar ishlayveradi: `#tradingview` → Grafik (TradingView koʻrinishi), `#skalp` → Skalping.
 
 ## Nima qiladi
 
@@ -83,6 +83,17 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 ## Maxfiylik
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
+
+## 22-dekabrdagi koʻrinish + yangi strategiya (v70)
+
+Foydalanuvchi: «Yangi strategiyadan oldingi sayt yaxshi edi, faqat yangi strategiyani qoʻshish kerak edi». Uch versiya rasmi koʻrsatildi, u 22-dekabrdagisini (v55: skalpingda jonli grafik, ball halqasi, konfluens) tanladi; eski signallarni emas, faqat ishonchlisini soʻradi.
+
+- **Joylashuv v55 dagidek:** menyu tartibi, birinchi sahifa «Bugun», Day trade (prognoz qatori, ball halqali karta, Top-down, konfluens, reaksiya xaritasi), Skalping (M1/M5 grafik, TradingView, karta, konfluens), grafik qatlamlari yoniq. Farqi: faqat oltin — instrument tanlovi va skaner yoʻq.
+- **Signal faqat yangi strategiyadan.** Ikkala kartada ochiq signal, boʻlmasa eng yaqin $100 daraja toʻliq setap boʻlib turadi: «Kuting — narx 3,700 ga yetsin», Buy Stop / Sell Stop narxi, SL, qulf, nishon, lot. Ball — shartlar roʻyxati: kutishda 70, daraja kesilsa 90 (`TREND.lvScore`). Tanaffusda «Tanaffus — … gacha» va keyingi setap koʻrinadi. Eski OTE/CHoCH setaplari sahifadan olib tashlandi.
+- **Skalping grafigi:** kirish, SL, qulf va nishon chiziqlari, tepada keyingi BUY/SELL darajalari yorligʻi. «Savdoga kirdim» — skalping rejasi bilan kuzatish (+20 pips → SL +7.5).
+- **Jadvallar:** «Oldin berilgan signallar» — yangi strategiyaniki; eski (oʻchirilgan) strategiyaniki alohida guruhda, hisobi yozilgan, tugma bilan ochiladi.
+- Skalping kartasidagi foiz yonida tasodifiy kirish natijasi: shu chiqish rejasi bilan 2 710 ta tasodifiy kirish — 71% foydada, lekin oʻrtacha −4 pips (kuchli darajada 82%, +19).
+- Texnik: `assets/app.js` → `lvSetup`, `planCard`, `planNotes`, `renderLive`, `renderScalp`; holat `assets/sig.js` dan (`SIG.view`, `SIG.head`) — karta va jadvalda bir xil raqam.
 
 ## «Signallar» sahifasi (v69)
 
@@ -585,7 +596,7 @@ Server nima qiladi: TOPGFLEET kabi kirish (parol, 5 xato → 15 daqiqa blok, Aut
 | `assets/engine.js` | SMC/ICT avto-tahlil dvigateli |
 | `assets/scalp.js` | Skalping dvigateli, ochiq savdoni boshqarish va «keyin nima boʻladi» tahlili |
 | `assets/trend.js` | v63: kuchli darajalar ($100 va 10 kunlik choʻqqi/tub), sokin soatlar, SL/TP, muddat (brauzer va server bir xil kod); v51 dagi trend maʼlumoti |
-| `assets/sig.js` | v67: «Robot signallari» roʻyxati («Signallar», Day trade va Skalping sahifalari), Skalping kartasi va xabarlari |
+| `assets/sig.js` | «Robot signallari» roʻyxati («Signallar», Day trade va Skalping sahifalari), signal holati (`SIG`) va skalping xabarlari |
 | `lib/day.js`, `lib/sc.js`, `lib/keyhist.js` | Day trade va Skalping jadvallari (faqat robot bergan signallar), skalping savdolari; 2024-yildan tarix — fonda, tekshiruv uchun |
 | `assets/goldrep.js`, `assets/goldrep-data.js` | Strategiyalar sahifasidagi «Oltin harakati: yashirin algoritm bormi?» kartasi va uning maʼlumoti (`research/gold/make_card.py` yasaydi) (v47); v48: «Xarajatlaringiz bilan» bloki va «Makro omillar» boʻlimi (`research/macro/` natijasi) |
 | `assets/levels.js` | Daraja xaritasi (Fib qaytish/uzaytma, swing, yaxlit narx, kecha/hafta), signal sabablari va darajalarning tarixiy reaksiya jadvali (v45) |

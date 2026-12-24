@@ -48,7 +48,7 @@
  const ARR = v => (v > 0 ? '▲' : v < 0 ? '▼' : '–');
  const CLS = v => (v > 0 ? 'up' : v < 0 ? 'dn' : 'nt');
 
- /* Panel HTML. o: { dir, td, nyMin, lvl, ote, swp, gold (tarixiy raqamlar faqat XAUUSD uchun) }. P — window.PLAYBOOK. */
+ /* Panel HTML. o: { dir, td, nyMin, lvl, ote, swp, gold (tarixiy raqamlar faqat XAUUSD uchun), info (qoida oʻrniga izoh) }. P — window.PLAYBOOK. */
  function html(o, P) {
   const td = o.td || {}, have = td.d1 || td.h4 || td.h1;
   if (!have) return '';
@@ -59,10 +59,13 @@
   h += '</div>';
   if (s) {
    h += `<ul class="tds">${r.items.map(x => `<li class="${x.ok === true ? 'ok' : x.ok === false ? 'no' : 'na'}"><span aria-hidden="true">${x.ok === true ? '✓' : x.ok === false ? '✗' : '–'}</span> ${esc(NAMES[x.k])}</li>`).join('')}</ul>`;
+   if (o.info) h += `<p class="mute tdt">${esc(o.info)}</p>`;   // v70: yangi signal bu belgilarga bogʻliq emas — «3 sabab» qoidasi va uning tarixi koʻrsatilmaydi
+   else {
    h += `<p class="tdt"><b>${esc(f('{0}/{1} sabab', r.n, r.known))}</b> · ${esc(r.n >= 3 ? 'qoida «3 sabab» bajarilgan' : 'qoida «3 sabab» hali bajarilmagan')}</p>`;
    if (o.gold && P && P.k) {
     const K = P.k, a = K.ge3, b = K.lt3;
     h += `<p class="mute tdt">${esc(f('Tarixda (oltin, M15, {0} yil, spred ${1}): 3+ sabab — TP 1.5R ga urish {2}, har savdoga {3}R; 0–2 sabab — {4}, {5}R. Har bir sabab ≈{6}R qoʻshadi, lekin spreddan keyin ikkalasi ham manfiy: bu kafolat emas, faqat sifat filtri.', 6.9, P.cost.toFixed(2), pc(a.hr), sg(a.m), pc(b.hr), sg(b.m), sg(K.slope.b)))}</p>`;
+   }
    }
   }
   return h + '</div>';

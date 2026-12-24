@@ -256,8 +256,11 @@ tr.past{opacity:.55}tr.nx td{background:var(--warn);color:var(--wink)}
 /* ---------- Grafik va Skalping ---------- */
 #v-grafik,#v-skalping,#v-tradingview{padding-top:16px}
 .gbar{display:grid;gap:10px 12px;grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "r";align-items:end;margin-bottom:12px}
-.a-s{grid-area:s}.a-r{grid-area:r}.a-t{grid-area:t}
+.a-s{grid-area:s}.a-r{grid-area:r}.a-t{grid-area:t}.a-v{grid-area:v}
 @media(min-width:900px){.gbar{grid-template-columns:auto minmax(0,220px);grid-template-areas:"t r";justify-content:start}.a-t .seg{min-width:420px}}
+/* Skalping: taymfreym, yangilash va koʻrinish (kompyuterda — bitta qatorda) */
+.gsk{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"t r" "v v"}.gsk .vseg{margin:0;max-width:none}
+@media(min-width:900px){.gsk{grid-template-columns:minmax(0,3fr) minmax(0,2fr) minmax(0,4fr);grid-template-areas:"t r v"}.gsk .a-t .seg{min-width:0}}
 #chart,#schart{position:relative;height:clamp(360px,60vh,660px);border:1px solid var(--line);border-radius:var(--rc);overflow:hidden;background:var(--bg)}
 #cmsg,#smsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:var(--bg);z-index:3}
 #cmsg>div,#smsg>div{max-width:440px;display:grid;gap:12px;justify-items:center}
@@ -1029,37 +1032,33 @@ table.tpt td{white-space:nowrap}#d76 p,#dayhow p.mute{margin:8px 0 0}#d76 table.
 .znx{position:relative;height:18px;margin:0 9px;color:var(--mute);font-size:12.5px;line-height:18px}
 .znx span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .znx span.l{transform:translateX(-9px)}.znx span.r{transform:translateX(calc(-100% + 9px))}
-.zns{display:grid;gap:5px;margin:4px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--mute)}
-.zns li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px;align-items:baseline}
-.zns li::before{content:"";width:9px;height:9px;border:2px solid var(--mute);border-radius:50%;justify-self:center}
-.zns li.ok::before{content:"✓";width:auto;height:auto;border:0;color:var(--buy);font-weight:700}
-.zns li.cur{color:var(--ink);font-weight:600}.zns li.cur::before{background:var(--cob);border-color:var(--cob)}
 @media(prefers-reduced-motion:reduce){.znbar b{transition:none}}
 .fcs{font:700 17px/1.2 "Space Grotesk",Inter,sans-serif}
 .plo{display:grid;gap:10px}
-.plo button{display:grid;gap:3px;justify-items:start;align-content:start;height:auto;min-height:var(--h);padding:12px 14px;border:2px solid transparent;border-radius:12px;background:var(--zone);color:var(--ink);text-align:left;white-space:normal;font-weight:500}
+.plo button{display:grid;gap:3px;justify-items:start;justify-content:stretch;align-content:start;height:auto;min-height:var(--h);padding:12px 14px;border:2px solid transparent;border-radius:12px;background:var(--zone);color:var(--ink);text-align:left;white-space:normal;font-weight:500}
 .plo button:hover:not(:disabled){background:var(--zone2)}
 .plo button[aria-checked=true]{border-color:var(--cob);background:var(--bg)}
 .plo b{font-size:16px}.plo span{font-size:14.5px;line-height:1.4}.plo small{font-size:13px;color:var(--mute);line-height:1.4}
 @media(min-width:1500px){.plo{grid-template-columns:repeat(3,minmax(0,1fr))}}
-#lv2{grid-template-columns:repeat(2,minmax(0,1fr))}
-/* v59: kuchli darajalar */
-.lzh{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;justify-content:space-between}.lzt{font-weight:700;font-size:16px}.lzh small{color:var(--mute);font-size:13px}
-.lzl{list-style:none;margin:10px 0 8px;padding:0;display:grid;gap:8px}
-.lzl li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--bg);border-left:4px solid var(--buy)}
-.lzl li.sell{border-left-color:var(--sell)}.lzl li>span{font-weight:700;color:var(--buy);white-space:nowrap}.lzl li.sell>span{color:var(--sell)}
-.lzl b{font:700 21px/1.2 "Space Grotesk",Inter,sans-serif}.lzl small{color:var(--mute);font-size:13.5px;text-align:right}.lzl li.off{border-left-color:var(--line)}.lzl li.off small{grid-column:2/4;text-align:left}
-.lzp{margin:6px 0 0;font-size:14px;line-height:1.45}
-.lzr{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
-.lzn{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.sgkd{margin:0 0 6px;font-size:13.5px;font-weight:600;color:var(--mute)}.sgkd.st{color:var(--ink);font-size:15px;font-weight:700}
+/* v70: signal kartalari — 6 ta narx uch ustunda, xarajat ikki ustunda */
+#lv2,#lv3{grid-template-columns:repeat(3,minmax(0,1fr))}#cx2,#cx3{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:520px){#lv2,#lv3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.apl{display:grid;gap:16px;align-content:start;min-width:0}
+/* Skalping: jadval telefonda signal kartasidan keyin, kompyuterda — ikkala karta ostida toʻliq kenglikda */
+@media(min-width:900px){#sctab{order:1;grid-column:1/-1}}
+/* skalping grafigi ustidagi yorliqlar: keyingi darajalar yoki ochiq signal */
+.slv{position:absolute;z-index:3;top:6px;right:80px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:calc(100% - 330px);pointer-events:none;font:600 12.5px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.slv[hidden]{display:none}
+.slv>span{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 86%,transparent);color:var(--mute);white-space:nowrap}
+.slv>.buy>b:first-child,.slv b.buy{color:var(--buy)}.slv>.sell>b:first-child,.slv b.sell{color:var(--sell)}
+@media(max-width:760px){.slv{top:34px;left:8px;right:auto;max-width:calc(100% - 90px);justify-content:flex-start;font-size:11.5px}}
 .sgst1{white-space:nowrap;font-size:13px;font-weight:600}
-#mw2,.mw{margin:0;font-size:14.5px;line-height:1.45}
+.nxl{margin:0 0 -4px;font-size:14px;font-weight:600;color:var(--wink)}
+#mw2,#mw3{margin:0;font-size:14.5px;line-height:1.45}
 @media(min-width:900px) and (max-width:1199px){.sgsum{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.sgsum>:nth-child(2){grid-column:1}.sgsum>:nth-child(3){grid-column:2;grid-row:1/span 2}}
 .st tr.on th,.st tr.on td{font-weight:700}
 .sgbt td{white-space:nowrap}#v-signallar details.card{margin-bottom:10px}
-/* v61: Skalping sahifasi; v67: robot signallari jadvali — Day trade va Skalping sahifalarida bir xil */
-.scp{display:grid;gap:14px;align-content:start}.scp .fh{align-items:center}.scp .gr{margin:2px 0 0}.scb{margin-top:12px}
+/* v67: robot signallari jadvali — Day trade, Skalping va Signallar sahifalarida */
 .scw{margin:0 -4px;container-type:inline-size}.sct{width:100%;border-collapse:collapse;font-size:14.5px}
 .sct th{padding:6px 4px;font-size:12.5px;font-weight:600;color:var(--mute);text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
 .sct td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.3}.sct td b{font-weight:650;white-space:nowrap}
@@ -1067,23 +1066,20 @@ table.tpt td{white-space:nowrap}#d76 p,#dayhow p.mute{margin:8px 0 0}#d76 table.
 .sct .r{text-align:right}.sct td.r small{max-width:104px;margin-left:auto}.sct .w{display:none}
 .sct tr.op td{background:color-mix(in srgb,var(--buy) 10%,transparent)}.sct tr.nx td{background:var(--zone);color:var(--ink)}.sct tr.nx td:first-child small{color:var(--wink);font-weight:600}.sct tr.nr td{background:light-dark(color-mix(in srgb,var(--cob) 14%,transparent),color-mix(in srgb,var(--cob) 30%,transparent))}
 .sct tr.gh td{padding:12px 4px 6px;border-bottom:0;font-size:13px;line-height:1.45;color:var(--mute)}.sct tr.gh b{font-size:15px;color:var(--ink);white-space:normal}.sct tr.gh .mute b{font-size:13px}.sct tr.gh .mute b.buy{color:var(--buy)}.sct tr.gh .mute b.sell{color:var(--sell)}
+.sct tr.gh button{min-height:32px;padding:4px 12px;font-size:13px;vertical-align:middle}
+@container (min-width:560px){.sct tr.gh button{margin-left:8px}}@container (max-width:559.9px){.sct tr.gh button{display:flex;margin:6px 0 2px}}
 .sct tr.tx td{padding:0 4px 8px;font-size:14px;line-height:1.45}.sct tr.tx b{white-space:normal}
 .sct+button,.scw+button{margin-top:10px}
-#dttab,#sctab,#sigtab{gap:4px}#dttab h3,#sctab h3,#sigtab h3{margin:0}#dttab .kn,#sctab .kn,#sigtab .kn{margin-top:6px}#dttab .sgsk,#sctab .sgsk{margin-top:8px}.scp .mw{margin-top:12px}
-.scp .lvls{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.scb .lzl small{display:grid;justify-items:end;gap:1px;line-height:1.3}.scp .lvls .sub{white-space:nowrap}
+#dttab,#sctab,#sigtab{gap:4px}#dttab h3,#sctab h3,#sigtab h3{margin:0}#dttab .kn,#sctab .kn,#sigtab .kn{margin-top:6px}#dttab .sgsk,#sctab .sgsk{margin-top:8px}
 @container (min-width:700px){.sct:not(.al) .w{display:table-cell}.sct:not(.al) small.m{display:none}.sct:not(.al) td,.sct:not(.al) th{padding-left:8px;padding-right:8px}.sct:not(.al) tr:not(.gh):not(.tx) small{white-space:nowrap}.sct:not(.al) td.r small{max-width:none}}
 @container (min-width:820px){.sct.al .w{display:table-cell}.sct.al small.m{display:none}.sct.al td,.sct.al th{padding-left:8px;padding-right:8px}.sct.al .ws{color:var(--wink);font-weight:600}}
 @container (min-width:1060px){.sct.al tr:not(.gh):not(.tx) td{vertical-align:middle;white-space:nowrap}.sct.al small:not(.m),.sct.al time{display:inline}.sct.al b+small,.sct.al td>small:nth-child(n+2),.sct.al td.n small{margin-left:6px}}
 @container (max-width:325px){.sct{font-size:13.5px}.sct small{font-size:12px}.sct td.r b{white-space:normal}}
-@media(min-width:1000px){.scp{grid-template-columns:minmax(300px,380px) minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:start}.scp>.ptabs{grid-column:1/3;grid-row:1}#scnow{grid-column:1;grid-row:2}#sctab{grid-column:2;grid-row:2/4}#scinfo{grid-column:1;grid-row:3}}
 .sgsk{margin:0;font-size:14px}.sgsk a{display:inline-flex;align-items:center;min-height:32px;color:var(--link);font-weight:600}
 /* v69: savdo sahifalari yorligʻi — Day trade · Skalping · Signallar */
 .ptabs{display:flex;gap:4px;padding:4px;border-radius:var(--r);background:var(--zone);width:100%;max-width:480px;box-sizing:border-box}
+#v-skalping .ptabs{margin-bottom:12px}
 .ptabs a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:2px 10px;border-radius:9px;color:var(--mute);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
 .ptabs a:hover{background:var(--zone2);color:var(--ink)}.ptabs a[aria-current=page]{background:var(--cob);color:#fff}.ptabs a:focus-visible{outline:3px solid var(--link);outline-offset:1px}
 .nd{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:var(--buy);box-shadow:0 0 0 2px #fff8}.drawer .nd{margin-left:8px}
-.sgp{display:grid;gap:14px;align-content:start}@media(min-width:900px){#v-asosiy,#v-skalp,#v-signal{padding-top:20px}}
-/* Day trade: chapda oldingi kartalar, oʻngda jadval; telefonda jadval signal kartasidan keyin. Serversiz nusxada jadval yoʻq — oldingi ikki ustun */
-.apl{display:contents}#dtap.srv .o1{order:1}#dtap.srv .o2{order:2}#dtap.srv .o3{order:3}
-#dtap.srv{margin-top:0}@media(min-width:1000px){#dtap.srv{grid-template-columns:minmax(300px,380px) minmax(0,1fr)}#dtap.srv .apl{display:grid;gap:16px;align-content:start}#dtap.srv #cx2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:900px) and (max-width:999px){#dtap.srv{grid-template-columns:minmax(0,1fr)}}
+.sgp{display:grid;gap:14px;align-content:start}@media(min-width:900px){#v-asosiy,#v-skalping,#v-signal{padding-top:20px}}

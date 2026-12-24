@@ -171,11 +171,11 @@
   return { sc, c, gate: o.gate || null, v: 3 };
  }
  /* KUCHLI signal shartlari (sayt roʻyxati). A — signal yoki kutilayotgan daraja: {L, fresh, age, brk — narx kesib oʻtdi, cost, news, closed} */
- const WL = [['lv', 'Kuchli daraja: yaxlit $100', 25], ['age', '24 soatdan beri tegilmagan', 20], ['brk', 'Narx darajani kesib oʻtdi', 10], ['cost', 'Spred SL ning 12% idan kam', 5], ['kz', 'Kill zone vaqti', 0]];
+ const WL = [['lv', 'Kuchli daraja: yaxlit $100', 20], ['age', '24 soatdan beri tegilmagan', 15], ['brk', 'Narx darajani kesib oʻtdi', 20], ['cost', 'Spred SL ning 12% idan kam', 5], ['kz', 'Kill zone vaqti', 0]];
  function lvScore(A, o) {
   o = o || {}; const h = A.age > 0 ? Math.floor(A.age / 3600) : 0, tx = h >= 48 ? `${Math.floor(h / 24)} kundan beri tegilmagan` : `${h} soatdan beri tegilmagan`;
   const c = { lv: ck(true, `${A.s > 0 ? 'BUY' : 'SELL'}: ${o.fmt ? o.fmt(A.L) : A.L}`), age: ck(A.fresh !== false, A.age > 0 ? tx : ''), brk: A.brk ? ck(true, 'Signal berildi') : { ok: false, na: true, note: 'Narx darajaga yetishi kutilmoqda' }, cost: A.cost > 0 ? ck(A.cost <= LVL.cost, `Spred SL ning ${(A.cost * 100).toFixed(1)}% i`) : { ok: false, na: true, note: '' }, kz: ck(o.kz && o.kz.kz, o.kz ? o.kz.label : '') };
-  return { sc: K.score, c, gate: null, v: 3 };
+  return { sc: A.brk ? K.score : 30 + WL.reduce((a, [k, , w]) => a + (c[k].ok || (k === 'cost' && c[k].na) ? w : 0), 0), c, gate: null, v: 3 };   // kutishda 70 — narx darajaga yetmagan, signal — 90
  }
  /* Har vaqt uchun tendensiya (backtest): tugagan sham vaqti → ±1/0. t gacha yopilgan oxirgi shamniki qaytadi */
  function dirSeries(B, sec) { const c = B.map(x => x.c), a = emaArr(c, 20), b = emaArr(c, 50), n = B.length; return t => { let lo = 0, hi = n; while (lo < hi) { const m = (lo + hi) >> 1; if (B[m].t + sec <= t) lo = m + 1; else hi = m; } return lo >= 61 ? Math.sign(a[lo - 1] - b[lo - 1]) : 0; }; }
