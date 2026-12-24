@@ -47,8 +47,8 @@ ok(T.hit(3550, 3599.9, 3500.1) === null, 'daraja orasida — signal yoʻq'); ok(
 // 8) takror va aniqlik: kuchli va oddiy signal alohida
 { const base = { src: 'intra', eng: 'trend', sym: 'XAUUSD', dir: 'buy', e: 3600, sl0: 3590, sl: 3590, st: 'open', pl: 'q', created: NOW * 1e3, opened: NOW * 1e3 }, L = [{ id: 1, rec: { ...base } }, { id: 2, rec: { ...base, kd: 'lv', L: 3600, created: NOW * 1e3 + 6e4 } }];
   const rec = L.map(x => ({ ...x.rec })); LAB.dupMark(rec); ok(!rec.some(r => r.dup), 'kuchli signal oddiysining takrori emas');
-  const f = LAB.accMk([]), q = { e: 3600, sl: 3590, t1: 3603.25, mode: 'swing', sym: 'XAUUSD', mkt: true, eng: 'trend', pl: 'q' }, a = f(q), b = f({ ...q, kd: 'lv' }); ok(a && b && a.k === 'swing:gold:q' && b.k === 'swing:gold:lvq' && b.p > a.p && b.n === 248, 'aniqlik guruhi alohida', [a && a.k, b && b.k, a && a.p, b && b.p]);
+  const f = LAB.accMk([]), q = { e: 3600, sl: 3590, t1: 3603.25, mode: 'swing', sym: 'XAUUSD', mkt: true, eng: 'trend', pl: 'q' }, a = f(q), b = f({ ...q, kd: 'lv' }); ok(a && b && a.k === 'swing:gold:q' && b.k === 'swing:gold:lvq' && b.p > a.p && b.n === 318, 'aniqlik guruhi alohida', [a && a.k, b && b.k, a && a.p, b && b.p]);
   const s = LAB.summary([{ ...base, kd: 'lv', L: 3600, st: 'closed', R: .5, res: 'tp1', xt: NOW * 1e3 }, { ...base, st: 'closed', R: -1, res: 'sl', xt: NOW * 1e3 }]); ok(s.byG.gl && s.byG.gn && s.byG.gl.n === 1 && s.byG.gn.n === 1, 'hisobotda alohida qator', Object.keys(s.byG)); }
 // 9) saytdagi raqamlar tadqiqot natijasi bilan bir xil
-{ const S = LAB.PLSL; ok(S.q.n === 248 && S.q.g === 77.7 && S.q.avg === 20.2 && S.b.avg === 24.2 && S.p.avg === 19.6 && LAB.PRIOR['swing:gold:lvq'].n === S.q.n, 'PLSL'); }
+{ const S = LAB.PLSL; ok(S.q.n === 318 && S.q.g === 81.8 && S.q.avg === 23.2 && S.b.avg === 27.2 && S.p.avg === 27.9 && ['q', 'b', 'p'].every(k => LAB.PRIOR['swing:gold:lv' + k].n === S[k].n), 'PLSL'); }
 console.log(fail ? `rounds_test: ${n - fail} PASS, ${fail} FAIL` : `rounds_test: ${n} PASS, 0 FAIL`); process.exit(fail ? 1 : 0);

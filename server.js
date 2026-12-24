@@ -1,7 +1,7 @@
 'use strict';
 // AI treyding tahlilchisi — 24/7 server (Railway). Sayt + kirish tizimi + Twelve Data keshi + robot + Telegram bot.
 const express = require('express'), path = require('path'), crypto = require('crypto'), STRAT = require('./lib/strat'), STRATLAB = require('./lib/stratlab');
-const db = require('./lib/db'), S = require('./lib/sec'), BL = require('./lib/botlang'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), FEED = require('./lib/feed'), TODAY = require('./lib/today'), SC = require('./lib/sc'), SCSTAR = require('./lib/scstar'), FORECAST = require('./lib/forecast');
+const db = require('./lib/db'), S = require('./lib/sec'), BL = require('./lib/botlang'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), FEED = require('./lib/feed'), TODAY = require('./lib/today'), SC = require('./lib/sc'), KEYHIST = require('./lib/keyhist'), DAY = require('./lib/day'), FORECAST = require('./lib/forecast');
 const ROOT = __dirname, PORT = +process.env.PORT || 8080;
 const log = (...a) => console.log(new Date().toISOString().slice(5, 19).replace('T', ' '), ...a);
 const watch = ['XAUUSD'];   // v56: robot faqat oltinni kuzatadi (eski WATCH oʻzgaruvchisi va bazadagi roʻyxat eʼtiborga olinmaydi)
@@ -69,10 +69,10 @@ async function main() {
   const resTxt = r => { const p = pipsR(r); return p ? `${p} (${rfm(r.R)})` : rfm(r.R); };
   const resKey = r => 'res_' + (r.pl && r.res === 'tp1' ? 'lock' : r.res);
   const PL = r => (brain && brain.TREND.PLAN[r.pl]) || { at: 30, lk: 10 };
-  const LVN = L => (+L).toLocaleString('en-US'), ageT = (s, l) => { const h = Math.floor((s || 0) / 3600); return h >= 48 ? T(l, 'dys', Math.floor(h / 24)) : T(l, 'hrs', Math.max(24, h)); };   // daraja nomi (3,600) va necha vaqtdan beri tegilmagani
+  const LVN = L => (+L).toLocaleString('en-US'), LVK = (L, k, up, l) => LVN(L) + (k === 'n' ? ` (${T(l, up ? 'n10u' : 'n10d')})` : ''), ageT = (s, l) => { const h = Math.floor((s || 0) / 3600); return h >= 48 ? T(l, 'dys', Math.floor(h / 24)) : T(l, 'hrs', Math.max(24, h)); };   // daraja nomi (3,600) va necha vaqtdan beri tegilmagani
   // v56: oltin signali matni — zona, SL, foydani qulflash narxi va nishon
   function goldText(id, r, f, l, v, p) {
-    const s = r.sym, sl0 = r.sl0 != null ? r.sl0 : r.sl, lv = r.kd === 'lv';   // v59: lv — KUCHLI signal ($100 daraja yorilishi)
+    const s = r.sym, sl0 = r.sl0 != null ? r.sl0 : r.sl, lv = r.kd === 'lv';   // v59: lv — KUCHLI signal (daraja yorilishi)
     return [
       `${lv ? '⭐ ' : ''}${T(l, r.dir === 'buy' ? 'buy' : 'sell')} <b>${s}</b> · ${T(l, lv ? 'strong' : 'normal')}`,
       T(l, 'entMkt', fm(r.e, s)) + (!lv && f && f.el != null ? T(l, 'zone', fm(f.el, s), fm(f.eh, s)) : ''),
@@ -80,7 +80,7 @@ async function main() {
       r.lk != null ? T(l, 'lockAt', fm(r.t1, s), fm(r.lk, s), PL(r).at, PL(r).lk) : '',
       T(l, 'target', fm(r.t3 != null ? r.t3 : r.t1, s), pps(r, r.t3 != null ? r.t3 : r.t1, l)) + (r.om > 0 ? ' · ' + T(l, 'holdMax', r.om % 60 === 0 ? T(l, r.om === 60 ? 'hr1' : 'hrs', r.om / 60) : T(l, 'mins', r.om)) : ''),
       p.lot === false ? '' : lotLine(r, v, l),
-      lv ? T(l, 'whyLv', LVN(r.L), ageT(f && f.lv && f.lv.age, l)) : T(l, 'whyZone') + '\n' + T(l, 'normNote'), accLine(r, l),
+      lv ? T(l, 'whyLv', LVK(r.L, r.lvk, r.dir === 'buy', l), ageT(f && f.lv && f.lv.age, l)) : T(l, 'whyZone') + '\n' + T(l, 'normNote'), accLine(r, l),
       f && f.news ? T(l, 'news', esc(f.news.cur + ' ' + f.news.title), f.news.m >= 0 ? T(l, 'inM', f.news.m) : T(l, 'agoM', -f.news.m)) : '',
       f && f.usd ? T(l, 'usd', T(l, f.usd.eur === 'up' ? 'usdUp' : 'usdDn'), T(l, f.usd.ok ? 'fit' : 'nofit')) : '',
       `${esc(BL.ses(l, (f && f.ses) || ''))} · #${id}`,
@@ -166,7 +166,7 @@ async function main() {
   async function onLevel(z) {
     if (!tg || !tg.me()) return; const up = z.dir === 'buy', I = INS(z.sym), px = z.L + (up ? 1 : -1) * 0.1;
     for (const c of await chats()) { if (c.p.zn === false) continue;
-      await tg.send(c.c, T(c.l, 'lvSoon', up ? 'BUY' : 'SELL', LVN(z.L), fm(z.price, z.sym), Math.max(1, Math.round(z.dist / I.pip)), ageT(z.age, c.l), up ? 'Buy Stop' : 'Sell Stop', fm(px, z.sym), z.sl != null ? fm(z.sl, z.sym) : '—', z.tp != null ? fm(z.tp, z.sym) : '—')); }
+      await tg.send(c.c, T(c.l, 'lvSoon', up ? 'BUY' : 'SELL', LVK(z.L, z.k, up, c.l), fm(z.price, z.sym), Math.max(1, Math.round(z.dist / I.pip)), ageT(z.age, c.l), up ? 'Buy Stop' : 'Sell Stop', fm(px, z.sym), z.sl != null ? fm(z.sl, z.sym) : '—', z.tp != null ? fm(z.tp, z.sym) : '—')); }
   }
   async function onResult({ id, rec, msgs, feat, marks }) {
     await editStatus(id, rec, feat, msgs, marks);
@@ -189,12 +189,14 @@ async function main() {
       await tg.send(c.c, [T(l, 'digest', n, d1.length, pipSum(d1), d1.filter(won).length), G.length ? T(l, 'digest2', G.length, G.filter(won).length, pipSum(G)) : '', ...(fz ? [T(l, 'digFc', ...fz)] : [])].filter(Boolean).join('\n')); }
   }
   let goldPlan = String((await db.kvGet('gold_plan')) || 'q');   // v56: chiqish rejasi — q (tez foyda, sukut), b (muvozanatli), p (sabrli); egasi Sozlamada tanlaydi
-  brain = BRAIN.make({ db, mk, news, log, watch, scalp: process.env.SCALP_RESEARCH === '1', plan: () => goldPlan, onNew, onResult, onFill, onLock, onZone, onLevel, onDigest });
+  brain = BRAIN.make({ db, mk, news, log, watch, scalp: process.env.SCALP_RESEARCH === '1', plan: () => goldPlan, onNew, onResult, onFill, onLock, onZone, onLevel, onDigest, onBreak: (x, t, now) => sc.brk(x, t, now) });
   // v61: «Skalping» sahifasi (76% qoidasi, sinov rejimi, lib/sc.js) — alohida jadval va hisob; Telegramga faqat yoqqanlarga (prefs.sk, /skalp on)
   const scP = v => (v >= 0 ? '+' : '−') + String(Math.abs(v) < 10 ? +Math.abs(v).toFixed(1) : Math.round(Math.abs(v))) + ' pips', scF = v => fm(v, 'XAUUSD'), scD = (r, l) => T(l, r.s > 0 ? 'buy' : 'sell'), scR = (r, l) => T(l, r.res === 'time' ? 'scTime' : r.res === 'lk' ? 'scLk' : r.res === 'tp' ? 'scTg' : 'scSl');
-  const scStar = SCSTAR.make({ db, oanda, LAB: brain.LAB, log, onDone: () => sc.fresh() }), starRun = async n => { if (await scStar.start() === -1 && n < 30) setTimeout(() => starRun(n + 1), 12e4).unref(); };   // ⭐ signallar tarixi 2024-yildan: bir marta, fonda (≈5 daqiqa)
-  const sc = SC.make({ db, mk, oanda, LAB: brain.LAB, TREND: brain.TREND, news, log,
-    onNew: async ({ id, rec: r }) => { if (!tg || !tg.me() || !SC.isStar(r)) return; const ms = []; for (const c of await chats()) { if (c.p.sk !== true) continue; const q = await tg.send(c.c, T(c.l, 'scNew', id, scD(r, c.l), scF(r.e), scF(r.sl0), scF(r.t3), scF(r.t1), scF(r.lk))); if (q && q.ok) ms.push({ c: c.c, m: q.result.message_id }); } if (ms.length) await db.q('UPDATE sc SET msgs=$2 WHERE id=$1', [id, JSON.stringify(ms)]); },
+  // v63: kuchli darajalar tarixi 2024-yildan — Day trade va Skalping sahifalari uchun, bir marta, fonda (lib/keyhist.js); Day trade sahifasi — lib/day.js
+  const hist = KEYHIST.make({ db, oanda, LAB: brain.LAB, TREND: brain.TREND, log, onDone: () => sc.fresh() }), histRun = async n => { if (await hist.start() === -1 && n < 30) setTimeout(() => histRun(n + 1), 12e4).unref(); };
+  const day = DAY.make({ db, LAB: brain.LAB, TREND: brain.TREND, hist, keys: () => brain.keyView(watch[0]), plan: () => goldPlan, price: () => { const v = brain.st.lvl[watch[0]]; return v && v.p != null ? { p: v.p, at: v.at } : null; } });
+  const sc = SC.make({ db, mk, LAB: brain.LAB, TREND: brain.TREND, news, log, keys: () => brain.keyView(watch[0]), hist: () => hist.view(),
+    onNew: async ({ id, rec: r }) => { if (!tg || !tg.me()) return; const ms = []; for (const c of await chats()) { if (c.p.sk !== true) continue; const q = await tg.send(c.c, T(c.l, 'scNew', id, scD(r, c.l), scF(r.e), scF(r.sl0), scF(r.t3), scF(r.t1), scF(r.lk))); if (q && q.ok) ms.push({ c: c.c, m: q.result.message_id }); } if (ms.length) await db.q('UPDATE sc SET msgs=$2 WHERE id=$1', [id, JSON.stringify(ms)]); },
     onStep: async ({ id, rec: r, ev }) => { if (!tg || !tg.me()) return; const ms = ((await db.q('SELECT msgs FROM sc WHERE id=$1', [id])).rows[0] || {}).msgs || []; if (!ms.length) return; const C = new Map((await chats()).map(x => [x.c, x])); for (const m of ms) { const l = (C.get(String(m.c)) || { l: 'uz' }).l; await tg.send(m.c, ev === 'lock' ? T(l, 'scLock', id, scF(r.lk)) : T(l, 'scEnd', id, scD(r, l), scP(r.p), scR(r, l)), undefined, m.m); } } });
   const today = TODAY.make({ mk, news, db, LAB: brain.LAB, log, watch: () => watch });
   // v52: narx prognozi (zona, darajaga yetish, sham yopilishi) va uning jonli tekshiruvi
@@ -207,29 +209,26 @@ async function main() {
     await db.q(`UPDATE signals SET marks = CASE WHEN $3='' THEN marks - $2 ELSE marks || jsonb_build_object($2::text, jsonb_build_object('m',$3::text,'at',$4::bigint)) END WHERE id=$1`, [id, String(uid), m, Date.now()]);
     return T(l, { in: 'mkIn', no: 'mkNo', miss: 'mkMiss', '': 'mkOff' }[m]);
   }
-  const sigOut = (x, uid) => { const r = x.rec, f = x.feat || {}; return { id: x.id, key: r.key, web: !!f.web, src: x.src, sym: x.sym, dir: x.dir, sc: x.sc, st: x.st, res: x.res, R: x.r, e: r.e, sl: r.sl, sl0: r.sl0, t1: r.t1, t2: r.t2, t3: r.t3, t: r.created, opened: r.opened, xt: r.xt, exit: r.exit, mk: r.opened != null && r.opened === r.created, em: f.em || null, eng: r.eng || null, kd: r.kd || null, L: r.L != null ? r.L : null, age: f.lv ? f.lv.age : null, pl: r.pl || null, lk: r.lk != null ? r.lk : null, om: r.om || null, pm: r.pm || null, el: f.el != null ? f.el : null, eh: f.eh != null ? f.eh : null, model: r.model, ses: f.ses || '', kz: r.kz, fl: r.fl || {}, ind: f.ind ? [f.ind.n_ok, f.ind.n_all] : null, stb: f.st ? { b: f.st.b, a: f.st.a || [], o: f.st.o || [], m: f.st.m || [], sc0: f.st.sc0, nm: Object.fromEntries([...(f.st.a || []), ...(f.st.o || [])].map(id => [id, STRAT.CAT[id] ? STRAT.CAT[id].name : id])) } : null, mark: x.marks && x.marks[uid] ? x.marks[uid].m : '', dup: !!x.dup, bad: !!x.bad }; };
+  const sigOut = (x, uid) => { const r = x.rec, f = x.feat || {}; return { id: x.id, key: r.key, web: !!f.web, src: x.src, sym: x.sym, dir: x.dir, sc: x.sc, st: x.st, res: x.res, R: x.r, e: r.e, sl: r.sl, sl0: r.sl0, t1: r.t1, t2: r.t2, t3: r.t3, t: r.created, opened: r.opened, xt: r.xt, exit: r.exit, mk: r.opened != null && r.opened === r.created, em: f.em || null, eng: r.eng || null, kd: r.kd || null, lvk: r.lvk || null, L: r.L != null ? r.L : null, age: f.lv ? f.lv.age : null, pl: r.pl || null, lk: r.lk != null ? r.lk : null, om: r.om || null, pm: r.pm || null, el: f.el != null ? f.el : null, eh: f.eh != null ? f.eh : null, model: r.model, ses: f.ses || '', kz: r.kz, fl: r.fl || {}, ind: f.ind ? [f.ind.n_ok, f.ind.n_all] : null, stb: f.st ? { b: f.st.b, a: f.st.a || [], o: f.st.o || [], m: f.st.m || [], sc0: f.st.sc0, nm: Object.fromEntries([...(f.st.a || []), ...(f.st.o || [])].map(id => [id, STRAT.CAT[id] ? STRAT.CAT[id].name : id])) } : null, mark: x.marks && x.marks[uid] ? x.marks[uid].m : '', dup: !!x.dup, bad: !!x.bad }; };
   if (tg) {
     tg.H.kb = KB; tg.H.onMark = mark;
     const prefsOf = async uid => Object.assign({ thr: 90, sthr: 75 }, ((await db.q('SELECT prefs FROM users WHERE id=$1', [uid])).rows[0] || {}).prefs || {});
     const setPref = (uid, o) => db.q('UPDATE users SET prefs = prefs || $2::jsonb WHERE id=$1', [uid, JSON.stringify(o)]);
     const statTxt = async l => { const L = (await brain.stats()).rows.filter(x => !x.dup && !x.bad).map(x => x.rec).filter(r => r.st === 'closed' && r.R != null), g = { gl: [], gn: [], gt: [], go: [], gs: [] };
       for (const r of L) g[r.src === 'scalp' ? 'gs' : r.pl ? (r.kd === 'lv' ? 'gl' : 'gn') : r.eng === 'trend' ? 'gt' : 'go'].push(r);
-      if (!L.length) return T(l, 'statNone', 0);
-      return [T(l, 'statHead'), ...Object.keys(g).filter(k => g[k].length).map(k => T(l, 'statSum', T(l, k), g[k].length, g[k].filter(r => r.R > 0).length, pipSum(g[k]))), '', g.gl.length < 30 ? T(l, 'statFew', g.gl.length) : ''].join('\n').trim(); };
-    // Hozirgi zona (oxirgi M5 tekshiruvidan): narx, zona chegaralari va masofa
-    // v59: eng yaqin kuchli darajalar (24 soat tegilmagan) va yaqinda tegilgani
-    const lvlTxt = l => { const s = watch[0], x = brain.st.last[s] || {}, q = x.lvl; if (!q || !(x.price > 0)) return T(l, 'waitData'); const out = [T(l, 'lvHead')], now = Date.now() / 1000;
-      for (const a of [q.up, q.dn]) { const f = a.find(z => z.fresh && z.L * z.s > x.price * z.s), b = a[0]; if (f) out.push(T(l, 'lvRow', f.s > 0 ? '🟢 BUY' : '🔴 SELL', LVN(f.L), Math.max(1, Math.round((f.L - x.price) * f.s / INS(s).pip)))); if (b && !b.fresh && b.ready > now) out.push(T(l, 'lvWait', LVN(b.L), T(l, 'hrs', Math.max(1, Math.ceil((b.ready - now) / 3600))))); }
-      return out.join('\n'); };
-    const zoneTxt = (l, ns) => { const n = news.risk(watch[0]); return lvlTxt(l) + (ns ? '\n' + T(l, 'normZone') + ' ' + zoneTx0(l) : '') + (n ? '\n' + T(l, 'newsGate', esc(n.cur + ' ' + n.title), n.m >= 0 ? T(l, 'inM', n.m) : T(l, 'agoM', -n.m), Math.max(1, Math.round((n.until - Date.now()) / 6e4))) : ''); };
-    const zoneTx0 = l => { const s = watch[0], x = brain.st.last[s] || {}, tr = x.tr || {}, z = tr.z, d = tr.d > 0 ? 'BUY' : 'SELL'; if (!tr.d) return T(l, 'zoneNone'); if (!z || !z.ok) return T(l, 'zoneForm', d);
-      const away = (x.price - (tr.d > 0 ? z.hi : z.lo)) * tr.d; return T(l, 'zoneNow', d, fm(z.lo, s), fm(z.hi, s), away > 0 ? T(l, 'zoneAway', Math.max(1, Math.round(away / INS(s).pip))) : T(l, 'zoneIn')); };
+      const q = (await day.view(false)).star.all; if (!L.length && !q.n) return T(l, 'statNone', 0);
+      return [q.n ? '⭐ ' + T(l, 'scSum', q.n, Math.round(q.w / q.n * 100), scP(q.p)) + '\n' : '', T(l, 'statHead'), ...Object.keys(g).filter(k => g[k].length).map(k => T(l, 'statSum', T(l, k), g[k].length, g[k].filter(r => r.R > 0).length, pipSum(g[k]))), '', g.gl.length < 30 ? T(l, 'statFew', g.gl.length) : ''].join('\n').trim(); };
+    // Eng yaqin kuchli darajalar, order narxlari va yaqinda tegilganlari
+    const lvlTxt = async l => { const v = await brain.keyView(watch[0]), q = v && v.lv; if (!q) return T(l, 'waitData'); const out = [T(l, 'lvHead')], now = Date.now(), f = x => fm(x, watch[0]);
+      for (const [a, up] of [[q.u[0], true], [q.d[0], false]]) if (a) out.push(T(l, 'lvRow', up ? '🟢 BUY' : '🔴 SELL', LVK(a.L, a.k, up, l), a.d) + (a.sl != null ? '\n    ' + T(l, 'lvOrd', up ? 'Buy Stop' : 'Sell Stop', f(a.px), f(a.sl), f(a.tp)) : ''));
+      for (const w of q.wait) if (w.t > now) out.push(T(l, 'lvWait', LVK(w.L, w.k, w.s > 0, l), T(l, 'hrs', Math.max(1, Math.ceil((w.t - now) / 36e5))))); return out.join('\n'); };
+    const zoneTxt = async l => { const n = news.risk(watch[0]); return await lvlTxt(l) + (n ? '\n' + T(l, 'newsGate', esc(n.cur + ' ' + n.title), n.m >= 0 ? T(l, 'inM', n.m) : T(l, 'agoM', -n.m), Math.max(1, Math.round((n.until - Date.now()) / 6e4))) : ''); };
     const sgState = (o, l) => o.st === 'closed' ? (o.R == null ? T(l, o.res === 'skip' ? 'sgSkip' : o.res === 'exp' ? 'sgExp' : 'whyNo') : (T(l, resKey(o)) || o.res) + ' ' + resTxt(o)) : o.st === 'open' ? T(l, 'sgOpen') : T(l, 'sgWait');
     Object.assign(tg.H.cmd, {
       '/yordam': async ({ link, lang }) => { const p = await prefsOf(link.user_id); return T(lang, 'help', T(lang, p.zn === false ? 'off' : 'on')); },
       '/start': ({ lang }) => T(lang, 'started'),
-      '/holat': async ({ link, lang: l }) => { const s = brain.status(), b = s.budget, pv = s.provider || {}, ns = (await prefsOf(link.user_id)).ns === true;
-        return [`🕒 ${esc(BL.ses(l, s.ses.label))} · NY ${s.ses.ny}`, ...watch.map(w => s.last[w] ? `${w}: <b>${fm(s.last[w].price, w)}</b>` : `${w}: ${T(l, 'waitData')}`), s.last[watch[0]] && s.last[watch[0]].tr && !s.ses.closed ? zoneTxt(l, ns) : '', T(l, 'planNow', T(l, 'pl' + s.plan.toUpperCase())),
+      '/holat': async ({ lang: l }) => { const s = brain.status(), b = s.budget, pv = s.provider || {};
+        return [`🕒 ${esc(BL.ses(l, s.ses.label))} · NY ${s.ses.ny}`, ...watch.map(w => s.last[w] ? `${w}: <b>${fm(s.last[w].price, w)}</b>` : `${w}: ${T(l, 'waitData')}`), await zoneTxt(l), T(l, 'planNow', T(l, 'pl' + s.plan.toUpperCase())),
           pv.name === 'MT5' ? T(l, 'srcMt5', esc(pv.acct || 'broker'), b.used, b.daily) : pv.name === 'OANDA' ? T(l, 'srcOanda') + (pv.err ? ' ⚠️ ' + esc(pv.err) : '') + (pv.crypto ? T(l, 'srcCrypto') + (pv.cerr ? ' ⚠️ ' + esc(pv.cerr) : '') : '') : T(l, 'srcTd', b.used, b.daily) + (feedHash ? T(l, 'mt5Off') : ''),
           s.sc ? (() => { const a = Math.max(0, Math.round((Date.now() - s.sc.at) / 1000)); return a < 120 ? T(l, 'scanS', a) : T(l, 'scanM', Math.round(a / 60)); })() : '',
           s.err ? '⚠️ ' + esc(s.err) : ''].filter(Boolean).join('\n'); },
@@ -237,9 +236,8 @@ async function main() {
         return r.map(x => { const o = sigOut(x, link.user_id); return `#${o.id} ${o.kd === 'lv' ? '⭐ ' : ''}${o.dir === 'buy' ? '🟢 BUY' : '🔴 SELL'} ${fm(o.e, o.sym)} · ${sgState(o, l)}`; }).join('\n'); },
       '/zona': async ({ link, args, lang: l }) => { const a = String(args[0] || '').toLowerCase(), on = ['on', '1', 'yoq', 'yoqish', 'вкл'].includes(a), off = ['off', '0', 'ochir', 'oʻchir', 'выкл'].includes(a), p = await prefsOf(link.user_id);
         if (on || off) await setPref(link.user_id, { zn: on }); const v = on ? true : off ? false : p.zn !== false;
-        return [zoneTxt(l, p.ns === true), T(l, 'zoneSet', T(l, v ? 'on' : 'off'))].join('\n'); },
-      '/oddiy': async ({ link, args, lang: l }) => { const a = String(args[0] || '').toLowerCase(), on = ['on', '1', 'yoq', 'yoqish', 'вкл'].includes(a), off = ['off', '0', 'ochir', 'oʻchir', 'выкл'].includes(a), p = await prefsOf(link.user_id);
-        if (on || off) await setPref(link.user_id, { ns: on }); return T(l, 'normSet', T(l, (on ? true : off ? false : p.ns === true) ? 'on' : 'off')); },
+        return [await zoneTxt(l), T(l, 'zoneSet', T(l, v ? 'on' : 'off'))].join('\n'); },
+      '/oddiy': ({ lang: l }) => T(l, 'oldCmd'),
       '/stat': ({ lang }) => statTxt(lang),
       '/prognoz': async ({ args, lang: l }) => {   // v52: zona, sham yopilishi, yangilik va tekshirilgan aniqlik
         const s = String(args[0] || watch[0] || 'XAUUSD').toUpperCase().replace(/[^A-Z]/g, ''); if (!brain.LAB.TD[s] || !forecast.free(s)) return T(l, 'strBad').replace(/\/[a-z]+/, l === 'uz' ? '/prognoz' : '/forecast');
@@ -251,7 +249,7 @@ async function main() {
           b.ev ? T(l, 'fcNews', esc(b.ev.cur + ' ' + b.ev.title), m < 60 ? T(l, 'mins', m) : T(l, 'hmi', Math.floor(m / 60), m % 60)) : '',
           z30 && z30[0] >= 50 ? T(l, 'fcAcc', z30[0], (z30[2] / z30[0] * 100).toFixed(0)) : '', T(l, 'fcNote')].filter(Boolean).join('\n'); },
       '/skalp': async ({ link, args, lang: l }) => { const a = String(args[0] || '').toLowerCase(), on = ['on', '1', 'yoq', 'yoqish', 'вкл'].includes(a), off = ['off', '0', 'ochir', 'oʻchir', 'выкл'].includes(a), p = await prefsOf(link.user_id); if (on || off) await setPref(link.user_id, { sk: on });
-        const v = await sc.view(true, 5), q = v.star.all, w = v.star.live; return [T(l, 'scHead'), ...v.list.filter(SC.isStar).slice(0, 5).map(r => `#S${r.id} ${scD(r, l)} ${LVN(r.L)} @ ${scF(r.e)} · ${r.st === 'open' ? T(l, 'sgOpen') : `${scP(r.p)} (${scR(r, l)})`}`), q.n ? T(l, 'scSum', q.n, Math.round(q.w / q.n * 100), scP(q.p)) : '', w.n ? T(l, 'scLive', w.n, w.w, scP(w.p)) : '', T(l, 'scSet', T(l, (on ? true : off ? false : p.sk === true) ? 'on' : 'off'))].filter(Boolean).join('\n'); },
+        const v = await sc.view(true, 5), q = v.star.all, w = v.star.live; return [T(l, 'scHead'), ...v.list.map(r => `#S${r.id} ${scD(r, l)} ${LVK(r.L, r.k, r.s > 0, l)} @ ${scF(r.e)} · ${r.st === 'open' ? T(l, 'sgOpen') : `${scP(r.p)} (${scR(r, l)})`}`), q.n ? T(l, 'scSum', q.n, Math.round(q.w / q.n * 100), scP(q.p)) : '', w.n ? T(l, 'scLive', w.n, w.w, scP(w.p)) : '', T(l, 'scSet', T(l, (on ? true : off ? false : p.sk === true) ? 'on' : 'off'))].filter(Boolean).join('\n'); },
       '/bal': ({ lang: l }) => T(l, 'oldCmd'), '/hammasi': ({ lang: l }) => T(l, 'oldCmd'),
       '/til': async ({ link, args, lang: l }) => { const v = String(args[0] || '').toLowerCase().slice(0, 2); if (!['uz', 'en', 'ru'].includes(v)) return T(l, 'langAsk'); await setPref(link.user_id, { lang: v }); return T(v, 'langSet'); },
       '/strategiya': async ({ args, lang: l }) => {
@@ -266,8 +264,9 @@ async function main() {
 
   const ACT = Object.assign({}, auth.ACT, {
     signals: { need: 'full', fn: async ({ b, u }) => { const per = [7, 30].includes(+b.per) ? +b.per : 0, src = ['intra', 'scalp'].includes(b.src) ? b.src : '', sym = brain.LAB.TD[String(b.sym || '').toUpperCase()] ? String(b.sym).toUpperCase() : '';
-      const { rows, act, sum } = await brain.stats({ per, src, sym }), n = Math.max(20, Math.min(500, +b.n || 150)); return { ok: true, list: rows.slice(0, n).map(x => sigOut(x, u.id)), act: act.slice(0, 60).map(x => sigOut(x, u.id)), total: rows.length, sum, eng: brain.status(), prefs: u.prefs || {} }; } },
-    scalp: { need: 'full', fn: async ({ b, u }) => Object.assign({ ok: true, sk: (u.prefs || {}).sk === true }, await sc.view(b.full === true, Math.max(5, Math.min(1000, +b.n || 300)))) },   // v61: Skalping sahifasi — holat, xulosa va jadval
+      const kd = ['lv', 'old'].includes(b.kd) ? b.kd : '', { rows, act, sum, nLv, nOld } = await brain.stats({ per, src, sym, kd }), n = Math.max(20, Math.min(500, +b.n || 150)); return { ok: true, list: rows.slice(0, n).map(x => sigOut(x, u.id)), act: act.slice(0, 60).map(x => sigOut(x, u.id)), total: rows.length, nLv, nOld, sum, eng: brain.status(), prefs: u.prefs || {} }; } },
+    scalp: { need: 'full', fn: async ({ b, u }) => Object.assign({ ok: true, sk: (u.prefs || {}).sk === true }, await sc.view(b.full === true, Math.max(5, Math.min(1500, +b.n || 1000)))) },   // v61: Skalping sahifasi — holat, xulosa va jadval
+    day: { need: 'full', fn: async ({ b }) => Object.assign({ ok: true }, await day.view(b.full === true, Math.max(5, Math.min(1500, +b.n || 1000)))) },   // v63: Day trade sahifasi — darajalar, ochiq savdo, hisob va jadval
     // v45: signal sabablari (^ tugmasi ochilganda): shartlar izohi + kirish atrofidagi va TP1 yoʻlidagi darajalar. Roʻyxat yengil qoladi, bu alohida olinadi.
     why: { need: 'full', rl: ['why', 240, 6e4], fn: async ({ b }) => { const id = Math.floor(+b.id); if (!(id > 0 && id < 2e9)) return { ok: false, err: 'bad' };
       const r = (await db.q('SELECT src,sym,dir,sc,rec,feat,created_at FROM signals WHERE id=$1', [id])).rows[0]; if (!r) return { ok: false, err: 'none' }; const f = r.feat || {};
@@ -317,9 +316,9 @@ async function main() {
     res.set({ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'X-Frame-Options': 'SAMEORIGIN', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'Content-Security-Policy': CSP });
     if (req.secure) res.set('Strict-Transport-Security', 'max-age=31536000'); next();
   });
-  // ?s=1 — skalping robotining umumiy hisobi (shaxsiy maʼlumotsiz): yangi versiya ishlayotganini kirmasdan tekshirish uchun
+  // ?s=1 — umumiy hisob (shaxsiy maʼlumotsiz), ?s=2 — tarix yuklanishi: yangi versiya ishlayotganini kirmasdan tekshirish uchun
   const VER = ((require('fs').readFileSync(path.join(ROOT, 'sw.js'), 'utf8').match(/aitt-v(\d+)/) || [])[1]) || '';
-  app.get('/healthz', async (req, res) => { let s = null; if (req.query.s === '2') return res.json({ ok: true, v: VER, star: scStar.view() }); if (req.query.s === '1') { try { s = await Promise.race([sc.view(false), new Promise(r => setTimeout(() => r(null), 1500))]); } catch (e) { s = null; } } res.json({ ok: true, v: VER, ...(s ? { sc: { at: s.at, hist: s.hist, err: !!s.err, stop: s.stop, open: !!s.open, sum: s.sum, star: s.star, age: s.age } } : {}) }); });
+  app.get('/healthz', async (req, res) => { let s = null, d = null; if (req.query.s === '2') return res.json({ ok: true, v: VER, hist: hist.view() }); if (req.query.s === '1') { try { [s, d] = await Promise.race([Promise.all([sc.view(false), day.view(false)]), new Promise(r => setTimeout(() => r([null, null]), 2500))]); } catch (e) { s = null; } } res.json({ ok: true, v: VER, ...(s ? { sc: { err: !!s.err, open: !!s.open, star: s.star }, day: { open: !!d.open, star: d.star, plans: d.plans, stop: d.key && d.key.stop.k, lv: d.key && d.key.lv && [d.key.lv.u.length, d.key.lv.d.length] } } : {}) }); });
   app.get('/assets/config.js', (req, res) => res.type('application/javascript').set('Cache-Control', 'no-store').send("window.AITT_SERVER=true;window.AITT_API='';"));
   const stat = (dir, maxAge) => express.static(path.join(ROOT, dir), { index: false, maxAge, setHeaders: r => r.setHeader('Cache-Control', maxAge ? 'public, max-age=86400' : 'no-cache') });
   app.use('/assets', stat('assets', 0)); app.use('/icons', stat('icons', 1)); app.use('/mt5', stat('mt5', 0));
@@ -380,13 +379,13 @@ async function main() {
 
   const srv = app.listen(PORT, () => log(`Server ${PORT}-portda ishga tushdi · kuzatuv: ${watch.join(', ')} · maʼlumot: MT5 koʻprigi (${feedHash ? 'kalit bor, EA kutilmoqda' : 'kalit yoʻq — saytda yarating'}) → ${oanda ? 'OANDA (' + (process.env.OANDA_ENV || 'practice') + ')' : 'Twelve Data'} · kripto: ${process.env.CRYPTO === 'td' ? 'Twelve Data' : 'Bitstamp'} · Twelve Data: ${process.env.TD_KEY ? 'bor' : "yoʻq"} · Telegram: ${tg ? 'bor' : "yoʻq (TG_TOKEN qoʻshing)"}`));
   if (tg) tg.start().catch(e => log('tg:', e.message));
-  if (process.env.ROBOT !== '0') { brain.start(); sc.start(); setTimeout(() => starRun(0), 6e4).unref(); }
+  if (process.env.ROBOT !== '0') { brain.start(); sc.start(); setTimeout(() => histRun(0), +process.env.HIST_DELAY || 45e3).unref(); }
   if (process.env.FORECAST !== '0') forecast.start(+process.env.FORECAST_DELAY || 15e3);
   if (process.env.STRATS !== '0') strat.start(+process.env.STRATS_DELAY || 90e3);
   setInterval(() => db.q("DELETE FROM sessions WHERE expires_at < now(); DELETE FROM invites WHERE expires_at < now() - interval '30 days'; DELETE FROM kv WHERE k LIKE 'tgc:%' AND updated_at < now() - interval '1 day'").catch(() => {}), 36e5).unref();
-  const bye = () => { log('toʻxtatilmoqda…'); brain.stop(); sc.stop(); scStar.stop(); forecast.stop(); if (tg) tg.stop(); srv.close(() => db.end().then(() => process.exit(0))); setTimeout(() => process.exit(0), 5e3).unref(); };
+  const bye = () => { log('toʻxtatilmoqda…'); brain.stop(); sc.stop(); hist.stop(); forecast.stop(); if (tg) tg.stop(); srv.close(() => db.end().then(() => process.exit(0))); setTimeout(() => process.exit(0), 5e3).unref(); };
   process.on('SIGTERM', bye); process.on('SIGINT', bye);
-  return { app, srv, brain, sc, scStar, mk, tg, auth, feed, fw, strat, forecast };
+  return { app, srv, brain, sc, hist, day, mk, tg, auth, feed, fw, strat, forecast };
 }
 if (require.main === module) main().catch(e => { console.error('Ishga tushmadi:', e.message || e); process.exit(1); });
 module.exports = { main };

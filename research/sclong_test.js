@@ -1,6 +1,6 @@
 'use strict';
 // v61: skalping qoidasining uzoq tekshiruvi (research/scalp3y/scan.js) testlari. node research/sclong_test.js
-const SC = require('../lib/sc'), SL = require('./scalp3y/scan'), { LAB } = require('../lib/brain').loadLibs();
+const SC = require('./scalp3y/sc62'), SL = require('./scalp3y/scan'), { LAB } = require('../lib/brain').loadLibs();
 let ok = 0, bad = 0; const T = (n, c, x) => { if (c) ok++; else { bad++; console.log('XATO', n, x === undefined ? '' : JSON.stringify(x).slice(0, 400)); } };
 let seed = 7; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }, gs = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(6.283185 * rnd());
 /* soxta narx: 5 soniyalik yurish, juma 21:55 UTC dan yakshanba 23:00 gacha yopiq; S5 va M1 bir xil yoʻldan */

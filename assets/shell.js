@@ -1,7 +1,7 @@
 /* Chap menyu, sahifa nomi va til tugmalari. app.js showTab() har safar shellTab(t) ni chaqiradi. */
 (function(){
  const $=id=>document.getElementById(id),D=$('drawer'),S=$('scrim'),M=$('menu');if(!D||!M)return;
- const TT={bugun:'Bugun',asosiy:'Oltin signali',skalp:'Skalping',prognoz:'Prognoz',grafik:'Grafik',signallar:'Signallar tahlili',strategiya:'Strategiyalar',jurnal:'Jurnal',sozlama:'Sozlamalar',ai:'Pullik AI'};
+ const TT={bugun:'Bugun',asosiy:'Day trade',skalp:'Skalping',prognoz:'Prognoz',grafik:'Grafik',signallar:'Signallar tahlili',strategiya:'Strategiyalar',jurnal:'Jurnal',sozlama:'Sozlamalar',ai:'Pullik AI'};
  let back=null,timer=0;
  const isOpen=()=>D.classList.contains('on');
  function open(){clearTimeout(timer);back=document.activeElement;D.hidden=false;S.hidden=false;D.getBoundingClientRect();D.classList.add('on');S.classList.add('on');document.documentElement.classList.add('dopen');M.setAttribute('aria-expanded','true');(D.querySelector('a[aria-current=page]')||D.querySelector('a')).focus({preventScroll:true})}
@@ -14,7 +14,7 @@
  window.shellTab=t=>{for(const a of D.querySelectorAll('a[data-nav]')){if(a.dataset.nav===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}const p=$('pgt');if(p)p.textContent=TT[t]||''};
  { const v=document.querySelector('section[id^="v-"]:not([hidden])');if(v)shellTab(v.id.slice(2)); }   // app.js birinchi showTab() ni shell.js yuklanmasdan oldin chaqiradi — sahifa nomi shu yerda toʻgʻrilanadi
  const LS2=[$('zlang')].filter(Boolean);   // til faqat Sozlamalar → Til da
- function langUi(){const l=window.I18N?I18N.lang:'uz';for(const L of LS2)for(const b of L.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.lang===l))}
+ function langUi(){const l=window.I18N?I18N.lang:'uz';for(const L of LS2)for(const b of L.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.lang===l));const c=$('tgcmds');if(c)c.textContent=l==='uz'?'/holat, /zona, /skalp, /signallar, /stat, /prognoz, /til en':'/status, /zone, /scalp, /signals, /stat, /forecast, /lang uz'}
  for(const L of LS2)L.addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b||!window.I18N)return;I18N.set(b.dataset.lang);langUi()});
  addEventListener('langchange',langUi);
  langUi();

@@ -148,7 +148,7 @@
  /* Day trade sahifasidagi qisqa qator */
  function mini(){
   const e=el('fcmini');if(!e)return;const f=P.d&&P.sym===(A().sym&&A().sym())?FCm():null,T=now()+4*3600,z=f&&f.zone(T,.8);e.hidden=!z;if(!z)return;
-  const o=P.d.o||{},Td=FC.cStart('D1',now())+86400,pd=o.D1!=null&&Td-now()>120?f.up(o.D1,Td):null;
+  const o=P.d.o||{},Td=FC.cStart('D1',now())+86400;let pd=o.D1!=null&&Td-now()>7200?f.up(o.D1,Td):null;if(pd!=null&&Math.max(pd,1-pd)>=.97)pd=null;   // kun tugashiga oz qolganda yoki natija deyarli aniq boʻlsa («99%») koʻrsatilmaydi — foydasi yoʻq
   set('fcmini',`<span class="fmh"><b>Prognoz</b><span class="mute">keyingi 4 soat</span></span><span class="fmz"><b class="n" translate="no">${fx(z[0])}–${fx(z[1])}</b><span class="mute">80% ehtimol: narx shu zonada qoladi</span></span>${pd==null?'':`<span class="fmd"><b class="${pd>=.5?'buy':'sell'}">${pd>=.5?'▲':'▼'} <span>${pc(Math.max(pd,1-pd))}</span></b><span class="mute">${pd>=.5?'kunlik sham yashil yopiladi':'kunlik sham qizil yopiladi'}</span></span>`}`);
  }
  /* signal kartasi uchun: darajalarga h soat ichida yetish ehtimoli, % (model shu instrument uchun yuklangan boʻlsa) */

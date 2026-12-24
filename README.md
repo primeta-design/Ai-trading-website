@@ -8,17 +8,17 @@ Faqat **oltin (XAUUSD)** uchun signal: kuchli daraja oldindan, signal, foydani q
 
 | Sahifa | Nima bor |
 | --- | --- |
-| **Oltin signali** (birinchi sahifa) | Eng yaqin kuchli BUY/SELL darajasi va masofa, signal, SL, foydani qulflash narxi, nishon, lot va xarajat, ochiq savdolar kuzatuvi, kunlik himoya. |
+| **Day trade** (birinchi sahifa) | Darajalar narvoni: keyingi BUY/SELL, masofa, order, SL va TP narxi; ochiq signal va jonli pips; 2024-yildan beri signallar jadvali; natija va qoida; ochiq savdolar kuzatuvi, kunlik himoya. |
 | **Bugun** | Oltinga taʼsir qiladigan (USD) yangiliklar va ssenariylar, kun yoʻnalishi, robotning ochiq savdolari. |
-| **Skalping** (sinov) | 76% qoidasining oʻz signallar jadvali: vaqt, BUY/SELL, kirish, SL, nishon, natija; keyingi darajalar va ochiq savdo. |
+| **Skalping** (sinov) | Xuddi shu darajalar tezroq chiqish bilan: SL 100 pips, +20 da qulf, eng koʻpi 2 soat; oʻz jadvali va natijasi. |
 | **Prognoz** | Narx 1/4/24 soatda chiqmaydigan zona, darajaga yetish ehtimoli, sham qanday yopilishi va shu prognozlarning tekshirilgan aniqligi. |
 | **Grafik** | M1–D1 jonli grafik: zona va savdo darajalari, xohlasangiz OB/FVG/likvidlik qatlamlari, indikatorlar, TradingView koʻrinishi. |
 | **Signallar tahlili** | Har signal va natijasi (pips), qoida boʻyicha hisob, «nega 10 pips olib yopib boʻlmaydi». |
-| **Strategiyalar** | Oltin tadqiqotlari va strategiyalar laboratoriyasi. |
+| **Strategiyalar** | Bizning strategiya, sinab koʻrilgan (qabul va rad qilingan) strategiyalar, oltin tadqiqotlari, laboratoriya. |
 | **Jurnal** | Savdolaringiz, backtest, mashq, MT5 hisobotini import qilish. |
 | **Sozlama** | Balans, risk, foydani olish rejasi, broker xarajatlari, xabarlar, Telegram, MT5, til. |
 
-Eski havolalar ishlayveradi: `#tradingview` → Grafik (TradingView koʻrinishi), `#skalping` → Oltin signali.
+Eski havolalar ishlayveradi: `#tradingview` → Grafik (TradingView koʻrinishi), `#skalping` → Skalping.
 
 ## Nima qiladi
 
@@ -83,7 +83,36 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
+## Day trade sahifasi va «Kuchli darajalar» strategiyasi (v63)
+
+**Shikoyat:** «Day trade sahifasi hech narsa qilmayapti, doim “setap yoʻq” deydi. Skalping sahifasidagidek hammasi koʻrinib tursin; tashqi manbalardan strategiyalarni yigʻ, oʻrgan va oʻzimizning yangisini yarat; 80% dan koʻproq yutsin; har bir mayda xato tuzatilsin.»
+
+**Strategiya.** Internet va ilmiy maqolalardagi 10 dan ortiq gʻoya bir xil narxlarda (OANDA, 2024–2026, spreddan keyin) sinaldi; deyarli hammasi rad etildi. Ikkitasi — yaxlit $100 darajalar va 10 kunlik choʻqqi/tub yorilishi — faqat **darajaga kamida 24 soat tegilmagan boʻlsa** pul ishlaydi. Shundan oʻz qoidamiz yasaldi:
+
+1. Daraja — yaxlit $100 yoki oxirgi 10 savdo kunining eng yuqori / eng past narxi, ≥24 soat tegilmagan.
+2. Narx kesib oʻtsa — shu tomonga darhol (yoki oldindan qoʻyilgan Buy Stop / Sell Stop).
+3. SL = 2×ATR(M15), 50–150 pips; nishon 4×SL, koʻpi bilan 500 pips; +30 pips da SL kirishdan +10 pips ga; eng koʻpi 4 soat va NY 16:55 dan kech emas.
+4. Signal yoʻq: yakshanba kechasi, NY 16:00–18:05, juma 13:00 dan keyin, bayram oldi, kuchli USD yangiligi (−60…+30 daqiqa), spred SL ning 12% idan keng.
+
+| 2024-yanvar … 2026-dekabr, kirish kesilgandan 8 soniya keyin | Savdo | Foydada | Oʻrtacha | Jami |
+| --- | --- | --- | --- | --- |
+| Day trade (tez reja) | 318 | 80.5% | +20.3 pips | +6 461 |
+| Skalping (SL 100, +20 → SL +7.5, 2 soat) | 328 | 83.2% | +13.6 pips | +4 475 |
+
+2006–2023 da alohida tekshirilgan (1 267 savdo): haqiqiy spreddan keyin ham foydali. Halol tomoni: 100 tadan ≈20 tasi zarar, bitta zarar ikkita oʻrtacha yutuqqa teng, 10 oydan 3 tasi minus, haftasiga ≈2–3 signal. Tasodifiy kirish ham shu chiqish rejasi bilan 71% yutadi, lekin pul yoʻqotadi — shuning uchun foiz emas, oʻrtacha foyda qaraladi. Tafsilot va rad etilganlar: `research/day3y`.
+
+**Nima oʻzgardi**
+- **Day trade** (`#asosiy`, oldingi «Oltin signali») va **Skalping** (`#skalping`) bir xil tuzilishda: darajalar narvoni (keyingi BUY/SELL, masofa, order/SL/TP narxi), signallar jadvali (2024-yildan hammasi + jonli), yillar va rejalar boʻyicha natija, qoida. Bozor yopiq, tanaffus, juma, yangilik yoki «daraja yaqin» holati va signallar qachon qaytishi har doim yoziladi.
+- **Eski «oddiy» signal** (trendda zonaga qaytish, 69%, +2 pips) oʻchirildi; arxivi «Signallar tahlili → Eski qoidalar».
+- **Strategiyalar** sahifasi: tepada oʻz strategiyamiz va sinab koʻrilganlar roʻyxati; **Bugun** — hozirgi signal holati; **Signallar** — jadval izohlardan oldin; **Grafik** — kompyuterda boshqaruv ikki qatorda; **Jurnal** — boʻsh holat; **Sozlamalar** — reja kartalari va oraliqlar tekislandi.
+- **Topilgan eski xato:** v56 dan beri sozlama va jurnal serverga yozilmasdi (`syncApply` oʻchirilgan funksiyani chaqirib toʻxtardi) — tuzatildi, endi hamma qurilmada bir xil.
+- **Skalping:** ochiq kuchsiz $50 savdo ⭐ signalni toʻsib qoʻyardi — endi faqat kuchli darajalar.
+
+**Texnik.** `assets/trend.js` — darajalar (`keys`, `crossed`, `tracker`, `quiet`, `capOf`); `assets/sig.js` — ikkala sahifa; `lib/keyhist.js` — tarix (birinchi ishga tushganda bir marta, fonda ≈8 daqiqa; M1 + kesilish atrofida S5), `lib/day.js` — Day jadvali, `lib/sc.js` — skalping savdosi, `lib/brain.js` — 3 soniyalik kuzatuv va `keyView`. RPC: `day`, `scalp`. `/healthz?s=1` — natija, `/healthz?s=2` — tarix yuklanishi. Testlar: `research/keys_test.js` (32), `research/sc_test.js` (51: tarix mustaqil sodda hisob bilan solishtiriladi), qolganlari oʻzgarmagan.
+
 ## Skalping sahifasi va uning signallar jadvali (v61–v62)
+
+> v63 da almashtirildi: jadval endi faqat kuchli darajalar ($100 va 10 kunlik) uchun, tarixni `lib/keyhist.js` yuklaydi (`lib/scstar.js` va `assets/sc.js` olib tashlandi). Quyidagisi — tarix uchun.
 
 Foydalanuvchi: «Skalping sahifasining alohida jadvali boʻlsin, unda shu sahifa beradigan signallar tursin». Menyuda **Skalping** (`#skalping`) — faqat serverda (Railway) ishlaydi.
 
@@ -98,6 +127,8 @@ Foydalanuvchi: «Skalping sahifasining alohida jadvali boʻlsin, unda shu sahifa
 **Texnik.** `lib/sc.js` — qoida, robot (3 soniyada bir narx) va hisob; `lib/scstar.js` — ⭐ tarixi (2024-yildan, serverda bir marta, fonda ≈5 daqiqa, uzilsa davom etadi). Yozuvlar alohida `sc` jadvalida: jonli (`h` yoʻq), oldingi 4 hafta hamma darajalar (`h: 1`), ⭐ tarixi (`h: 2`); kirish — kesilgandan 8 soniya keyingi S5 narxi. RPC: `scalp` (yengil holat har 4 s, jadval faqat yangilik boʻlganda). `/healthz?s=1` — kirmasdan tekshirish uchun umumiy hisob (shaxsiy maʼlumotsiz). Testlar: `node research/sc_test.js`, `node research/sclong_test.js`.
 
 ## «76% strategiya» tekshiruvi va kuchli darajalar (v59–v60)
+
+> v63 da qoida kengaytirildi (10 kunlik choʻqqi/tub, SL 2×ATR, sokin soatlar) — yuqoridagi boʻlimga qarang.
 
 **Savol:** «76% yutadigan strategiyani qoʻshdingmi? Tekshiraylik». **Javob:** birinchi koʻrinishida — yoʻq: har $50 darajani kesish 76% yutgan, lekin tasodifiy narx chiziqlari ham 76% yutadi va zarar beradi (−2.2 pips). Foiz kirishdan emas, chiqishdan edi (nishon yaqin, SL uzoq).
 
@@ -532,7 +563,9 @@ Server nima qiladi: TOPGFLEET kabi kirish (parol, 5 xato → 15 daqiqa blok, Aut
 | `assets/app.js` | Ilova mantiqi: maʼlumot, grafik, lot, Claude, jurnal |
 | `assets/engine.js` | SMC/ICT avto-tahlil dvigateli |
 | `assets/scalp.js` | Skalping dvigateli, ochiq savdoni boshqarish va «keyin nima boʻladi» tahlili |
-| `assets/trend.js` | v51: oltin Day dvigateli — D1/H4/H1 hamfikr + M5 tasdiq, SL/TP pips chegaralari, 4 soat (brauzer va server bir xil kod) |
+| `assets/trend.js` | v63: kuchli darajalar ($100 va 10 kunlik choʻqqi/tub), sokin soatlar, SL/TP, muddat (brauzer va server bir xil kod); v51 dagi trend maʼlumoti |
+| `assets/sig.js` | v63: Day trade va Skalping sahifalari, Strategiyalar sahifasidagi oʻz strategiyamiz, Bugun sahifasidagi holat |
+| `lib/keyhist.js`, `lib/day.js`, `lib/sc.js` | v63: signallar tarixi (2024-yildan), Day trade jadvali, skalping savdolari |
 | `assets/goldrep.js`, `assets/goldrep-data.js` | Strategiyalar sahifasidagi «Oltin harakati: yashirin algoritm bormi?» kartasi va uning maʼlumoti (`research/gold/make_card.py` yasaydi) (v47); v48: «Xarajatlaringiz bilan» bloki va «Makro omillar» boʻlimi (`research/macro/` natijasi) |
 | `assets/levels.js` | Daraja xaritasi (Fib qaytish/uzaytma, swing, yaxlit narx, kecha/hafta), signal sabablari va darajalarning tarixiy reaksiya jadvali (v45) |
 | `assets/lab.js` | Umumiy modul: instrumentlar, sessiyalar, bal, lot, robot statistikasi, backtest; v48: `swapUnits`, `costCalc` (spred + komissiya + swap, zararsizlik narxi) |
