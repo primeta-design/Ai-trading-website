@@ -97,7 +97,7 @@
  function allHTML(d){
   const L=(d&&d.list)||[];if(!L.length)return '';
   const by=new Map();for(const x of L){if(!by.has(x.sym))by.set(x.sym,{});by.get(x.sym)[x.mode]=x}
-  const syms=ORDER.filter(s=>by.has(s));if(syms.length<2)return '';   // faqat oltin — tanlashga hojat yoʻq
+  const syms=ORDER.filter(s=>by.has(s));
   const cell=(s,m)=>{const x=by.get(s)[m];if(!x)return `<td class="mute">—</td>`;return `<td><button type="button" class="stgo${s===T.sym&&m===T.mode?' on':''}" data-s="${s}" data-m="${m}"><b class="num">${x.proven}</b> / ${x.maybe}</button></td>`};
   return `<h3 class="h3">Boshqa instrumentlar</h3><p class="mute">Isbotlangan / istiqbolli strategiyalar soni. Bosing — oʻsha instrument ochiladi.</p>
    <table class="sttab"><thead><tr><th>Instrument</th><th>Day trade</th><th>Skalping</th></tr></thead><tbody>${syms.map(s=>`<tr><td translate="no">${s}</td>${cell(s,'d')}${cell(s,'s')}</tr>`).join('')}</tbody></table>`;

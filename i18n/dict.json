@@ -303,9 +303,17 @@
 "Choose the score range by results: start real trading only from a range whose average result is steadily positive.",
 "Выбирайте диапазон баллов по результатам: начинайте реальную торговлю только с диапазона, где средний результат стабильно положительный."
 ],
+"Bal {0} (≥{1}). Tarixiy sinovda bunday setaplarning ~{2} ida narx zonaga qaytmagan — kutilsa, foydali savdolarning koʻpi oʻtib ketardi. Shuning uchun robot bozor narxida kirdi, {3} oʻsha, {4} — {5} va {6}.": [
+"Score {0} (≥{1}). In historical tests price did not come back to the zone in ~{2} of such setups — waiting would have missed most winning trades. So the robot entered at market: same {3}, {4} — {5} and {6}.",
+"Балл {0} (≥{1}). В историческом тесте в ~{2} таких сетапов цена не вернулась в зону — при ожидании большинство прибыльных сделок были бы упущены. Поэтому робот вошёл по рынку: {3} тот же, {4} — {5} и {6}."
+],
 "Bal {0} (≥{1}). Tarixiy sinovda bunday setaplarning ~{2} ida narx zonaga qaytmagan — kutilsa, foydali savdolarning koʻpi oʻtib ketardi. Shuning uchun robot bozor narxida kirdi, {3} oʻsha, {4} — {5} va {6}. Faqat zonadan kirishni ⚙ Sozlamada tanlash mumkin.": [
 "Score {0} (≥{1}). In historical tests price did not come back to the zone in ~{2} of such setups — waiting would have missed most winning trades. So the robot entered at market: same {3}, {4} — {5} and {6}. Zone-only entries can be chosen in ⚙ Settings.",
 "Балл {0} (≥{1}). В историческом тесте в ~{2} таких сетапов цена не вернулась в зону — при ожидании большинство прибыльных сделок были бы упущены. Поэтому робот вошёл по рынку: {3} тот же, {4} — {5} и {6}. Вход только из зоны можно выбрать в ⚙ Настройках."
+],
+"Bal {0} (≥{1}). Tarixiy sinovda bunday setaplarning ~{2} ida narx zonaga qaytmagan — kutilsa, foydali savdolarning koʻpi oʻtib ketardi. Shuning uchun robot bozor narxida kirdi, {3} oʻsha, {4} — {5} va {6}. Setap zonasi {7}–{8} faqat maʼlumot uchun.": [
+"Score {0} (≥{1}). In historical tests price did not come back to the zone in ~{2} of such setups — waiting would have missed most winning trades. So the robot entered at market: same {3}, {4} — {5} and {6}. The setup zone {7}–{8} is shown for reference only.",
+"Балл {0} (≥{1}). В историческом тесте в ~{2} таких сетапов цена не вернулась в зону — при ожидании большинство прибыльных сделок были бы упущены. Поэтому робот вошёл по рынку: {3} тот же, {4} — {5} и {6}. Зона сетапа {7}–{8} — только для справки."
 ],
 "Bal {0} (≥{1}). Tarixiy sinovda bunday setaplarning ~{2} ida narx zonaga qaytmagan — kutilsa, foydali savdolarning koʻpi oʻtib ketardi. Shuning uchun robot bozor narxida kirdi, {3} oʻsha, {4} — {5} va {6}. Setap zonasi {7}–{8} faqat maʼlumot uchun. Faqat zonadan kirishni ⚙ Sozlamada tanlash mumkin.": [
 "Score {0} (≥{1}). In historical tests price did not come back to the zone in ~{2} of such setups — waiting would have missed most winning trades. So the robot entered at market: same {3}, {4} — {5} and {6}. The setup zone {7}–{8} is shown for reference only. Zone-only entries can be chosen in ⚙ Settings.",
@@ -574,6 +582,10 @@
 "Birinchi nuqtani bosing.": [
 "Tap the first point.",
 "Нажмите первую точку."
+],
+"Birinchi signal shu yerda chiqadi.": [
+"The first one will appear here.",
+"Первый появится здесь."
 ],
 "Birinchi sinovda har {0} darajani kesish {1} yutgan edi. Tekshiruv koʻrsatdi: bu foiz kirishdan emas, chiqishdan — nishon yaqin, {2} uzoq. Tasodifiy narx chizigʻida ham {3} chiqadi, lekin har savdo oʻrtacha zarar beradi.": [
 "In the first test, entering on every {0} level break won {1} of the time. The check showed that this comes from the exit, not from the entry: the target is near and {2} is far. Random price lines also win {3}, but the average trade loses money.",
@@ -1767,6 +1779,10 @@
 "Old rule",
 "Старое правило"
 ],
+"Eski qoida signallari": [
+"Signals from the old rule",
+"Сигналы по старому правилу"
+],
 "Eski qoidalar": [
 "Old rules",
 "Старые правила"
@@ -1782,6 +1798,10 @@
 "Eski qoidalar: {0} ta savdo, jami {1} pips. Zarar bergan qismlari oʻchirildi: yorilishda kirish va skalping.": [
 "Old rules: {0} trades, total {1} pips. The losing parts are turned off: breakout entries and scalping.",
 "Старые правила: {0} сделок, итого {1} пипсов. Убыточные части отключены: входы на пробое и скальпинг."
+],
+"Eski qoidalar: {0} ta savdo, jami {1} pips. Zarar bergani uchun ular oʻchirilgan.": [
+"Old rules: {0} trades, total {1} pips. They are switched off because they lost money.",
+"Старые правила: сделок {0}, итого {1} пипсов. Они отключены, потому что приносили убыток."
 ],
 "Eski signallar arxivi ({0})": [
 "Archive of old signals ({0})",
@@ -2214,6 +2234,10 @@
 "Hali signal yoʻq. Robot har {0} daqiqada tekshiradi — signal chiqishi bilan shu yerda va Telegramda koʻrinadi.": [
 "No signals yet. The robot checks every {0} minutes — a signal appears here and in Telegram at once.",
 "Сигналов пока нет. Робот проверяет каждые {0} минут — сигнал сразу появится здесь и в Telegram."
+],
+"Hali signal yoʻq. Robot narxni har {0} soniyada tekshiradi — signal chiqishi bilan shu yerda va Telegramda koʻrinadi.": [
+"No signals yet. The robot checks the price every {0} seconds — a signal appears here and in Telegram as soon as it comes.",
+"Сигналов пока нет. Робот проверяет цену каждые {0} секунды — сигнал сразу появится здесь и в Telegram."
 ],
 "Hali signal yoʻq. Server har {0} daqiqada tahlil qiladi — setap chiqishi bilan shu yerda va Telegramda koʻrinadi.": [
 "No signals yet. The server analyzes every {0} minutes — a setup appears here and in Telegram as soon as it forms.",
@@ -3258,6 +3282,10 @@
 "Keyingi qadam:": [
 "Next step:",
 "Следующий шаг:"
+],
+"Keyingi setap": [
+"Next setup",
+"Следующий сетап"
 ],
 "Keyingi sham": [
 "Next candle",
@@ -4935,6 +4963,10 @@
 "Open trades ({0})",
 "Открытые сделки ({0})"
 ],
+"Ochiq signal": [
+"Open signal",
+"Открытый сигнал"
+],
 "Oddiy": [
 "Normal",
 "Обычный"
@@ -5919,6 +5951,10 @@
 "Robot SL",
 "SL робота"
 ],
+"Robot bergan signallar": [
+"Signals given by the robot",
+"Сигналы, которые дал робот"
+],
 "Robot boʻyicha": [
 "By robot",
 "По роботу"
@@ -5986,6 +6022,10 @@
 "Robot setaplari va real foiz trendi ({0})": [
 "Robot setups and the real-yield trend ({0})",
 "Сетапы робота и тренд реальной доходности ({0})"
+],
+"Robot signallari": [
+"Robot signals",
+"Сигналы робота"
 ],
 "Robot signalni yozmoqda (bir necha soniya).": [
 "The robot is writing the signal (a few seconds).",
@@ -8231,6 +8271,14 @@
 "New rule (zone + profit lock): {0} trades closed, {1} in profit, total {2} pips.",
 "Новое правило (зона + фиксация прибыли): закрыто сделок {0}, в плюс {1}, итого {2} пипсов."
 ],
+"Yangi qoida boʻyicha yopilgan signal hali yoʻq.": [
+"No closed signals with the new rule yet.",
+"Закрытых сигналов по новому правилу пока нет."
+],
+"Yangi qoida {0} {1} da yoqilgan, hali signal bermadi.": [
+"The new rule was switched on {0} {1}. No signal yet.",
+"Новое правило включено {0} {1}. Сигналов пока нет."
+],
 "Yangi qoida: zona + qulf": [
 "New rule: zone + lock",
 "Новое правило: зона + фиксация"
@@ -8263,6 +8311,10 @@
 "Wait for a new setup.",
 "Ждите новый сетап."
 ],
+"Yangi signal": [
+"New signal",
+"Новый сигнал"
+],
 "Yangi signal bozor ochilganda.": [
 "New signals when the market opens.",
 "Новые сигналы после открытия рынка."
@@ -8270,6 +8322,14 @@
 "Yangi signal bozor ochilganda: {0} {1}": [
 "New signals when the market opens: {0} {1}",
 "Новые сигналы после открытия рынка: {0} {1}"
+],
+"Yangi signal chiqsa, shu jadvalning eng tepasida koʻrinadi va Telegramga keladi.": [
+"A new signal appears at the top of this table and comes to Telegram.",
+"Новый сигнал появляется вверху этой таблицы и приходит в Telegram."
+],
+"Yangi signal chiqsa, shu jadvalning eng tepasida koʻrinadi.": [
+"A new signal appears at the top of this table.",
+"Новый сигнал появляется вверху этой таблицы."
 ],
 "Yangi signal {0}: {1} {2} — kirish {3} {4} {5} ({6} pips). Narx {7} ga yetsa, {8} ni {9} ga suring. Nishon {10}": [
 "New signal {0}: {1} {2} — entry {3} {4} {5} ({6} pips). When price reaches {7}, move {8} to {9}. Target {10}",
@@ -9247,6 +9307,10 @@
 "no trades closed yet.",
 "закрытых сделок пока нет."
 ],
+"hali yetmadi": [
+"not reached yet",
+"цена не дошла"
+],
 "hamfikr {0}/{1}": [
 "{0}/{1} agree",
 "совпало {0}/{1}"
@@ -9282,6 +9346,10 @@
 "hozir": [
 "now",
 "сейчас"
+],
+"hozir kiring": [
+"enter now",
+"входите сейчас"
 ],
 "hozir savdo yoʻq": [
 "no trade now",
@@ -9447,6 +9515,10 @@
 "consider leaving near the entry price.",
 "подумайте о выходе около цены входа."
 ],
+"kirish narxida yopildi": [
+"closed at the entry price",
+"закрыт по цене входа"
+],
 "kirish {0}": [
 "entry {0}",
 "вход {0}"
@@ -9522,6 +9594,10 @@
 "kunlik zarar limiti ({0}) tugadi": [
 "the daily loss limit ({0}) is used up",
 "дневной лимит убытка ({0}) исчерпан"
+],
+"kutilmoqda": [
+"waiting",
+"ждём"
 ],
 "kuting": [
 "wait",
@@ -9887,6 +9963,10 @@
 "{2} of the last {0} {1} candles closed up.",
 "{2} из последних {0} свечей {1} закрылись вверх."
 ],
+"oʻchirilgan": [
+"switched off",
+"отключено"
+],
 "oʻchirish": [
 "delete",
 "удалить"
@@ -9954,6 +10034,10 @@
 "pastga {0}": [
 "down {0}",
 "вниз {0}"
+],
+"pauza": [
+"paused",
+"пауза"
 ],
 "pips": [
 "pips",
@@ -10090,6 +10174,10 @@
 "robot kutmoqda": [
 "the robot is waiting",
 "робот ждёт"
+],
+"robot kuzatmoqda": [
+"robot is watching",
+"робот следит"
 ],
 "robot tekshiruvi {0}": [
 "robot check {0}",
@@ -10551,6 +10639,10 @@
 "request a new one.",
 "запросите новый."
 ],
+"yaqin": [
+"close",
+"близко"
+],
 "yaqin atrofda yoʻq": [
 "none nearby",
 "рядом нет"
@@ -10662,6 +10754,10 @@
 "zarar": [
 "loss",
 "убыток"
+],
+"zarar bergani uchun oʻchirilgan": [
+"switched off because it lost money",
+"отключено: приносило убыток"
 ],
 "zarar rejadagidek": [
 "the loss was as planned",
@@ -11578,6 +11674,10 @@
 "{0} savdodan {1} tasi": [
 "{1} of {0} trades",
 "{1} из {0} сделок"
+],
+"{0} savdodan {1} tasi foydada": [
+"{1} of {0} trades in profit",
+"{1} из {0} сделок в плюсе"
 ],
 "{0} savdolarini import qilish": [
 "Import {0} trades",
@@ -13098,6 +13198,10 @@
 "⭐ Kuchli signallar boʻyicha hali savdo yopilmadi (haftasiga odatda {0} ta).": [
 "⭐ No strong-signal trade has closed yet (usually {0} a week).",
 "⭐ По сильным сигналам закрытых сделок пока нет (обычно {0} в неделю)."
+],
+"⭐ Kuchli signallar boʻyicha hali savdo yopilmadi (haftasiga odatda {0}–{1} ta).": [
+"No ⭐ strong signal has closed yet (usually {0}–{1} a week).",
+"По ⭐ сильным сигналам закрытых сделок пока нет (обычно {0}–{1} в неделю)."
 ],
 "⭐ Kuchli signallar: {0} ta savdo yopildi, {1} tasi foyda bilan, jami {2} pips.": [
 "⭐ Strong signals: {0} closed, {1} in profit, total {2} pips.",
