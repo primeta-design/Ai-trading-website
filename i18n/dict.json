@@ -7499,6 +7499,10 @@
 "Paused until {0} {1}",
 "Пауза до {0} {1}"
 ],
+"Tanaffusdan keyin, tekshiruvdan oʻtsa": [
+"After the pause, if the level passes the check",
+"После паузы, если уровень пройдёт проверку"
+],
 "Tanlangan instrument {0}": [
 "The chosen instrument is {0}",
 "Выбран инструмент {0}"
@@ -12714,6 +12718,10 @@
 "{0} {1} — yana {2} pips.": [
 "{0} {1} — {2} pips away.",
 "{0} {1} — ещё {2} пипсов."
+],
+"{0} {1} — yana {2} pips. Hozir kuchsiz: {3}/{4}": [
+"{0} {1} — {2} pips away. Weak now: {3}/{4}",
+"{0} {1} — ещё {2} пипсов. Сейчас слабый: {3}/{4}"
 ],
 "{0} {1} — {2}": [
 "{0} {1} — {2}",

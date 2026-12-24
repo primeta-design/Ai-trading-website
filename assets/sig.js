@@ -25,7 +25,7 @@
   if(st.k==='news')return['Yangilik vaqti — hozir kirmang',[`${st.cur} yangiligi ${hm(st.t)} da.`,`Signallar ${hm(st.until)} dan keyin.`],'',1];
   if(st.k==='data'||key.p==null)return['Narx kutilmoqda','Server jonli narxni hozircha olmadi.','',1];
   const k=key.skip;if(k&&Date.now()-k.at<15*MIN)return[`${L(k.L)} kesildi, lekin signal yoʻq`,[skipTxt(k),'Keyingi darajani kuting.'],'',0,1];   // v71: daraja tekshiruvdan oʻtmadi
-  const n=q&&[q.u[0]&&{...q.u[0],s:1},q.d[0]&&{...q.d[0],s:-1}].filter(Boolean).sort((a,b)=>a.d-b.d)[0];
+  const wk=x=>x.z&&!pass(x.z)?1:0,n=q&&[q.u[0]&&{...q.u[0],s:1},q.d[0]&&{...q.d[0],s:-1}].filter(Boolean).sort((a,b)=>wk(a)-wk(b)||a.d-b.d)[0];   // avval tekshiruvdan oʻtgani (karta bilan bir xil: app.js lvBest)
   if(!n)return['Hozir kuchli daraja yoʻq','Yaqin darajalarga oxirgi 24 soatda tegilgan. Kuting.','',0];
   return[...A().waitTxt(n.s,L(n.L),n.d,fx(n.px!=null?n.px:n.L+n.s*.1),n.z),'',0];
  }
@@ -60,7 +60,7 @@
    const o=C.f.open,q=C.f.key&&C.f.key.lv;if(o)O.push([C,C.list.find(r=>r.id===o.id&&!r.o)||o]);else if(q)for(const [x,z] of [[q.u[0],1],[q.d[0],-1]])if(x)W.push([C,x,z]);
    for(const r of C.list)if(r.st==='closed')G.push([C,r]);
   }
-  const far=x=>Math.abs(x.L-(key.p||x.L));O.sort((a,b)=>b[1].t-a[1].t);W.sort((a,b)=>far(a[1])-far(b[1]));G.sort((a,b)=>b[1].t-a[1].t);
+  const far=x=>Math.abs(x.L-(key.p||x.L)),wk=x=>x.z&&!pass(x.z)?1:0;O.sort((a,b)=>b[1].t-a[1].t);W.sort((a,b)=>wk(a[1])-wk(b[1])||far(a[1])-far(b[1]));G.sort((a,b)=>b[1].t-a[1].t);
   const [h,s]=head(R[0],{...v,open:null}),X=G.filter(x=>!x[1].o),Y=G.filter(x=>x[1].o),k=sum(X.map(x=>x[1])),e=sum(Y.map(x=>x[1])),n=al?ALL.n:6;
   const res=q=>q.n?`<span>${q.n} savdodan ${q.w} tasi foydada</span> · <b class="${cl(q.p)}">${pf(q.p)}</b>`:'';
   const gh=(t,x)=>`<tr class="gh"><td colspan="8"><b>${t}</b>${x?` <span class="mute">${x}</span>`:''}</td></tr>`,tx=(t,c)=>`<tr class="tx${c||''}"><td colspan="8">${t}</td></tr>`;
