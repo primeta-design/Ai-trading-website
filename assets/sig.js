@@ -10,9 +10,9 @@
  /* «Bir xil qoida, boshqa darajalar» (research/day3y, OANDA 2024-yanvar … 2026-dekabr, kirish keyingi daqiqada, 2.5 pips spreddan keyin): [guruh, savdo, foydada, jami pips] */
  const CF={
   day:{tab:'asosiy',rpc:'day',box:'dtpg',now:'dtnow',tb:'dttab',sm:'dtsum',cap:'day trade',lot:1,
-   G:[['⭐ Kuchli darajalar',355,274,7467],['$100, 24 soat ichida tegilgan',1877,1367,-1653],['$50 darajalar',2338,1694,4349],['3–7 kunlik choʻqqi va tub',268,191,704],['Tasodifiy kirish',4000,2836,-4553]]},
+   G:[['⭐ Kuchli darajalar',215,177,6984],['$100, 24 soat ichida tegilgan',1877,1367,-1653],['$50 darajalar',2338,1694,4349],['3–10 kunlik choʻqqi va tub',372,272,1027],['Tasodifiy kirish',4000,2836,-4553]]},
   sc:{tab:'skalp',rpc:'scalp',box:'scpg',now:'scnow',tb:'sctab',sm:'scsum',cap:'skalping',lot:1,
-   G:[['⭐ Kuchli darajalar',355,262,5077],['$100, 24 soat ichida tegilgan',1877,1336,195],['$50 darajalar',2338,1658,-7807],['3–7 kunlik choʻqqi va tub',268,185,-234],['Tasodifiy kirish',4000,2973,-5186]]}
+   G:[['⭐ Kuchli darajalar',215,181,5034],['$100, 24 soat ichida tegilgan',1877,1336,195],['$50 darajalar',2338,1658,-7807],['3–10 kunlik choʻqqi va tub',372,271,182],['Tasodifiy kirish',4000,2973,-5186]]}
  };
  const PLN={q:[30,10],b:[60,10],p:null},PLT={q:'Tez foyda: +30 → SL +10',b:'Muvozanatli: +60 → SL +10',p:'Sabrli: SL surilmaydi'};
  for(const k in CF)Object.assign(CF[k],{k,v:null,list:[],n:30,f:'all',busy:false,err:'',seen:null,lk:null,bg:0,sk:null});
@@ -69,7 +69,7 @@
  }
  /* ---- jadval ---- */
  const MNT={uz:'yanvar fevral mart aprel may iyun iyul avgust sentabr oktabr noyabr dekabr',en:'January February March April May June July August September October November December',ru:'Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'},mname=k=>{const l=window.I18N&&window.I18N.lang||'uz',n=(MNT[l]||MNT.uz).split(' ')[+k.slice(5)-1],y=k.slice(0,4);return l==='uz'?`${y}-yil ${n}`:`${n} ${y}`};
- const kn=r=>r.k==='n'?'n':'r',FL={all:()=>1,r:r=>kn(r)==='r',n:r=>kn(r)==='n',live:r=>!r.h};
+ const kn=r=>r.k==='n'?'n':'r',FL={all:()=>1,buy:r=>r.s>0,sell:r=>r.s<0,live:r=>!r.h};
  function row(C,r){
   const [d,h]=d1(r.t),o=r.st==='open',V=C.v,p=o?(V.open&&V.open.id===r.id?V.open.now:null):r.p;
   return `<tr class="${o?'op':''}"><td><time>${esc(d)}</time><small>${esc(h)}</small>${r.h?'':'<small class="jl">jonli</small>'}</td><td><b class="${cs(r.s)}">${r.s>0?'▲ BUY':'▼ SELL'}</b><small translate="no">${lvl(r.L,r.k)}</small>${kn(r)==='n'?'<small>10 kunlik</small>':''}</td>`
@@ -83,7 +83,7 @@
   for(const r of V){if(mo(r)!==m){m=mo(r);const q=M[m];b+=`<tr class="dv"><td colspan="8"><span translate="no">${mname(m)}</span>${q?` · <span>${q.n} savdo</span> · <b class="${cl(q.p)}">${pf(q.p)}</b>`:''}</td></tr>`}b+=row(C,r)}
   const ld=!H.done?`<p class="mute">2024-yildan beri signallar haqiqiy narxlarda hisoblanmoqda: ${H.next?esc(new Date(H.next*1e3).toISOString().slice(0,7)):'boshlanmoqda'}. Bu bir marta, taxminan 8 daqiqa.</p>`:'';
   return `<div class="fh"><h3>Signallar jadvali</h3>${k.n?`<span class="mute"><span>${pct(k)}% foydada</span> · <b class="${cl(k.p)}">${pf(k.p)}</b></span>`:''}</div>`
-   +`<div class="seg" role="group" aria-label="Qaysi signallar">${[['all','Hammasi'],['r','$100'],['n','10 kunlik'],['live','Jonli']].map(([f,t])=>`<button type="button" data-sgf="${C.k}|${f}" aria-pressed="${C.f===f}"><span>${t}</span>${cnt(f)}</button>`).join('')}</div>${ld}`
+   +`<div class="seg" role="group" aria-label="Qaysi signallar">${[['all','Hammasi'],['buy','BUY'],['sell','SELL'],['live','Jonli']].map(([f,t])=>`<button type="button" data-sgf="${C.k}|${f}" aria-pressed="${C.f===f}"><span>${t}</span>${cnt(f)}</button>`).join('')}</div>${ld}`
    +(V.length?`<div class="scw"><table class="sct"><thead><tr><th scope="col">Vaqt</th><th scope="col">Signal</th><th scope="col">Kirish</th><th scope="col" class="w">SL</th><th scope="col" class="w">Qulf narxi</th><th scope="col" class="w">Nishon</th><th scope="col" class="w">Chiqish</th><th scope="col" class="r">Natija</th></tr></thead><tbody>${b}</tbody></table></div>${R.length>V.length?`<button type="button" class="q sm" data-sgmo="${C.k}">Yana koʻrsatish</button>`:''}`
     :C.f==='live'?'<p class="mute">Jonli signal hali yoʻq: robot kuchli daraja kesilishini kutmoqda. Haftasiga odatda 2–3 ta.</p>':ld?'':'<p class="mute">Hali signal yoʻq.</p>')
    +'<p class="mute kn">Haqiqiy OANDA narxlarida, 2.5 pips spred ayirilgan. «jonli» — robot shu sahifada bergan signal, qolgani — xuddi shu qoida bilan qayta hisoblangan tarix.</p>';
@@ -99,8 +99,8 @@
  }
  /* ---- «Strategiyalar» sahifasi: oʻz strategiyamiz va sinab koʻrilgan gʻoyalar (research/day3y: bir xil OANDA narxlari, spreddan keyin) ---- [nom, manba, natija, 1 — ishlatamiz, 2 — faqat taqqoslash] */
  const TST=[
-  ['Yaxlit $100 daraja yorilishi','Nyu-York Fed tadqiqoti (C. Osler)',['Faqat 24 soat tegilmagan boʻlsa ishlaydi'],1],
-  ['10 kunlik choʻqqi yoki tub yorilishi','Donchian, «Toshbaqalar» qoidasi',['Faqat 24 soat tegilmagan boʻlsa ishlaydi'],1],
+  ['Yaxlit $100 daraja, 24 soat tegilmagan','Nyu-York Fed tadqiqoti (C. Osler) va oʻz shartimiz',['215 savdo','83% yutuq','oʻrtacha +30 pips'],1],
+  ['10 kunlik choʻqqi yoki tub yorilishi','Donchian, «Toshbaqalar» qoidasi',['104 savdo','76% yutuq','oʻrtacha ≈0 pips']],
   ['$50 darajalar va yaqinda tegilgan $100 darajalar','oʻz sinovimiz',['4,215 savdo','73% yutuq','oʻrtacha +0.6 pips']],
   ['Kun ochilishi diapazonining yorilishi (ORB)','Forex Tester blogi',['2024–2026 da foydali, 2006–2023 da foydasi yoʻq']],
   ['Kechasi BUY (Nyu-York 16:50–20:50)','«overnight drift» maqolalari',['596 savdo','73% yutuq','kechalik swap foydani yeydi']],
@@ -113,9 +113,9 @@
  ];
  function stratPage(){
   const v=CF.day.v,pl=v&&v.plan||'q',a=v&&v.star&&v.star.all,P=window.LAB&&window.LAB.PLSL&&window.LAB.PLSL[pl],S=a&&a.n>=50?{n:a.n,g:pct(a),av:a.p/a.n}:P?{n:P.n,g:Math.round(P.g),av:P.avg}:null;
-  put('stour',`<h3 id="hst0">⭐ Bizning strategiya: kuchli darajalar</h3><p>Ikki mashhur gʻoyani birlashtirdik — yaxlit darajalar va 10 kunlik yorilish — va oʻz shartimizni qoʻshdik: darajaga kamida 24 soat tegilmagan boʻlsin. Pul ishlaydigan signallarni aynan shu shart ajratadi.</p>`
+  put('stour',`<h3 id="hst0">⭐ Bizning strategiya: kuchli darajalar</h3><p>Yaxlit narxlar ortida koʻp stop order turadi — bu Nyu-York Fed tadqiqotida koʻrsatilgan. Biz oʻz shartlarimizni qoʻshdik: darajaga 24 soat tegilmagan boʻlsin, sust soatlarda kirilmasin, foyda +30 pips da qulflansin. Birinchi shartsiz xuddi shu darajalar pul ishlamaydi.</p>`
    +(S?`<div class="sth"><div class="stk on"><b>${S.g}%</b><span>savdo foydada yopilgan</span></div><div class="stk on"><b>${nu(S.av)}</b><span>pips — oʻrtacha savdo, zararlar bilan</span></div><div class="stk"><b>${L(S.n)}</b><span>savdo, 2024-yildan beri</span></div></div>`:'')
-   +'<ol class="steps"><li>Daraja: yaxlit $100 yoki oxirgi 10 kunning eng yuqori va eng past narxi.</li><li>Unga kamida 24 soat tegilmagan boʻlsin.</li><li>Narx kesib oʻtsa, shu tomonga darhol kiramiz.</li><li>+30 pips da SL kirishdan +10 pips ga suriladi. Eng koʻpi 4 soat.</li></ol><div class="acts"><a class="btn p" href="#asosiy">Day trade signallari</a><a class="btn" href="#skalp">Skalping signallari</a></div>');
+   +'<ol class="steps"><li>Daraja: yaxlit $100 — 3,500, 3,600, 3,700 …</li><li>Unga kamida 24 soat tegilmagan boʻlsin.</li><li>Narx kesib oʻtsa, shu tomonga darhol kiramiz.</li><li>+30 pips da SL kirishdan +10 pips ga suriladi. Eng koʻpi 4 soat.</li></ol><div class="acts"><a class="btn p" href="#asosiy">Day trade signallari</a><a class="btn" href="#skalp">Skalping signallari</a></div>');
   put('sttst',`<h3 id="hst1">Sinab koʻrilgan strategiyalar</h3><p class="mute">Internet va ilmiy maqolalardan olingan gʻoyalar. Hammasi haqiqiy oltin narxlarida, spreddan keyin tekshirilgan. Faqat pul ishlagani qoldirilgan.</p><ul class="tsl">${TST.map(([n,q,z,ok])=>`<li${ok===1?' class="ok"':''}><span class="tn"><b>${esc(n)}</b><small>${esc(q)}</small></span><span class="tr">${z.map(x=>`<span>${esc(x)}</span>`).join(' · ')}</span>${ok===2?'':`<span class="pill ${ok?'pb':''}">${ok?'✓ ishlatamiz':'✕ rad etildi'}</span>`}</li>`).join('')}</ul><p class="mute">Yuqori yutuq foizi yetarli emas: tasodifiy kirish ham 71% yutadi, lekin pul yoʻqotadi. Shuning uchun har strategiyada oʻrtacha foydaga qaraymiz.</p>`);
  }
  /* «Bugun» sahifasidagi qisqa holat: Day trade bilan bir xil matn */

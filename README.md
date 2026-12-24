@@ -83,23 +83,23 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
-## Day trade sahifasi va «Kuchli darajalar» strategiyasi (v63)
+## Day trade sahifasi va «Kuchli darajalar» strategiyasi (v63–v64)
 
 **Shikoyat:** «Day trade sahifasi hech narsa qilmayapti, doim “setap yoʻq” deydi. Skalping sahifasidagidek hammasi koʻrinib tursin; tashqi manbalardan strategiyalarni yigʻ, oʻrgan va oʻzimizning yangisini yarat; 80% dan koʻproq yutsin; har bir mayda xato tuzatilsin.»
 
-**Strategiya.** Internet va ilmiy maqolalardagi 10 dan ortiq gʻoya bir xil narxlarda (OANDA, 2024–2026, spreddan keyin) sinaldi; deyarli hammasi rad etildi. Ikkitasi — yaxlit $100 darajalar va 10 kunlik choʻqqi/tub yorilishi — faqat **darajaga kamida 24 soat tegilmagan boʻlsa** pul ishlaydi. Shundan oʻz qoidamiz yasaldi:
+**Strategiya.** Internet va ilmiy maqolalardagi 10 dan ortiq gʻoya bir xil narxlarda (OANDA, 2024–2026, spreddan keyin) sinaldi; deyarli hammasi rad etildi. Yaxlit $100 darajalar yorilishi esa **darajaga kamida 24 soat tegilmagan boʻlsa** pul ishlaydi. Shundan oʻz qoidamiz yasaldi:
 
-1. Daraja — yaxlit $100 yoki oxirgi 10 savdo kunining eng yuqori / eng past narxi, ≥24 soat tegilmagan.
+1. Daraja — yaxlit $100, ≥24 soat tegilmagan. (v63 da 10 kunlik choʻqqi/tub ham bor edi. Serverda alohida hisoblanganda ular 3 yilda 104 savdoda 76% yutgan, lekin oʻrtacha 0 pips bergan; jami foydaning hammasi $100 darajalardan edi. v64 da olib tashlandi — signal kamroq, lekin toza.)
 2. Narx kesib oʻtsa — shu tomonga darhol (yoki oldindan qoʻyilgan Buy Stop / Sell Stop).
 3. SL = 2×ATR(M15), 50–150 pips; nishon 4×SL, koʻpi bilan 500 pips; +30 pips da SL kirishdan +10 pips ga; eng koʻpi 4 soat va NY 16:55 dan kech emas.
 4. Signal yoʻq: yakshanba kechasi, NY 16:00–18:05, juma 13:00 dan keyin, bayram oldi, kuchli USD yangiligi (−60…+30 daqiqa), spred SL ning 12% idan keng.
 
 | 2024-yanvar … 2026-dekabr, kirish kesilgandan 8 soniya keyin | Savdo | Foydada | Oʻrtacha | Jami |
 | --- | --- | --- | --- | --- |
-| Day trade (tez reja) | 318 | 80.5% | +20.3 pips | +6 461 |
-| Skalping (SL 100, +20 → SL +7.5, 2 soat) | 328 | 83.2% | +13.6 pips | +4 475 |
+| Day trade (tez reja) | 215 | 83.3% | +30.4 pips | +6 540 |
+| Skalping (SL 100, +20 → SL +7.5, 2 soat) | 215 | 83.3% | +20.0 pips | +4 300 |
 
-2006–2023 da alohida tekshirilgan (1 267 savdo): haqiqiy spreddan keyin ham foydali. Halol tomoni: 100 tadan ≈20 tasi zarar, bitta zarar ikkita oʻrtacha yutuqqa teng, 10 oydan 3 tasi minus, haftasiga ≈2–3 signal. Tasodifiy kirish ham shu chiqish rejasi bilan 71% yutadi, lekin pul yoʻqotadi — shuning uchun foiz emas, oʻrtacha foyda qaraladi. Tafsilot va rad etilganlar: `research/day3y`.
+2006–2023 da alohida tekshirilgan (M5, 482 savdo): haqiqiy spreddan keyin ham foydali — keyingi shamda kirilsa +11 pips (hozirgi narxga keltirilgan, t 1.8), oldindan qoʻyilgan order bilan +28 (t 4.1; 18 yildan 15 tasi foydali). Halol tomoni: 100 tadan ≈17 tasi zarar, bitta zarar ikkita oʻrtacha yutuqqa teng, 10 oydan 3 tasi minus, haftasiga ≈2 signal (2026). Tasodifiy kirish ham shu chiqish rejasi bilan 71% yutadi, lekin pul yoʻqotadi — shuning uchun foiz emas, oʻrtacha foyda qaraladi. Tafsilot va rad etilganlar: `research/day3y`.
 
 **Nima oʻzgardi**
 - **Day trade** (`#asosiy`, oldingi «Oltin signali») va **Skalping** (`#skalping`) bir xil tuzilishda: darajalar narvoni (keyingi BUY/SELL, masofa, order/SL/TP narxi), signallar jadvali (2024-yildan hammasi + jonli), yillar va rejalar boʻyicha natija, qoida. Bozor yopiq, tanaffus, juma, yangilik yoki «daraja yaqin» holati va signallar qachon qaytishi har doim yoziladi.
@@ -108,7 +108,7 @@ Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorag
 - **Topilgan eski xato:** v56 dan beri sozlama va jurnal serverga yozilmasdi (`syncApply` oʻchirilgan funksiyani chaqirib toʻxtardi) — tuzatildi, endi hamma qurilmada bir xil.
 - **Skalping:** ochiq kuchsiz $50 savdo ⭐ signalni toʻsib qoʻyardi — endi faqat kuchli darajalar.
 
-**Texnik.** `assets/trend.js` — darajalar (`keys`, `crossed`, `tracker`, `quiet`, `capOf`); `assets/sig.js` — ikkala sahifa; `lib/keyhist.js` — tarix (birinchi ishga tushganda bir marta, fonda ≈8 daqiqa; M1 + kesilish atrofida S5), `lib/day.js` — Day jadvali, `lib/sc.js` — skalping savdosi, `lib/brain.js` — 3 soniyalik kuzatuv va `keyView`. RPC: `day`, `scalp`. `/healthz?s=1` — natija, `/healthz?s=2` — tarix yuklanishi. Testlar: `research/keys_test.js` (32), `research/sc_test.js` (51: tarix mustaqil sodda hisob bilan solishtiriladi), qolganlari oʻzgarmagan.
+**Texnik.** `assets/trend.js` — darajalar (`keys`, `crossed`, `tracker`, `quiet`, `capOf`); `assets/sig.js` — ikkala sahifa; `lib/keyhist.js` — tarix (birinchi ishga tushganda bir marta, fonda ≈8 daqiqa; M1 + kesilish atrofida S5), `lib/day.js` — Day jadvali, `lib/sc.js` — skalping savdosi, `lib/brain.js` — 3 soniyalik kuzatuv va `keyView`. RPC: `day`, `scalp`. `/healthz?s=1` — natija, `/healthz?s=2` — tarix yuklanishi. Testlar: `research/keys_test.js` (36), `research/sc_test.js` (51: tarix mustaqil sodda hisob bilan solishtiriladi), qolganlari oʻzgarmagan.
 
 ## Skalping sahifasi va uning signallar jadvali (v61–v62)
 

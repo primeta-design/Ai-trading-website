@@ -1403,6 +1403,10 @@
 "Level: a round {0} or the highest and lowest price of the last {1} days.",
 "Уровень: круглые {0} либо максимум и минимум последних {1} дней."
 ],
+"Daraja: yaxlit {0} — {1} {2} {3} …": [
+"Level: a round {0} — {1} {2} {3} …",
+"Уровень: круглые {0} — {1} {2} {3} …"
+],
 "Darajaga oxirgi {0} soatda tegilmagan boʻlishi shart. Tegilgan boʻlsa — kutamiz.": [
 "The level must not have been touched in the last {0} hours. If it was, we wait.",
 "Уровня не должны были касаться последние {0} часа. Если касались — ждём."
@@ -2326,6 +2330,10 @@
 "Har qanday {0} daraja, {1} daqiqa kech": [
 "Any {0} level, {1} minute late",
 "Любой уровень {0}, на {1} минуту позже"
+],
+"Har safar {0} pips olib yopsangiz, {1} ta savdodan {2} tasi yutadi. Lekin qolgan {3} tasi oʻrtacha {4} pips yoʻqotadi: {5} − {6} = {7} Yutuq koʻp, pul esa kamayadi.": [
+"If you always close at {0} pips, {2} of {1} trades win. But the other {3} lose {4} pips on average: {5} − {6} = {7} Many wins, but the money shrinks.",
+"Если всегда закрывать на {0} пипсов, выигрывает {2} сделка из {1}. Но остальные {3} теряют в среднем по {4} пипсов: {5} − {6} = {7} Побед много, а денег меньше."
 ],
 "Har safar {0} pips olib yopsangiz, {1} ta savdodan {2} tasi yutadi. Lekin qolgan {3} tasi oʻrtacha {4} pips yoʻqotadi: {5} − {6} = {7} pips. Yutuq koʻp, hisob esa kamayadi.": [
 "If you close at {0} pips every time, {2} of {1} trades win. But the other {3} lose {4} pips on average: {5} − {6} = {7} pips. Many wins, yet the account shrinks.",
@@ -3415,6 +3423,10 @@
 "Counted with entry in the first {0} seconds after the break. If you enter {1} minute late or more, ≈{2} pips are left on average — enter fast.",
 "Расчёт: вход в первые {0} секунд после пробоя. При опоздании на {1} минуту и больше в среднем остаётся ≈{2} пипсов — входите быстро."
 ],
+"Kirish daraja kesilgandan {0} soniya keyin deb hisoblangan. Kech kirilsa, foyda kamayadi — tez kiring yoki orderni oldindan qoʻying.": [
+"The entry is counted {0} seconds after the break. If you are late, the profit gets smaller — enter fast or place the order in advance.",
+"Вход считается через {0} секунд после пробоя. Чем позже вход, тем меньше прибыль — входите быстро или ставьте ордер заранее."
+],
 "Kirish diapazonning {0} qismida": [
 "Entry in the {0} part of the range",
 "Вход в {0} части диапазона"
@@ -3648,8 +3660,8 @@
 "Показать ещё"
 ],
 "Koʻproq signal berish mumkin edi, lekin tekshiruvda qolgan darajalar pul ishlamadi: {0} darajalar, {1}–{2} kunlik choʻqqi va tub, {3} soat ichida tegilgan darajalar. Eski «oddiy» signallar ham (kuniga {4}–{5} ta) shu sababli oʻchirildi: oʻrtacha foydasi nolga yaqin edi.": [
-"We could give more signals, but in tests the other levels did not earn money: {0} levels, {1}–{2}-day highs and lows, and levels touched within {3} hours. The old “normal” signals ({4}–{5} a day) were switched off for the same reason: their average profit was close to zero.",
-"Сигналов могло быть больше, но в тестах остальные уровни не зарабатывали: уровни {0}, {1}–{2}-дневные максимумы и минимумы, уровни с касанием менее {3} часов назад. Старые «обычные» сигналы ({4}–{5} в день) отключены по той же причине: их средняя прибыль была около нуля."
+"We could give more signals, but in tests the other levels made no money: {0} levels, {1}–{2}-day highs and lows, levels touched within {3} hours. The old “normal” signals ({4}–{5} a day) were switched off for the same reason: their average profit was close to zero.",
+"Сигналов могло быть больше, но в тестах остальные уровни не приносили денег: уровни {0}, {1}–{2}-дневные максимумы и минимумы, уровни с касанием менее {3} часов назад. Старые «обычные» сигналы ({4}–{5} в день) отключены по той же причине: их средняя прибыль была близка к нулю."
 ],
 "Koʻproq signal — koʻproq savdo, lekin sifati bir xil: tarixda yuqori ball natijani yaxshilamagan. Kam signal xato emas — tanlov. Risk kichik boʻlsin.": [
 "More signals means more trades, but the same quality: historically a higher score did not improve the result. Fewer signals is not a mistake — it is a choice. Keep the risk small.",
@@ -3674,6 +3686,10 @@
 "Kuchli S/R darajasi": [
 "Strong S/R level",
 "Сильный уровень S/R"
+],
+"Kuchli daraja: yaxlit {0}": [
+"Strong level: round {0}",
+"Сильный уровень: круглые {0}"
 ],
 "Kuchli daraja: yaxlit {0} yoki {1} kunlik choʻqqi/tub": [
 "Strong level: round {0} or {1}-day high/low",
@@ -4747,6 +4763,10 @@
 "Why this exact percentage?",
 "Почему именно этот процент?"
 ],
+"Nega ishlaydi: bunday narxlar ortida koʻp stop order turadi. Narx kesib oʻtganda ular birdan ishlaydi va narxni shu tomonga suradi. Qoida {0}–{1}-yillarda tanlangan, {2}–{3}-yillarda alohida tekshirilgan ({4} savdo): u yerda ham haqiqiy spreddan keyin foydali.": [
+"Why it works: many stop orders sit behind such prices. When price breaks the level, they trigger together and push price further that way. The rule was chosen on {0}–{1} and checked separately on {2}–{3} ({4} trades): it was profitable there too, after the real spread.",
+"Почему это работает: за такими ценами стоит много стоп-ордеров. При пробое они срабатывают разом и толкают цену дальше. Правило выбрано на {0}–{1} годах и отдельно проверено на {2}–{3} ({4} сделки): там оно тоже прибыльно после реального спреда."
+],
 "Nega ishlaydi: bunday narxlar ortida koʻp stop order turadi. Narx kesib oʻtganda ular birdan ishlaydi va narxni shu tomonga suradi. Qoida {0}–{1}-yillarda tanlangan, {2}–{3}-yillarda alohida tekshirilgan: u yerda ham haqiqiy spreddan keyin foydali.": [
 "Why it works: many stop orders sit behind such prices. When price breaks the level, they trigger together and push price further that way. The rule was chosen on {0}–{1} prices and checked separately on {2}–{3}: it was profitable there too, after the real spread.",
 "Почему это работает: за такими ценами стоит много стоп-ордеров. При пробое они срабатывают вместе и толкают цену дальше. Правило выбрано на данных {0}–{1} годов и отдельно проверено на {2}–{3}: там оно тоже прибыльно после реального спреда."
@@ -4886,6 +4906,10 @@
 "Nyu-York Fed tadqiqoti (C. Osler)": [
 "New York Fed research (C. Osler)",
 "Исследование ФРБ Нью-Йорка (К. Ослер)"
+],
+"Nyu-York Fed tadqiqoti (C. Osler) va oʻz shartimiz": [
+"New York Fed research (C. Osler) plus our condition",
+"Исследование ФРБ Нью-Йорка (К. Ослер) и наше условие"
 ],
 "Nyu-York ertalab {0}–{1}": [
 "New York morning {0}–{1}",
@@ -6495,6 +6519,10 @@
 "The same rule also worked in {0}–{1}: {2} trades, with a positive average result in each of the {3} years.",
 "То же правило работало и в {0}–{1} годах: {2} сделок, средний результат в плюсе в каждом из {3} лет."
 ],
+"Shu qoida {0}–{1}-yillarda ham tekshirilgan: {2} savdo, haqiqiy spreddan keyin ham foydali.": [
+"The same rule was also checked on {0}–{1}: {2} trades, profitable after the real spread too.",
+"То же правило проверено и на {0}–{1} годах: {2} сделки, прибыльно и после реального спреда."
+],
 "Shu qoida {0}–{1}-yillarda ham tekshirilgan: {2} {3} savdo, haqiqiy spreddan keyin ham foydali.": [
 "The same rule was also checked on {0}–{1}: {2} {3} trades, profitable after the real spread too.",
 "То же правило проверено и на {0}–{1} годах: {2} {3} сделок, прибыльно и после реального спреда."
@@ -6534,6 +6562,10 @@
 "Shuning uchun robot boshqacha qiladi: narx {0} pips ga yetsa, {1} {2} pips ga suriladi. {3} pips qulflanadi, qolgani oʻsishda davom etadi.": [
 "So the robot does it differently: at {0} pips, {1} moves to {2} pips. That locks {3} pips, and the rest can keep growing.",
 "Поэтому робот делает иначе: при {0} пипсов {1} переставляется на {2} пипсов. Так фиксируются {3} пипсов, а остальное может расти дальше."
+],
+"Shuning uchun robot boshqacha qiladi: narx {0} pips ga yetsa, {1} {2} pips ga suriladi. {3} pips qulflanadi, qolgani oʻsishda davom etadi: yutuq ulushi bir xil, foyda esa {4} barobar koʻp.": [
+"So the robot does it differently: at {0} pips {1} moves to {2} pips. {3} pips are locked and the rest keeps running: the win rate is the same, but the profit is {4} times bigger.",
+"Поэтому робот делает иначе: при {0} пипсов {1} переносится на {2} пипсов. {3} пипсов зафиксированы, остальное растёт дальше: доля побед та же, а прибыль в {4} раз больше."
 ],
 "Shuning uchun robot boshqacha qiladi: narx {0} pips ga yetsa, {1} {2} pips ga suriladi. {3} pips qulflanadi, qolgani oʻsishda davom etadi: yutuq ulushi deyarli bir xil, foyda esa {4} barobar koʻp.": [
 "So the robot does it differently: at {0} pips {1} moves to {2} pips. {3} pips are locked and the rest keeps running: the win rate is almost the same, but the profit is {4} times bigger.",
@@ -7299,6 +7331,10 @@
 "History: {0} prices, {1}–{2} spread {3} pips. Trades closed in profit and the average result (pips)",
 "История: цены {0}, {1}–{2} спред {3} пипсов. Сделки, закрытые в плюсе, и средний результат (пипсов)"
 ],
+"Tarix: {0} narxlari, {1}–{2}-yillar, {3} ta savdo. Kelajakda natija boshqacha boʻlishi mumkin. Moliyaviy maslahat emas.": [
+"History: {0} prices, {1}–{2}, {3} trades. Future results may differ. Not financial advice.",
+"История: цены {0}, {1}–{2} годы, {3} сделок. В будущем результат может отличаться. Не финансовый совет."
+],
 "Tarix: {0} narxlari, {1}–{2}-yillar, {3}–{4} ta savdo. Kelajakda natija boshqacha boʻlishi mumkin. Moliyaviy maslahat emas.": [
 "History: {0} prices, {1}–{2}, {3}–{4} trades. Future results may differ. Not financial advice.",
 "История: цены {0}, {1}–{2} годы, {3}–{4} сделок. В будущем результат может быть другим. Это не финансовый совет."
@@ -7594,6 +7630,10 @@
 "Tez foyda: {0} pips da {1} {2} ga": [
 "Quick profit: at {0} pips {1} goes to {2}",
 "Быстрая прибыль: при {0} пипсов {1} на {2}"
+],
+"Tez kirgan yaxshi: har daqiqada foyda kamayadi. {0} daqiqadan keyin kirmang, narxni quvmang.": [
+"Entering fast is better: the profit gets smaller every minute. After {0} minutes do not enter, do not chase the price.",
+"Чем быстрее вход, тем лучше: с каждой минутой прибыль меньше. Через {0} минут уже не входите, не гонитесь за ценой."
 ],
 "Tez rejada signal koʻproq: savdo tez yopiladi va robot keyingisini oladi. Oʻrtacha natija spreddan keyin, zararlar ham kirgan.": [
 "The quick plan gets more signals: trades close fast and the robot takes the next one. The average is after spread and includes the losses.",
@@ -8359,6 +8399,10 @@
 "Round number · multiples of {0}",
 "Круглое число · кратное {0}"
 ],
+"Yaxlit narxlar ortida koʻp stop order turadi — bu Nyu-York Fed tadqiqotida koʻrsatilgan. Biz oʻz shartlarimizni qoʻshdik: darajaga {0} soat tegilmagan boʻlsin, sust soatlarda kirilmasin, foyda {1} pips da qulflansin. Birinchi shartsiz xuddi shu darajalar pul ishlamaydi.": [
+"Many stop orders sit behind round prices — New York Fed research shows it. We added our own conditions: the level must be untouched for {0} hours, no entries in quiet hours, profit is locked at {1} pips. Without the first condition the same levels make no money.",
+"За круглыми ценами стоит много стоп-ордеров — это показало исследование ФРБ Нью-Йорка. Мы добавили свои условия: уровня не касались {0} часа, в тихие часы не входим, прибыль фиксируется при {1} пипсов. Без первого условия те же уровни денег не приносят."
+],
 "Yaxlit {0} daraja": [
 "Round {0} level",
 "Круглый уровень {0}"
@@ -8366,6 +8410,10 @@
 "Yaxlit {0} daraja yorilishi": [
 "Break of a round {0} level",
 "Пробой круглого уровня {0}"
+],
+"Yaxlit {0} daraja, {1} soat tegilmagan": [
+"Round {0} level, untouched for {1} hours",
+"Круглый уровень {0} без касаний {1} часа"
 ],
 "Yaxshi savdo!": [
 "Good trade!",
@@ -9850,6 +9898,10 @@
 "oʻrtacha {0} pips": [
 "average {0} pips",
 "в среднем {0} пипса"
+],
+"oʻrtacha ≈{0} pips": [
+"average ≈{0} pips",
+"в среднем ≈{0} пипсов"
 ],
 "oʻrtada": [
 "middle",
@@ -12987,6 +13039,18 @@
 "⭐ A strong level is a round {0} ({1} {2} …) or the highest and lowest price of the last {3} trading days. Price must not have touched it for at least {4} hours.",
 "⭐ Сильный уровень — круглые {0} ({1} {2} …) либо максимум и минимум последних {3} торговых дней. Цена не должна касаться его минимум {4} часа."
 ],
+"⭐ Kuchli daraja — yaxlit {0} kamida {1} soat tegilmagan. Narx kesib oʻtsa — shu tomonga kirish. {2} = {3}×{4}({5}), {6}–{7} pips; {8} pips da {9} kirishdan {10} pips ga suriladi; eng koʻpi {11} soat. Toʻliq sahifa, jadval va tarix — serverdagi (Railway) saytda.": [
+"⭐ A strong level is a round {0} untouched for at least {1} hours. When price breaks it, enter in that direction. {2} = {3}×{4}({5}), {6}–{7} pips; at {8} pips {9} moves to {10} pips from the entry; {11} hours at most. The full page, the table and the history are on the server (Railway) site.",
+"⭐ Сильный уровень — круглые {0} которых не касались хотя бы {1} часа. Когда цена его пробивает — вход в ту же сторону. {2} = {3}×{4}({5}), {6}–{7} пипсов; при {8} пипсов {9} переносится на {10} пипсов от входа; не дольше {11} часов. Полная страница, таблица и история — на сайте с сервером (Railway)."
+],
+"⭐ Kuchli daraja — yaxlit {0} narx ({1} {2} …), kamida {3} soat tegilmagan.": [
+"⭐ A strong level is a round {0} price ({1} {2} …), untouched for at least {3} hours.",
+"⭐ Сильный уровень — круглая цена {0} ({1} {2} …), которой не касались хотя бы {3} часа."
+],
+"⭐ Kuchli daraja — yaxlit {0} narx ({1} {2} …). Unga kamida {3} soat tegilmagan boʻlishi shart.": [
+"⭐ A strong level is a round {0} price ({1} {2} …). Price must not have touched it for at least {3} hours.",
+"⭐ Сильный уровень — круглая цена {0} ({1} {2} …). Цена не должна была касаться её хотя бы {3} часа."
+],
 "⭐ Kuchli daraja — yaxlit {0} yoki {1} kunlik choʻqqi/tub, kamida {2} soat tegilmagan. Narx kesib oʻtsa — shu tomonga kirish. {3} = {4}×{5}({6}), {7}–{8} pips; {9} pips da {10} kirishdan {11} pips ga suriladi; eng koʻpi {12} soat. Toʻliq sahifa, jadval va tarix — serverdagi (Railway) saytda.": [
 "⭐ A strong level is a round {0} or a {1}-day high/low, untouched for at least {2} hours. When price breaks it, enter that way. {3} = {4}×{5}({6}), {7}–{8} pips; at {9} pips {10} moves to {11} pips from the entry; {12} hours at most. The full page, table and history are on the server (Railway) site.",
 "⭐ Сильный уровень — круглые {0} или {1}-дневный максимум/минимум, которых цена не касалась минимум {2} часа. При пробое — вход в ту же сторону. {3} = {4}×{5}({6}), {7}–{8} пипсов; при {9} пипсов {10} переносится на {11} пипсов от входа; не дольше {12} часов. Полная страница, таблица и история — на серверном (Railway) сайте."
@@ -13006,6 +13070,10 @@
 "⭐ Kuchli signal haftasiga oʻrtacha {0} ta, {1}-yilda {2} ta. Baʼzi haftada {3}–{4} ta, baʼzan bitta ham boʻlmaydi: narx har kuni yangi darajaga yetmaydi. Signalsiz kun — xato emas.": [
 "There are about {0} ⭐ strong signals a week, {2} in {1}. Some weeks have {3}–{4}, some have none: price does not reach a new level every day. A day without a signal is not an error.",
 "⭐ Сильных сигналов в среднем {0} в неделю, в {1} году — {2}. В одни недели {3}–{4}, в другие ни одного: цена не каждый день доходит до нового уровня. День без сигнала — не ошибка."
+],
+"⭐ Kuchli signal {0}-yilda haftasiga oʻrtacha {1} ta ({2}-yilda {3} ta edi: narx past boʻlgani uchun {4} darajalar kamroq kesilgan). Baʼzi haftada {5}–{6} ta, baʼzan bitta ham boʻlmaydi. Signalsiz kun — xato emas.": [
+"In {0} there are about {1} ⭐ strong signals a week ({3} in {2}: price was lower, so it broke fewer {4} levels). Some weeks have {5}–{6}, some have none. A day without a signal is not an error.",
+"В {0} году ⭐ сильных сигналов около {1} в неделю (в {2} — {3}: цена была ниже и реже пробивала уровни {4}). Бывает {5}–{6} за неделю, бывает ни одного. День без сигнала — не ошибка."
 ],
 "⭐ Kuchli signal {0}: {1} {2} — kirish {3} {4} {5} ({6} pips). Narx {7} ga yetsa, {8} ni {9} ga suring. Nishon {10}": [
 "⭐ Strong signal {0}: {1} {2} — entry {3} {4} {5} ({6} pips). When price reaches {7}, move {8} to {9}. Target {10}",

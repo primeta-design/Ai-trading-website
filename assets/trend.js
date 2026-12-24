@@ -1,8 +1,9 @@
 /* Oltin strategiyasi (Day trade va Skalping sahifalari, server roboti va testlar uchun bir xil toza funksiyalar: window.TREND).
    v63 — «KUCHLI DARAJALAR», oʻzimizning qoida (tadqiqot: research/day3y; oldingisi: research/rounds):
-     daraja — yaxlit $100 (4 500, 4 600 …) yoki oxirgi 10 savdo kunining eng yuqori / eng past narxi; kamida 24 soat tegilmagan boʻlsa va narx uni kesib oʻtsa — shu tomonga darhol kirish.
-     Bunday narxlar ortida stop orderlar toʻplanadi; kesilganda narx odatda shu tomonga davom etadi. OANDA 5 soniyalik narxlari, 2024–2026, kesilgandan 8–30 soniya keyin kirish: 320 savdo,
-     82% foydada, oʻrtacha +23 pips (t 3.5). 2006–2023 da ham (1 267 savdo) haqiqiy spreddan keyin foydali. 24 soat ichida tegilgan darajada, $50 larda va 3–7 kunlik choʻqqilarda ustunlik yoʻq.
+     daraja — yaxlit $100 (3 500, 3 600 …); kamida 24 soat tegilmagan boʻlsa va narx uni kesib oʻtsa — shu tomonga darhol kirish.
+     Bunday narxlar ortida stop orderlar toʻplanadi; kesilganda narx odatda shu tomonga davom etadi. OANDA 5 soniyalik narxlari, 2024–2026, kesilgandan 8 soniya keyin kirish: 215 savdo,
+     83% foydada, oʻrtacha +30 pips (t 3.4). 2006–2023 da ham (482 savdo) haqiqiy spreddan keyin foydali. 24 soat ichida tegilgan darajada, $50 larda va 3–10 kunlik choʻqqi/tublarda ustunlik yoʻq
+     (10 kunlik choʻqqi/tub v63 da qoʻshilgan edi; alohida hisoblanganda 104 savdo, 76%, oʻrtacha ≈0 — v64 da oʻchirildi: LVL.days = 0).
      Signal yoʻq: yakshanba kechasi, NY 16:00–18:05 (kunlik tanaffus), juma kechqurun, bayram oldi, kuchli yangilik, keng spred.
    SL = 2×ATR(M15), 50–150 pips. Chiqish — uch rejadan biri (PLAN):
      q (tez foyda, sukut) — narx +30 pips yurishi bilan SL kirishdan +10 pips ga suriladi: foyda qulflanadi;
@@ -28,7 +29,7 @@
  function capOf(t, m) { const x = nyMin(t), c = m || K.om; return x < 1010 ? Math.min(c, 1015 - x) : c; }
 
  /* ---- v59: yaxlit $100 darajalar ---- step — qadam ($), age — necha soniya tegilmagan boʻlsa «kuchli», near — oldindan xabar masofasi (pips), far — darajadan shuncha R uzoqlashgan boʻlsa quvilmaydi, cost — jonli spred SL ning shuncha ulushidan keng boʻlsa signal yoʻq (OANDA tarixida ≤12% guruh foydali, undan kengi — yoʻq) */
- const LVL = { step: 100, days: 10, age: 86400, sl: 2, slMin: 50, near: 100, far: .5, cost: .12, model: 'Yaxlit daraja yorilishi ($100)', mu: '10 kunlik eng yuqori narx yorilishi', md: '10 kunlik eng past narx yorilishi' };   // days — necha savdo kunining choʻqqi/tubi; sl, slMin — SL = 2×ATR, kamida 50 pips
+ const LVL = { step: 100, days: 0, age: 86400, sl: 2, slMin: 50, near: 100, far: .5, cost: .12, model: 'Yaxlit daraja yorilishi ($100)', mu: '10 kunlik eng yuqori narx yorilishi', md: '10 kunlik eng past narx yorilishi' };   // days — necha savdo kunining choʻqqi/tubi ham daraja (0 — ishlatilmaydi, tadqiqot va testlar uchun 10); sl, slMin — SL = 2×ATR, kamida 50 pips
  /* L ga oxirgi tegish vaqti (s): M5 shamlari va jonli kuzatuv (touch: {L: s}). null — mavjud tarixda tegilmagan */
  function touchOf(B, L, now, touch) { let t = null; for (let i = (B ? B.length : 0) - 1; i >= 0; i--) if (B[i].l <= L && B[i].h >= L) { t = Math.min(now, B[i].t + SEC.M5); break; } const q = touch && +touch[L]; return q > 0 && (t == null || q > t) ? q : t; }
  /* Bitta daraja holati: {L, s (+1 BUY / −1 SELL), dist (narx birligida), at — oxirgi tegish, age (s), fresh — kuchli, ready — qachon kuchli boʻladi (s)} */
@@ -47,6 +48,7 @@
     H — H1, B — M5 shamlari (eski → yangi). Oynaga oldingi LVL.days savdo kuni (kamida 5 soatlik) va bugun kiradi: bugun yangi choʻqqi boʻlsa, u «24 soat tegilmagan» shartidan oʻtmaydi.
     at — shu narxga oxirgi marta yetilgan vaqt (s). Kunlar yetmasa — null */
  function ext(H, B, now) {
+  if (!(LVL.days > 0)) return null;
   const b0 = B && B.length ? B[0].t : Infinity, A = []; for (const x of H || []) if (x.t + 1800 <= b0) A.push([x, 3600]); for (const x of B || []) A.push([x, 300]); if (!A.length) return null;
   const T = dayId(now), C = new Map(); let k0 = null, id = 0, u = -1; for (const q of A) { const t = q[0].t; if (t >= u) { id = dayId(t); u = (Math.floor(t / 3600) + 1) * 3600; } q.push(id); C.set(id, (C.get(id) || 0) + q[1]); }
   const D = [...C.keys()].filter(d => d < T).sort((a, b) => b - a); let n = 0; for (const d of D) { if (C.get(d) >= 18000 && ++n === LVL.days) { k0 = d; break; } } if (k0 == null) return null;
@@ -68,7 +70,7 @@
   const roll = () => { X = null; let n = 0, q = { h: -Infinity, l: Infinity, th: 0, tl: 0 }; for (let i = D.length - 1; i >= 0; i--) { const d = D[i]; if (d.h > q.h) { q.h = d.h; q.th = d.th; } if (d.l < q.l) { q.l = d.l; q.tl = d.tl; } if (d.w >= 18000 && ++n === LVL.days) { X = q; D.splice(0, i); break; } } };
   function push(b) {
    if (!first) first = b.t; if (b.t >= u) { id = dayId(b.t); u = (Math.floor(b.t / 3600) + 1) * 3600; }
-   if (!cur || cur.id !== id) { if (cur) { D.push(cur); roll(); } cur = { id, h: -Infinity, l: Infinity, th: 0, tl: 0, w: 0 }; }
+   if (!cur || cur.id !== id) { if (cur && LVL.days > 0) { D.push(cur); roll(); } cur = { id, h: -Infinity, l: Infinity, th: 0, tl: 0, w: 0 }; }
    const out = [], p = prev && b.t - prev.t <= 1800 ? prev.c : 0, st = LVL.step;
    if (p > 0) {
     const add = (L, s, k, at) => { const age = b.t - at; if (age >= LVL.age) out.push({ L: Math.round(L * 100) / 100, s, k, age }); };
@@ -169,7 +171,7 @@
   return { sc, c, gate: o.gate || null, v: 3 };
  }
  /* KUCHLI signal shartlari (sayt roʻyxati). A — signal yoki kutilayotgan daraja: {L, fresh, age, brk — narx kesib oʻtdi, cost, news, closed} */
- const WL = [['lv', 'Kuchli daraja: yaxlit $100 yoki 10 kunlik choʻqqi/tub', 25], ['age', '24 soatdan beri tegilmagan', 20], ['brk', 'Narx darajani kesib oʻtdi', 10], ['cost', 'Spred SL ning 12% idan kam', 5], ['kz', 'Kill zone vaqti', 0]];
+ const WL = [['lv', 'Kuchli daraja: yaxlit $100', 25], ['age', '24 soatdan beri tegilmagan', 20], ['brk', 'Narx darajani kesib oʻtdi', 10], ['cost', 'Spred SL ning 12% idan kam', 5], ['kz', 'Kill zone vaqti', 0]];
  function lvScore(A, o) {
   o = o || {}; const h = A.age > 0 ? Math.floor(A.age / 3600) : 0, tx = h >= 48 ? `${Math.floor(h / 24)} kundan beri tegilmagan` : `${h} soatdan beri tegilmagan`;
   const c = { lv: ck(true, `${A.s > 0 ? 'BUY' : 'SELL'}: ${o.fmt ? o.fmt(A.L) : A.L}`), age: ck(A.fresh !== false, A.age > 0 ? tx : ''), brk: A.brk ? ck(true, 'Signal berildi') : { ok: false, na: true, note: 'Narx darajaga yetishi kutilmoqda' }, cost: A.cost > 0 ? ck(A.cost <= LVL.cost, `Spred SL ning ${(A.cost * 100).toFixed(1)}% i`) : { ok: false, na: true, note: '' }, kz: ck(o.kz && o.kz.kz, o.kz ? o.kz.label : '') };

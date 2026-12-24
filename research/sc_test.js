@@ -3,6 +3,7 @@
 const SC = require('../lib/sc'), KH = require('../lib/keyhist'), DAY = require('../lib/day'), MKT = require('../lib/market'), G = require('../lib/brain').loadLibs(), { LAB, TREND } = G;
 let ok = 0, bad = 0; const T = (n, c, x) => { if (c) ok++; else { bad++; console.log('XATO', n, x === undefined ? '' : JSON.stringify(x)); } }, near = (a, b, e = 1e-6) => Math.abs(a - b) <= e;
 const T0 = Date.UTC(2026, 11, 16, 14);   // chorshanba, NY 09:00
+TREND.LVL.days = 10;   // saytda 0 (faqat $100); tarix yuklagichi ikkala turdagi darajada tekshiriladi
 (async () => {
   // 1) savdo darajalari
   const mk = (s = 1, o = {}) => SC.open({ L: 3600, s, ...o }, 3600 + s * .4, T0, { age: 90000, sp: 7.31 }); { const r = mk(); T('BUY: qulf +20 → SL +7.5, SL −100, nishon +300 pips', near(r.t1, 3602.4) && near(r.lk, 3601.15) && near(r.sl, 3590.4) && near(r.t3, 3630.4) && r.sp === 7.3 && r.age === 90000 && !r.k, r); const q = mk(-1, { k: 'n' }); T('SELL, 10 kunlik daraja', near(q.t1, 3597.6) && near(q.lk, 3598.85) && near(q.sl, 3609.6) && near(q.t3, 3569.6) && q.k === 'n'); }

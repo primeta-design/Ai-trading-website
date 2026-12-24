@@ -131,9 +131,9 @@ function accPl(a){
  const pc=v=>Math.round(v*100),kk=a.k.split(':')[2],lv=kk.length>1,pl=kk.slice(-1),T=(lv?LAB.PLSL:LAB.PLST)[pl],be=a.be!=null?pc(a.be):null,L=[];
  L.push(pl==='p'?'Aniqlik — shu signal foyda bilan yopilish ehtimoli.':`Aniqlik — narx SL ga tegmasdan +${plAt(pl)} pips ga yetish ehtimoli. Shundan keyin savdo kamida +${plLk(pl)} pips foyda bilan yopiladi.`);
  L.push(`Tarixda ${T.n} savdo: oʻrtacha yutuq +${T.w} pips, oʻrtacha zarar −${T.l} pips, har savdoga oʻrtacha +${T.avg} pips (spreddan keyin).`);
- if(lv)L.push('Kirish daraja kesilgandan keyingi 30 soniya ichida deb hisoblangan. Kech kirilsa, foyda kamayadi — tez kiring yoki orderni oldindan qoʻying.');
+ if(lv)L.push('Kirish daraja kesilgandan 8 soniya keyin deb hisoblangan. Kech kirilsa, foyda kamayadi — tez kiring yoki orderni oldindan qoʻying.');
  L.push(pl==='p'?'Bu rejada koʻp savdo zarar bilan yopiladi, lekin yutuqlari ancha katta.':lv?'Qulf yaqin, SL uzoq: shuning uchun tasodifiy kirishda ham koʻp savdo qulfga yetadi. Farqi — oʻrtacha natijada: tasodifiy narxda u zarar, kuchli darajada foyda.':'Qulf yaqin, SL uzoq: shuning uchun tasodifiy kirishda ham koʻp savdo qulfga yetadi. Signalning ustunligi kichik.');
- if(lv)L.push('Shu qoida 2006–2023-yillarda ham tekshirilgan: 1 267 savdo, haqiqiy spreddan keyin ham foydali.');
+ if(lv)L.push('Shu qoida 2006–2023-yillarda ham tekshirilgan: 482 savdo, haqiqiy spreddan keyin ham foydali.');
  if(a.ln>0)L.push(`Jonli natijalar ham qoʻshilgan: robot ${a.ln} ta savdo yopdi.`);
  L.push('Qoida shu tarixda tanlangan, shuning uchun kelajakda natija boshqacha boʻlishi mumkin. Kafolat emas, moliyaviy maslahat emas.');
  const sub=[`Tasodifiy kirishda ≈${pc(a.rand)}%`];if(be!=null)sub.push(`zararsiz boʻlish uchun ≈${be}%`);sub.push(`har savdoga oʻrtacha +${T.avg} pips`);
@@ -166,22 +166,22 @@ function accBlock(a){
   +`<p class="acs acw g${a.g}">${accVerdict(a)}</p>`
   +`<details class="acd"><summary>Nega aynan shu foiz?</summary><ul class="acu">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`;
 }
-/* v63: «hammasini +N pips da yopish» va qulf rejalari — bir xil ⭐ signallar, OANDA 2024-yanvar … 2026-dekabr, kirish 8 / 20 / 30 soniya keyin (oʻrtachasi), 2.5 pips xarajat (research/day3y): [nom, foydada %, har savdoga oʻrtacha pips] */
-const TPX=[['+10 pips da yopish',91,0],['+20 pips da yopish',86,2.8],['+30 pips da yopish',82,5.7],['+50 pips da yopish',74,11.1],['+100 pips da yopish',59,14.7]];
+/* v63: «hammasini +N pips da yopish» va qulf rejalari — bir xil ⭐ signallar, OANDA 2024-yanvar … 2026-dekabr, kirish 8 / 20 / 30 soniya keyin (oʻrtachasi), 2.5 pips xarajat (research/day3y); v64 — faqat $100 darajalar, 215 savdo: [nom, foydada %, har savdoga oʻrtacha pips] */
+const TPX=[['+10 pips da yopish',91,-1.5],['+20 pips da yopish',86,1.1],['+30 pips da yopish',83,5.3],['+50 pips da yopish',77,12.1],['+100 pips da yopish',64,18.8]];
 const plRow=(n,g,v,on)=>`<tr${on?' class="on"':''}><th scope="row">${n}</th><td>${Math.round(g)}%</td><td class="${v>0?'buy':v<0?'sell':''}">${v>0?'+':v<0?'−':''}${Math.abs(v).toFixed(1)} pips</td></tr>`;
 const plRows=()=>Object.keys(LAB.PLSL).map(k=>plRow(PLT[k][0],LAB.PLSL[k].g,LAB.PLSL[k].avg,k===planNow())).join('');
 /* daraja kesilgandan qancha keyin kirilsa (shu maʼlumot, tez reja) */
-const LATE=[['8 soniya',80,20.3],['20–30 soniya',82,24.7],['1 daqiqa',82,21.3],['2 daqiqa',80,14.6],['5 daqiqa',77,11.6],['Oldindan qoʻyilgan order',80,23.5]];
+const LATE=[['8 soniya',83,30.4],['20–30 soniya',83,25.1],['1 daqiqa',85,20.6],['2 daqiqa',80,18.7],['5 daqiqa',77,5.3],['Oldindan qoʻyilgan order',81,25.3]];
 const tpTb=(cap,h,rows)=>`<table class="st tpt"><caption>${cap}</caption><thead><tr><th scope="col">${h}</th><th scope="col">Foydada</th><th scope="col">Oʻrtacha</th></tr></thead><tbody>${rows}</tbody></table>`;
 function renderTp(){
  const E=document.querySelectorAll('.tpbox');if(!E.length)return;
- const h=`<p>Har safar +10 pips olib yopsangiz, 100 ta savdodan 91 tasi yutadi. Lekin qolgan 9 tasi oʻrtacha 103 pips yoʻqotadi: 910 − 927 ≈ 0. Yutuq koʻp, pul esa yoʻq.</p>`
+ const h=`<p>Har safar +10 pips olib yopsangiz, 100 ta savdodan 91 tasi yutadi. Lekin qolgan 9 tasi oʻrtacha 118 pips yoʻqotadi: 910 − 1062 = −152. Yutuq koʻp, pul esa kamayadi.</p>`
   +tpTb('Bir xil ⭐ signallar, har xil chiqish (spreddan keyin)','Chiqish',TPX.map(r=>plRow(...r)).join('')+plRows())
-  +'<p>Shuning uchun robot boshqacha qiladi: narx +30 pips ga yetsa, SL +10 pips ga suriladi. 10 pips qulflanadi, qolgani oʻsishda davom etadi: yutuq ulushi deyarli bir xil, foyda esa 4 barobar koʻp.</p>'
-  +'<p class="mute">Tarix: OANDA narxlari, 2024–2026-yillar, 310–320 ta savdo. Kelajakda natija boshqacha boʻlishi mumkin. Moliyaviy maslahat emas.</p>';
+  +'<p>Shuning uchun robot boshqacha qiladi: narx +30 pips ga yetsa, SL +10 pips ga suriladi. 10 pips qulflanadi, qolgani oʻsishda davom etadi: yutuq ulushi bir xil, foyda esa 5 barobar koʻp.</p>'
+  +'<p class="mute">Tarix: OANDA narxlari, 2024–2026-yillar, 215 ta savdo. Kelajakda natija boshqacha boʻlishi mumkin. Moliyaviy maslahat emas.</p>';
  E.forEach(e=>{e.innerHTML=h});
 }
-function renderLate(){const e=document.querySelector('.dlate');if(e&&!e.innerHTML)e.innerHTML=tpTb('Kirish vaqti va natija','Kesilgandan keyin',LATE.map(r=>plRow(...r)).join(''))+'<p class="mute kn">Bir daqiqagacha farq deyarli yoʻq. 2 daqiqadan keyin foyda kamayadi: narxni quvmang.</p>'}
+function renderLate(){const e=document.querySelector('.dlate');if(e&&!e.innerHTML)e.innerHTML=tpTb('Kirish vaqti va natija','Kesilgandan keyin',LATE.map(r=>plRow(...r)).join(''))+'<p class="mute kn">Tez kirgan yaxshi: har daqiqada foyda kamayadi. 5 daqiqadan keyin kirmang, narxni quvmang.</p>'}
 function renderAc(){
  const el=$('actab');if(!el)return;
  const pl=accFn().pool().filter(g=>/^swing:gold:(lv)?[qbp]$/.test(g.k)||g.k==='scalp'),ord=k=>k==='scalp'?9:['lvq','lvb','lvp','q','b','p'].indexOf(k.split(':')[2]);   // eski qoidalar koʻrsatilmaydi
@@ -348,7 +348,7 @@ const plAt=pl=>(TREND.PLAN[pl]||{}).at||0,plLk=pl=>(TREND.PLAN[pl]||{}).lk||0;
 const isLv=x=>!!(x&&x.kd==='lv');
 const trRec=k=>(SRV?SGL.act:RS.recs).filter(x=>x&&x.src==='intra'&&x.sym===k&&x.eng==='trend'&&x.pl&&x.st!=='closed'&&!x.dup&&(isLv(x)||normOn())).sort((a,b)=>isLv(b)-isLv(a)||(b.t||0)-(a.t||0))[0]||null;   /* ikkalasi ochiq boʻlsa — kuchlisi */
 const normOn=()=>false;   /* v63: eski «oddiy» signal (trend + zonaga qaytish) oʻchirilgan — oʻrtacha foydasi ≈ 0 edi. Eski yozuvlari Signallar tahlili → arxivda */
-/* Darajalar holati: serverda robot kuzatuvi (yaxlit $100 va 10 kunlik choʻqqi/tub), serversiz nusxada shu qurilmadagi M5 va H1 shamlar; LVT — shu sahifa koʻrgan tegishlar */
+/* Darajalar holati: serverda robot kuzatuvi (yaxlit $100), serversiz nusxada shu qurilmadagi M5 va H1 shamlar; LVT — shu sahifa koʻrgan tegishlar */
 const LVT={},fL=v=>(+v).toLocaleString('en-US'),fK=q=>q.k==='n'?f(q.L):fL(q.L),lvNm=q=>q.k==='n'?(q.s>0?'10 kunlik eng yuqori narx':'10 kunlik eng past narx'):'yaxlit $100 daraja';
 const barsNow=t=>{const c=CACHE[tdSym()+'|'+t];return c&&c.bars&&c.bars.length?c.bars:null};
 /* p narxga nisbatan hamma darajalar: {up, dn} — yaqinidan uzogʻiga */
@@ -1339,7 +1339,7 @@ const resTxt=r=>r.pl&&r.st==='closed'&&r.R!=null?pipTxt(r):r.st==='pending'?'kir
 const resCls=r=>r.st!=='closed'||r.R==null?'mute':r.R>.05?'buy':r.R<-.05?'sell':'';
 
 /* natija egri chizigʻi (bitta qator, 0R chizigʻi, oxirgi qiymat yozuvi, sensorli koʻrsatkich) */
-const pTx=v=>(v>=0?'+':'−')+Math.round(Math.abs(v))+' pips';
+const pTx=v=>(v>=0?'+':'−')+Math.round(Math.abs(v)).toLocaleString('en-US')+' pips';
 function curveSVG(pts,unit,w){
  if(!pts||pts.length<2)return'';
  const W=w||(innerWidth<600?360:640),H=170,pl=6,pr=66,pt=12,pb=14,ys=pts.map(p=>p[1]),mn=Math.min(0,...ys),mx=Math.max(0,...ys),sp=(mx-mn)||1,n=pts.length;
@@ -1813,8 +1813,8 @@ function fbRender(){
 /* ---------- Signallar: «Haftasiga nechta signal?» ---------- */
 function lvFreqRender(){
  const el=$('lvbox');if(!el)return;
- el.innerHTML='<p>⭐ Kuchli signal haftasiga oʻrtacha 2 ta, 2026-yilda 3 ta. Baʼzi haftada 6–7 ta, baʼzan bitta ham boʻlmaydi: narx har kuni yangi darajaga yetmaydi. Signalsiz kun — xato emas.</p>'
-  +'<p>Koʻproq signal berish mumkin edi, lekin tekshiruvda qolgan darajalar pul ishlamadi: $50 darajalar, 3–7 kunlik choʻqqi va tub, 24 soat ichida tegilgan darajalar. Eski «oddiy» signallar ham (kuniga 2–3 ta) shu sababli oʻchirildi: oʻrtacha foydasi nolga yaqin edi.</p>'
+ el.innerHTML='<p>⭐ Kuchli signal 2026-yilda haftasiga oʻrtacha 2 ta (2025-yilda 1 ta edi: narx past boʻlgani uchun $100 darajalar kamroq kesilgan). Baʼzi haftada 5–6 ta, baʼzan bitta ham boʻlmaydi. Signalsiz kun — xato emas.</p>'
+  +'<p>Koʻproq signal berish mumkin edi, lekin tekshiruvda qolgan darajalar pul ishlamadi: $50 darajalar, 3–10 kunlik choʻqqi va tub, 24 soat ichida tegilgan darajalar. Eski «oddiy» signallar ham (kuniga 2–3 ta) shu sababli oʻchirildi: oʻrtacha foydasi nolga yaqin edi.</p>'
   +'<p class="mute">Manba: OANDA narxlari, 2024-yanvar — 2026-dekabr, spreddan keyin.</p>';
 }
 function sgRow(x){
