@@ -662,7 +662,7 @@ body.gfull #v-grafik .gtools{position:fixed;z-index:51;left:8px;right:8px;bottom
 .sgwc{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 8px}.sgwc button[aria-pressed=true]{background:var(--cob);color:#fff}.sgwd small{display:block;padding-bottom:10px}
 #sgsum .tiles{gap:8px}
 #sgsum .tile{border:0;background:var(--zone);padding:10px 12px}
-#sgsum .tile b{font:700 22px/1.25 "Space Grotesk",Inter,sans-serif}
+#sgsum .tile b{font:700 22px/1.25 "Space Grotesk",Inter,sans-serif;white-space:nowrap}@media(min-width:1150px) and (max-width:1500px){#sgsum.nw .tile b{font-size:19px}}
 #sgsum .tile span{font-size:13.5px;color:var(--mute)}#sgsum .tile small{font-size:12.5px;color:var(--mute)}
 #sgsum .brk{border:0;padding:0;background:none}
 
