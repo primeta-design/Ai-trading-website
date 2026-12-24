@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=68">
+<link rel="stylesheet" href="assets/style.css?v=69">
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -53,13 +53,14 @@
 <nav id="drawer" class="drawer" aria-label="Boʻlimlar" hidden>
  <div class="dh"><b>AI treyding</b><button id="dclose" class="dclose" type="button" aria-label="Menyuni yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button></div>
  <a data-nav="asosiy" href="#asosiy"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></g></svg><span>Day trade</span><small>Daraja, kirish, foydani qulflash</small></a>
+ <a data-nav="signal" href="#signal" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="3"/></g></svg><span>Signallar<i class="nd" hidden></i></span><small>Robot bergan signallar, yangisi tepada</small></a>
  <a data-nav="bugun" href="#bugun"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><span>Bugun</span><small>Oltin yoʻnalishi va yangiliklar</small></a>
  <p class="dsec">Savdo</p>
  <a data-nav="skalp" href="#skalping"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13.5h6L10 21l9-11.5h-6.5z"/></g></svg><span>Skalping</span><small>Tez signallar jadvali (sinov)</small></a>
  <a data-nav="prognoz" href="#prognoz"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l4-4 4 3"/><path d="M11 14l10-8M11 14l10 5"/><path d="M11 14h10" stroke-dasharray="2.5 3"/></g></svg><span>Prognoz</span><small>Narx zonasi, ehtimollar, aniqlik</small></a>
  <a data-nav="grafik" href="#grafik"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18M17 5v14"/><rect x="4.5" y="7" width="5" height="9" rx="1"/><rect x="14.5" y="9" width="5" height="6" rx="1"/></g></svg><span>Grafik</span><small>Jonli grafik, zonalar, TradingView</small></a>
  <p class="dsec">Natijalar</p>
- <a data-nav="signallar" href="#signallar"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></g></svg><span>Signallar tahlili</span><small>Har signal va uning natijasi</small></a>
+ <a data-nav="signallar" href="#signallar"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></g></svg><span>Signallar tahlili</span><small>Statistika va izohlar</small></a>
  <a data-nav="strategiya" href="#strategiya"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></g></svg><span>Strategiyalar</span><small>Qaysi biri tarixda ishlaydi</small></a>
  <a data-nav="jurnal" href="#jurnal"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h10a3 3 0 0 1 3 3v15H9a3 3 0 0 1-3-3z"/><path d="M6 18a3 3 0 0 1 3-3h10"/><path d="M10 8h5M10 11h3"/></g></svg><span>Jurnal</span><small>Savdolaringiz va mashq</small></a>
  <p class="dsec">Boshqa</p>
@@ -87,6 +88,7 @@
 <section id="v-asosiy" class="band" hidden aria-labelledby="ha">
 <div class="w home">
  <h2 id="ha" class="sr">Day trade</h2>
+ <nav class="ptabs" aria-label="Savdo sahifalari" hidden><a href="#asosiy" aria-current="page">Day trade</a><a href="#skalping">Skalping</a><a href="#signal">Signallar<i class="nd" hidden></i></a></nav>
  <section id="setup" class="card start" hidden aria-labelledby="hsu">
   <div class="fh"><h2 id="hsu" class="h3">Sozlash: 3 qadam</h2><span id="sup" class="mute">0/3</span></div>
   <ol class="setup">
@@ -246,9 +248,18 @@
 </div>
 </section>
 
+<section id="v-signal" class="band" hidden aria-labelledby="hsi">
+<div class="w sgp">
+ <h2 id="hsi" class="sr">Signallar</h2>
+ <nav class="ptabs" aria-label="Savdo sahifalari" hidden><a href="#asosiy">Day trade</a><a href="#skalping">Skalping</a><a href="#signal" aria-current="page">Signallar<i class="nd" hidden></i></a></nav>
+ <div id="sigtab" class="card"></div>
+</div>
+</section>
+
 <section id="v-skalp" class="band" hidden aria-labelledby="hsc">
 <div class="w scp">
  <h2 id="hsc" class="sr">Skalping</h2>
+ <nav class="ptabs" aria-label="Savdo sahifalari" hidden><a href="#asosiy">Day trade</a><a href="#skalping" aria-current="page">Skalping</a><a href="#signal">Signallar<i class="nd" hidden></i></a></nav>
  <div id="scnow" class="card"></div>
  <div id="sctab" class="card"></div>
  <div id="scinfo" class="card">
@@ -309,7 +320,7 @@
 
 <section id="v-signallar" class="band" hidden aria-labelledby="hsg">
  <div class="w">
-  <div class="sgh"><div><h2 id="hsg">Signallar tahlili</h2><p id="sgst" class="mute" aria-live="polite"></p></div><div class="seg sgview" id="sgview" role="group" aria-label="Koʻrinish"><button type="button" data-v="tab" aria-pressed="true">Jadval</button><button type="button" data-v="board" aria-pressed="false">Doska</button><button type="button" data-v="list" aria-pressed="false">Kartalar</button></div></div>
+  <div class="sgh"><div><h2 id="hsg">Signallar tahlili</h2><p id="sgst" class="mute" aria-live="polite"></p><p class="sgsk"><a href="#signal">Faqat signallar roʻyxati</a></p></div><div class="seg sgview" id="sgview" role="group" aria-label="Koʻrinish"><button type="button" data-v="tab" aria-pressed="true">Jadval</button><button type="button" data-v="board" aria-pressed="false">Doska</button><button type="button" data-v="list" aria-pressed="false">Kartalar</button></div></div>
   <div id="sgoff" class="card" hidden><p style="margin:0">Signallar 24/7 serverda yigʻiladi. Sayt Railway serveridan ochilganda shu yerda har bir setap va uning natijasi koʻrinadi.</p></div>
   <div id="sgsum" class="card sgsum"></div>
   <div id="sgdiag"></div>
@@ -324,7 +335,6 @@
     <label class="sgsel"><span class="sr">Davr</span><select id="sgper"><option value="0">Butun davr</option><option value="30">Oxirgi 30 kun</option><option value="7">Oxirgi 7 kun</option></select></label>
    </div>
   </div>
-  <p class="sgsk"><a href="#skalping">Skalping signallari alohida jadvalda</a></p>
   <p id="sgdup" class="sgdup" hidden></p>
   <div id="sgtabw" class="sgtabw"><table class="sgtab"><thead><tr><th scope="col">Vaqt</th><th scope="col">Yoʻnalish</th><th scope="col">Ehtimol</th><th scope="col">Kirish</th><th scope="col">SL</th><th scope="col">Qulf / TP1</th><th scope="col">Nishon</th><th scope="col">Holat</th><th scope="col">Natija</th><th scope="col">Siz</th></tr></thead><tbody id="sgtb"></tbody></table></div>
   <div id="sgboard" class="sgboard" hidden></div>
@@ -698,30 +708,30 @@
 </dialog>
 <div id="toast" role="alert" hidden><div class="tb"><p id="ttm" class="ttm"></p><p id="tt"></p><p id="tts" class="tts" hidden></p></div><button id="tx" class="sm">Yopish</button></div>
 
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=68"></script>
-<script defer src="assets/engine.js?v=68"></script>
-<script defer src="assets/levels.js?v=68"></script>
-<script defer src="assets/scalp.js?v=68"></script>
-<script defer src="assets/trend.js?v=68"></script>
-<script defer src="assets/config.js?v=68"></script>
-<script defer src="assets/lab.js?v=68"></script>
-<script defer src="assets/forecast.js?v=68"></script>
-<script defer src="assets/cd.js?v=68"></script>
-<script src="assets/i18n-dict.js?v=68"></script>
-<script src="assets/i18n.js?v=68"></script>
-<script defer src="assets/ind.js?v=68"></script>
-<script defer src="assets/topdown.js?v=68"></script>
-<script defer src="assets/playbook-data.js?v=68"></script>
-<script defer src="assets/app.js?v=68"></script>
-<script defer src="assets/shell.js?v=68"></script>
-<script defer src="assets/today.js?v=68"></script>
-<script defer src="assets/sig.js?v=68"></script>
-<script defer src="assets/prognoz.js?v=68"></script>
-<script defer src="assets/draw.js?v=68"></script>
-<script defer src="assets/strats.js?v=68"></script>
-<script defer src="assets/goldrep-data.js?v=68"></script>
-<script defer src="assets/goldrep.js?v=68"></script>
-<script defer src="assets/playbook.js?v=68"></script>
-<script defer src="assets/tech.js?v=68"></script>
+<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=69"></script>
+<script defer src="assets/engine.js?v=69"></script>
+<script defer src="assets/levels.js?v=69"></script>
+<script defer src="assets/scalp.js?v=69"></script>
+<script defer src="assets/trend.js?v=69"></script>
+<script defer src="assets/config.js?v=69"></script>
+<script defer src="assets/lab.js?v=69"></script>
+<script defer src="assets/forecast.js?v=69"></script>
+<script defer src="assets/cd.js?v=69"></script>
+<script src="assets/i18n-dict.js?v=69"></script>
+<script src="assets/i18n.js?v=69"></script>
+<script defer src="assets/ind.js?v=69"></script>
+<script defer src="assets/topdown.js?v=69"></script>
+<script defer src="assets/playbook-data.js?v=69"></script>
+<script defer src="assets/app.js?v=69"></script>
+<script defer src="assets/shell.js?v=69"></script>
+<script defer src="assets/today.js?v=69"></script>
+<script defer src="assets/sig.js?v=69"></script>
+<script defer src="assets/prognoz.js?v=69"></script>
+<script defer src="assets/draw.js?v=69"></script>
+<script defer src="assets/strats.js?v=69"></script>
+<script defer src="assets/goldrep-data.js?v=69"></script>
+<script defer src="assets/goldrep.js?v=69"></script>
+<script defer src="assets/playbook.js?v=69"></script>
+<script defer src="assets/tech.js?v=69"></script>
 </body>
 </html>

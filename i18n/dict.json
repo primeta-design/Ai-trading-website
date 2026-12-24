@@ -1511,6 +1511,10 @@
 "Day trade test",
 "Тест Day trade"
 ],
+"Day trade va Skalping bir xil darajalarda signal beradi — faqat bittasiga kiring.": [
+"Day trade and Scalping give signals at the same levels — take only one of the two.",
+"Day trade и Скальпинг дают сигналы на одних и тех же уровнях — входите только в одну сделку."
+],
 "Day trade · iyul–dekabr {0}": [
 "Day trade · July–December {0}",
 "Дейтрейдинг · июль–декабрь {0}"
@@ -1830,6 +1834,10 @@
 "Faqat eng kuchli setapni oling yoki kuting.": [
 "Take only the strongest setup or wait.",
 "Берите только самый сильный сетап или ждите."
+],
+"Faqat signallar roʻyxati": [
+"Only the list of signals",
+"Только список сигналов"
 ],
 "Faqat taklif qilingan emaillar kira oladi.": [
 "Only invited emails can sign in.",
@@ -2295,6 +2303,10 @@
 "All signals",
 "Все сигналы"
 ],
+"Hamma signallar": [
+"All signals",
+"Все сигналы"
+],
 "Hamma sozlama shu qurilmada saqlanadi. Kalitlar faqat Twelve Data va Anthropic serverlariga yuboriladi — begona qurilmada kiritmang.": [
 "All settings are stored on this device. Keys are sent only to Twelve Data and Anthropic servers — don't enter them on someone else's device.",
 "Все настройки хранятся на этом устройстве. Ключи отправляются только на серверы Twelve Data и Anthropic — не вводите их на чужом устройстве."
@@ -2586,6 +2598,10 @@
 "Hozirgi shamning yashil yoki qizil yopilish ehtimoli. Sham vaqti oʻtgani sari prognoz aniqlashadi.": [
 "The chance that the current candle closes green or red. The closer the candle is to its close, the sharper the forecast.",
 "Вероятность, что текущая свеча закроется зелёной или красной. Чем ближе закрытие свечи, тем точнее прогноз."
+],
+"Hozirgi signallar": [
+"Signals now",
+"Сигналы сейчас"
 ],
 "Ikki bosqichli himoya": [
 "Two-step protection",
@@ -5023,6 +5039,10 @@
 "Most families point down, none against.",
 "Большинство групп указывает вниз, против нет."
 ],
+"Oldin berilgan signallar": [
+"Signals given before",
+"Прошлые сигналы"
+],
 "Oldinda qarshi zona": [
 "Opposite zone ahead",
 "Впереди встречная зона"
@@ -5955,6 +5975,10 @@
 "Signals given by the robot",
 "Сигналы, которые дал робот"
 ],
+"Robot bergan signallar, yangisi tepada": [
+"Signals from the robot, newest on top",
+"Сигналы робота, новые сверху"
+],
 "Robot boʻyicha": [
 "By robot",
 "По роботу"
@@ -6234,6 +6258,10 @@
 "Savdo qayta ochildi, kuzatuv davom etadi. Kerak boʻlsa {0} ni tahrirlang.": [
 "The trade is open again and tracking continues. Edit the {0} if needed.",
 "Сделка снова открыта, отслеживание продолжается. При необходимости измените {0}."
+],
+"Savdo sahifalari": [
+"Trading pages",
+"Страницы торговли"
 ],
 "Savdo turi": [
 "Trade type",
@@ -7155,6 +7183,10 @@
 "By default Telegram only gets signals that showed an edge historically (promising or proven). The rest — unclear and weak — are kept on the site. If you turn this on, you get all of them, marked “unclear” or “weak”. In Telegram: /all on or off.",
 "По умолчанию в Telegram приходят только сигналы, у которых в истории было преимущество (перспективные или доказанные). Остальные — неясные и слабые — сохраняются на сайте. Если включить, придут все, с пометкой «неясно» или «слабо». В Telegram: /all on или off."
 ],
+"Statistika va izohlar": [
+"Statistics and explanations",
+"Статистика и пояснения"
+],
 "Statistikani tozalash": [
 "Clear statistics",
 "Очистить статистику"
@@ -7806,6 +7838,10 @@
 "Tur, bal va sessiya boʻyicha": [
 "By type, score and session",
 "По типу, баллу и сессии"
+],
+"Turi": [
+"Type",
+"Тип"
 ],
 "Turi boʻyicha": [
 "By type",
@@ -10640,7 +10676,7 @@
 "запросите новый."
 ],
 "yaqin": [
-"close",
+"near",
 "близко"
 ],
 "yaqin atrofda yoʻq": [
@@ -12302,6 +12338,14 @@
 "{0} {1} ga tegdi: {2}. Zarar rejadagi chegarada qoldi.": [
 "{0} {1} was hit: {2}. The loss stayed within the plan.",
 "Сработал {0} {1}: {2}. Убыток в пределах плана."
+],
+"{0} {1} gacha boʻlgan signallar — eski qoidadan. U oʻchirilgan.": [
+"Signals before {0} {1} came from the old rule. It is switched off.",
+"Сигналы до {0} {1} — по старому правилу. Оно отключено."
+],
+"{0} {1} gacha boʻlgan signallar — eski qoidadan. U zarar bergan va oʻchirilgan.": [
+"Signals before {0} {1} came from the old rule. It lost money and is switched off.",
+"Сигналы до {0} {1} — по старому правилу. Оно приносило убыток и отключено."
 ],
 "{0} {1} gacha narx {2} ehtimol bilan shu zonadan chiqmaydi": [
 "Until {0} {1} price has an {2} chance to stay inside this zone",

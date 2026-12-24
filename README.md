@@ -9,11 +9,12 @@ Faqat **oltin (XAUUSD)** uchun signal: kuchli daraja oldindan, signal, foydani q
 | Sahifa | Nima bor |
 | --- | --- |
 | **Day trade** (birinchi sahifa) | Signal kartasi (keyingi kuchli darajalar yoki «hozir kiring», kirish, SL, qulf, nishon, lot); **«Robot signallari» jadvali** — tepasida keyingi setap yoki yangi signal, pastida robot bergan signallar; signal shartlari, prognoz, kunlik himoya. |
+| **Signallar** | Faqat robot bergan signallar, Day trade va Skalping birga: tepada hozirgilari (ochiq savdo yoki narx kutayotgan order), pastida oldin berilganlari. Tahlil yoʻq. |
 | **Bugun** | Oltinga taʼsir qiladigan (USD) yangiliklar va ssenariylar, kun yoʻnalishi, robotning ochiq savdolari. |
 | **Skalping** (sinov) | Xuddi shu darajalar tezroq chiqish bilan: SL 100 pips, +20 da qulf, eng koʻpi 2 soat; oʻzining «Robot signallari» jadvali. |
 | **Prognoz** | Narx 1/4/24 soatda chiqmaydigan zona, darajaga yetish ehtimoli, sham qanday yopilishi va shu prognozlarning tekshirilgan aniqligi. |
 | **Grafik** | M1–D1 jonli grafik: zona va savdo darajalari, xohlasangiz OB/FVG/likvidlik qatlamlari, indikatorlar, TradingView koʻrinishi. |
-| **Signallar tahlili** | Har signal va natijasi (pips), qoida boʻyicha hisob, «nega 10 pips olib yopib boʻlmaydi». |
+| **Signallar tahlili** | Statistika va izohlar: har signal tafsiloti, qoida boʻyicha hisob, «nega 10 pips olib yopib boʻlmaydi». |
 | **Strategiyalar** | Oltin tadqiqotlari va strategiyalar laboratoriyasi. |
 | **Jurnal** | Savdolaringiz, backtest, mashq, MT5 hisobotini import qilish. |
 | **Sozlama** | Balans, risk, foydani olish rejasi, broker xarajatlari, xabarlar, Telegram, MT5, til. |
@@ -82,6 +83,14 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 ## Maxfiylik
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
+
+## «Signallar» sahifasi (v69)
+
+Foydalanuvchi: «Men aytgandek emas — boshqa yorliqda birorta signal topolmadim». Sabab: «Signallar tahlili» da roʻyxat statistika va izohlar ostida, ekrandan pastda edi; sahifalardagi jadvalda esa «hali signal yoʻq» yozuvi birinchi turardi.
+
+- Yangi sahifa `#signal` va savdo sahifalari tepasida yorliqlar: **Day trade · Skalping · Signallar**. Ochiq signal boʻlsa «Signallar» yonida (menyuda ham) yashil nuqta.
+- Roʻyxat ikki qism: **Hozirgi signallar** — ochiq savdo («hozir kiring» / jonli pips) yoki narx kutayotgan Buy Stop va Sell Stop; **Oldin berilgan signallar** — yangisi tepada, natijasi bilan. Eski (oʻchirilgan) qoida haqida bitta izoh jadval ostida.
+- Karta, jadval va roʻyxatda jonli pips bitta narxdan, spreddan keyin hisoblanadi (`assets/sig.js` → `fresh`).
 
 ## Robot signallari jadvali (v67–v68)
 
@@ -576,7 +585,7 @@ Server nima qiladi: TOPGFLEET kabi kirish (parol, 5 xato → 15 daqiqa blok, Aut
 | `assets/engine.js` | SMC/ICT avto-tahlil dvigateli |
 | `assets/scalp.js` | Skalping dvigateli, ochiq savdoni boshqarish va «keyin nima boʻladi» tahlili |
 | `assets/trend.js` | v63: kuchli darajalar ($100 va 10 kunlik choʻqqi/tub), sokin soatlar, SL/TP, muddat (brauzer va server bir xil kod); v51 dagi trend maʼlumoti |
-| `assets/sig.js` | v67: «Robot signallari» jadvali (Day trade va Skalping), Skalping kartasi va xabarlari |
+| `assets/sig.js` | v67: «Robot signallari» roʻyxati («Signallar», Day trade va Skalping sahifalari), Skalping kartasi va xabarlari |
 | `lib/day.js`, `lib/sc.js`, `lib/keyhist.js` | Day trade va Skalping jadvallari (faqat robot bergan signallar), skalping savdolari; 2024-yildan tarix — fonda, tekshiruv uchun |
 | `assets/goldrep.js`, `assets/goldrep-data.js` | Strategiyalar sahifasidagi «Oltin harakati: yashirin algoritm bormi?» kartasi va uning maʼlumoti (`research/gold/make_card.py` yasaydi) (v47); v48: «Xarajatlaringiz bilan» bloki va «Makro omillar» boʻlimi (`research/macro/` natijasi) |
 | `assets/levels.js` | Daraja xaritasi (Fib qaytish/uzaytma, swing, yaxlit narx, kecha/hafta), signal sabablari va darajalarning tarixiy reaksiya jadvali (v45) |

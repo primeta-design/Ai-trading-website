@@ -1067,14 +1067,23 @@ table.tpt td{white-space:nowrap}#d76 p,#dayhow p.mute{margin:8px 0 0}#d76 table.
 .sct .r{text-align:right}.sct td.r small{max-width:104px;margin-left:auto}.sct .w{display:none}
 .sct tr.op td{background:color-mix(in srgb,var(--buy) 10%,transparent)}.sct tr.nx td{background:var(--zone);color:var(--ink)}.sct tr.nx td:first-child small{color:var(--wink);font-weight:600}.sct tr.nr td{background:light-dark(color-mix(in srgb,var(--cob) 14%,transparent),color-mix(in srgb,var(--cob) 30%,transparent))}
 .sct tr.gh td{padding:12px 4px 6px;border-bottom:0;font-size:13px;line-height:1.45;color:var(--mute)}.sct tr.gh b{font-size:15px;color:var(--ink);white-space:normal}.sct tr.gh .mute b{font-size:13px}.sct tr.gh .mute b.buy{color:var(--buy)}.sct tr.gh .mute b.sell{color:var(--sell)}
-.sct tr.tx td{padding:0 4px 8px;font-size:14px;line-height:1.45}.sct tr.tx b{white-space:normal}.sct tr.old td{opacity:.72}
+.sct tr.tx td{padding:0 4px 8px;font-size:14px;line-height:1.45}.sct tr.tx b{white-space:normal}
 .sct+button,.scw+button{margin-top:10px}
-#dttab,#sctab{gap:4px}#dttab h3,#sctab h3{margin:0}.scp .mw{margin-top:12px}
+#dttab,#sctab,#sigtab{gap:4px}#dttab h3,#sctab h3,#sigtab h3{margin:0}#dttab .kn,#sctab .kn,#sigtab .kn{margin-top:6px}#dttab .sgsk,#sctab .sgsk{margin-top:8px}.scp .mw{margin-top:12px}
 .scp .lvls{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.scb .lzl small{display:grid;justify-items:end;gap:1px;line-height:1.3}.scp .lvls .sub{white-space:nowrap}
-@container (min-width:700px){.sct .w{display:table-cell}.sct .m{display:none}.sct td,.sct th{padding-left:8px;padding-right:8px}.sct tr:not(.gh):not(.tx) small{white-space:nowrap}.sct td.r small{max-width:none}}
-@media(min-width:1000px){.scp{grid-template-columns:minmax(300px,380px) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start}#scnow{grid-column:1;grid-row:1}#sctab{grid-column:2;grid-row:1/3}#scinfo{grid-column:1;grid-row:2}}
+@container (min-width:700px){.sct:not(.al) .w{display:table-cell}.sct:not(.al) small.m{display:none}.sct:not(.al) td,.sct:not(.al) th{padding-left:8px;padding-right:8px}.sct:not(.al) tr:not(.gh):not(.tx) small{white-space:nowrap}.sct:not(.al) td.r small{max-width:none}}
+@container (min-width:820px){.sct.al .w{display:table-cell}.sct.al small.m{display:none}.sct.al td,.sct.al th{padding-left:8px;padding-right:8px}.sct.al .ws{color:var(--wink);font-weight:600}}
+@container (min-width:1060px){.sct.al tr:not(.gh):not(.tx) td{vertical-align:middle;white-space:nowrap}.sct.al small:not(.m),.sct.al time{display:inline}.sct.al b+small,.sct.al td>small:nth-child(n+2),.sct.al td.n small{margin-left:6px}}
+@container (max-width:325px){.sct{font-size:13.5px}.sct small{font-size:12px}.sct td.r b{white-space:normal}}
+@media(min-width:1000px){.scp{grid-template-columns:minmax(300px,380px) minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:start}.scp>.ptabs{grid-column:1/3;grid-row:1}#scnow{grid-column:1;grid-row:2}#sctab{grid-column:2;grid-row:2/4}#scinfo{grid-column:1;grid-row:3}}
 .sgsk{margin:0;font-size:14px}.sgsk a{display:inline-flex;align-items:center;min-height:32px;color:var(--link);font-weight:600}
+/* v69: savdo sahifalari yorligʻi — Day trade · Skalping · Signallar */
+.ptabs{display:flex;gap:4px;padding:4px;border-radius:var(--r);background:var(--zone);width:100%;max-width:480px;box-sizing:border-box}
+.ptabs a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:2px 10px;border-radius:9px;color:var(--mute);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.ptabs a:hover{background:var(--zone2);color:var(--ink)}.ptabs a[aria-current=page]{background:var(--cob);color:#fff}.ptabs a:focus-visible{outline:3px solid var(--link);outline-offset:1px}
+.nd{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:var(--buy);box-shadow:0 0 0 2px #fff8}.drawer .nd{margin-left:8px}
+.sgp{display:grid;gap:14px;align-content:start}@media(min-width:900px){#v-asosiy,#v-skalp,#v-signal{padding-top:20px}}
 /* Day trade: chapda oldingi kartalar, oʻngda jadval; telefonda jadval signal kartasidan keyin. Serversiz nusxada jadval yoʻq — oldingi ikki ustun */
 .apl{display:contents}#dtap.srv .o1{order:1}#dtap.srv .o2{order:2}#dtap.srv .o3{order:3}
-@media(min-width:1000px){#dtap.srv{grid-template-columns:minmax(300px,380px) minmax(0,1fr)}#dtap.srv .apl{display:grid;gap:16px;align-content:start}#dtap.srv #cx2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#dtap.srv{margin-top:0}@media(min-width:1000px){#dtap.srv{grid-template-columns:minmax(300px,380px) minmax(0,1fr)}#dtap.srv .apl{display:grid;gap:16px;align-content:start}#dtap.srv #cx2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:900px) and (max-width:999px){#dtap.srv{grid-template-columns:minmax(0,1fr)}}
