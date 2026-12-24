@@ -10,9 +10,9 @@
  /* «Bir xil qoida, boshqa darajalar» (research/day3y, OANDA 2024-yanvar … 2026-dekabr, kirish keyingi daqiqada, 2.5 pips spreddan keyin): [guruh, savdo, foydada, jami pips] */
  const CF={
   day:{tab:'asosiy',rpc:'day',box:'dtpg',now:'dtnow',tb:'dttab',sm:'dtsum',cap:'day trade',lot:1,
-   G:[['⭐ Kuchli darajalar',215,177,6984],['$100, 24 soat ichida tegilgan',1877,1367,-1653],['$50 darajalar',2338,1694,4349],['3–10 kunlik choʻqqi va tub',372,272,1027],['Tasodifiy kirish',4000,2836,-4553]]},
+   G:[['⭐ Kuchli darajalar',227,187,7564],['$100, 24 soat ichida tegilgan',1877,1367,-1653],['$50 darajalar',2338,1694,4349],['3–10 kunlik choʻqqi va tub',372,272,1027],['Tasodifiy kirish',4000,2836,-4553]]},
   sc:{tab:'skalp',rpc:'scalp',box:'scpg',now:'scnow',tb:'sctab',sm:'scsum',cap:'skalping',lot:1,
-   G:[['⭐ Kuchli darajalar',215,181,5034],['$100, 24 soat ichida tegilgan',1877,1336,195],['$50 darajalar',2338,1658,-7807],['3–10 kunlik choʻqqi va tub',372,271,182],['Tasodifiy kirish',4000,2973,-5186]]}
+   G:[['⭐ Kuchli darajalar',227,191,5069],['$100, 24 soat ichida tegilgan',1877,1336,195],['$50 darajalar',2338,1658,-7807],['3–10 kunlik choʻqqi va tub',372,271,182],['Tasodifiy kirish',4000,2973,-5186]]}
  };
  const PLN={q:[30,10],b:[60,10],p:null},PLT={q:'Tez foyda: +30 → SL +10',b:'Muvozanatli: +60 → SL +10',p:'Sabrli: SL surilmaydi'};
  for(const k in CF)Object.assign(CF[k],{k,v:null,list:[],n:30,f:'all',busy:false,err:'',seen:null,lk:null,bg:0,sk:null});
@@ -65,7 +65,7 @@
   }
   const w=A().minWarn&&p&&A().calcL?A().minWarn(A().calcL(p,p-(o?Math.abs(o.e-o.sl):R/10))):'',nw=key.news&&key.news.t-Date.now()<864e5?key.news:null;
   return `<div class="fh"><p class="mute"><span translate="no">XAUUSD</span> · <span>${C.cap}</span></p>${C.k==='sc'?'<span class="pill pw">sinov</span>':''}</div><p class="gr ${c||''}">${esc(h)}</p><p class="mute">${[].concat(s).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join(' ')}</p>${b}<dl class="lvls">${P.filter(Boolean).map(([a,z,q])=>`<div><dt>${esc(a)}</dt><dd>${esc(z)}</dd>${q?`<dd class="sub">${esc(q)}</dd>`:''}</div>`).join('')}</dl>`
-   +(!o&&key.lv?'<p class="mute kn">Orderni oldindan qoʻysa ham boʻladi. Kuchli yangilik oldidan va juma kechqurun uni oʻchiring.</p>':'')+(nw?`<p class="mute kn"><span>Keyingi kuchli yangilik: ${esc(nw.cur)} ${A().dtU(nw.t)}</span> · <span translate="no">${esc(nw.title)}</span></p>`:'')+(w?`<p class="mw">${esc(w)}</p>`:'');
+   +(!o&&key.lv?'<p class="mute kn">Orderni oldindan qoʻysa ham boʻladi. Kuchli yangilik oldidan va juma kechqurun uni oʻchiring.</p>':'')+(nw?`<p class="mute kn"><span>Keyingi kuchli yangilik: ${esc(nw.cur)} ${A().dtU(nw.t)}</span> · <span translate="no">${esc(nw.title)}</span></p>`:'')+(w?`<p class="warn mw">${esc(w)}</p>`:'');
  }
  /* ---- jadval ---- */
  const MNT={uz:'yanvar fevral mart aprel may iyun iyul avgust sentabr oktabr noyabr dekabr',en:'January February March April May June July August September October November December',ru:'Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'},mname=k=>{const l=window.I18N&&window.I18N.lang||'uz',n=(MNT[l]||MNT.uz).split(' ')[+k.slice(5)-1],y=k.slice(0,4);return l==='uz'?`${y}-yil ${n}`:`${n} ${y}`};
@@ -73,7 +73,7 @@
  function row(C,r){
   const [d,h]=d1(r.t),o=r.st==='open',V=C.v,p=o?(V.open&&V.open.id===r.id?V.open.now:null):r.p;
   return `<tr class="${o?'op':''}"><td><time>${esc(d)}</time><small>${esc(h)}</small>${r.h?'':'<small class="jl">jonli</small>'}</td><td><b class="${cs(r.s)}">${r.s>0?'▲ BUY':'▼ SELL'}</b><small translate="no">${lvl(r.L,r.k)}</small>${kn(r)==='n'?'<small>10 kunlik</small>':''}</td>`
-   +`<td class="n"><b>${fx(r.e)}</b><small class="m">SL ${fx(r.sl)}</small><small class="m">TP ${fx(r.t3)}</small></td><td class="n w">${fx(r.sl)}<small>${Math.round(Math.abs(r.e-r.sl)*10)} pips</small></td><td class="n w">${r.lk==null?'—':`${fx(r.t1)}<small>SL → ${fx(r.lk)}</small>`}</td><td class="n w">${fx(r.t3)}<small>${Math.round(Math.abs(r.t3-r.e)*10)} pips</small></td><td class="n w">${o?'—':`${fx(r.exit)}<small>${dur((r.xt-r.t)/MIN)}</small>`}</td>`
+   +`<td class="n"><b>${fx(r.e)}</b><small class="m">SL ${fx(r.sl)}</small><small class="m">TP ${fx(r.t3)}</small></td><td class="n w">${fx(r.sl)}<small>${Math.round(Math.abs(r.e-r.sl)*10)} pips</small></td><td class="n w">${r.lk==null?'—':`${fx(r.t1)}<small>SL → ${fx(r.lk)}</small>`}</td><td class="n w">${fx(r.t3)}<small>${Math.round(Math.abs(r.t3-r.e)*10)} pips</small></td><td class="n w">${o?'—':`${fx(r.exit)}<small>${dur(Math.floor((r.xt-r.t)/MIN))}</small>`}</td>`
    +`<td class="r"><b class="n ${p==null?'':cl(p)}">${p==null?'—':pf(p)}</b><small>${o?(r.lkd?'foyda qulflangan':'ochiq'):r.res==='lk'&&r.p<=0?'narx sakradi':RES[r.res]||''}</small></td></tr>`;
  }
  const sum=a=>{let n=0,w=0,p=0;for(const r of a)if(r.st==='closed'&&r.p!=null){n++;if(r.p>0)w++;p+=r.p}return{n,w,p}};
@@ -99,7 +99,7 @@
  }
  /* ---- «Strategiyalar» sahifasi: oʻz strategiyamiz va sinab koʻrilgan gʻoyalar (research/day3y: bir xil OANDA narxlari, spreddan keyin) ---- [nom, manba, natija, 1 — ishlatamiz, 2 — faqat taqqoslash] */
  const TST=[
-  ['Yaxlit $100 daraja, 24 soat tegilmagan','Nyu-York Fed tadqiqoti (C. Osler) va oʻz shartimiz',['215 savdo','83% yutuq','oʻrtacha +30 pips'],1],
+  ['Yaxlit $100 daraja, 24 soat tegilmagan','Nyu-York Fed tadqiqoti (C. Osler) va oʻz shartimiz',['227 savdo','83% yutuq','oʻrtacha +31 pips'],1],
   ['10 kunlik choʻqqi yoki tub yorilishi','Donchian, «Toshbaqalar» qoidasi',['104 savdo','76% yutuq','oʻrtacha ≈0 pips']],
   ['$50 darajalar va yaqinda tegilgan $100 darajalar','oʻz sinovimiz',['4,215 savdo','73% yutuq','oʻrtacha +0.6 pips']],
   ['Kun ochilishi diapazonining yorilishi (ORB)','Forex Tester blogi',['2024–2026 da foydali, 2006–2023 da foydasi yoʻq']],

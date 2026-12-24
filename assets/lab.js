@@ -249,11 +249,11 @@ const RND_TR=.44;
 /* v56 rejalari: 10 376 ta tasodifiy kirish (oltin M1, 2024–26, 4 soat chegarasi) — qulfga yetish 1/(1+a) dan biroz kam, sabrli rejada foyda bilan yopilish 37% */
 const RND_PL={q:.94,b:.88,p:.37};
 /* Qulf rejalarida oʻrtacha yutuq pipsda deyarli doimiy (SL ga bogʻliq emas), zarar esa SL ga mutanosib */
-const PL_W={q:35.7,b:68.9,lvq:60,lvb:83};   // lv — KUCHLI signal
+const PL_W={q:35.7,b:68.9,lvq:62,lvb:84};   // lv — KUCHLI signal
 /* Rejalar tarixi pipsda (Sozlama va «Signal qanday ishlaydi» jadvali): n — savdo, g — foyda bilan yopilgan %, avg — har savdoga oʻrtacha, w / l — oʻrtacha yutuq / zarar, m — qulfgacha odatiy vaqt (daqiqa) */
 const PLST={q:{n:1762,g:69.5,avg:2.2,w:36,l:74,m:11},b:{n:1462,g:58.1,avg:5.7,w:69,l:69,m:29},p:{n:1199,g:38.4,avg:8.2,w:149,l:80,m:null}};
 /* v64: KUCHLI signal — 24 soat tegilmagan $100 daraja yorilishi. OANDA S5, 2024-yanvar … 2026-dekabr, xarajat 2.5 pips, yakshanba kechasi va kunlik tanaffussiz; kirish kesilgandan 8 soniya keyin — saytdagi jadval bilan bir xil (research/day3y) */
-const PLSL={q:{n:215,g:83.3,avg:30.4,w:60,l:119,m:3},b:{n:215,g:73.5,avg:30.8,w:83,l:113,m:5},p:{n:215,g:41.4,avg:31,w:247,l:122,m:null}};
+const PLSL={q:{n:227,g:83.3,avg:31.1,w:62,l:119,m:3},b:{n:227,g:73.1,avg:30.8,w:84,l:113,m:5},p:{n:227,g:41.4,avg:30.5,w:247,l:120,m:null}};
 const rand1=r=>{const R0=Math.abs(r.e-r.sl0),a=r.t1!=null&&R0>0?Math.abs(r.t1-r.e)/R0:0;if(r.eng==='trend')return r.pl==='p'?RND_PL.p:RND_PL[r.pl]&&a>0?RND_PL[r.pl]/(1+a):RND_TR;if(!(a>0))return null;const b=r.be!=null?+r.be:(r.mode==='scalp'?1.5:1);return b>0&&b<a?b/((1+b)*a):1/(1+a)};
 const erfc=x=>{const z=Math.abs(x),t=1/(1+.5*z),y=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));return x>=0?y:2-y};
 const pOne=t=>.5*erfc(t/Math.SQRT2);   /* bir tomonlama p: natija tasodifan shunchalik yaxshi chiqish ehtimoli */
@@ -332,9 +332,9 @@ const PRIOR={
  'swing:gold:b':{n:1462,h:793,s:520,R:99.61,Q:2361.63,B:735.5,Rw:653.16,Rl:-553.55},
  'swing:gold:p':{n:1199,h:461,s:626,R:108.85,Q:2874.88,B:443.6,Rw:793.72,Rl:-684.88},
  /* v64 KUCHLI signal ($100 daraja, 24 soat tegilmagan): OANDA S5, 2024–2026, kirish 8 soniya keyin (research/day3y). R — robot hisobidagidek (oʻrta narx, spred 2.5 pips). */
- 'swing:gold:lvq':{n:215,h:178,s:33,R:52.59,Q:238.34,B:158.9,Rw:88.02,Rl:-35.43},
- 'swing:gold:lvb':{n:215,h:157,s:51,R:47.74,Q:303.24,B:124.9,Rw:102.72,Rl:-54.98},
- 'swing:gold:lvp':{n:215,h:89,s:109,R:53.56,Q:562.84,B:79.5,Rw:171.68,Rl:-118.12},
+ 'swing:gold:lvq':{n:227,h:188,s:35,R:56.51,Q:254.08,B:167.61,Rw:93.99,Rl:-37.48},
+ 'swing:gold:lvb':{n:227,h:165,s:55,R:50.77,Q:323.38,B:131.66,Rw:109.85,Rl:-59.08},
+ 'swing:gold:lvp':{n:227,h:93,s:115,R:54.92,Q:586.39,B:83.99,Rw:179.55,Rl:-124.63},
  'swing:gold:trend':{n:1643,h:801,s:688,R:140.91,Q:2113.92,B:722.92,Rw:852.2,Rl:-711.29},   // v51: XAUUSD M5, 2024-mart … 2026-dekabr (research/shorthold), spred $0.25
  'swing:gold:mkt':{n:2899,h:689,s:1374,R:24.5,Q:4594.06,B:726.54,Rw:1402.74,Rl:-1378.24},
  'swing:gold:lim':{n:670,h:230,s:339,R:-13.09,Q:1060.32,B:221.93,Rw:356.44,Rl:-369.53},

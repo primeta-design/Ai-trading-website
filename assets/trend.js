@@ -1,8 +1,8 @@
 /* Oltin strategiyasi (Day trade va Skalping sahifalari, server roboti va testlar uchun bir xil toza funksiyalar: window.TREND).
    v63 — «KUCHLI DARAJALAR», oʻzimizning qoida (tadqiqot: research/day3y; oldingisi: research/rounds):
      daraja — yaxlit $100 (3 500, 3 600 …); kamida 24 soat tegilmagan boʻlsa va narx uni kesib oʻtsa — shu tomonga darhol kirish.
-     Bunday narxlar ortida stop orderlar toʻplanadi; kesilganda narx odatda shu tomonga davom etadi. OANDA 5 soniyalik narxlari, 2024–2026, kesilgandan 8 soniya keyin kirish: 215 savdo,
-     83% foydada, oʻrtacha +30 pips (t 3.4). 2006–2023 da ham (482 savdo) haqiqiy spreddan keyin foydali. 24 soat ichida tegilgan darajada, $50 larda va 3–10 kunlik choʻqqi/tublarda ustunlik yoʻq
+     Bunday narxlar ortida stop orderlar toʻplanadi; kesilganda narx odatda shu tomonga davom etadi. OANDA 5 soniyalik narxlari, 2024–2026, kesilgandan 8 soniya keyin kirish: 227 savdo,
+     83% foydada, oʻrtacha +31 pips (t 3.5). 2006–2023 da ham (482 savdo) haqiqiy spreddan keyin foydali. 24 soat ichida tegilgan darajada, $50 larda va 3–10 kunlik choʻqqi/tublarda ustunlik yoʻq
      (10 kunlik choʻqqi/tub v63 da qoʻshilgan edi; alohida hisoblanganda 104 savdo, 76%, oʻrtacha ≈0 — v64 da oʻchirildi: LVL.days = 0).
      Signal yoʻq: yakshanba kechasi, NY 16:00–18:05 (kunlik tanaffus), juma kechqurun, bayram oldi, kuchli yangilik, keng spred.
    SL = 2×ATR(M15), 50–150 pips. Chiqish — uch rejadan biri (PLAN):

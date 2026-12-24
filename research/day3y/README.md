@@ -4,10 +4,10 @@
 >
 > | 2024–2026, tez reja, 2.5 pips | Savdo | 8 s | 20 s | 30 s | 60 s | 2 daq | 5 daq | Oldindan order |
 > | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-> | **$100, ≥24 soat** | 215 | 83.3%, **+30.4** (t 3.4) | +25.3 | +24.9 | +20.6 | +18.7 | +5.3 | 80.5%, +25.3 (t 2.7) |
+> | **$100, ≥24 soat** (saytdagi yakuniy roʻyxat) | 227 | 83.3%, **+31.1** (t 3.5) | +26.5 | +24.9 | +18.5 | +16.7 | +3.4 | 80.6%, +23.5 (t 2.7) |
 > | 10 kunlik choʻqqi/tub, ≥24 soat | 104 | 76%, −0.1 | +4.4 | +5.2 | −2.8 | +10.5 | — | 77%, +10.6 (t 1.2) |
 >
-> Yillar ($100, 8 s): 2024 — 32 savdo, 81%, +17.5; 2025 — 67, 84%, +39.6; 2026 — 116, 84%, +28.7. BUY 110 savdo 75.5% +26.9; SELL 105 savdo 91.4% +34.1. Eng katta pasayish 785 pips, ketma-ket eng koʻp 3 zarar, 34 oydan 24 tasi foydali, oʻrtacha yutuq +60, zarar −119 pips. Skalping rejasi: 83.3%, +20.0 (30 s: +21.0; 60 s: +14.0), pasayish 303 pips.
+> Yillar ($100, 8 s): 2024 — 36 savdo, 78%, jami +382 pips; 2025 — 71, 85%, +2 668; 2026 — 120, 84%, +4 018. BUY 116 savdo 75%, oʻrtacha +29; SELL 111 savdo 92%, +33. Eng katta pasayish 785 pips, ketma-ket eng koʻp 3 zarar, 34 oydan 22 tasi foydali, oʻrtacha yutuq +62, zarar −119 pips. Rejalar: b 73.1%, +30.8; p 41.4%, +30.5. Skalping rejasi: 220 savdo, 82.3%, +18.7. +10 pips da yopish: 90%, −2.2; +20: 86%, +0.7; +30: 83%, +4.8; +50: 77%, +11.5; +100: 63%, +18.3.
 >
 > Mustaqil davr, 2006–2023 (M5, SL/qulf narxga nisbatan, natija $4 000 dagi pipsga keltirilgan, haqiqiy spred ayirilgan): $100 — 482 savdo: keyingi shamda kirish +11.3 (t 1.8), spred SL ning ≤12% i boʻlsa +15.9 (t 2.1), oldindan order +27.8 (t 4.1, 18 yildan 15 tasi foydali); 10 kunlik — 819 savdo: −1.3 / +4.5 / +17.9. Yaʼni 10 kunlik choʻqqi/tubda ustunlik bor, lekin faqat birinchi soniyalarda va ikki barobar kichik: signal oʻqib qoʻlda kiradigan odam uni ololmaydi.
 >

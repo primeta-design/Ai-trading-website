@@ -96,10 +96,10 @@ Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorag
 
 | 2024-yanvar … 2026-dekabr, kirish kesilgandan 8 soniya keyin | Savdo | Foydada | Oʻrtacha | Jami |
 | --- | --- | --- | --- | --- |
-| Day trade (tez reja) | 215 | 83.3% | +30.4 pips | +6 540 |
-| Skalping (SL 100, +20 → SL +7.5, 2 soat) | 215 | 83.3% | +20.0 pips | +4 300 |
+| Day trade (tez reja) | 227 | 83.3% | +31.1 pips | +7 067 |
+| Skalping (SL 100, +20 → SL +7.5, 2 soat) | 220 | 82.3% | +18.7 pips | +4 113 |
 
-2006–2023 da alohida tekshirilgan (M5, 482 savdo): haqiqiy spreddan keyin ham foydali — keyingi shamda kirilsa +11 pips (hozirgi narxga keltirilgan, t 1.8), oldindan qoʻyilgan order bilan +28 (t 4.1; 18 yildan 15 tasi foydali). Halol tomoni: 100 tadan ≈17 tasi zarar, bitta zarar ikkita oʻrtacha yutuqqa teng, 10 oydan 3 tasi minus, haftasiga ≈2 signal (2026). Tasodifiy kirish ham shu chiqish rejasi bilan 71% yutadi, lekin pul yoʻqotadi — shuning uchun foiz emas, oʻrtacha foyda qaraladi. Tafsilot va rad etilganlar: `research/day3y`.
+2006–2023 da alohida tekshirilgan (M5, 482 savdo): haqiqiy spreddan keyin ham foydali — keyingi shamda kirilsa +11 pips (hozirgi narxga keltirilgan, t 1.8), oldindan qoʻyilgan order bilan +28 (t 4.1; 18 yildan 15 tasi foydali). Halol tomoni: 100 tadan ≈17 tasi zarar, bitta zarar ikkita oʻrtacha yutuqqa teng, har uch oydan bittasi minus (34 oydan 22 tasi foydali), eng katta pasayish 785 pips, haftasiga ≈2 signal (2026: 2.4). Tasodifiy kirish ham shu chiqish rejasi bilan 71% yutadi, lekin pul yoʻqotadi — shuning uchun foiz emas, oʻrtacha foyda qaraladi. Tafsilot va rad etilganlar: `research/day3y`.
 
 **Nima oʻzgardi**
 - **Day trade** (`#asosiy`, oldingi «Oltin signali») va **Skalping** (`#skalping`) bir xil tuzilishda: darajalar narvoni (keyingi BUY/SELL, masofa, order/SL/TP narxi), signallar jadvali (2024-yildan hammasi + jonli), yillar va rejalar boʻyicha natija, qoida. Bozor yopiq, tanaffus, juma, yangilik yoki «daraja yaqin» holati va signallar qachon qaytishi har doim yoziladi.

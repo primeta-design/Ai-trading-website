@@ -1132,4 +1132,4 @@ table.scs td{white-space:nowrap}table.scs th[scope=col]{overflow-wrap:normal;whi
 /* AI sahifasi */
 #v-ai .w>.mute:first-of-type{margin-bottom:14px}
 #sig.demo{border-color:var(--line)}#sig.demo #map,#sig.demo .big,#sig.demo .kv,#sig.demo .sh svg,#sig.demo .ck{opacity:.45;filter:grayscale(.6)}#sig.demo #samp{border:1px solid color-mix(in srgb,var(--warn,#ffcf66) 60%,transparent);font-weight:600}
-
+.scp .mw{margin:0;font-size:14px;line-height:1.45}

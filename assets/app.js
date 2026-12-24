@@ -166,19 +166,19 @@ function accBlock(a){
   +`<p class="acs acw g${a.g}">${accVerdict(a)}</p>`
   +`<details class="acd"><summary>Nega aynan shu foiz?</summary><ul class="acu">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`;
 }
-/* v63: «hammasini +N pips da yopish» va qulf rejalari — bir xil ⭐ signallar, OANDA 2024-yanvar … 2026-dekabr, kirish 8 / 20 / 30 soniya keyin (oʻrtachasi), 2.5 pips xarajat (research/day3y); v64 — faqat $100 darajalar, 215 savdo: [nom, foydada %, har savdoga oʻrtacha pips] */
-const TPX=[['+10 pips da yopish',91,-1.5],['+20 pips da yopish',86,1.1],['+30 pips da yopish',83,5.3],['+50 pips da yopish',77,12.1],['+100 pips da yopish',64,18.8]];
+/* v63: «hammasini +N pips da yopish» va qulf rejalari — bir xil ⭐ signallar, OANDA 2024-yanvar … 2026-dekabr, kirish 8 / 20 / 30 soniya keyin (oʻrtachasi), 2.5 pips xarajat (research/day3y); v64 — faqat $100 darajalar, 227 savdo: [nom, foydada %, har savdoga oʻrtacha pips] */
+const TPX=[['+10 pips da yopish',90,-2.2],['+20 pips da yopish',86,.7],['+30 pips da yopish',83,4.8],['+50 pips da yopish',77,11.5],['+100 pips da yopish',63,18.3]];
 const plRow=(n,g,v,on)=>`<tr${on?' class="on"':''}><th scope="row">${n}</th><td>${Math.round(g)}%</td><td class="${v>0?'buy':v<0?'sell':''}">${v>0?'+':v<0?'−':''}${Math.abs(v).toFixed(1)} pips</td></tr>`;
 const plRows=()=>Object.keys(LAB.PLSL).map(k=>plRow(PLT[k][0],LAB.PLSL[k].g,LAB.PLSL[k].avg,k===planNow())).join('');
 /* daraja kesilgandan qancha keyin kirilsa (shu maʼlumot, tez reja) */
-const LATE=[['8 soniya',83,30.4],['20–30 soniya',83,25.1],['1 daqiqa',85,20.6],['2 daqiqa',80,18.7],['5 daqiqa',77,5.3],['Oldindan qoʻyilgan order',81,25.3]];
+const LATE=[['8 soniya',83,31.1],['20–30 soniya',83,25.7],['1 daqiqa',83,18.5],['2 daqiqa',79,16.7],['5 daqiqa',76,3.4],['Oldindan qoʻyilgan order',81,23.5]];
 const tpTb=(cap,h,rows)=>`<table class="st tpt"><caption>${cap}</caption><thead><tr><th scope="col">${h}</th><th scope="col">Foydada</th><th scope="col">Oʻrtacha</th></tr></thead><tbody>${rows}</tbody></table>`;
 function renderTp(){
  const E=document.querySelectorAll('.tpbox');if(!E.length)return;
- const h=`<p>Har safar +10 pips olib yopsangiz, 100 ta savdodan 91 tasi yutadi. Lekin qolgan 9 tasi oʻrtacha 118 pips yoʻqotadi: 910 − 1062 = −152. Yutuq koʻp, pul esa kamayadi.</p>`
+ const h=`<p>Har safar +10 pips olib yopsangiz, 100 ta savdodan 90 tasi yutadi. Lekin qolgan 10 tasi oʻrtacha 112 pips yoʻqotadi: 900 − 1120 = −220. Yutuq koʻp, pul esa kamayadi.</p>`
   +tpTb('Bir xil ⭐ signallar, har xil chiqish (spreddan keyin)','Chiqish',TPX.map(r=>plRow(...r)).join('')+plRows())
   +'<p>Shuning uchun robot boshqacha qiladi: narx +30 pips ga yetsa, SL +10 pips ga suriladi. 10 pips qulflanadi, qolgani oʻsishda davom etadi: yutuq ulushi bir xil, foyda esa 5 barobar koʻp.</p>'
-  +'<p class="mute">Tarix: OANDA narxlari, 2024–2026-yillar, 215 ta savdo. Kelajakda natija boshqacha boʻlishi mumkin. Moliyaviy maslahat emas.</p>';
+  +'<p class="mute">Tarix: OANDA narxlari, 2024–2026-yillar, 227 ta savdo. Kelajakda natija boshqacha boʻlishi mumkin. Moliyaviy maslahat emas.</p>';
  E.forEach(e=>{e.innerHTML=h});
 }
 function renderLate(){const e=document.querySelector('.dlate');if(e&&!e.innerHTML)e.innerHTML=tpTb('Kirish vaqti va natija','Kesilgandan keyin',LATE.map(r=>plRow(...r)).join(''))+'<p class="mute kn">Tez kirgan yaxshi: har daqiqada foyda kamayadi. 5 daqiqadan keyin kirmang, narxni quvmang.</p>'}
