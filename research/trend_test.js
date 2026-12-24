@@ -2,8 +2,8 @@
 // v56: assets/trend.js (oltin signali: zona, qulf, rejalar) birlik testlari. node research/trend_test.js
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const ctx = { Intl, Math, Date, JSON, console, Float64Array }; ctx.window = ctx; vm.createContext(ctx);
-for (const f of ['engine.js', 'levels.js', 'scalp.js', 'trend.js', 'topdown.js', 'lab.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'assets', f), 'utf8'), ctx);
-const { TREND: T, LAB, TOPD, SCALP } = ctx;
+for (const f of ['engine.js', 'levels.js', 'scalp.js', 'trend.js', 'lab.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'assets', f), 'utf8'), ctx);
+const { TREND: T, LAB, SCALP } = ctx;
 let fail = 0; const ok = (c, m) => { if (!c) { fail++; console.log('FAIL', m); } else console.log('ok  ', m); };
 const near = (a, b, e = 1e-6) => Math.abs(a - b) <= e;
 const NOW = 1797339600;                                   // 2026-12-15 13:00 UTC (seshanba, NY 08:00)
@@ -16,8 +16,8 @@ const M5pb = s => { const b = []; let p = 3800; for (let i = 0; i < 200; i++) { 
 /* M5: koʻtarilish, oxirgi 15 sham sekin pastga — tasdiq shami yoʻq */
 const M5wait = (() => { const b = []; let p = 3800; for (let i = 0; i < 200; i++) { const o = p; p += i < 185 ? .9 : -.3; b.push({ t: NOW - (200 - i) * 300, o, h: Math.max(o, p) + .2, l: Math.min(o, p) - .2, c: p }); } return b; })();
 
-// 1) EMA — topdown.js bilan bir xil
-{ const c = Array.from({ length: 200 }, (_, i) => 100 + Math.sin(i / 7) * 5 + i * .02), a = T.emaArr(c, 20), b = TOPD.ema(c, 20); ok(near(a[199], b[199]) && near(a[60], b[60]), 'EMA topdown.js bilan bir xil'); }
+// 1) EMA — birinchi yopilishdan boshlanadi, k = 2/(p+1)
+{ const c = Array.from({ length: 200 }, (_, i) => 100 + Math.sin(i / 7) * 5 + i * .02), a = T.emaArr(c, 20), b = [c[0]]; for (let i = 1; i < 200; i++) b.push(b[i - 1] + (c[i] - b[i - 1]) * 2 / 21); ok(near(a[199], b[199]) && near(a[60], b[60]), 'EMA rekurrent formula bilan bir xil'); }
 // 2) RSI: faqat oʻsish → 100, faqat tushish → 0
 { const up = Array.from({ length: 60 }, (_, i) => 100 + i); ok(T.rsiArr(up, 14)[59] > 99.9, 'RSI oʻsishda ≈100'); ok(T.rsiArr(up.slice().reverse(), 14)[59] < .1, 'RSI tushishda ≈0'); }
 // 3) tugagan shamlar va tendensiya

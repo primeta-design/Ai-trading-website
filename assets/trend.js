@@ -4,6 +4,7 @@
      Bunday narxlar ortida stop orderlar toʻplanadi; kesilganda narx odatda shu tomonga davom etadi. OANDA 5 soniyalik narxlari, 2024–2026, kesilgandan 8 soniya keyin kirish: 227 savdo,
      83% foydada, oʻrtacha +31 pips (t 3.5). 2006–2023 da ham (482 savdo) haqiqiy spreddan keyin foydali. 24 soat ichida tegilgan darajada, $50 larda va 3–10 kunlik choʻqqi/tublarda ustunlik yoʻq
      (10 kunlik choʻqqi/tub v63 da qoʻshilgan edi; alohida hisoblanganda 104 savdo, 76%, oʻrtacha ≈0 — v64 da oʻchirildi: LVL.days = 0).
+     v71: signaldan oldin daraja 5 strategiya bilan tekshiriladi (assets/zone.js: trend, SMC, ICT, Fibonachchi, eski High/Low); kamida 3 tasi rozi boʻlmasa — signal yoʻq.
      Signal yoʻq: yakshanba kechasi, NY 16:00–18:05 (kunlik tanaffus), juma kechqurun, bayram oldi, kuchli yangilik, keng spred.
    SL = 2×ATR(M15), 50–150 pips. Chiqish — uch rejadan biri (PLAN):
      q (tez foyda, sukut) — narx +30 pips yurishi bilan SL kirishdan +10 pips ga suriladi: foyda qulflanadi;
@@ -90,7 +91,7 @@
  const emaArr = (c, p) => { const o = new Float64Array(c.length), k = 2 / (p + 1); let e = c.length ? c[0] : 0; for (let i = 0; i < c.length; i++) { e = i ? c[i] * k + e * (1 - k) : c[0]; o[i] = e; } return o; };
  const rsiArr = (c, p) => { const n = c.length, o = new Float64Array(n).fill(50); let g = 0, l = 0; for (let i = 1; i < n; i++) { const d = c[i] - c[i - 1]; g += (Math.max(d, 0) - g) / p; l += (Math.max(-d, 0) - l) / p; o[i] = l > 0 ? 100 - 100 / (1 + g / l) : g > 0 ? 100 : 50; } return o; };
  const done = (B, sec, now) => { let n = B ? B.length : 0; while (n > 0 && B[n - 1].t + sec > now) n--; return n; };   // tugagan shamlar soni
- /* Bitta taymfreym tendensiyasi (topdown.js bilan bir xil): +1 / −1 / 0 (maʼlumot kam) */
+ /* Bitta taymfreym tendensiyasi (EMA 20/50, tugagan shamlar): +1 / −1 / 0 (maʼlumot kam) */
  function dirOf(B, sec, now) { const n = done(B, sec, now); if (n < 61) return 0; const c = new Array(n); for (let i = 0; i < n; i++) c[i] = B[i].c; const d = emaArr(c, 20)[n - 1] - emaArr(c, 50)[n - 1]; return d > 0 ? 1 : d < 0 ? -1 : 0; }
  /* ATR(14, M15) — oxirgi 14 ta tugagan sham haqiqiy diapazoni oʻrtachasi */
  function atr15(M, now) { const n = done(M, SEC.M15, now); if (n < 16) return 0; let s = 0; for (let k = n - 14; k < n; k++) { const x = M[k], p = M[k - 1]; s += Math.max(x.h - x.l, Math.abs(x.h - p.c), Math.abs(x.l - p.c)); } return s / 14; }
@@ -170,12 +171,13 @@
   let sc = 30 + W.reduce((a, [k, , w]) => a + (c[k].ok ? w : 0), 0); if (o.gate) sc = Math.min(sc, 50);
   return { sc, c, gate: o.gate || null, v: 3 };
  }
- /* KUCHLI signal shartlari (sayt roʻyxati). A — signal yoki kutilayotgan daraja: {L, fresh, age, brk — narx kesib oʻtdi, cost, news, closed} */
- const WL = [['lv', 'Kuchli daraja: yaxlit $100', 20], ['age', '24 soatdan beri tegilmagan', 15], ['brk', 'Narx darajani kesib oʻtdi', 20], ['cost', 'Spred SL ning 12% idan kam', 5], ['kz', 'Kill zone vaqti', 0]];
+ /* KUCHLI signal shartlari (sayt roʻyxati). A — signal yoki kutilayotgan daraja: {L, fresh, age, brk — narx kesib oʻtdi, cost, z — daraja tekshiruvi (zone.js), news, closed} */
+ const WL = [['lv', 'Kuchli daraja: yaxlit $100', 15], ['age', '24 soatdan beri tegilmagan', 10], ['zn', 'Daraja tekshiruvi: 5 strategiyadan kamida 3 tasi rozi', 10], ['brk', 'Narx darajani kesib oʻtdi', 20], ['cost', 'Spred SL ning 12% idan kam', 5], ['kz', 'Kill zone vaqti', 0]];
  function lvScore(A, o) {
-  o = o || {}; const h = A.age > 0 ? Math.floor(A.age / 3600) : 0, tx = h >= 48 ? `${Math.floor(h / 24)} kundan beri tegilmagan` : `${h} soatdan beri tegilmagan`;
-  const c = { lv: ck(true, `${A.s > 0 ? 'BUY' : 'SELL'}: ${o.fmt ? o.fmt(A.L) : A.L}`), age: ck(A.fresh !== false, A.age > 0 ? tx : ''), brk: A.brk ? ck(true, 'Signal berildi') : { ok: false, na: true, note: 'Narx darajaga yetishi kutilmoqda' }, cost: A.cost > 0 ? ck(A.cost <= LVL.cost, `Spred SL ning ${(A.cost * 100).toFixed(1)}% i`) : { ok: false, na: true, note: '' }, kz: ck(o.kz && o.kz.kz, o.kz ? o.kz.label : '') };
-  return { sc: A.brk ? K.score : 30 + WL.reduce((a, [k, , w]) => a + (c[k].ok || (k === 'cost' && c[k].na) ? w : 0), 0), c, gate: null, v: 3 };   // kutishda 70 — narx darajaga yetmagan, signal — 90
+  o = o || {}; const zp = !!A.z && (G.ZONE ? G.ZONE.pass(A.z) : A.z.n >= 3), h = A.age > 0 ? Math.floor(A.age / 3600) : 0, tx = h >= 48 ? `${Math.floor(h / 24)} kundan beri tegilmagan` : `${h} soatdan beri tegilmagan`;
+  const c = { lv: ck(true, `${A.s > 0 ? 'BUY' : 'SELL'}: ${o.fmt ? o.fmt(A.L) : A.L}`), age: ck(A.fresh !== false, A.age > 0 ? tx : ''), zn: A.z ? ck(zp, `5 tadan ${A.z.n} tasi rozi`) : { ok: false, na: true, note: '' }, brk: A.brk ? ck(true, 'Signal berildi') : { ok: false, na: true, note: 'Narx darajaga yetishi kutilmoqda' }, cost: A.cost > 0 ? ck(A.cost <= LVL.cost, `Spred SL ning ${(A.cost * 100).toFixed(1)}% i`) : { ok: false, na: true, note: '' }, kz: ck(o.kz && o.kz.kz, o.kz ? o.kz.label : '') };
+  const sc = A.brk ? K.score : 30 + WL.reduce((a, [k, , w]) => a + (c[k].ok || ((k === 'cost' || k === 'zn') && c[k].na) ? w : 0), 0);
+  return { sc: A.brk || !A.z || zp ? sc : Math.min(sc, 50), c, gate: null, v: 3 };   // kutishda 70 — narx darajaga yetmagan, 50 — tekshiruvdan oʻtmagan (kuchsiz) daraja, signal — 90
  }
  /* Har vaqt uchun tendensiya (backtest): tugagan sham vaqti → ±1/0. t gacha yopilgan oxirgi shamniki qaytadi */
  function dirSeries(B, sec) { const c = B.map(x => x.c), a = emaArr(c, 20), b = emaArr(c, 50), n = B.length; return t => { let lo = 0, hi = n; while (lo < hi) { const m = (lo + hi) >> 1; if (B[m].t + sec <= t) lo = m + 1; else hi = m; } return lo >= 61 ? Math.sign(a[lo - 1] - b[lo - 1]) : 0; }; }

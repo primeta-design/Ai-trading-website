@@ -13,7 +13,9 @@
  /* «hozir kiring» — kartadagi bilan bir xil: Day 3 daqiqa, skalping 1 daqiqa (kech kirilsa ustunlik kamayadi); «yangi» belgisi — 5 daqiqa */
  const isNew=r=>r.st==='open'&&!r.lkd&&Date.now()-r.t<5*MIN,canIn=(C,r)=>isNew(r)&&Date.now()-r.t<(C.k==='sc'?1:3)*MIN,sum=a=>{let n=0,w=0,p=0;for(const r of a)if(r.st==='closed'&&r.p!=null){n++;if(r.p>0)w++;p+=r.p}return{n,w,p}};
 
- /* ---- hozirgi holat: [sarlavha, gaplar, rang, yangi signal toʻxtatilganmi] ---- */
+ /* v71: daraja tekshiruvi (assets/zone.js) — nechta strategiya rozi: 3 va undan koʻp — tasdiqlangan */
+ const pass=z=>!!z&&window.ZONE.pass(z),zk=z=>z?`<small class="zk ${pass(z)?'ok':'no'}"><span translate="no">${pass(z)?'✓':'✗'} ${z.n}/5</span></small>`:'',skipTxt=k=>k.n==null?'Tekshiruv uchun maʼlumot yetmadi.':`5 strategiyadan faqat ${k.n} tasi rozi edi — robot oʻtkazib yubordi.`;
+ /* ---- hozirgi holat: [sarlavha, gaplar, rang, yangi signal toʻxtatilganmi, hozirgina kuchsiz daraja oʻtkazib yuborildimi] ---- */
  function head(C,v){
   const key=v.key||{},st=key.stop||{k:'data'},o=v.open,q=key.lv,u=t=>t?A().dtU(t):'';
   if(o){const nw=canIn(C,{...o,st:'open'}),sl=o.slNow!=null?o.slNow:o.sl,g=C.k==='sc'?5:10;
@@ -22,9 +24,10 @@
   if(['sun','brk','off'].includes(st.k))return[st.until?`Tanaffus — ${u(st.until)} gacha`:'Hozir yangi signal yoʻq',[st.k==='sun'?'Yakshanba kechasi bozor sust.':st.k==='brk'?'Kunlik tanaffus vaqti.':/^Juma/.test(st.t||'')?'Juma kechqurun yangi signal berilmaydi.':'Bayram oldidan yangi signal berilmaydi.','Hozir order qoʻymang.'],'',1];
   if(st.k==='news')return['Yangilik vaqti — hozir kirmang',[`${st.cur} yangiligi ${hm(st.t)} da.`,`Signallar ${hm(st.until)} dan keyin.`],'',1];
   if(st.k==='data'||key.p==null)return['Narx kutilmoqda','Server jonli narxni hozircha olmadi.','',1];
+  const k=key.skip;if(k&&Date.now()-k.at<15*MIN)return[`${L(k.L)} kesildi, lekin signal yoʻq`,[skipTxt(k),'Keyingi darajani kuting.'],'',0,1];   // v71: daraja tekshiruvdan oʻtmadi
   const n=q&&[q.u[0]&&{...q.u[0],s:1},q.d[0]&&{...q.d[0],s:-1}].filter(Boolean).sort((a,b)=>a.d-b.d)[0];
   if(!n)return['Hozir kuchli daraja yoʻq','Yaqin darajalarga oxirgi 24 soatda tegilgan. Kuting.','',0];
-  return[...A().waitTxt(n.s,L(n.L),n.d,fx(n.px!=null?n.px:n.L+n.s*.1)),'',0];
+  return[...A().waitTxt(n.s,L(n.L),n.d,fx(n.px!=null?n.px:n.L+n.s*.1),n.z),'',0];
  }
  const say=s=>[].concat(s).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join(' ');
 
@@ -35,15 +38,15 @@
  }
  /* ---- roʻyxat ---- */
  const TY={day:'Day trade',sc:'Skalping'},OFF=/^(closed|off|sun|brk|news|data)$/,ALL={n:30,old:false},live=C=>{const t=A().S&&A().S.tab;return t===C.tab||t==='signal'};
- const slTp=(sl,t3)=>`<small class="m">SL ${fx(sl)}</small><small class="m">TP ${fx(t3)}</small>`,nm=(s,l)=>`<b class="${cs(s)}">${s>0?'▲ BUY':'▼ SELL'}</b>${l==null?'':`<small translate="no">${L(l)}</small>`}`;
+ const slTp=(sl,t3)=>`<small class="m">SL ${fx(sl)}</small><small class="m">TP ${fx(t3)}</small>`,nm=(s,l,z)=>`<b class="${cs(s)}">${s>0?'▲ BUY':'▼ SELL'}</b>${l==null?'':`<small translate="no">${L(l)}</small>`}${zk(z)}`;
  /* ikki xil koʻrinish: Day trade / Skalping sahifasida — hamma narx (qulf, chiqish), «Signallar» sahifasida (al) — bitta qator: tur, kirish, SL, nishon, holat, natija */
  const tds=(C,al,o)=>al
-  ?`<td class="w">${TY[C.k]}</td><td>${nm(o.s,o.L)}<small class="m">${TY[C.k]}</small></td><td class="n"><b>${fx(o.e)}</b>${o.od?`<small>${o.od}</small>`:''}${slTp(o.sl,o.t3)}</td><td class="n w">${fx(o.sl)}<small>${pp(o.e,o.sl)} pips</small></td><td class="n w">${fx(o.t3)}<small>${pp(o.t3,o.e)} pips</small></td><td class="w ${o.sc||''}">${o.st}</td><td class="r"><b class="n ${o.c||''}">${o.p}</b><small class="m">${o.st}</small></td>`
-  :`<td>${nm(o.s,o.L)}</td><td class="n"><b>${fx(o.e)}</b>${o.od?`<small>${o.od}</small>`:''}${slTp(o.sl,o.t3)}</td><td class="n w">${fx(o.sl)}<small>${pp(o.e,o.sl)} pips</small></td><td class="n w">${o.lk==null?'—':`${fx(o.t1)}<small>SL → ${fx(o.lk)}</small>`}</td><td class="n w">${fx(o.t3)}<small>${pp(o.t3,o.e)} pips</small></td><td class="n w">${o.x||'—'}</td><td class="r"><b class="n ${o.c||''}">${o.p}</b><small>${o.w||o.st}</small></td>`;
+  ?`<td class="w">${TY[C.k]}</td><td>${nm(o.s,o.L,o.z)}<small class="m">${TY[C.k]}</small></td><td class="n"><b>${fx(o.e)}</b>${o.od?`<small>${o.od}</small>`:''}${slTp(o.sl,o.t3)}</td><td class="n w">${fx(o.sl)}<small>${pp(o.e,o.sl)} pips</small></td><td class="n w">${fx(o.t3)}<small>${pp(o.t3,o.e)} pips</small></td><td class="w ${o.sc||''}">${o.st}</td><td class="r"><b class="n ${o.c||''}">${o.p}</b><small class="m">${o.st}</small></td>`
+  :`<td>${nm(o.s,o.L,o.z)}</td><td class="n"><b>${fx(o.e)}</b>${o.od?`<small>${o.od}</small>`:''}${slTp(o.sl,o.t3)}</td><td class="n w">${fx(o.sl)}<small>${pp(o.e,o.sl)} pips</small></td><td class="n w">${o.lk==null?'—':`${fx(o.t1)}<small>SL → ${fx(o.lk)}</small>`}</td><td class="n w">${fx(o.t3)}<small>${pp(o.t3,o.e)} pips</small></td><td class="n w">${o.x||'—'}</td><td class="r"><b class="n ${o.c||''}">${o.p}</b><small>${o.w||o.st}</small></td>`;
  /* narx kutayotgan order: narx darajani kesib oʻtsa, savdo shu narxlarda ochiladi */
  function waitRow(C,x,s,off,al){
-  const sc=C.k==='sc',e=x.px,sl=sc?e-s*10:x.sl,t3=sc?e+s*30:x.tp,nr=!off&&x.d<=100,st=off?'pauza':nr?'yaqin':'kutilmoqda';if(sl==null||t3==null)return'';
-  return `<tr class="nx${nr?' nr':''}"><td><small>${al?off?'—':'hozir':st}</small></td>${tds(C,al,{s,L:x.L,e,sl,t3,t1:sc?e+s*2:x.t1,lk:sc?e+s*.75:x.lk,od:s>0?'Buy Stop':'Sell Stop',st,sc:'ws',w:'hali yetmadi',p:`yana ${L(x.d)} pips`})}</tr>`;
+  const sc=C.k==='sc',e=x.px,sl=sc?e-s*10:x.sl,t3=sc?e+s*30:x.tp,wk=!!x.z&&!pass(x.z),nr=!off&&!wk&&x.d<=100,st=off?'pauza':wk?'kuchsiz':nr?'yaqin':'kutilmoqda';if(sl==null||t3==null)return'';
+  return `<tr class="nx${nr?' nr':''}${wk&&!off?' wk':''}"><td><small>${al?off?'—':'hozir':st}</small></td>${tds(C,al,{s,L:x.L,z:x.z,e,sl,t3,t1:sc?e+s*2:x.t1,lk:sc?e+s*.75:x.lk,od:s>0?'Buy Stop':'Sell Stop',st,sc:'ws',w:wk&&!off?'order qoʻymang':'hali yetmadi',p:`yana ${L(x.d)} pips`})}</tr>`;
  }
  function row(C,r,al){
   const [d,h]=d1(r.t),o=r.st==='open',V=C.f,p=o?(V.open&&V.open.id===r.id?V.open.now:null):r.p,nw=isNew(r);
@@ -60,11 +63,13 @@
   const far=x=>Math.abs(x.L-(key.p||x.L));O.sort((a,b)=>b[1].t-a[1].t);W.sort((a,b)=>far(a[1])-far(b[1]));G.sort((a,b)=>b[1].t-a[1].t);
   const [h,s]=head(R[0],{...v,open:null}),X=G.filter(x=>!x[1].o),Y=G.filter(x=>x[1].o),k=sum(X.map(x=>x[1])),e=sum(Y.map(x=>x[1])),n=al?ALL.n:6;
   const res=q=>q.n?`<span>${q.n} savdodan ${q.w} tasi foydada</span> · <b class="${cl(q.p)}">${pf(q.p)}</b>`:'';
-  const gh=(t,x)=>`<tr class="gh"><td colspan="8"><b>${t}</b>${x?` <span class="mute">${x}</span>`:''}</td></tr>`,tx=t=>`<tr class="tx"><td colspan="8">${t}</td></tr>`;
+  const gh=(t,x)=>`<tr class="gh"><td colspan="8"><b>${t}</b>${x?` <span class="mute">${x}</span>`:''}</td></tr>`,tx=(t,c)=>`<tr class="tx${c||''}"><td colspan="8">${t}</td></tr>`;
   const b=gh('Hozirgi signallar')+(!O.length&&(off||!W.length)?tx(`<b>${esc(h)}</b> <span class="mute">${say(s)}</span>`):'')+O.map(([C,r])=>row(C,r,al)).join('')+W.map(([C,x,z])=>waitRow(C,x,z,off,al)).join('')
+   +(key.skip?tx(`<b class="${cs(key.skip.s)}">${side(key.skip.s)} <span translate="no">${L(key.skip.L)}</span></b> <span class="mute"><span>${esc(A().dtU(key.skip.at))} da kesildi — signal berilmadi.</span> <span>${skipTxt(key.skip)}</span></span>`,' sk'):'')
    +gh('Oldin berilgan signallar',res(k))+(X.length?X.slice(0,n).map(([C,r])=>row(C,r,al)).join(''):tx(`<span class="mute">${say(O.length?['Hali yopilgan signal yoʻq.']:[v.start?`Yangi strategiya ${A().dtU(v.start)} dan ishlayapti, hali signal bermadi.`:'Hali signal yoʻq.','Oʻrtacha haftasiga ≈2 ta signal boʻladi.'])}</span>`))
    +(Y.length?gh('Eski strategiya — oʻchirilgan',res(e)+` <button type="button" class="sm" data-sgold="1" aria-expanded="${ALL.old}">${ALL.old?'Yashirish':'Koʻrsatish'}</button>`)+(ALL.old?Y.slice(0,al?ALL.n:12).map(([C,r])=>row(C,r,al)).join(''):''):'');
-  if(W.length&&!off)F.push('Orderni oldindan qoʻysa ham boʻladi. Kuchli yangilik oldidan va juma kechqurun uni oʻchiring.');
+  if(W.some(x=>!x[1].z||pass(x[1].z))&&!off)F.push('Orderni oldindan qoʻysa ham boʻladi. Kuchli yangilik oldidan va juma kechqurun uni oʻchiring.');
+  if(W.some(x=>x[1].z)||[...O,...X].some(x=>x[1].z))F.push('✓ 4/5 — daraja tekshiruvi: 5 strategiyadan nechtasi rozi (trend, SMC, ICT, Fibonachchi, eski High/Low). Signal uchun kamida 3 tasi kerak.');
   if(al)F.push('Day trade va Skalping bir xil darajalarda signal beradi — faqat bittasiga kiring.');
   return `<div class="fh"><h3>Robot signallari</h3><span class="pill ${off?'pw':'on'}">${off?'pauza':'robot kuzatmoqda'}</span></div>`
    +`<div class="scw"><table class="sct${al?' al':''}"><thead><tr>${HD[al?'al':'pg'].map(([t,c])=>`<th scope="col"${c?` class="${c}"`:''}>${t}</th>`).join('')}</tr></thead><tbody>${b}</tbody></table></div>`

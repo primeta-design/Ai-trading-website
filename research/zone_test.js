@@ -1,0 +1,31 @@
+'use strict';
+// v71: daraja tekshiruvi (assets/zone.js) — birlik testlari. node research/zone_test.js
+const { ZONE, SMC, LV, TREND } = require('../lib/brain').loadLibs();
+let ok = 0, bad = 0; const T = (n, c, x) => { if (c) ok++; else { bad++; console.log('XATO', n, x === undefined ? '' : JSON.stringify(x)); } };
+let sd = 7; const rnd = () => { sd = (sd + 0x6D2B79F5) | 0; let t = Math.imul(sd ^ (sd >>> 15), 1 | sd); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const T0 = Date.UTC(2026, 5, 1) / 1e3, agg = (M, sec) => { const o = []; for (const b of M) { const g = Math.floor(b.t / sec) * sec, c = o[o.length - 1]; if (!c || c.t !== g) o.push({ ...b, t: g }); else { c.h = Math.max(c.h, b.h); c.l = Math.min(c.l, b.l); c.c = b.c; } } return o; };
+/* f(i) — i-M15 shamining yopilishi (tebranish bilan); H1, H4, D1 shundan yigʻiladi */
+const mk = (n, f, w = 1) => { const M = []; let p = f(0); for (let i = 0; i < n; i++) { const o = p, c = f(i); p = c; M.push({ t: T0 + i * 900, o, h: Math.max(o, c) + rnd() * w, l: Math.min(o, c) - rnd() * w, c }); } return { M15: M, H1: agg(M, 3600), H4: agg(M, 14400), D1: agg(M, 86400) }; };
+const N = 90 * 96, end = B => B.M15[B.M15.length - 1].t + 900, walk = (() => { let p = 3600; const a = []; for (let i = 0; i < N; i++) { p += (rnd() - .5) * 8; a.push(p); } return a; })();
+const R = mk(N, i => walk[i]), now = end(R), px = R.M15[N - 1].c;
+// 1) tarix yetmasa — null
+T('tarix yetmasa — tekshirib boʻlmaydi', ZONE.check({ M15: R.M15.slice(-150), H1: R.H1, H4: R.H4, D1: R.D1 }, 1, 3700, now) === null && ZONE.check({ M15: R.M15, H1: R.H1, H4: R.H4, D1: R.D1.slice(-50) }, 1, 3700, now) === null && ZONE.check(null, 1, 3700, now) === null && ZONE.check({}, 1, 3700, now) === null);
+T('null — oʻtmadi', ZONE.pass(null) === false && ZONE.pass(undefined) === false && [0, 1, 2].every(n => !ZONE.pass({ n })) && [3, 4, 5].every(n => ZONE.pass({ n })));
+// 2) tuzilishi: n — rozi strategiyalar soni; uch belgili strategiya kamida 2 tasi bilan rozi
+{ let e = 0; for (let L = px - 120; L < px + 120; L += 3) for (const s of [1, -1]) { const z = ZONE.check(R, s, L, now), q = a => +(a[0] + a[1] + a[2] >= 2); if (!z || z.ok.length !== 5 || z.n !== z.ok.reduce((a, b) => a + b, 0) || z.ok[0] !== q(z.tr) || z.ok[1] !== q(z.smc) || z.ok[2] !== q(z.ict) || z.ok[3] !== +!!z.fib || z.ok[4] !== +!!z.snr) e++; } T('n va ok belgilari bir-biriga mos', e === 0, e); }
+// 3) kelajakka qaramaydi: keyingi shamlar qoʻshilsa ham, shakllanayotgan sham oʻzgarsa ham natija bir xil
+{ const t = R.M15[N - 700].t + 400, C = k => ({ M15: R.M15.filter(b => b.t <= t + k), H1: R.H1.filter(b => b.t <= t + k), H4: R.H4.filter(b => b.t <= t + k), D1: R.D1.filter(b => b.t <= t + k) }), p = R.M15[N - 700].o; let e = 0;
+  for (const L of [p + 3, p + 11, p + 27, p + 60]) for (const s of [1, -1]) { const a = JSON.stringify(ZONE.check(C(0), s, L, t)), b = JSON.stringify(ZONE.check(R, s, L, t)), F = C(0); for (const k in F) { F[k] = F[k].slice(); const x = F[k][F[k].length - 1]; F[k][F[k].length - 1] = { ...x, h: x.h + 500, l: x.l - 500, c: x.c + 300 }; } if (a !== b || a !== JSON.stringify(ZONE.check(F, s, L, t))) e++; } T('kelajak va shakllanayotgan sham natijaga taʼsir qilmaydi', e === 0, e); }
+// 4) trend: barqaror oʻsishda BUY uchun 3/3, SELL uchun 0/3; tushishda aksi
+{ const U = mk(N, i => 3000 + i * .08 + Math.sin(i / 25) * 12), D = mk(N, i => 4200 - i * .08 + Math.sin(i / 25) * 12), a = ZONE.check(U, 1, U.M15[N - 1].c + 5, end(U)), b = ZONE.check(U, -1, U.M15[N - 1].c - 5, end(U)), c = ZONE.check(D, -1, D.M15[N - 1].c - 5, end(D)); T('trend belgisi yoʻnalishga mos', a.tr.join('') === '111' && a.ok[0] === 1 && b.tr.join('') === '000' && b.ok[0] === 0 && c.tr.join('') === '111', [a.tr, b.tr, c.tr]);
+  T('trend — TREND.dirOf bilan bir xil', [['D1', 86400], ['H4', 14400], ['H1', 3600]].every(([k, s], i) => (TREND.dirOf(R[k].slice(-(k === 'D1' ? 120 : k === 'H4' ? 260 : 400)), s, now) === 1 ? 1 : 0) === ZONE.check(R, 1, px + 9, now).tr[i])); }
+// 5) Fibonachchi va eski High/Low: daraja xaritasidagi chiziq ustida — bor, uzoqda — yoʻq
+{ const cutN = (B, k) => B.slice(-k), map = LV.build(cutN(R.M15, 400), cutN(R.H1, 400), cutN(R.H4, 260)), fb = map.levels.filter(x => /^fib/.test(x.k)), sw = map.levels.filter(x => x.k === 'swing'), pd = map.levels.find(x => x.r === 'PDH'), far = Math.max(...map.levels.filter(x => x.k !== 'round').map(x => x.p)) + 50;
+  T('Fibonachchi chizigʻi ustidagi daraja', fb.length > 0 && fb.slice(0, 20).every(x => ZONE.check(R, 1, x.p, now).ok[3] === 1), fb.length); T('nomi: nisbat va taymfreym', /^\d(\.\d+)? · H[14]$/.test(ZONE.check(R, 1, fb[0].p, now).fib), ZONE.check(R, 1, fb[0].p, now).fib);
+  T('swing va kechagi High ustidagi daraja', sw.length > 0 && sw.slice(-20).every(x => ZONE.check(R, 1, x.p, now).ok[4] === 1) && ZONE.check(R, 1, pd.p, now).snr !== '', [sw.length, pd.p]); const z = ZONE.check(R, 1, far, now); T('chiziq yoʻq joyda — ikkalasi ham yoʻq', z.ok[3] === 0 && z.ok[4] === 0 && z.fib === '' && z.snr === '', z); }
+// 6) SMC va ICT belgilari dvigatel (engine.js) bilan bir xil
+{ const m = R.M15.slice(-400), h = R.H1.slice(-400), Pm = SMC.pivots(m, 3), Ph = SMC.pivots(h, 3), S = SMC.structure(h, Ph, 3), Sm = SMC.structure(m, Pm, 3); let e = 0;
+  for (const s of [1, -1]) { const z = ZONE.check(R, s, px + s * 9, now); if (z.smc[0] !== +(S.tr === s) || z.smc[1] !== +Sm.ev.some(x => x.dir === s && 399 - x.i <= 16) || z.ict[1] !== +!!SMC.findSweep(m, Pm, s, 398, 48)) e++; } T('tuzilma, BOS va sweep — SMC funksiyalari bilan bir xil', e === 0, e); }
+// 7) bir marta tayyorlab, bir nechta darajani tekshirish — alohida hisob bilan bir xil; manba shamlar oʻzgarmaydi
+{ const s0 = JSON.stringify(R.H1.slice(-3)), X = ZONE.prep(R, now), Q = [[1, px + 7], [-1, px - 7], [1, px + 40]]; T('prep + at = check', Q.every(([s, L]) => JSON.stringify(ZONE.at(X, s, L)) === JSON.stringify(ZONE.check(R, s, L, now)))); T('shamlar oʻzgarmaydi', JSON.stringify(R.H1.slice(-3)) === s0); T('notoʻgʻri kirish', ZONE.at(X, 0, 3600) === null && ZONE.at(X, 1, 0) === null && ZONE.at(null, 1, 3600) === null); }
+console.log(`zone_test: ${ok} PASS, ${bad} FAIL`); process.exit(bad ? 1 : 0);

@@ -192,7 +192,7 @@ function mkRec(o){
   sp:o.sp>0?+o.sp:null,fl:{},part:0,real:0,R:null,res:null,lt:0};
  rec.pm=o.pm>0?+o.pm:hd[0];rec.om=o.om>0?+o.om:hd[1];
  if(o.eng){rec.eng=o.eng;if(o.f1!=null)rec.f1=+o.f1;if(o.f2!=null)rec.f2=+o.f2}   /* v51: trend (Day, oltin) dvigateli — qisman yopish ulushlari yozuvda */
- if(o.kd)rec.kd=o.kd;if(o.L!=null)rec.L=+o.L;if(o.lvk)rec.lvk=o.lvk;   /* v59: kd:'lv' — KUCHLI signal (daraja yorilishi), L — daraja; lvk — 'r' yaxlit $100, 'n' 10 kunlik choʻqqi/tub (v64 da oʻchirilgan) */
+ if(o.kd)rec.kd=o.kd;if(o.L!=null)rec.L=+o.L;if(o.lvk)rec.lvk=o.lvk;if(o.z)rec.z=o.z;   /* v71: z — daraja tekshiruvi (assets/zone.js). v59: kd:'lv' — KUCHLI signal (daraja yorilishi), L — daraja; lvk — 'r' yaxlit $100, 'n' 10 kunlik choʻqqi/tub (v64 da oʻchirilgan) */
  if(o.pl)rec.pl=o.pl;if(o.lk!=null)rec.lk=+o.lk;if(o.be!=null)rec.be=+o.be;   /* v56: chiqish rejasi (q/b/p), qulf narxi; be:0 — 1R da SL→kirish yoʻq */
  return rec;
 }
@@ -413,16 +413,17 @@ function walkIntra(o){
  return recs;
 }
 /* Oltin strategiyasini tarixda yurgizish (sayt sinovi): M5 shamlarida kuchli daraja kesilishi (TREND.tracker), bir vaqtda bitta savdo, oxirgi signaldan 30 daqiqa tanaffus. Jonli robot bilan bir xil qoida.
-   o.pb === true — v63 da oʻchirilgan eski «oddiy» signal (trend + zonaga qaytish) ham; o.lv === false — kuchli darajasiz. */
+   o.pb === true — v63 da oʻchirilgan eski «oddiy» signal (trend + zonaga qaytish) ham; o.lv === false — kuchli darajasiz; o.zone === false — daraja tekshiruvisiz (v71, assets/zone.js). */
 function walkTrend(o){
  const X=G.SCALP,TR=G.TREND,B=clean(o.M5,300,o.sym,o.crypto),M=clean(o.M15,900,o.sym,o.crypto),H1=clean(o.H1,3600,o.sym,o.crypto),H4=clean(o.H4,14400,o.sym,o.crypto),D1=o.D1,recs=[],LQ=o.lv!==false&&TR.LIM[o.sym]?TR.LVL:null,TK=LQ?TR.tracker(300):null;
  const n=B.length,from=Math.max(300,o.from||0),P=TR.prep(B),dD=TR.dirSeries(D1,86400),d4=TR.dirSeries(H4,14400),d1=TR.dirSeries(H1,3600),at=TR.atrSeries(M),spr=+o.spread>0?+o.spread:((INS[o.sym]||{}).sp||0);
  for(let i=0;TK&&i<from&&i<n;i++)TK.push(B[i]);
- let cur=null,cl=null,lastS=0,lastL=0,jm=0,lastP=0;
+ const ZN=G.ZONE&&o.zone!==false?G.ZONE:null;let cur=null,cl=null,lastS=0,lastL=0,jm=0,lastP=0;
  /* M5 shami ichida daraja kesildi: kirish — daraja narxi (sham undan narida ochilgan boʻlsa — ochilish). Kesilgandan keyingi yoʻl nomaʼlum: SL shu shamda faqat yopilish narxi boʻyicha tekshiriladi */
  const lvEntry=(i,q,x,t)=>{
   const d=q.s,e=(x.o-q.L)*d>0?x.o:q.L,v=TR.levels(d,e,at(x.t),o.sym,spr,o.pl,1);if(!v||v.cost>LQ.cost||(!o.crypto&&dayOff(new Date(x.t*1000),o.sym)))return null;
-  const kz=sessAt(new Date(x.t*1000+1),o.crypto),dir=d>0?'buy':'sell',r=mkRec({src:'intra',eng:'trend',key:dir+'|'+x.t+'|lv',sym:o.sym,dir,e,market:true,sl:v.sl,t1:v.t1,t2:null,t3:v.t3,sc:TR.K.score,t:x.t*1000+1,model:q.k==='n'?(d>0?LQ.mu:LQ.md):LQ.model,dp:o.dp,kz:kz.kz,sp:spr,kd:'lv',lvk:q.k,L:q.L,...TR.recO(v),om:TR.capOf(x.t)}),fx=d>0?x.h:x.l;
+  const z=ZN?ZN.check({M15:M,H1,H4,D1},d,q.L,x.t):null;if(ZN&&!ZN.pass(z))return null;
+  const kz=sessAt(new Date(x.t*1000+1),o.crypto),dir=d>0?'buy':'sell',r=mkRec({src:'intra',eng:'trend',key:dir+'|'+x.t+'|lv',sym:o.sym,dir,e,market:true,sl:v.sl,t1:v.t1,t2:null,t3:v.t3,sc:TR.K.score,t:x.t*1000+1,model:q.k==='n'?(d>0?LQ.mu:LQ.md):LQ.model,dp:o.dp,kz:kz.kz,sp:spr,kd:'lv',lvk:q.k,L:q.L,z,...TR.recO(v),om:TR.capOf(x.t)}),fx=d>0?x.h:x.l;
   if((fx-v.t3)*d>=0){r.fl={tp1:1};closeAt(r,v.t3,t*1000,1)}
   else{if(r.lk!=null&&(fx-r.t1)*d>=0){r.fl={tp1:1};r.sl=r.lk;r.slAt=x.t*1000}if((x.c-r.sl)*d<=0)closeAt(r,r.sl,t*1000)}
   return r;

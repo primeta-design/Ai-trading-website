@@ -531,6 +531,10 @@
 "Paste the …/exec URL you were given here",
 "Вставьте сюда выданный адрес …/exec"
 ],
+"Beshtasi ham rozi, lekin yaxlit {0} boʻlmagan darajalar foyda bermadi — shuning uchun asosiy shart {1} daraja.": [
+"Levels where all five agree but the price is not a round {0} made no profit — so the {1} level stays the main condition.",
+"Уровни, где согласны все пять, но цена не круглая ({0}), прибыли не дали — поэтому главное условие остаётся: уровень {1}."
+],
 "Bildirishnomalar ishlayapti.": [
 "Notifications work.",
 "Уведомления работают."
@@ -1399,6 +1403,18 @@
 "Grade",
 "Класс"
 ],
+"Daraja tekshiruvi": [
+"Zone check",
+"Проверка уровня"
+],
+"Daraja tekshiruvi {0}/{1} ✓.": [
+"Zone check {0}/{1} ✓.",
+"Проверка уровня {0}/{1} ✓."
+],
+"Daraja tekshiruvi: {0} strategiyadan kamida {1} tasi rozi": [
+"Zone check: at least {1} of {0} strategies agree",
+"Проверка уровня: согласны минимум {1} из {0} стратегий"
+],
 "Daraja ustida yopilgach davom etishga kirish: {0} da {1}, tasodifiy chiziqdan {2} yaxshiroq (t={3}; {4} yilning {5} tasida), lekin oʻzi hali manfiy.": [
 "Entering for continuation after a close beyond a level: {1} on {0}, {2} better than a random line (t={3}; in {5} of {4} years), but still negative on its own.",
 "Вход на продолжение после закрытия за уровнем: на {0} {1}, лучше случайной линии на {2} (t={3}; в {5} из {4} лет), но сам по себе всё ещё отрицательный."
@@ -1414,6 +1430,10 @@
 "Daraja yopilish bilan buzilib, orqaga qaytganda kirish: {0} da {1} ({2} ta), tasodifiy chiziqda ham shunday (farq {3}, t={4}); {5} da {6}.": [
 "Entry when a level is broken by a close and price comes back: {1} on {0} ({2} trades), the same on a random line (difference {3}, t={4}); {6} on {5}.",
 "Вход, когда уровень пробит закрытием и цена возвращается: на {0} {1} ({2} шт.), на случайной линии так же (разница {3}, t={4}); на {5} {6}."
+],
+"Daraja {0} strategiya bilan tekshiriladi: trend, {1}, {2}, Fibonachchi va eski High/Low. Kamida {3} tasi rozi boʻlmasa, signal berilmaydi.": [
+"The level is checked with {0} strategies: trend, {1}, {2}, Fibonacci and old highs/lows. If fewer than {3} agree, there is no signal.",
+"Уровень проверяется по {0} стратегиям: тренд, {1}, {2}, Фибоначчи и старые High/Low. Если согласны меньше {3}, сигнала нет."
 ],
 "Daraja — kuzatish joyi, kirish signali emas. Oltinda {0} yillik sinovda Fibonachchi, swing, yaxlit narx va kecha/hafta darajalaridan qaytish tasodifiy chiziqdan farq qilmagan (hisob-kitob: Signallar sahifasi).": [
 "A level is a place to watch, not an entry signal. In a {0}-year test on gold, bounces from Fibonacci, swing, round-number and day/week levels did not differ from a random line (calculations: Signals page).",
@@ -1786,6 +1806,10 @@
 "Ertalabki reja": [
 "Morning plan",
 "Утренний план"
+],
+"Eski High / Low": [
+"Old high / low",
+"Старые High / Low"
 ],
 "Eski kalit oʻchadi": [
 "The old key will be deleted",
@@ -3311,6 +3335,10 @@
 "Next hour",
 "Следующий час"
 ],
+"Keyingi darajani kuting.": [
+"Wait for the next level.",
+"Ждите следующий уровень."
+],
 "Keyingi davrni bashorat (R²)": [
 "Predicts the next period (R²)",
 "Прогноз следующего периода (R²)"
@@ -4403,9 +4431,17 @@
 "Waiting for price to reach the level",
 "Ждём, когда цена дойдёт до уровня"
 ],
+"Narx darajani kesgan paytda yana tekshiriladi.": [
+"The level is checked again when price breaks it.",
+"Когда цена пробьёт уровень, он проверяется ещё раз."
+],
 "Narx darajani kesib oʻtdi": [
 "Price broke the level",
 "Цена пробила уровень"
+],
+"Narx darajani kesib oʻtsa, shu tomonga bozor narxida darhol kiring. Yoki Buy Stop / Sell Stop orderni oldindan qoʻying — faqat tekshiruvdan oʻtgan darajaga.": [
+"When price breaks the level, enter at once in that direction at market price. Or place a Buy Stop / Sell Stop order in advance — only at a level that passed the check.",
+"Когда цена пробьёт уровень, сразу входите в эту сторону по рынку. Или заранее поставьте Buy Stop / Sell Stop — только на уровень, прошедший проверку."
 ],
 "Narx darajani kesib oʻtsa, shu tomonga bozor narxida darhol kiring. Yoki Buy Stop / Sell Stop orderni oldindan qoʻying.": [
 "When price breaks the level, enter in that direction at market price right away. Or place a Buy Stop / Sell Stop order in advance.",
@@ -4927,6 +4963,10 @@
 "What to do",
 "Что делать"
 ],
+"Nima tekshiriladi va sinov nimani koʻrsatdi": [
+"What is checked and what the test showed",
+"Что проверяется и что показал тест"
+],
 "Nimani kutish kerak:": [
 "What to wait for:",
 "Чего ждать:"
@@ -5262,6 +5302,10 @@
 "Order block zonasi": [
 "Order block zone",
 "Зона ордер-блока"
+],
+"Order qoʻymang: narx yaqinlashganda robot yana tekshiradi.": [
+"Do not place an order: the robot checks again when price gets close.",
+"Ордер не ставьте: робот проверит ещё раз, когда цена подойдёт."
 ],
 "Orderni bekor qildim": [
 "I cancelled the order",
@@ -6051,6 +6095,10 @@
 "It used the robot’s levels",
 "Это были уровни робота"
 ],
+"Robot darajani {0} strategiya bilan tekshirmoqda (bir necha soniya).": [
+"The robot is checking the level with {0} strategies (a few seconds).",
+"Робот проверяет уровень по {0} стратегиям (несколько секунд)."
+],
 "Robot faqat {0}, {1} va {2} bir tomonda boʻlganda va narx zonaga qaytganda signal beradi. Baʼzi kunlarda {3}–{4} ta signal boʻladi, baʼzi kunlarda birorta ham boʻlmaydi — bu xato emas.": [
 "The robot gives a signal only when {0}, {1} and {2} agree and price comes back to the zone. Some days there are {3}–{4} signals, some days none — that is not an error.",
 "Робот даёт сигнал, только когда {0}, {1} и {2} в одну сторону и цена вернулась в зону. В одни дни бывает {3}–{4} сигналов, в другие ни одного — это не ошибка."
@@ -6751,9 +6799,17 @@
 "Not a signal — a risk calculation: Monte Carlo drawdown is shown for promising strategies",
 "Не сигнал — расчёт риска: для перспективных стратегий показывается просадка Монте-Карло"
 ],
+"Signal faqat {0} tadan kamida {1} tasi rozi boʻlsa beriladi.": [
+"A signal comes only if at least {1} of {0} agree.",
+"Сигнал даётся, только если согласны минимум {1} из {0}."
+],
 "Signal matnini nusxalash": [
 "Copy signal text",
 "Скопировать текст сигнала"
+],
+"Signal paytidagi tekshiruv.": [
+"The check at the moment of the signal.",
+"Проверка в момент сигнала."
 ],
 "Signal qanday ishlaydi": [
 "How the signal works",
@@ -6878,6 +6934,10 @@
 "Sinov signallarida kirish usuli": [
 "Entry method for test signals",
 "Способ входа для тестовых сигналов"
+],
+"Sinov:": [
+"Test:",
+"Тест:"
 ],
 "Sinxronlandi: {0} · har oʻzgarishda va har {1} daqiqada.": [
 "Synced: {0} · on every change and every {1} min.",
@@ -7714,6 +7774,14 @@
 "Tekshirilmoqda…": [
 "Testing…",
 "Проверяется…"
+],
+"Tekshiruv uchun maʼlumot yetmadi.": [
+"There was not enough data for the check.",
+"Для проверки не хватило данных."
+],
+"Tekshiruvdan oʻtsa, setap shunday boʻladi": [
+"The setup, if the level passes the check",
+"Сетап, если уровень пройдёт проверку"
 ],
 "Telefon bildirishnomalarini yoqish": [
 "Turn on phone notifications",
@@ -9239,6 +9307,10 @@
 "exit {0}",
 "выход {0}"
 ],
+"chiziq yoʻq": [
+"no line here",
+"линии нет"
+],
 "da bepul hisob oching.": [
 "— create a free account.",
 "— создайте бесплатный аккаунт."
@@ -9719,6 +9791,10 @@
 "waiting for a stronger move.",
 "ждём более сильного движения."
 ],
+"kuchsiz": [
+"weak",
+"слабый"
+],
 "kulrang {0} {1}": [
 "grey {0} {1}",
 "серая {0} {1}"
@@ -9758,6 +9834,10 @@
 "lekin xavf baribir sozlamadagi % da qoladi.": [
 "but the risk still stays at the % from settings.",
 "но риск всё равно остаётся в % из настроек."
+],
+"likvidlik": [
+"liquidity",
+"ликвидность"
 ],
 "limit": [
 "limit",
@@ -10023,6 +10103,10 @@
 "open",
 "открыт"
 ],
+"ochiq {0}, qarshi likvidlik olingan (sweep), darajada olinmagan likvidlik — kamida {1} tasi.": [
+"an open {0}, a sweep of the opposite liquidity, untouched liquidity at the level — at least {1}.",
+"открытый {0}, снятие встречной ликвидности (sweep), нетронутая ликвидность на уровне — минимум {1}."
+],
 "oddiy kirishdan foydalaning.": [
 "use the normal sign-in.",
 "используйте обычный вход."
@@ -10050,6 +10134,18 @@
 "oltin signali": [
 "gold signal",
 "сигнал по золоту"
+],
+"oltinda {0}–{1}-yillardagi {2} ta daraja yorilishi tekshirildi.": [
+"we checked {2} level breaks on gold, {0}–{1}.",
+"проверили {2} пробоев уровней на золоте, {0}–{1}."
+],
+"order blok": [
+"order block",
+"ордер-блок"
+],
+"order qoʻymang": [
+"do not place an order",
+"ордер не ставьте"
 ],
 "oxirgi aloqa {0} daqiqa oldin": [
 "last contact {0} min ago",
@@ -10339,6 +10435,14 @@
 "robot check {0}",
 "проверка робота {0}"
 ],
+"rozi": [
+"agrees",
+"согласна"
+],
+"rozi emas": [
+"does not agree",
+"не согласна"
+],
 "roʻyxatdagi {0} ta": [
 "{0} on the list",
 "{0} из списка"
@@ -10555,6 +10659,18 @@
 "support {0} strong",
 "поддержка {0} сильная"
 ],
+"sweep": [
+"sweep",
+"sweep"
+],
+"swing, kechagi yoki oʻtgan haftaning High/Low narxi aynan shu darajada.": [
+"a swing, yesterday’s or last week’s High/Low is exactly at this level.",
+"swing, вчерашний или прошлонедельный High/Low точно на этом уровне."
+],
+"swing, kun, hafta": [
+"swing, day, week",
+"swing, день, неделя"
+],
 "symbol/interval notoʻgʻri": [
 "wrong symbol or interval",
 "неверный символ или интервал"
@@ -10619,6 +10735,10 @@
 "confirmation",
 "подтверждение"
 ],
+"tasdiqlandi": [
+"confirmed",
+"прошёл"
+],
 "tasodifiy kirishda ≈{0}": [
 "≈{0} with random entries",
 "≈{0} при случайном входе"
@@ -10662,6 +10782,10 @@
 "tushish": [
 "falling",
 "падение"
+],
+"tuzilma": [
+"structure",
+"структура"
 ],
 "u parol oʻylab topib kiradi:": [
 "they choose a password and sign in:",
@@ -11483,6 +11607,10 @@
 "{0} events: {1} bp after the spread (t={2}); positive in all three periods, but the sample is small.",
 "{0} случаев: {1} б.п. после спреда (t={2}); плюс во всех трёх периодах, но выборка мала."
 ],
+"{0} hozir kuchsiz — signal yoʻq": [
+"{0} is weak now — no signal",
+"{0} сейчас слабый — сигнала нет"
+],
 "{0} ichida": [
 "inside {0}",
 "внутри {0}"
@@ -11542,6 +11670,10 @@
 "{0} kalitlarini ham sinxronlash": [
 "Also sync {0} keys",
 "Синхронизировать и ключи {0}"
+],
+"{0} kesildi, lekin signal yoʻq": [
+"{0} was broken, but there is no signal",
+"{0} пробит, но сигнала нет"
 ],
 "{0} kirish {1}": [
 "{0} entry {1}",
@@ -11987,6 +12119,14 @@
 "The {0} strategy: what the check showed",
 "Стратегия {0}: что показала проверка"
 ],
+"{0} strategiyadan faqat {1} tasi rozi edi — robot oʻtkazib yubordi.": [
+"Only {1} of {0} strategies agreed — the robot skipped it.",
+"Были согласны только {1} из {0} стратегий — робот пропустил."
+],
+"{0} strategiyadan faqat {1} tasi rozi.": [
+"Only {1} of {0} strategies agree.",
+"Согласны только {1} из {0} стратегий."
+],
 "{0} support {1}": [
 "{0} support {1}",
 "{0} поддержка {1}"
@@ -12163,6 +12303,10 @@
 "more reliable after {0}",
 "надёжнее после {0}"
 ],
+"{0} tadan {1} tasi rozi": [
+"{1} of {0} agree",
+"согласны {1} из {0}"
+],
 "{0} tahlil uchun ⚙ Sozlamada Claude {1} kalitini kiriting. Kalitsiz avto-tahlil «Grafik» tabida ishlaydi.": [
 "For {0} analysis, enter a Claude {1} key in ⚙ Settings. Without a key, auto-analysis works in the «Chart» tab.",
 "Для {0}-анализа введите ключ Claude {1} в ⚙ Настройках. Без ключа автоанализ работает на вкладке «График»."
@@ -12263,6 +12407,10 @@
 "{0} trading analyst",
 "{0}-аналитик трейдинга"
 ],
+"{0} tuzilmasi shu tomonda, oxirgi {1} soatda {2} {3}, narx orqasida buzilmagan {4} order blok — kamida {5} tasi.": [
+"{0} structure on this side, {2} {3} in the last {1} hours, an unbroken {4} order block behind price — at least {5}.",
+"структура {0} в эту сторону, {3} на {2} за последние {1} часа, непробитый ордер-блок {4} за ценой — минимум {5}."
+],
 "{0} uchun ⚙ Sozlamada Claude {1} kalitini kiriting.": [
 "For {0}, enter a Claude {1} key in ⚙ Settings.",
 "Для {0} введите ключ Claude {1} в ⚙ Настройках."
@@ -12274,6 +12422,10 @@
 "{0} va Bitstamp beradiganlari limitsiz.": [
 "Pairs from {0} and Bitstamp have no limit.",
 "Для пар от {0} и Bitstamp лимита нет."
+],
+"{0} va {1}": [
+"{0} and {1}",
+"{0} и {1}"
 ],
 "{0} va {1} bir tomonda": [
 "{0} and {1} on the same side",
@@ -12359,6 +12511,10 @@
 "{0} or {1} was not found)",
 "{0} или {1} не определены)"
 ],
+"{0} yoki {1} harakatining Fib chizigʻi aynan shu darajada.": [
+"a Fib line of an {0} or {1} move is exactly at this level.",
+"линия Фибоначчи движения {0} или {1} проходит точно на этом уровне."
+],
 "{0} yoʻlidagi darajalar": [
 "Levels on the way to {0}",
 "Уровни на пути к {0}"
@@ -12443,6 +12599,10 @@
 "{0} {1} bullish {2}–{3}",
 "{0} {1} бычий {2}–{3}"
 ],
+"{0} {1} da kesildi — signal berilmadi.": [
+"was broken on {0} {1} — no signal was given.",
+"пробит {0} {1} — сигнала не было."
+],
 "{0} {1} da yarmini yoping.": [
 "Close half at {0} {1}.",
 "На {0} {1} закройте половину."
@@ -12514,6 +12674,10 @@
 "{0} {1} ta sham": [
 "{0} {1} candles",
 "{0} {1} свечей"
+],
+"{0} {1} yoki {2} tasi rozi boʻlganda natija deyarli bir xil: {3}/{4} ham kafolat emas.": [
+"{0} {1} or {2} agreeing gave almost the same result: {3}/{4} is not a guarantee.",
+"При согласии {0} {1} или {2} результат почти одинаковый: {3}/{4} — тоже не гарантия."
 ],
 "{0} {1} yuqoriga (maqsad {2})": [
 "{0} {1} up (target {2})",
@@ -12787,6 +12951,10 @@
 "{0}, {1} and {2} agree and an {3} confirmation candle closed — entry at market. {5} is closed at {4}, {7} at {6}, the rest at {8}; held for {9} hours at most.",
 "{0}, {1} и {2} в одну сторону, закрылась свеча-подтверждение {3} — вход по рынку. На {4} закрывается {5}, на {6} {7}, на {8} остальное; удержание не дольше {9} ч."
 ],
+"{0}, {1} va {2} da {3} {4}/{5} daraja tomonga qaragan — {6} tadan kamida {7} tasi.": [
+"{3} {4}/{5} on {0}, {1} and {2} points to the level’s side — at least {7} of {6}.",
+"{3} {4}/{5} на {0}, {1} и {2} смотрит в сторону уровня — минимум {7} из {6}."
+],
 "{0}, {1} va {2} skrinshotlarini yuklang — Claude darajalarni topib, lotni hisoblaydi (Claude {3} kaliti kerak).": [
 "Upload {0}, {1} and {2} screenshots — Claude finds the levels and calculates the lot (needs a Claude {3} key).",
 "Загрузите скриншоты {0}, {1} и {2} — Claude найдёт уровни и рассчитает лот (нужен ключ Claude {3})."
@@ -12970,6 +13138,10 @@
 "{0}–{1} ta savdo hech narsani isbotlamaydi. Kamida {2} ta yopilgan savdodan keyin xulosa qiling. Kafolat yoʻq.": [
 "{0}–{1} trades prove nothing. Judge after at least {2} closed trades. No guarantee.",
 "{0}–{1} сделок ничего не доказывают. Делайте выводы минимум после {2} закрытых сделок. Гарантий нет."
+],
+"{0}–{1} tasi rozi boʻlgan darajalar kuchsizroq chiqdi — robot ularni oʻtkazib yuboradi.": [
+"Levels where only {0}–{1} agree were weaker — the robot skips them.",
+"Уровни, где согласны только {0}–{1}, оказались слабее — робот их пропускает."
 ],
 "{0}–{1} · kutilmaydi": [
 "{0}–{1} · not waited for",
@@ -13294,6 +13466,10 @@
 "✓ ishlatamiz": [
 "✓ in use",
 "✓ используем"
+],
+"✓ {0}/{1} — daraja tekshiruvi: {2} strategiyadan nechtasi rozi (trend, {3}, {4}, Fibonachchi, eski High/Low). Signal uchun kamida {5} tasi kerak.": [
+"✓ {0}/{1} — zone check: how many of {2} strategies agree (trend, {3}, {4}, Fibonacci, old high/low). A signal needs at least {5}.",
+"✓ {0}/{1} — проверка уровня: сколько из {2} стратегий согласны (тренд, {3}, {4}, Фибоначчи, старые High/Low). Для сигнала нужно минимум {5}."
 ],
 "✕ rad etildi": [
 "✕ rejected",

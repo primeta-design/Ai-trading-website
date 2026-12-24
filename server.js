@@ -70,6 +70,8 @@ async function main() {
   const resKey = r => 'res_' + (r.pl && r.res === 'tp1' ? 'lock' : r.res);
   const PL = r => (brain && brain.TREND.PLAN[r.pl]) || { at: 30, lk: 10 };
   const LVN = L => (+L).toLocaleString('en-US'), LVK = (L, k, up, l) => LVN(L) + (k === 'n' ? ` (${T(l, up ? 'n10u' : 'n10d')})` : ''), ageT = (s, l) => { const h = Math.floor((s || 0) / 3600); return h >= 48 ? T(l, 'dys', Math.floor(h / 24)) : T(l, 'hrs', Math.max(24, h)); };   // daraja nomi (3,600) va necha vaqtdan beri tegilmagani
+  // v71: daraja tekshiruvi (assets/zone.js) — «4/5 — ✓ Trend · ✓ SMC · ✗ ICT …»
+  const znT = (z, l) => (z && z.ok ? T(l, 'zn', z.n, ['Trend', 'SMC', 'ICT', T(l, 'znF'), T(l, 'znS')].map((x, i) => (z.ok[i] ? '✓ ' : '✗ ') + x).join(' · ')) : '');
   // v56: oltin signali matni — zona, SL, foydani qulflash narxi va nishon
   function goldText(id, r, f, l, v, p) {
     const s = r.sym, sl0 = r.sl0 != null ? r.sl0 : r.sl, lv = r.kd === 'lv';   // v59: lv — KUCHLI signal (daraja yorilishi)
@@ -80,7 +82,7 @@ async function main() {
       r.lk != null ? T(l, 'lockAt', fm(r.t1, s), fm(r.lk, s), PL(r).at, PL(r).lk) : '',
       T(l, 'target', fm(r.t3 != null ? r.t3 : r.t1, s), pps(r, r.t3 != null ? r.t3 : r.t1, l)) + (r.om > 0 ? ' · ' + T(l, 'holdMax', r.om % 60 === 0 ? T(l, r.om === 60 ? 'hr1' : 'hrs', r.om / 60) : T(l, 'mins', r.om)) : ''),
       p.lot === false ? '' : lotLine(r, v, l),
-      lv ? T(l, 'whyLv', LVK(r.L, r.lvk, r.dir === 'buy', l), ageT(f && f.lv && f.lv.age, l)) : T(l, 'whyZone') + '\n' + T(l, 'normNote'), accLine(r, l),
+      lv ? T(l, 'whyLv', LVK(r.L, r.lvk, r.dir === 'buy', l), ageT(f && f.lv && f.lv.age, l)) : T(l, 'whyZone') + '\n' + T(l, 'normNote'), znT(r.z, l), accLine(r, l),
       f && f.news ? T(l, 'news', esc(f.news.cur + ' ' + f.news.title), f.news.m >= 0 ? T(l, 'inM', f.news.m) : T(l, 'agoM', -f.news.m)) : '',
       f && f.usd ? T(l, 'usd', T(l, f.usd.eur === 'up' ? 'usdUp' : 'usdDn'), T(l, f.usd.ok ? 'fit' : 'nofit')) : '',
       `${esc(BL.ses(l, (f && f.ses) || ''))} · #${id}`,
@@ -162,11 +164,16 @@ async function main() {
     for (const c of await chats()) { if (c.p.zn === false || c.p.ns !== true) continue;
       await tg.send(c.c, T(c.l, 'zoneSoon', up ? 'BUY' : 'SELL', z.sym, fm(z.lo, z.sym), fm(z.hi, z.sym), fm(z.price, z.sym), z.dist > 0 ? T(c.l, 'zoneAway', Math.max(1, Math.round(z.dist / I.pip))) : T(c.l, 'zoneIn'), fm(z.trg, z.sym), T(c.l, up ? 'above' : 'below'))); }
   }
-  // v59: kuchli daraja yaqin — narx kesib oʻtishidan oldin (tarixda oʻrtacha 16 daqiqa oldin), savdogar order qoʻyib ulgursin
+  // v59: kuchli daraja yaqin — narx kesib oʻtishidan oldin (tarixda oʻrtacha 16 daqiqa oldin), savdogar order qoʻyib ulgursin. v71: faqat tekshiruvdan oʻtgan daraja uchun
   async function onLevel(z) {
     if (!tg || !tg.me()) return; const up = z.dir === 'buy', I = INS(z.sym), px = z.L + (up ? 1 : -1) * 0.1;
     for (const c of await chats()) { if (c.p.zn === false) continue;
-      await tg.send(c.c, T(c.l, 'lvSoon', up ? 'BUY' : 'SELL', LVK(z.L, z.k, up, c.l), fm(z.price, z.sym), Math.max(1, Math.round(z.dist / I.pip)), ageT(z.age, c.l), up ? 'Buy Stop' : 'Sell Stop', fm(px, z.sym), z.sl != null ? fm(z.sl, z.sym) : '—', z.tp != null ? fm(z.tp, z.sym) : '—')); }
+      await tg.send(c.c, T(c.l, 'lvSoon', up ? 'BUY' : 'SELL', LVK(z.L, z.k, up, c.l), fm(z.price, z.sym), Math.max(1, Math.round(z.dist / I.pip)), ageT(z.age, c.l), up ? 'Buy Stop' : 'Sell Stop', fm(px, z.sym), z.sl != null ? fm(z.sl, z.sym) : '—', z.tp != null ? fm(z.tp, z.sym) : '—', znT(z.z, c.l))); }
+  }
+  // v71: oldindan xabar yuborilgan daraja kesildi, lekin tekshiruvdan oʻtmadi — signal yoʻq; orderi boʻlganlar bilib tursin
+  async function onSkip(x) {
+    if (!tg || !tg.me()) return; const up = x.dir === 'buy';
+    for (const c of await chats()) if (c.p.zn !== false) await tg.send(c.c, T(c.l, 'lvSkip', up ? 'BUY' : 'SELL', LVK(x.L, x.k, up, c.l), znT(x.z, c.l)));
   }
   async function onResult({ id, rec, msgs, feat, marks }) {
     await editStatus(id, rec, feat, msgs, marks);
@@ -189,14 +196,14 @@ async function main() {
       await tg.send(c.c, [T(l, 'digest', n, d1.length, pipSum(d1), d1.filter(won).length), G.length ? T(l, 'digest2', G.length, G.filter(won).length, pipSum(G)) : '', ...(fz ? [T(l, 'digFc', ...fz)] : [])].filter(Boolean).join('\n')); }
   }
   let goldPlan = String((await db.kvGet('gold_plan')) || 'q');   // v56: chiqish rejasi — q (tez foyda, sukut), b (muvozanatli), p (sabrli); egasi Sozlamada tanlaydi
-  brain = BRAIN.make({ db, mk, news, log, watch, scalp: process.env.SCALP_RESEARCH === '1', plan: () => goldPlan, onNew, onResult, onFill, onLock, onZone, onLevel, onDigest, onBreak: (x, t, now) => sc.brk(x, t, now) });
+  brain = BRAIN.make({ db, mk, news, log, watch, scalp: process.env.SCALP_RESEARCH === '1', plan: () => goldPlan, onNew, onResult, onFill, onLock, onZone, onLevel, onSkip, onDigest, onBreak: (x, t, now) => sc.brk(x, t, now) });
   // v61: «Skalping» sahifasi (76% qoidasi, sinov rejimi, lib/sc.js) — alohida jadval va hisob; Telegramga faqat yoqqanlarga (prefs.sk, /skalp on)
   const scP = v => (v >= 0 ? '+' : '−') + String(Math.abs(v) < 10 ? +Math.abs(v).toFixed(1) : Math.round(Math.abs(v))) + ' pips', scF = v => fm(v, 'XAUUSD'), scD = (r, l) => T(l, r.s > 0 ? 'buy' : 'sell'), scR = (r, l) => T(l, r.res === 'time' ? 'scTime' : r.res === 'lk' ? 'scLk' : r.res === 'tp' ? 'scTg' : 'scSl');
   // Kuchli darajalar tarixi 2024-yildan (lib/keyhist.js) — bir marta, fonda, faqat tekshiruv uchun (/healthz?s=2); v67: sahifalarda faqat robot bergan signallar (lib/day.js, lib/sc.js)
   const hist = KEYHIST.make({ db, oanda, LAB: brain.LAB, TREND: brain.TREND, log }), histRun = async n => { if (await hist.start() === -1 && n < 30) setTimeout(() => histRun(n + 1), 12e4).unref(); };
   const day = DAY.make({ db, LAB: brain.LAB, TREND: brain.TREND, keys: () => brain.keyView(watch[0]), plan: () => goldPlan, price: () => { const v = brain.st.lvl[watch[0]]; return v && v.p != null ? { p: v.p, at: v.at } : null; } });
   const sc = SC.make({ db, mk, LAB: brain.LAB, TREND: brain.TREND, news, log, keys: () => brain.keyView(watch[0]),
-    onNew: async ({ id, rec: r }) => { if (!tg || !tg.me()) return; const ms = []; for (const c of await chats()) { if (c.p.sk !== true) continue; const q = await tg.send(c.c, T(c.l, 'scNew', id, scD(r, c.l), scF(r.e), scF(r.sl0), scF(r.t3), scF(r.t1), scF(r.lk))); if (q && q.ok) ms.push({ c: c.c, m: q.result.message_id }); } if (ms.length) await db.q('UPDATE sc SET msgs=$2 WHERE id=$1', [id, JSON.stringify(ms)]); },
+    onNew: async ({ id, rec: r }) => { if (!tg || !tg.me()) return; const ms = []; for (const c of await chats()) { if (c.p.sk !== true) continue; const q = await tg.send(c.c, T(c.l, 'scNew', id, scD(r, c.l), scF(r.e), scF(r.sl0), scF(r.t3), scF(r.t1), scF(r.lk)) + (r.z ? '\n' + znT(r.z, c.l) : '')); if (q && q.ok) ms.push({ c: c.c, m: q.result.message_id }); } if (ms.length) await db.q('UPDATE sc SET msgs=$2 WHERE id=$1', [id, JSON.stringify(ms)]); },
     onStep: async ({ id, rec: r, ev }) => { if (!tg || !tg.me()) return; const ms = ((await db.q('SELECT msgs FROM sc WHERE id=$1', [id])).rows[0] || {}).msgs || []; if (!ms.length) return; const C = new Map((await chats()).map(x => [x.c, x])); for (const m of ms) { const l = (C.get(String(m.c)) || { l: 'uz' }).l; await tg.send(m.c, ev === 'lock' ? T(l, 'scLock', id, scF(r.lk)) : T(l, 'scEnd', id, scD(r, l), scP(r.p), scR(r, l)), undefined, m.m); } } });
   const today = TODAY.make({ mk, news, db, LAB: brain.LAB, log, watch: () => watch });
   // v52: narx prognozi (zona, darajaga yetish, sham yopilishi) va uning jonli tekshiruvi
@@ -209,7 +216,7 @@ async function main() {
     await db.q(`UPDATE signals SET marks = CASE WHEN $3='' THEN marks - $2 ELSE marks || jsonb_build_object($2::text, jsonb_build_object('m',$3::text,'at',$4::bigint)) END WHERE id=$1`, [id, String(uid), m, Date.now()]);
     return T(l, { in: 'mkIn', no: 'mkNo', miss: 'mkMiss', '': 'mkOff' }[m]);
   }
-  const sigOut = (x, uid) => { const r = x.rec, f = x.feat || {}; return { id: x.id, key: r.key, web: !!f.web, src: x.src, sym: x.sym, dir: x.dir, sc: x.sc, st: x.st, res: x.res, R: x.r, e: r.e, sl: r.sl, sl0: r.sl0, t1: r.t1, t2: r.t2, t3: r.t3, t: r.created, opened: r.opened, xt: r.xt, exit: r.exit, mk: r.opened != null && r.opened === r.created, em: f.em || null, eng: r.eng || null, kd: r.kd || null, lvk: r.lvk || null, L: r.L != null ? r.L : null, age: f.lv ? f.lv.age : null, pl: r.pl || null, lk: r.lk != null ? r.lk : null, om: r.om || null, pm: r.pm || null, el: f.el != null ? f.el : null, eh: f.eh != null ? f.eh : null, model: r.model, ses: f.ses || '', kz: r.kz, fl: r.fl || {}, ind: f.ind ? [f.ind.n_ok, f.ind.n_all] : null, stb: f.st ? { b: f.st.b, a: f.st.a || [], o: f.st.o || [], m: f.st.m || [], sc0: f.st.sc0, nm: Object.fromEntries([...(f.st.a || []), ...(f.st.o || [])].map(id => [id, STRAT.CAT[id] ? STRAT.CAT[id].name : id])) } : null, mark: x.marks && x.marks[uid] ? x.marks[uid].m : '', dup: !!x.dup, bad: !!x.bad }; };
+  const sigOut = (x, uid) => { const r = x.rec, f = x.feat || {}; return { id: x.id, key: r.key, web: !!f.web, src: x.src, sym: x.sym, dir: x.dir, sc: x.sc, st: x.st, res: x.res, R: x.r, e: r.e, sl: r.sl, sl0: r.sl0, t1: r.t1, t2: r.t2, t3: r.t3, t: r.created, opened: r.opened, xt: r.xt, exit: r.exit, mk: r.opened != null && r.opened === r.created, em: f.em || null, eng: r.eng || null, kd: r.kd || null, lvk: r.lvk || null, L: r.L != null ? r.L : null, z: r.z || null, age: f.lv ? f.lv.age : null, pl: r.pl || null, lk: r.lk != null ? r.lk : null, om: r.om || null, pm: r.pm || null, el: f.el != null ? f.el : null, eh: f.eh != null ? f.eh : null, model: r.model, ses: f.ses || '', kz: r.kz, fl: r.fl || {}, ind: f.ind ? [f.ind.n_ok, f.ind.n_all] : null, stb: f.st ? { b: f.st.b, a: f.st.a || [], o: f.st.o || [], m: f.st.m || [], sc0: f.st.sc0, nm: Object.fromEntries([...(f.st.a || []), ...(f.st.o || [])].map(id => [id, STRAT.CAT[id] ? STRAT.CAT[id].name : id])) } : null, mark: x.marks && x.marks[uid] ? x.marks[uid].m : '', dup: !!x.dup, bad: !!x.bad }; };
   if (tg) {
     tg.H.kb = KB; tg.H.onMark = mark;
     const prefsOf = async uid => Object.assign({ thr: 90, sthr: 75 }, ((await db.q('SELECT prefs FROM users WHERE id=$1', [uid])).rows[0] || {}).prefs || {});
@@ -220,7 +227,7 @@ async function main() {
       return [T(l, 'statHead'), ...Object.keys(g).filter(k => g[k].length).map(k => T(l, 'statSum', T(l, k), g[k].length, g[k].filter(r => r.R > 0).length, pipSum(g[k]))), '', g.gl.length < 30 ? T(l, 'statFew', g.gl.length) : ''].join('\n').trim(); };
     // Eng yaqin kuchli darajalar, order narxlari va yaqinda tegilganlari
     const lvlTxt = async l => { const v = await brain.keyView(watch[0]), q = v && v.lv; if (!q) return T(l, 'waitData'); const out = [T(l, 'lvHead')], now = Date.now(), f = x => fm(x, watch[0]);
-      for (const [a, up] of [[q.u[0], true], [q.d[0], false]]) if (a) out.push(T(l, 'lvRow', up ? '🟢 BUY' : '🔴 SELL', LVK(a.L, a.k, up, l), a.d) + (a.sl != null ? '\n    ' + T(l, 'lvOrd', up ? 'Buy Stop' : 'Sell Stop', f(a.px), f(a.sl), f(a.tp)) : ''));
+      for (const [a, up] of [[q.u[0], true], [q.d[0], false]]) if (a) out.push(T(l, 'lvRow', up ? '🟢 BUY' : '🔴 SELL', LVK(a.L, a.k, up, l), a.d) + (a.z ? '\n    ' + znT(a.z, l) : '') + (a.z && !brain.ZONE.pass(a.z) ? '\n    ' + T(l, 'lvWeak') : a.sl != null ? '\n    ' + T(l, 'lvOrd', up ? 'Buy Stop' : 'Sell Stop', f(a.px), f(a.sl), f(a.tp)) : ''));
       for (const w of q.wait) if (w.t > now) out.push(T(l, 'lvWait', LVK(w.L, w.k, w.s > 0, l), T(l, 'hrs', Math.max(1, Math.ceil((w.t - now) / 36e5))))); return out.join('\n'); };
     const zoneTxt = async l => { const n = news.risk(watch[0]); return await lvlTxt(l) + (n ? '\n' + T(l, 'newsGate', esc(n.cur + ' ' + n.title), n.m >= 0 ? T(l, 'inM', n.m) : T(l, 'agoM', -n.m), Math.max(1, Math.round((n.until - Date.now()) / 6e4))) : ''); };
     const sgState = (o, l) => o.st === 'closed' ? (o.R == null ? T(l, o.res === 'skip' ? 'sgSkip' : o.res === 'exp' ? 'sgExp' : 'whyNo') : (T(l, resKey(o)) || o.res) + ' ' + resTxt(o)) : o.st === 'open' ? T(l, 'sgOpen') : T(l, 'sgWait');
@@ -318,7 +325,7 @@ async function main() {
   });
   // ?s=1 — umumiy hisob (shaxsiy maʼlumotsiz), ?s=2 — tarix yuklanishi: yangi versiya ishlayotganini kirmasdan tekshirish uchun
   const VER = ((require('fs').readFileSync(path.join(ROOT, 'sw.js'), 'utf8').match(/aitt-v(\d+)/) || [])[1]) || '';
-  app.get('/healthz', async (req, res) => { let s = null, d = null; if (req.query.s === '2') return res.json({ ok: true, v: VER, hist: hist.view(), plans: Object.fromEntries(['q', 'b', 'p'].map(k => [k, SC.sum(hist.list(k))])), ...(req.query.l === '1' ? { rows: hist.list('q').map(r => [r.t / 1e3, r.s, r.L, r.age, r.e, r.sl0, r.t1, r.t3, r.p, r.res, r.xt / 1e3].join(',')) } : {}) }); if (req.query.s === '1') { try { [s, d] = await Promise.race([Promise.all([sc.view(false), day.view(false)]), new Promise(r => setTimeout(() => r([null, null]), 2500))]); } catch (e) { s = null; } } res.json({ ok: true, v: VER, ...(s ? { sc: { err: !!s.err, open: !!s.open, live: s.live, old: s.old }, day: { open: !!d.open, live: d.live, old: d.old, stop: d.key && d.key.stop.k, lv: d.key && d.key.lv && [d.key.lv.u.length, d.key.lv.d.length] } } : {}) }); });
+  app.get('/healthz', async (req, res) => { let s = null, d = null; if (req.query.s === '2') return res.json({ ok: true, v: VER, hist: hist.view(), plans: Object.fromEntries(['q', 'b', 'p'].map(k => [k, SC.sum(hist.list(k))])), ...(req.query.l === '1' ? { rows: hist.list('q').map(r => [r.t / 1e3, r.s, r.L, r.age, r.e, r.sl0, r.t1, r.t3, r.p, r.res, r.xt / 1e3].join(',')) } : {}) }); if (req.query.s === '1') { try { [s, d] = await Promise.race([Promise.all([sc.view(false), day.view(false)]), new Promise(r => setTimeout(() => r([null, null]), 2500))]); } catch (e) { s = null; } } res.json({ ok: true, v: VER, ...(s ? { sc: { err: !!s.err, open: !!s.open, live: s.live, old: s.old }, day: { open: !!d.open, live: d.live, old: d.old, stop: d.key && d.key.stop.k, lv: d.key && d.key.lv && [...d.key.lv.u, ...d.key.lv.d].map(q => [q.L, q.z ? q.z.ok.join('') : null]) } } : {}) }); });
   app.get('/assets/config.js', (req, res) => res.type('application/javascript').set('Cache-Control', 'no-store').send("window.AITT_SERVER=true;window.AITT_API='';"));
   const stat = (dir, maxAge) => express.static(path.join(ROOT, dir), { index: false, maxAge, setHeaders: r => r.setHeader('Cache-Control', maxAge ? 'public, max-age=86400' : 'no-cache') });
   app.use('/assets', stat('assets', 0)); app.use('/icons', stat('icons', 1)); app.use('/mt5', stat('mt5', 0));

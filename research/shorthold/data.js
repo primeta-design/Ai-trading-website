@@ -20,7 +20,7 @@ const obj=f=>{const j=JSON.parse(fs.readFileSync(f));return Array.isArray(j[0])?
 const M15=()=>LAB.clean(obj(G6+'M15.json'),900,'XAUUSD',false);
 const H1=()=>LAB.clean(obj(G6+'H1.json'),3600,'XAUUSD',false);
 const H4=()=>LAB.clean(obj(G6+'H4.json'),14400,'XAUUSD',false);
-/* D1/H4/H1 EMA20/50 hamfikrligi (topdown.js bilan bir xil): har TF uchun yopilgan sham vaqti → +1/−1 */
+/* D1/H4/H1 EMA20/50 hamfikrligi: har TF uchun yopilgan sham vaqti → +1/−1 */
 function tdMaker(m15){
  const day=t=>{const o=LAB.nyAt(new Date(t*1000));return o};
  const h1=SC.agg(m15,60),h4=SC.agg(m15,240),d1=SC.agg(m15,1440);

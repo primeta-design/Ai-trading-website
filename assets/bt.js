@@ -1,6 +1,6 @@
 /* Backtest: fon oqimida (Web Worker) robotni oʻtgan shamlarda yurgizadi — sahifa qotmaydi. */
 self.window=self;
-importScripts('engine.js?v=63','scalp.js?v=63','trend.js?v=63','lab.js?v=63');
+importScripts('engine.js?v=71','levels.js?v=71','zone.js?v=71','scalp.js?v=71','trend.js?v=71','lab.js?v=71');
 self.onmessage=e=>{
  const m=e.data||{},o=m.o||{},d=m.data||{};
  try{
