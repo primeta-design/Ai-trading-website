@@ -83,7 +83,7 @@ Railway server rejimida `mt5/AITT_Feed.mq5` ishlatiladi (pastda «MT5 koʻprigi�
 
 Sayt serversiz ishlaydi. API kalitlari faqat sizning brauzeringizda (localStorage) saqlanadi va faqat Twelve Data hamda Anthropic serverlariga yuboriladi. Repozitoriyda hech qanday kalit yoʻq. TradingView grafigi, taqvim va yangiliklar TradingViewʼning oʻz domenida (alohida oynada) ochiladi va kalitlarga kira olmaydi.
 
-## Robot signallari jadvali (v67)
+## Robot signallari jadvali (v67–v68)
 
 Foydalanuvchi: «Savdolar tarixi kerak emas — robot menga bergan signallar roʻyxati kerak. Yangi setap chiqsa, qayerda koʻraman? Sahifa oldingidek qolsin, faqat bitta jadval qoʻshilsin».
 

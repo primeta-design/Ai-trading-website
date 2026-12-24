@@ -1065,7 +1065,7 @@ table.tpt td{white-space:nowrap}#d76 p,#dayhow p.mute{margin:8px 0 0}#d76 table.
 .sct td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.3}.sct td b{font-weight:650;white-space:nowrap}
 .sct small{display:block;font-weight:400;color:var(--mute);font-size:12.5px;line-height:1.35}.sct time{display:block;white-space:nowrap}.sct small.jl{color:var(--buy);font-weight:600}
 .sct .r{text-align:right}.sct td.r small{max-width:104px;margin-left:auto}.sct .w{display:none}
-.sct tr.op td{background:color-mix(in srgb,var(--buy) 10%,transparent)}.sct tr.nx td{background:var(--zone)}.sct tr.nr td{background:color-mix(in srgb,var(--cob) 30%,transparent)}
+.sct tr.op td{background:color-mix(in srgb,var(--buy) 10%,transparent)}.sct tr.nx td{background:var(--zone);color:var(--ink)}.sct tr.nx td:first-child small{color:var(--wink);font-weight:600}.sct tr.nr td{background:light-dark(color-mix(in srgb,var(--cob) 14%,transparent),color-mix(in srgb,var(--cob) 30%,transparent))}
 .sct tr.gh td{padding:12px 4px 6px;border-bottom:0;font-size:13px;line-height:1.45;color:var(--mute)}.sct tr.gh b{font-size:15px;color:var(--ink);white-space:normal}.sct tr.gh .mute b{font-size:13px}.sct tr.gh .mute b.buy{color:var(--buy)}.sct tr.gh .mute b.sell{color:var(--sell)}
 .sct tr.tx td{padding:0 4px 8px;font-size:14px;line-height:1.45}.sct tr.tx b{white-space:normal}.sct tr.old td{opacity:.72}
 .sct+button,.scw+button{margin-top:10px}
