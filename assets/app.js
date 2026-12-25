@@ -2,7 +2,7 @@
    Sahifalar (chap menyu): Bugun (today.js), Trade (trade.js, grafik — chart.js), Signallar (signals.js), Strategiyalar (strats.js), AI (ai.js), Sozlama (settings.js). Hisob serverda: RPC «now» (3 s), «sigs», «sig», «today», «bt», «strats». */
 (() => {
  'use strict';
- const V = '74', T = I18N.T, $ = i => document.getElementById(i), MIN = 6e4, H = 36e5, DAY = 864e5;
+ const V = '75', T = I18N.T, $ = i => document.getElementById(i), MIN = 6e4, H = 36e5, DAY = 864e5;
  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
  const LS = { get: k => { try { return JSON.parse(localStorage.getItem('aitt.' + k)); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem('aitt.' + k, JSON.stringify(v)); } catch (e) { } } };
  const S = { d: null, p: null, pt: 0, skew: 0, tab: '', m: 'd', me: null, cfg: {}, snd: LS.get('snd') === true, ntf: LS.get('ntf') === true, fail: 0 };
@@ -86,7 +86,7 @@
  let tb = false;
  async function tick() {
   if (tb || !S.me || document.hidden || !['today', 'trade', 'signal'].includes(S.tab) || !openMkt()) return; tb = true;
-  try { const r = await fetch('/api/tick', { cache: 'no-store', credentials: 'same-origin' }), j = r.ok ? await r.json() : null; if (j && j.ok && j.p > 0) { S.p = j.p; S.pt = Math.max(S.pt, now()); S.lv = Date.now(); const v = VIEW[S.tab]; price(); if (v && v.tick) v.tick(j.p); } } catch (e) { } finally { tb = false; }
+  try { const r = await fetch('/api/tick', { cache: 'no-store', credentials: 'same-origin' }), j = r.ok ? await r.json() : null; if (j && j.ok && j.p > 0) { S.p = j.p; S.b = j.b; S.a = j.a; S.pt = Math.max(S.pt, now()); S.lv = Date.now(); const v = VIEW[S.tab]; price(); if (v && v.tick) v.tick(j.p); } } catch (e) { } finally { tb = false; }
  }
 
  // ---------- signal xabarlari (oyna, ovoz, brauzer bildirishnomasi) ----------

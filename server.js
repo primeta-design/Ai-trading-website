@@ -1,7 +1,7 @@
 'use strict';
 // AI treyding — 24/7 server (Railway): sayt, kirish tizimi, narx keshi, robot, Telegram bot.
 const express = require('express'), path = require('path'), fs = require('fs');
-const db = require('./lib/db'), S = require('./lib/sec'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), SC = require('./lib/sc'), SITE = require('./lib/site'), PATH = require('./lib/path'), BOT = require('./lib/bot'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), KEYHIST = require('./lib/keyhist'), BTEST = require('./lib/btest'), FORECAST = require('./lib/forecast'), TODAY = require('./lib/today'), STRAT = require('./lib/strat'), STRATLAB = require('./lib/stratlab');
+const db = require('./lib/db'), S = require('./lib/sec'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), SC = require('./lib/sc'), SITE = require('./lib/site'), PATH = require('./lib/path'), BOT = require('./lib/bot'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), KEYHIST = require('./lib/keyhist'), BTEST = require('./lib/btest'), FORECAST = require('./lib/forecast'), TODAY = require('./lib/today'), STRAT = require('./lib/strat'), STRATLAB = require('./lib/stratlab'), SCAN = require('./lib/scan');
 const ROOT = __dirname, PORT = +process.env.PORT || 8080, SYM = 'XAUUSD';
 const VER = ((fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8').match(/aitt-v(\d+)/) || [])[1]) || '';
 const log = (...a) => console.log(new Date().toISOString().slice(5, 19).replace('T', ' '), ...a);
@@ -30,9 +30,9 @@ async function main() {
   const forecast = FORECAST.make({ db, mk, oanda, news, curOf: s => NEWS.CUR[s] || ['USD'], FC: brain.FC, LAB, TREND, log, watch: () => [SYM] });
   const way = PATH.make({ db, mk, oanda, LAB, start: SITE.START, log, onSave: () => site.touch() });
   const site = SITE.make({ db, LAB, TREND, path: way, ver: VER, log, keys: () => brain.keyView(SYM), price: () => { const v = brain.st.lvl[SYM]; return v && v.p != null ? { p: v.p, at: v.at } : null; }, fc: L => forecast.line(SYM, L), src: () => mk.provider().name, beat: () => (brain.st.sc ? brain.st.sc.at : null) });
-  bot.bind({ brain, site, forecast });
+  bot.bind({ brain, site, forecast, strat: { changes: m => strat.changes(SYM, m), name: id => strat.name(id) } });
   // «Bugun» sahifasi; strategiyalar laboratoriyasi (roʻyxatdagi har bir strategiya har kuni tarixda sinaladi); oʻz strategiyamizning 2024-yildan backtesti
-  const today = TODAY.make({ mk, news, LAB, TREND, brief: () => forecast.brief(SYM), log }), strat = STRATLAB.make({ db, mk, oanda, LAB, log, list: () => [SYM] });
+  const today = TODAY.make({ mk, news, LAB, TREND, brief: () => forecast.brief(SYM), log }), strat = STRATLAB.make({ db, mk, oanda, LAB, log, list: () => [SYM] }), scan = SCAN.make({ mk, G: brain, strat, log });
   const hist = KEYHIST.make({ db, oanda, LAB, TREND, log }), bt = BTEST.make({ db, oanda, hist, ZONE: brain.ZONE, log }), histRun = async n => { if (await hist.start() === -1 && n < 30) return setTimeout(() => histRun(n + 1), 12e4).unref(); if (await bt.start() === -1 && n < 30) setTimeout(() => histRun(n + 1), 3e5).unref(); };
 
   // ---------- kirish tizimi va sozlamalar ----------
@@ -49,8 +49,9 @@ async function main() {
     sigs: { need: 'full', fn: async () => Object.assign({ ok: true }, await site.list()) },                // «Signal» sahifasi: START dan beri hamma signal
     sig: { need: 'full', rl: ['sig', 600, 6e5], fn: async ({ b }) => { const id = Math.floor(+b.id); if (!(id > 0 && id < 2e9) || !['d', 's'].includes(b.m)) return { ok: false, err: 'bad' }; const r = await site.one(b.m, id); return r ? { ok: true, sig: r } : { ok: false, err: 'none' }; } },   // bitta signalning narx yoʻli
     today: { need: 'full', fn: async () => Object.assign({ ok: true }, await today.get()) },               // «Bugun» sahifasi
+    scan: { need: 'full', fn: async ({ b }) => Object.assign({ ok: true }, await scan.get(b.m === 's' ? 's' : 'd')) },   // «Trade» grafigi: trend, indikatorlar, darajalar va hozir signal berayotgan strategiyalar (faqat maʼlumot)
     bt: { need: 'full', fn: async () => Object.assign({ ok: true }, await bt.view()) },                    // «Strategiyalar»: oʻz strategiyamiz tarixi
-    strats: { need: 'full', fn: async ({ b }) => { const m = b.mode === 's' ? 's' : 'd', [rep, now] = await Promise.all([strat.get(SYM, m), strat.now(SYM, m).catch(() => null)]); return { ok: true, mode: m, rep, now, st: strat.status(), cat: b.cat ? STRAT.catalog() : undefined }; } },   // roʻyxatdagi hamma strategiya: natija va hozirgi signallar
+    strats: { need: 'full', fn: async ({ b }) => { const m = b.mode === 's' ? 's' : 'd', [rep, chg] = await Promise.all([strat.get(SYM, m), strat.changes(SYM, m)]); return { ok: true, mode: m, rep, chg, next: rep && rep.at ? rep.at + STRATLAB.FRESH : 0, st: strat.status(), cat: b.cat ? STRAT.catalog() : undefined }; } },   // roʻyxatdagi hamma strategiya: natija, oldingi sinovdan farqi, keyingi sinov vaqti
     strats_run: { need: 'owner', rl: ['srun', 12, 36e5], fn: async ({ b }) => { strat.queue(SYM, b.mode === 's' ? 's' : 'd'); return { ok: true }; } },
     prefs: { need: 'full', rl: ['prefs', 200, 36e5], fn: async ({ b, u }) => {
       const p = {}; for (const k of ['dt', 'sk', 'zn', 'lot']) if (typeof b[k] === 'boolean') p[k] = b[k];
@@ -119,7 +120,7 @@ async function main() {
   setInterval(() => db.q("DELETE FROM sessions WHERE expires_at < now(); DELETE FROM invites WHERE expires_at < now() - interval '30 days'; DELETE FROM kv WHERE k LIKE 'tgc:%' AND updated_at < now() - interval '1 day'").catch(() => {}), 36e5).unref();
   const bye = () => { log('toʻxtatilmoqda…'); brain.stop(); sc.stop(); way.stop(); hist.stop(); forecast.stop(); if (tg) tg.stop(); srv.close(() => db.end().then(() => process.exit(0))); setTimeout(() => process.exit(0), 5e3).unref(); };
   process.on('SIGTERM', bye); process.on('SIGINT', bye);
-  return { app, srv, brain, sc, hist, bt, site, way, bot, mk, tg, auth, forecast, today, strat };
+  return { app, srv, brain, sc, hist, bt, site, way, bot, mk, tg, auth, forecast, today, strat, scan };
 }
 if (require.main === module) main().catch(e => { console.error('Ishga tushmadi:', e.message || e); process.exit(1); });
 module.exports = { main };

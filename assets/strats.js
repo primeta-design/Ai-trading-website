@@ -1,10 +1,10 @@
 /* STRATEGIYALAR sahifasi:
    1) biz ishlatayotgan strategiya — kuchli zona yorilishi: qadamlari, 5 ta tekshiruvi, chiqish rejasi;
    2) backtest — shu strategiya 2024-yildan qanday ishlagan (RPC «bt», lib/btest.js): davr, tur va zona filtri bilan, hisob shu yerda;
-   3) hamma strategiyalar — roʻyxatdagi har bir strategiya server laboratoriyasida har kuni oltin tarixida sinaladi (RPC «strats», lib/stratlab.js). */
+   3) hamma strategiyalar — roʻyxatdagi har bir strategiya server laboratoriyasida har kuni oltin tarixida sinaladi va oldingi sinov bilan solishtiriladi: qaysi biri yaxshilandi, qaysi biri yomonlashdi (RPC «strats», lib/stratlab.js). */
 (() => {
  'use strict';
- const A = window.APP, { S, T, $, esc, put, fold, LS, rpc, errT, f2, f0, pip, dhm, dur, side } = A, { ZN, cs, arr } = A.UI;
+ const A = window.APP, { S, T, $, esc, put, fold, LS, rpc, errT, f2, f0, pip, dhm, dur, side } = A, { ZN, cs, arr, chip, RR } = A.UI;
  const B = { v: null, err: '', at: 0, busy: false, m: LS.get('btm') === 's' ? 's' : 'd', p: [3, 6, 12, 0].includes(LS.get('btp')) ? LS.get('btp') : 0, z: LS.get('btz') !== false, n: 20, c: null, key: '' }, Q = { v: {}, cat: null, err: '', busy: false, m: 'd', f: 'top', run: 0 };
  const pc = v => Math.round(v * 100) + '%', cl = v => (v > 0 ? 'buy' : v < 0 ? 'sell' : '');
 
@@ -39,19 +39,30 @@
 
  // ---------- 3) hamma strategiyalar ----------
  const FAM = { pa: 'Price action', ict: 'ICT', smc: 'SMC', ind: 'Indikatorlar', fib: 'Fibonachchi', harm: 'Garmonik naqshlar', chart: 'Grafik naqshlari', vol: 'Hajm', liq: 'Likvidlik', trend: 'Trend', mr: 'Oʻrtachaga qaytish', news: 'Yangiliklar', ses: 'Sessiyalar', quant: 'Kvant usullar', other: 'Boshqalar' };
- const STN = { proven: ['y', 'isbotlangan'], maybe: ['o', 'istiqbolli'], none: ['', 'ustunligi yoʻq'], bad: ['n', 'zararli'], few: ['', 'savdo kam'], na: ['', 'sinab boʻlmaydi'] };
  const NA = { flow: 'birja savdo oqimi maʼlumoti kerak', newsh: 'yangiliklar arxivi yoʻq', pair: 'ikki instrument kerak', arb: 'juda tez ulanish kerak', opt: 'opsion maʼlumoti yoʻq', sent: 'kayfiyat maʼlumoti yoʻq', ml: 'laboratoriyaning oʻzi shu ishni qiladi', mc: 'risk hisobi, signal emas', mm: 'lot boshqarish usuli, signal emas', danger: 'xavfli — hisobni yoʻqotishi mumkin', excl: 'uzoq muddatli — bizga mos emas', robot: 'robotning oʻzi shunday ishlaydi', copy: 'strategiya emas', hedge: 'kirish qoidasi emas', vol: 'hajm maʼlumoti yoʻq', partner: 'juftlik tarixi yoʻq', err: 'hisoblashda xato' };
- const chip = s => { const [c, t] = STN[s] || ['', s]; return `<em class="st ${c}">${T(t)}</em>`; }, RR = v => (Math.abs(v) < .005 ? '' : v > 0 ? '+' : '−') + Math.abs(v).toFixed(2) + 'R';
+ /* nima oʻzgardi: oxirgi sinovlarda holati oʻzgargan strategiyalar — yaxshilangani ▲, yomonlashgani ▼ */
+ const RK = { proven: 3, maybe: 2, none: 1, few: 1, bad: 0 }, upd = x => RK[x.b] > RK[x.a];
+ function changed(d, nm) {
+  const g = d.chg; if (!g) return ''; const L = g.L || [], z = L[0], now1 = z && z.at === g.at, U = now1 ? z.c.filter(upd).length : 0;
+  const one = x => `<li><i class="${upd(x) ? 'buy' : 'sell'}">${upd(x) ? '▲' : '▼'}</i><span>${esc(nm(x.id))}</span>${chip(x.a)}<small>→</small>${chip(x.b)}<small class="n">${RR(x.x)} → ${RR(x.y)}</small></li>`;
+  return fold('chg', T('Nima oʻzgardi'), now1 ? `<span class="buy">▲ ${U}</span><span class="sell">▼ ${z.c.length - U}</span>` : T('oʻzgarish yoʻq'), `<p class="mute">${T('Har sinovdan keyin oldingisi bilan solishtiriladi. ▲ — yaxshilandi, ▼ — yomonlashdi.')} ${now1 ? '' : T('Oxirgi sinovda hech bir strategiyaning holati oʻzgarmadi.')}</p>${L.slice(0, 5).map(e => `<h3>${dhm(e.at)} <small class="mute">${T('{0} dagi sinovga nisbatan', dhm(e.from))}</small></h3><ul class="ll cg">${e.c.slice(0, 10).map(one).join('')}</ul>${e.c.length > 10 ? `<p class="mute">${T('va yana {0} ta', e.c.length - 10)}</p>` : ''}`).join('')}`, true);
+ }
+ /* oxirgi 30 kun: qaysi biri ishladi, qaysi biri ishlamadi (kamida 8 ta savdo) */
+ function month(rep, nm) {
+  const A1 = rep.rows.filter(r => r.m && r.m[0] >= 8), W = A1.filter(r => r.m[2] > .005).sort((a, b) => b.m[2] - a.m[2]), L = A1.filter(r => r.m[2] < -.005).sort((a, b) => a.m[2] - b.m[2]); if (!A1.length) return '';
+  const col = (B, c, t) => `<div><h3 class="${c}">${t} ${B.length}</h3><ul class="sl">${B.slice(0, 8).map(r => `<li><b>${esc(nm(r.id))}</b><small class="mute">${T('{0} savdo, {1} ishladi', r.m[0], pc(r.m[1]))}</small><b class="n ${c}">${RR(r.m[2])}</b></li>`).join('')}</ul></div>`;
+  return fold('m30', T('Oxirgi 30 kun: ishlagani va ishlamagani'), `<span class="buy">✓ ${W.length}</span><span class="sell">✗ ${L.length}</span>`, `<p class="mute">${T('Oxirgi 30 kunda kamida 8 ta savdo bergan strategiyalar. Qisqa muddatda tasodif koʻp — ishonch uchun uzoq sinovga qarang.')}</p><div class="two">${col(W, 'buy', '✓ ' + T('Ishladi'))}${col(L, 'sell', '✗ ' + T('Ishlamadi'))}</div>`, false);
+ }
  function lab() {
   for (const b of $('lbm').children) b.setAttribute('aria-pressed', String(b.dataset.v === Q.m)); const o = $('lab'), d = Q.v[Q.m], C = Q.cat; if (!d || !C) return put(o, `<p class="mute">${Q.err || T('Yuklanmoqda…')}</p>`);
-  const rep = d.rep, ok = rep && rep.rows && rep.rows.length, R = new Map(ok ? rep.rows.map(r => [r.id, r]) : []), cnt = s => (ok ? rep.rows.filter(r => r.st === s).length : 0), nm = id => (C.list.find(x => x.id === id) || {}).name || id;
+  const rep = d.rep, ok = rep && rep.rows && rep.rows.length, R = new Map(ok ? rep.rows.map(r => [r.id, r]) : []), run = d.st && (d.st.cur === 'XAUUSD ' + Q.m || (d.st.queue || []).includes('XAUUSD ' + Q.m)), cnt = s => (ok ? rep.rows.filter(r => r.st === s).length : 0), nm = id => (C.list.find(x => x.id === id) || {}).name || id;
   const res = r => (!r ? '' : r.st === 'na' ? `<small>${T(NA[r.na] || 'sinab boʻlmaydi')}</small>` : `<small>${T('{0} savdo, {1} ishladi', r.n, pc(r.w))}</small><b class="n ${Math.abs(r.avg) < .005 ? '' : cl(r.avg)}">${RR(r.avg)}</b>`);
   const line = (n, r, x) => `<li><span>${esc(n)}</span>${r ? chip(r.st) + res(r) : x}</li>`, own = S.me && S.me.role === 'owner', L = ok ? rep.rows.filter(r => (Q.f === 'bad' ? r.st === 'bad' : r.st === 'proven' || r.st === 'maybe')).sort((a, b) => (Q.f === 'bad' ? a.avg - b.avg : (b.st === 'proven') - (a.st === 'proven') || b.avg - a.avg)) : [];
   const fam = () => C.fam.map(f => [f, C.list.filter(x => x.fam === f)]).filter(x => x[1].length).map(([f, l]) => fold('f' + f, T(FAM[f]), String(l.length), `<ul class="ll">${l.map(x => (x.id ? line(x.name, R.get(x.id), `<small>${T('hali sinalmagan')}</small>`) : x.alias ? line(x.name, null, `<small>= ${esc(x.alias.map(id => (nm(id) === x.name ? T(FAM[(C.list.find(q => q.id === id) || {}).fam] || '—') : nm(id))).join(' + '))}</small>`) : line(x.name, null, `${chip('na')}<small>${T(NA[x.na] || 'sinab boʻlmaydi')}</small>`))).join('')}</ul>`, false)).join('');
   put(o, `<dl class="tot">${[[T('Jami'), C.list.length, ''], [T('Sinalgan'), ok ? rep.rows.filter(r => r.st !== 'na').length : 0, ''], [T('Isbotlangan'), cnt('proven'), 'buy'], [T('Istiqbolli'), cnt('maybe'), ''], [T('Zararli'), cnt('bad'), 'sell']].map(([a, b, c]) => `<div><dt>${a}</dt><dd class="n ${b ? c : ''}">${b}</dd></div>`).join('')}</dl>
-   <p class="mute">${ok ? T('{0} ta sham, {1} dan {2} gacha. Har strategiya bir xil sharoitda, spred bilan sinalgan.', f0(rep.bars), I18N.day(rep.from * 1e3) + ' ' + new Date(rep.from * 1e3).getFullYear(), I18N.day(rep.to * 1e3) + ' ' + new Date(rep.to * 1e3).getFullYear()) : d.st && d.st.busy ? T('Server hozir sinamoqda — bir necha daqiqada tayyor boʻladi.') : T('Server har kuni bir marta sinaydi.')} ${ok ? T('R — bitta SL ga nisbatan oʻrtacha natija.') : ''}</p>
+   <p class="mute">${ok ? T('{0} ta sham, {1} dan {2} gacha. Har strategiya bir xil sharoitda, spred bilan sinalgan.', f0(rep.bars), I18N.day(rep.from * 1e3) + ' ' + new Date(rep.from * 1e3).getFullYear(), I18N.day(rep.to * 1e3) + ' ' + new Date(rep.to * 1e3).getFullYear()) : d.st && d.st.busy ? T('Server hozir sinamoqda — bir necha daqiqada tayyor boʻladi.') : T('Server har kuni bir marta sinaydi.')} ${ok ? T('R — bitta SL ga nisbatan oʻrtacha natija.') : ''}</p>${ok && rep.at ? `<p class="nx">${T('Oxirgi sinov: {0}.', `<b>${dhm(rep.at)}</b>`)} ${run ? T('Hozir qayta sinalmoqda…') : d.next ? T('Keyingisi: {0} atrofida.', `<b>${dhm(Math.max(d.next, Date.now()))}</b>`) : ''}</p>${changed(d, nm)}${month(rep, nm)}` : ''}
    <div class="ctl"><div class="seg" id="lbf" role="group" aria-label="${esc(T('Filtr'))}">${[['top', T('Yaxshilari')], ['bad', T('Zararlilari')], ['all', T('Hammasi')]].map(([k, t]) => `<button type="button" data-f="${k}" aria-pressed="${Q.f === k}">${t}</button>`).join('')}</div></div>
-   ${Q.f === 'all' ? fam() : L.length ? `<ul class="ll">${L.map(r => line(nm(r.id), r)).join('')}</ul>` : `<p class="mute">${Q.f === 'bad' ? T('Doimiy zarar qilgan strategiya yoʻq.') : T('Hozircha tarixda isbotlangan boshqa strategiya yoʻq.')}</p>`}${own ? `<div><button type="button" id="lbr"${Q.run && Date.now() - Q.run < 12e4 ? ' disabled' : ''}>${Q.run && Date.now() - Q.run < 12e4 ? T('Sinalmoqda…') : T('Qayta sinash')}</button></div>` : ''}`);
+   ${Q.f === 'all' ? fam() : L.length ? `<ul class="ll">${L.map(r => line(nm(r.id), r)).join('')}</ul>` : `<p class="mute">${Q.f === 'bad' ? T('Doimiy zarar qilgan strategiya yoʻq.') : T('Hozircha tarixda isbotlangan boshqa strategiya yoʻq.')}</p>`}${own ? `<div><button type="button" id="lbr"${run || (Q.run && Date.now() - Q.run < 12e4) ? ' disabled' : ''}>${run || (Q.run && Date.now() - Q.run < 12e4) ? T('Sinalmoqda…') : T('Qayta sinash')}</button></div>` : ''}`);
  }
 
  async function load() {

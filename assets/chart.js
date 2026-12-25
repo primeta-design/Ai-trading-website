@@ -4,7 +4,7 @@
  'use strict';
  const A = window.APP, { f2, hm, dhm } = A, probe = document.createElement('i'), ALL = new Set(); probe.hidden = true; document.body.append(probe);
  const col = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; }, fade = (c, a) => { const m = String(c).match(/[\d.]+/g); return m && m.length >= 3 ? `rgba(${m[0]},${m[1]},${m[2]},${a})` : c; };
- const cols = () => ({ bg: col('--bg'), ink: col('--mute'), line: col('--line'), grid: fade(col('--line'), .5), buy: col('--buy'), sell: col('--sell'), cob: col('--link'), mute: col('--mute') });
+ const cols = () => ({ bg: col('--bg'), ink: col('--mute'), line: col('--line'), grid: fade(col('--line'), .5), buy: col('--buy'), sell: col('--sell'), cob: col('--link'), mute: col('--mute'), ink2: col('--ink'), i1: col('--i1'), i3: col('--i3'), i4: col('--i4') });
  const tick = (t, k) => (k < 3 ? I18N.day(t * 1e3) : hm(t * 1e3));   // 0 yil, 1 oy, 2 kun — sana; qolgani soat
  const look = C => ({ layout: { background: { type: 'solid', color: C.bg }, textColor: C.ink, fontFamily: 'Inter, system-ui, sans-serif', fontSize: 12, attributionLogo: false }, grid: { vertLines: { color: C.grid }, horzLines: { color: C.grid } }, rightPriceScale: { borderColor: C.line, minimumWidth: 68, entireTextOnly: true }, timeScale: { borderColor: C.line } });
  const bars = C => ({ upColor: C.buy, downColor: C.sell, wickUpColor: C.buy, wickDownColor: C.sell });
@@ -20,9 +20,9 @@
    for (const [y, k] of [[sl, C.sell], [tp, C.buy]]) if (y != null) { x.fillStyle = fade(k, box.dim ? .07 : .14); x.fillRect(a, Math.min(e, y), w, Math.abs(y - e)); } }); };
   s.attachPrimitive({ attached(p) { upd = p.requestUpdate; }, detached() { upd = null; }, updateAllViews() { }, paneViews: (v => () => v)([{ zOrder: () => 'bottom', renderer: () => ({ draw }) }]) });
   if (o.count && window.CD) { CD.colors(C.buy, C.sell); CD.attach(s, () => { const b = B[B.length - 1], sec = o.count(); return b && sec ? { t: b.time, o: b.open, c: b.close, sec, grace: 90 } : null; }); }
-  const lines = l => { LD = l; for (const p of L) s.removePriceLine(p); L = l.map(x => s.createPriceLine({ price: x.p, color: C[x.c], lineWidth: x.w || 1, lineStyle: x.d ? 2 : 0, axisLabelVisible: x.a !== false, title: x.t || '' })); };
+  const lines = l => { LD = l; for (const p of L) s.removePriceLine(p); L = l.map(x => s.createPriceLine({ price: x.p, color: x.o ? fade(C[x.c], x.o) : C[x.c], lineWidth: x.w || 1, lineStyle: x.d ? 2 : 0, axisLabelVisible: x.a !== false, title: x.t || '' })); };
   const R = {
-   chart: c, series: s, get bars() { return B; },
+   chart: c, series: s, fade, get bars() { return B; }, get C() { return C; }, get lined() { return LD; },
    set(d, n) { const first = !B.length; B = d; s.setData(d); if (n && (first || n > 0)) c.timeScale().setVisibleLogicalRange({ from: Math.max(0, d.length - n), to: d.length + (o.right == null ? 8 : o.right) }); },
    /* jonli narx → oxirgi sham (yangi oraliq boshlangan boʻlsa — yangi sham) */
    tick(p, t, sec) { const b = B[B.length - 1]; if (!b) return; const k = Math.floor(t / 1e3 / sec) * sec; if (k > b.time) { if (k - b.time > sec * 3) return; const n = { time: k, open: b.close, high: Math.max(b.close, p), low: Math.min(b.close, p), close: p }; B.push(n); s.update(n); } else { b.close = p; b.high = Math.max(b.high, p); b.low = Math.min(b.low, p); s.update(b); } },

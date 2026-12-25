@@ -11,9 +11,9 @@ Robot oltin narxini 24/7 kuzatadi, kuchli zonani oldindan koʻrsatadi, narx uni 
 | Sahifa | Nima bor |
 | --- | --- |
 | **Bugun** | Oltin narxi va kun oraligʻi, yoʻnalish (D1/H4/H1), zonalar, prognoz (narx 80% ehtimol bilan qoladigan oraliq), USD yangiliklari, signallar hisobi |
-| **Trade** | Ikki tab: **Day trade** va **Skalping**. Setap kartasi (kirish, SL, qulf, nishon, lot), jonli grafik M1–H1, zona tekshiruvi |
+| **Trade** | Ikki tab: **Day trade** va **Skalping**. Setap kartasi (kirish, SL, qulf, nishon, lot), jonli grafik M1–D1, zona tekshiruvi. Grafikda har taymfreym trendi va — faqat maʼlumot sifatida — trend chizigʻi (tegishlari bilan), SNR, flat va retest, SMC, ICT, Fibonachchi, High/Low, EMA, VWAP, Bollinger, Supertrend, RSI, MACD; ostida hozir signal berayotgan strategiyalar va 13 indikator jadvali |
 | **Signallar** | Ochiq savdo, hozirgi zonalar va 24-dekabr 2026 dan beri berilgan har bir signal. Qator ochilsa — toʻliq tahlil: qachon berilgani, foyda qachon qulflangani, TP yoki SL qachon olingani, narx yoʻli, eng katta foyda va minus, xulosa |
-| **Strategiyalar** | Ishlatayotgan strategiyamiz, uning 2024-yildan backtesti va roʻyxatdagi 248 strategiyaning sinov natijasi |
+| **Strategiyalar** | Ishlatayotgan strategiyamiz, uning 2024-yildan backtesti va roʻyxatdagi 248 strategiyaning har kungi sinovi: natija, oldingi sinovdan nima oʻzgargani, oxirgi 30 kunda ishlagani va ishlamagani |
 | **AI** | Claude tahlili (oʻz API kalitingiz bilan; kalit faqat brauzeringizda saqlanadi) |
 | **Sozlama** | Balans, risk, Telegram, bildirishnoma, til (oʻzbek, ingliz, rus), hisob |
 
@@ -45,9 +45,11 @@ Signal berilmaydi: NY 16:00–18:05, juma 13:00 dan keyin, yakshanba kechasi, ba
 | `lib/bot.js`, `lib/botlang.js`, `lib/tg.js` | Telegram xabarlari va buyruqlari |
 | `lib/today.js`, `lib/forecast.js`, `lib/news.js` | Bugun sahifasi, prognoz, yangiliklar taqvimi |
 | `lib/keyhist.js`, `lib/btest.js`, `lib/stratlab.js`, `lib/strat/` | Backtest va strategiyalar laboratoriyasi |
+| `lib/scan.js` | Grafik uchun maʼlumot: trend, indikatorlar, darajalar, hozirgi strategiya signallari |
 | `lib/market.js`, `lib/oanda.js`, `lib/db.js`, `lib/auth.js`, `lib/sec.js` | Narx manbalari, Postgres, kirish tizimi |
 | `assets/app.js` | Sayt asosi: kirish, menyu, aloqa, signal oynasi |
-| `assets/today.js`, `trade.js`, `signals.js`, `strats.js`, `ai.js`, `settings.js`, `chart.js` | Sahifalar va grafik |
+| `assets/today.js`, `trade.js`, `signals.js`, `strats.js`, `ai.js`, `settings.js`, `chart.js`, `layers.js` | Sahifalar, grafik va uning ustidagi qatlamlar |
+| `assets/ind.js`, `assets/lines.js` | Indikatorlar; SNR, trend chizigʻi va flat (sayt ham, server ham ishlatadi) |
 | `assets/i18n.js`, `assets/texts.js` | Uch til: kalit — oʻzbekcha matn |
 | `assets/engine.js`, `levels.js`, `zone.js`, `trend.js`, `lab.js`, `scalp.js`, `forecast.js` | Hisob-kitob (serverda ishlaydi) |
 | `research/` | Sinovlar, testlar va v1–v72 tarixi (`HISTORY.md`) |
@@ -57,5 +59,5 @@ Signal berilmaydi: NY 16:00–18:05, juma 13:00 dan keyin, yakshanba kechasi, ba
 Railway: repo + Postgres, oʻzgaruvchilar — `env.example`. Birinchi kirish kodi server loglarida chiqadi. `main` ga push qilinsa, oʻzi yangilanadi. Holat: `/healthz?s=1`.
 
 ```
-for t in alerts cost dup forecast fresh hold keys levels robot rounds sc sclong site trend zone; do node research/${t}_test.js; done
+for t in alerts cost dup forecast fresh hold keys levels robot rounds sc scan sclong site trend zone; do node research/${t}_test.js; done
 ```
