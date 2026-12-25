@@ -2,7 +2,7 @@
    Sahifalar (chap menyu): Bugun (today.js), Trade (trade.js, grafik — chart.js), Signallar (signals.js), Strategiyalar (strats.js), AI (ai.js), Sozlama (settings.js). Hisob serverda: RPC «now» (3 s), «sigs», «sig», «today», «bt», «strats». */
 (() => {
  'use strict';
- const V = '73', T = I18N.T, $ = i => document.getElementById(i), MIN = 6e4, H = 36e5, DAY = 864e5;
+ const V = '74', T = I18N.T, $ = i => document.getElementById(i), MIN = 6e4, H = 36e5, DAY = 864e5;
  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
  const LS = { get: k => { try { return JSON.parse(localStorage.getItem('aitt.' + k)); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem('aitt.' + k, JSON.stringify(v)); } catch (e) { } } };
  const S = { d: null, p: null, pt: 0, skew: 0, tab: '', m: 'd', me: null, cfg: {}, snd: LS.get('snd') === true, ntf: LS.get('ntf') === true, fail: 0 };
@@ -126,9 +126,11 @@
   if (was !== t) { scrollTo(0, 0); if (VIEW[was] && VIEW[was].close) VIEW[was].close(); } if (VIEW[t] && VIEW[t].open) VIEW[t].open(was !== t); render(); if (was !== t && was) poll();
  }
  function render() {
-  if (!S.me) return; clock(); price(); txt($('pgt'), T(TT[S.tab] || '')); const d = S.d, st = $('mst'), [c, w] = robot(); $('ndot').hidden = !(d && (d.open.d || d.open.s)); txt(st, w); st.className = 'mst ' + c;
+  if (!S.me) return; clock(); price(); txt($('pgt'), T(TT[S.tab] || '')); title(); const d = S.d, st = $('mst'), [c, w] = robot(); $('ndot').hidden = !(d && (d.open.d || d.open.s)); txt(st, w); st.className = 'mst ' + c;
   $('px').classList.toggle('old', !(d && d.live)); if (VIEW[S.tab] && VIEW[S.tab].render) VIEW[S.tab].render();
  }
+ /* brauzer yorligʻi: ochiq savdo boʻlsa — u, boʻlmasa sahifa nomi */
+ const title = () => { const o = S.d && (S.d.open[S.m] || S.d.open.d || S.d.open.s), t = (o ? `● ${sd(o.s)} ${f0(o.L)} · ` : '') + `${T(TT[S.tab] || '')} — AI treyding`; if (document.title !== t) document.title = t; };
  /* robot holati: [rang, matn] */
  const robot = () => { const d = S.d; return !d ? ['', T('Yuklanmoqda…')] : d.hb != null && d.hb > 15 * MIN ? ['er', T('Robot javob bermayapti')] : ['closed', 'off', 'sun', 'brk', 'news', 'data'].includes(d.stop.k) ? ['pw', T('Pauza')] : ['on', T('Robot kuzatmoqda')]; };
 

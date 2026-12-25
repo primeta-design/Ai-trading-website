@@ -75,7 +75,7 @@ async function main() {
   // Holat (shaxsiy maʼlumotsiz): ?s=1 — sayt hisobi, darajalar va toʻsiq; ?s=2 — qoida tarixi (&l=1 — qatorlari bilan)
   app.get('/healthz', async (req, res) => {
     const o = { ok: true, v: VER }, q = req.query;
-    if (q.s === '1') { try { const n = await Promise.race([site.now(), new Promise(r => setTimeout(() => r(null), 2500))]); if (n) Object.assign(o, { start: n.start, live: n.live, src: n.src, stop: n.stop.k, sum: n.sum, open: { d: !!n.open.d, s: !!n.open.s }, lv: n.lv && [...n.lv.u, ...n.lv.d].map(x => [x.L, x.z ? x.z.ok.join('') : null]), fc: !!n.fc, hb: n.hb, err: brain.status().err || undefined }); } catch (e) { o.err = String((e && e.message) || e).slice(0, 120); } }
+    if (q.s === '1') { try { const n = await Promise.race([site.now(), new Promise(r => setTimeout(() => r(null), 2500))]); if (n) Object.assign(o, { start: n.start, live: n.live, src: n.src, stop: n.stop.k, sum: n.sum, open: { d: !!n.open.d, s: !!n.open.s }, lv: n.lv && [...n.lv.u, ...n.lv.d].map(x => [x.L, x.z ? x.z.ok.join('') : null]), fc: !!n.fc, hb: n.hb, news: news.st.all.length || news.st.err || 0, err: brain.status().err || undefined }); } catch (e) { o.err = String((e && e.message) || e).slice(0, 120); } }
     if (q.s === '2') Object.assign(o, { hist: hist.view(), plans: Object.fromEntries(['q', 'b', 'p'].map(k => [k, SC.sum(hist.list(k))])) }, q.l === '1' ? { rows: hist.list('q').map(r => [r.t / 1e3, r.s, r.L, r.age, r.e, r.sl0, r.t1, r.t3, r.p, r.res, r.xt / 1e3].join(',')) } : {});
     res.json(o);
   });
