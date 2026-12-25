@@ -14,21 +14,22 @@ Robot oltin narxini 24/7 kuzatadi, kuchli zonani oldindan koʻrsatadi, narx uni 
 | **Trade** | Ikki tab: **Day trade** va **Skalping**. Setap kartasi (kirish, SL, qulf, nishon, lot), jonli grafik M1–D1, zona tekshiruvi. Grafikda har taymfreym trendi va — faqat maʼlumot sifatida — trend chizigʻi (tegishlari bilan), SNR, flat va retest, SMC, ICT, Fibonachchi, High/Low, EMA, VWAP, Bollinger, Supertrend, RSI, MACD; ostida hozir signal berayotgan strategiyalar va 13 indikator jadvali |
 | **Signallar** | Ochiq savdo, hozirgi zonalar va 24-dekabr 2026 dan beri berilgan har bir signal. Qator ochilsa — toʻliq tahlil: qachon berilgani, foyda qachon qulflangani, TP yoki SL qachon olingani, narx yoʻli, eng katta foyda va minus, xulosa |
 | **Strategiyalar** | Ishlatayotgan strategiyamiz, uning 2024-yildan backtesti va roʻyxatdagi 248 strategiyaning har kungi sinovi: natija, oldingi sinovdan nima oʻzgargani, oxirgi 30 kunda ishlagani va ishlamagani |
-| **AI** | Chapda suhbat, oʻngda jonli grafik. «Qanaqa kuchli SNR bor?», «juda kuchli zonalar», «3,700 kuchlimi?» deb soʻraladi — javob hamma strategiya bilan tekshiriladi va grafikka chiziladi (qator bosilsa, oʻsha chizma ajralib turadi). Uch xil javob beruvchi: bepul **tezkor tahlil**, **oʻz Claude hisobingiz** (pastda) va API kalit bilan shu yerning oʻzida yozishish |
+| **AI** | Chapda suhbat, oʻngda jonli grafik. Savol ham, javob ham shu sahifada: «oltin nega tushdi?», «qanaqa kuchli SNR bor?», «3,700 kuchlimi?» — hamma strategiya bilan tekshiriladi va grafikka chiziladi (qator bosilsa, oʻsha chizma ajralib turadi). Ikki xil javob: bepul **tezkor tahlil** (doim ishlaydi) va istalgan savolga **Claude** (egasi bir marta yoqadi, pastda) |
 | **Sozlama** | Balans, risk, Telegram, bildirishnoma, til (oʻzbek, ingliz, rus), hisob |
 
 Uzun matnlar ^ bilan yigʻiladi va ochiq-yopiqligi eslab qolinadi.
 
-## Oʻz Claudeʼingizni ulash
+## AI javobini yoqish (bir marta, sayt egasi)
 
-Har kim oʻz emailiga ochilgan Claude hisobidan foydalanadi (bepul tarif ham boʻladi). Sayt Claude uchun ulagich (MCP) beradi: Claude tahlilni saytdan oladi, chizmasi va xulosasi AI sahifasida chiqadi.
+Yoqilgach, hamma foydalanuvchi savolini shu saytda yozadi va javobni shu yerda oladi — Claudeʼga kirish shart emas.
 
-1. Saytda: AI → «Claudeʼni ulash» → **Nusxalash va Claudeʼni ochish**.
-2. Claudeʼda: **+ Add** → **Add custom connector** → URL joyiga havola → **Continue**.
-3. Nomi «AI treyding», **Sign-in method**: **No sign-in** → **Add**.
-4. Saytdagi «Oltinni tahlil qil va grafigimga chiz» tugmasi savolni Claudeʼda ochadi — uni yuboring.
+1. Claude API hisobiga mablagʻ qoʻshiladi: [platform.claude.com → Billing](https://platform.claude.com/settings/billing), $5 yetadi. Max, Ultra va Team tariflarida oylik bepul API kredit bor: claude.ai → Settings → Billing → API credits.
+2. [API keys](https://platform.claude.com/keys/api-keys) → **Create key**, kalit nusxalanadi.
+3. Saytda: AI → **AIʼni yoqish** → kalit qoʻyiladi → **Saqlash**.
 
-Havola — shaxsiy kalit: uni bilgan odam tahlilni koʻra oladi va grafigingizga chiza oladi, lekin savdo ocholmaydi, balans va emailni koʻrmaydi. «Yangi havola yaratish» eskisini oʻchiradi. Asboblar: `gold_analysis`, `gold_candles`, `check_price`, `robot_status`, `draw_on_chart`, `clear_chart`.
+Kalit bazada shifrlangan holda turadi, brauzerga qaytarilmaydi (Railway oʻzgaruvchisi `ANTHROPIC_API_KEY` ham boʻladi). «Tez javob» — Claude Haiku 5.5, bitta savol taxminan $0.002; «Chuqur tahlil» — Claude Sonnet 5.6, taxminan $0.03. Chegara: bir kishiga kuniga 60 savol (`AI_DAILY`), hammaga kuniga $3 (`AI_BUDGET`). Limit tugasa yoki Claude band boʻlsa, bepul tahlil javob beradi. AI savdo ocholmaydi va aniqlik vaʼda qilmaydi.
+
+**Ixtiyoriy.** «Sozlash» oynasida shaxsiy havola (MCP ulagich) bor: Claude ilovasida yozilgan savolning chizmasi ham shu sahifaga keladi. Havolani bilgan odam tahlilni koʻradi va grafigingizga chizadi, lekin savdo ocholmaydi, balans va emailni koʻrmaydi. Asboblar: `gold_analysis`, `gold_candles`, `check_price`, `robot_status`, `draw_on_chart`, `clear_chart`.
 
 ## Strategiya: kuchli zona yorilishi
 
@@ -60,6 +61,7 @@ SNR, trend chizigʻi (3-tegish) va flat → yorilish → retest ham sinab koʻri
 | `lib/keyhist.js`, `lib/btest.js`, `lib/stratlab.js`, `lib/strat/` | Backtest va strategiyalar laboratoriyasi |
 | `lib/scan.js` | Grafik uchun maʼlumot: trend, indikatorlar, darajalar, hozirgi strategiya signallari |
 | `lib/analyze.js`, `lib/brief.js` | AI sahifasi va Claude uchun toʻliq tahlil: SNR, trend chizigʻi, flat, SMC, ICT, Fibonachchi; 9 strategiya bilan tekshirilgan zonalar |
+| `lib/ai.js`, `assets/claude.js` | Sahifaning oʻzidagi Claude javobi: kalit, limit, oqim; suhbat yadrosi |
 | `lib/mcp.js`, `lib/board.js` | Claude ulagichi (MCP) va Claude chizgan taxta, shaxsiy havola |
 | `lib/market.js`, `lib/oanda.js`, `lib/db.js`, `lib/auth.js`, `lib/sec.js` | Narx manbalari, Postgres, kirish tizimi |
 | `assets/app.js` | Sayt asosi: kirish, menyu, aloqa, signal oynasi |
