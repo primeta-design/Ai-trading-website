@@ -1,10 +1,7 @@
 /* Sham yopilishigacha sanoq — TradingView’dagi kabi: narx yorligʻi tagida MM:SS, har soniyada, taymfreymga qarab.
    Soat bilan hisoblanadi (serverdan soʻralmaydi): oxirgi shamning ochilish vaqtidan keyingi sham chegarasigacha.
    Bozor yopiq (dam olish kuni, tanaffus) boʻlsa — yangi sham kelmayapti — sanoq koʻrinmaydi.
-   Grafik: Lightweight Charts v4.2 primitivi (priceAxisViews — kutubxonaning oʻz narx yorliqlari qatori, SL/TP yorliqlari bilan birga joylashadi).
-   TradingView vidjetida sanoqni foydalanuvchining oʻzi yoqadi (grafik pastki-oʻng burchagidagi ⚙ → Labels → Countdown to bar close),
-   lekin vidjet buni har yuklanganda unutadi va uni URL, overrides yoki enabled_features bilan oldindan yoqib boʻlmaydi (ikkala vidjetda ham sinab koʻrilgan),
-   shuning uchun u koʻrinishda — grafik tagida barcha taymfreymlar uchun shu sanoq (va bozor yopiq boʻlsa, ochilishigacha vaqt) chiqadi. */
+   Grafik: Lightweight Charts v4.2 primitivi (priceAxisViews — kutubxonaning oʻz narx yorliqlari qatori, SL/TP yorliqlari bilan birga joylashadi). */
 (function (G) {
   'use strict';
   const SEC = { M1: 60, M5: 300, M15: 900, H1: 3600, H4: 14400, D1: 86400 };
@@ -40,54 +37,10 @@
   }
   function ink(bg) { const c = rgb(bg); return c && .199 * c[0] + .687 * c[1] + .114 * c[2] > 160 ? '#000' : '#fff'; }
 
-  /* Nyu-York soati: forex/metall/indeks kuni 17:00 (NY) da almashadi (OANDA va TradingView shunday). Kripto — UTC. */
-  let NYF;
-  function nyParts(ms) {
-    if (NYF === undefined) { try { NYF = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }); } catch (e) { NYF = null; } }
-    if (!NYF) { const d = new Date(ms - 5 * 36e5); return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(), hour: d.getUTCHours() }; }
-    const o = {}; for (const p of NYF.formatToParts(ms)) if (p.type !== 'literal') o[p.type] = +p.value;
-    o.hour %= 24; return o;
-  }
-  const nyOff = ms => { const o = nyParts(ms); return Math.round((Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute || 0, o.second || 0) - Math.floor(ms / 1000) * 1000) / 6e4); };
-  // ms dagi NY kalendar kuniga add kun qoʻshib, shu kunning 17:00 (NY) vaqti (UTC ms)
-  function ny17(ms, add) {
-    const o0 = nyOff(ms), L = new Date(ms + o0 * 6e4), y = L.getUTCFullYear(), m = L.getUTCMonth(), d = L.getUTCDate() + add;
-    let t = Date.UTC(y, m, d, 17, 0, 0) - o0 * 6e4; const o1 = nyOff(t);
-    if (o1 !== o0) t = Date.UTC(y, m, d, 17, 0, 0) - o1 * 6e4;
-    return t;
-  }
-  const dayStart = ms => { const a = ny17(ms, 0); return a <= ms ? a : ny17(ms, -1); };
-  const dayEnd = ms => { const a = ny17(ms, 0); return a <= ms ? ny17(ms, 1) : a; };
-  // taymfreym boʻyicha joriy shamning yopilish vaqti (ms) — maʼlumotsiz, faqat soatdan
-  function gridEnd(nowMs, tf, crypto) {
-    const sec = SEC[tf]; if (!sec) return null;
-    const ms = sec * 1000;
-    if (crypto || sec <= 3600) return (Math.floor(nowMs / ms) + 1) * ms;
-    const s0 = dayStart(nowMs), e0 = dayEnd(nowMs);
-    if (tf === 'D1') return e0;
-    return Math.min(s0 + (Math.floor((nowMs - s0) / ms) + 1) * ms, e0);
-  }
-  // forex/metall/indeks: juma 17:00 (NY) dan yakshanba 17:00 gacha yopiq
-  function fxClosed(nowMs) {
-    const o = nyParts(nowMs), wd = new Date(Date.UTC(o.year, o.month - 1, o.day)).getUTCDay();
-    return wd === 6 || (wd === 5 && o.hour >= 17) || (wd === 0 && o.hour < 17);
-  }
-  // forex/metall/indeks yopiq boʻlsa — keyingi ochilish vaqti (yakshanba 17:00 NY, UTC ms); ochiq boʻlsa null
-  function fxOpenAt(nowMs) {
-    if (!fxClosed(nowMs)) return null;
-    const o = nyParts(nowMs), wd = new Date(Date.UTC(o.year, o.month - 1, o.day)).getUTCDay();
-    return ny17(nowMs, wd === 6 ? 1 : wd === 5 ? 2 : 0);
-  }
-  function utc(nowMs) {
-    const m = -new Date(nowMs).getTimezoneOffset(), a = Math.abs(m);
-    return 'UTC' + (m < 0 ? '−' : '+') + Math.floor(a / 60) + (a % 60 ? ':' + pad(a % 60) : '');
-  }
-  function hms(nowMs) { const d = new Date(nowMs); return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); }
-
   /* ---------- grafik primitivi: narx yorligʻi tagidagi sanoq ----------
      Yorliq LWC ning oʻz narx yorliqlari qatorida (priceAxisViews): SL/TP/Kirish yorliqlari bilan toʻqnashsa, kutubxona ularni siljitib joylaydi — hech biri yashirinmaydi. */
   const COL = { up: '#2e9e6f', down: '#d9534f' };
-  const PR = new Set(), STR = [], CLK = [];
+  const PR = new Set();
   let MC; // matn oʻlchash uchun yashirin canvas
   function measure(text, font) {
     if (MC === undefined) { try { MC = document.createElement('canvas').getContext('2d'); } catch (e) { MC = null; } }
@@ -131,44 +84,10 @@
     }
   }
 
-  /* ---------- DOM: «barcha taymfreymlar» qatori (TradingView koʻrinishi uchun) va grafik burchagidagi soat ---------- */
-  function mkStrip(el, o) {
-    const v = el.querySelector('.cdv'), k = el.querySelector('.cdk'), x = el.querySelector('.cdx'), op = el.querySelector('.cdo'), lb = el.querySelector('.cdl');
-    const items = (o.tfs || Object.keys(SEC)).map(tf => {
-      const w = document.createElement('span'), b = document.createElement('b'), i = document.createElement('i');
-      w.className = 'cdc'; b.textContent = tf; i.textContent = '--:--'; w.append(b, i); v.append(w); return { tf, i, last: '' };
-    });
-    return {
-      el, render(now) {
-        if (el.hidden || !el.offsetParent) return;
-        const cr = !!(o.crypto && o.crypto()), closed = !cr && fxClosed(now);
-        if (x) x.hidden = !closed; v.hidden = closed; if (lb) lb.hidden = closed;
-        if (closed && op) { const e = fxOpenAt(now), s = e == null ? '' : fmt(e - now); if (s !== op.textContent) op.textContent = s; }
-        if (!closed) for (const it of items) { const e = gridEnd(now, it.tf, cr), s = e == null ? '' : fmt(e - now); if (s !== it.last) { it.last = s; it.i.textContent = s; } }
-        if (k) { const s = hms(now) + ' ' + utc(now); if (s !== k.textContent) k.textContent = s; }
-      }
-    };
-  }
-  function mkClock(el, getChart) {
-    const t = el.querySelector('b'), u = el.querySelector('i');
-    return {
-      el, render(now) {
-        if (!el.offsetParent) return;
-        const s = hms(now); if (t.textContent !== s) t.textContent = s;
-        const z = utc(now); if (u.textContent !== z) u.textContent = z;
-        let ch = null; try { ch = getChart(); } catch (e) { ch = null; }
-        if (ch) { try { const w = ch.priceScale('right').width(), h = ch.timeScale().height(); if (w > 20) el.style.width = w + 'px'; if (h > 10) el.style.height = h + 'px'; } catch (e) { } }
-      }
-    };
-  }
-
   /* ---------- soniya sanagich: har soniya boshida (soat chegarasiga tekislangan) ---------- */
   let timer = 0;
   function render() {
-    const now = Date.now();
     for (const p of PR) if (p.shown()) p.kick();
-    for (const s of STR) s.render(now);
-    for (const c of CLK) c.render(now);
   }
   function frame() {
     timer = setTimeout(frame, 1000 - (Date.now() % 1000) + 12);   // avval keyingisini rejalaymiz: render xatosi sanoqni toʻxtatmasin
@@ -178,12 +97,10 @@
   if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (!document.hidden && timer) { clearTimeout(timer); frame(); } });
 
   G.CD = {
-    SEC, GRACE, left, fmt, ink, rgb, gridEnd, fxClosed, fxOpenAt, utc, hms, nyOff, ny17, dayStart, dayEnd,
+    SEC, GRACE, left, fmt, ink, rgb,
     // series ga sanoqni ulaydi. info() — {t, o, c, sec, grace} (oxirgi sham) yoki null (koʻrsatilmasin)
     attach(series, info) { if (!series || !series.attachPrimitive) return null; const p = new Prim(info); series.attachPrimitive(p); return p; },
     colors(up, down) { if (up) COL.up = up; if (down) COL.down = down; for (const p of PR) p.kick(); },
-    strip(el, o) { if (!el) return null; const s = mkStrip(el, o || {}); STR.push(s); start(); s.render(Date.now()); return s; },
-    clock(el, getChart) { if (!el) return null; const c = mkClock(el, getChart); CLK.push(c); start(); c.render(Date.now()); return c; },
     now() { render(); },
     state() { return [...PR].map(p => Object.assign({}, p._st)); }
   };

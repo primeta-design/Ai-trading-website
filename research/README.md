@@ -2,7 +2,7 @@
 
 Savol: TP ni yaqin qoʻysak (20–50 pips), aniqlik 70% dan oshadimi va foyda keladimi? Qoidalar bitta maʼlumotda tanlanib, oʻsha maʼlumotda baholanmasligi uchun hamma narsa shamma-sham, spreddan keyin sinaldi.
 
-Natijalar va xulosa — asosiy `README.md` dagi «Qisqa TP bilan 70%+ aniqlik» boʻlimida. Bu papkada ularni qayta hisoblash uchun skriptlar bor.
+Natijalar va xulosa — `HISTORY.md` dagi «Qisqa TP bilan 70%+ aniqlik» boʻlimida. Bu papkada ularni qayta hisoblash uchun skriptlar bor.
 
 ## Maʼlumot
 Shamlar repoga kiritilmagan (Twelve Data). `research/data/` ga yoki `DATA=/yoʻl` bilan quyidagi JSON fayllarni qoʻying — har biri `[[vaqt_sek, open, high, low, close], …]`:
@@ -37,7 +37,7 @@ Hafta oxiridagi tekis shamlar `LAB.clean` bilan olib tashlanadi. Narx oʻzgarish
 Bitta bozor rejimi (hamma instrument tushgan), 5–7 oy, oltin qoidalari shu maʼlumotda tanlangan (in-sample), spred oʻrtacha qiymat, M15 ichidagi tartib nomaʼlum (SL birinchi deb olingan). Bu — kelajak haqida va'da emas, moliyaviy maslahat emas.
 
 ## 6.9 yillik oltin tekshiruvi (v43)
-Natijalar — asosiy `README.md` dagi «Oltin: 6.9 yillik halol tekshiruv» boʻlimida. Skriptlar:
+Natijalar — `HISTORY.md` dagi «Oltin: 6.9 yillik halol tekshiruv» boʻlimida. Skriptlar:
 | Skript | Nima qiladi |
 | --- | --- |
 | `walk_gold.js` | Robotning kun ichi dvigatelini (`LAB.walkIntra`) tarixda yurgizadi. Kirish: `M15.json`, `H1.json`, `H4.json` (UTC). `DATA=/yoʻl node research/walk_gold.js chiqish.json [boshlanish] [tugash]` (6.9 yil ≈ 6–7 daqiqa) |
@@ -47,7 +47,7 @@ Natijalar — asosiy `README.md` dagi «Oltin: 6.9 yillik halol tekshiruv» boʻ
 Twelve Data vaqt belgisi Sidney vaqtida keladi (`Australia/Sydney`); UTC ga oʻtkazib saqlang.
 
 ## Daraja reaksiyasi: Fibonachchi / SNR / yaxlit narx (v45)
-Natijalar — asosiy `README.md` dagi «Signal kam va ishonchsiz — nega?» boʻlimida. Maʼlumot: `M15.json`, `H1.json`, `H4.json` (`[t,o,h,l,c]`, UTC soniya, oltin 2020-01-24 … 2026-12-18; repoda yoʻq — katta). Hamma skript `DATA=/yoʻl` oladi, chiqish `OUT` (standart `DATA/out`; `ev.bin` ≈90 MB — repoga qoʻshmang).
+Natijalar — `HISTORY.md` dagi «Signal kam va ishonchsiz — nega?» boʻlimida. Maʼlumot: `M15.json`, `H1.json`, `H4.json` (`[t,o,h,l,c]`, UTC soniya, oltin 2020-01-24 … 2026-12-18; repoda yoʻq — katta). Hamma skript `DATA=/yoʻl` oladi, chiqish `OUT` (standart `DATA/out`; `ev.bin` ≈90 MB — repoga qoʻshmang).
 | Skript | Nima qiladi |
 | --- | --- |
 | `levels_test.js` | `assets/levels.js` testi: sintetik qatorlar (oyoqlar, Fib/uzaytma tegilgan-tegilmagan, zonalar, `reasons`, oldinga qaramaslik) + `node research/levels_test.js /yoʻl/gold6` bilan haqiqiy maʼlumot (42 tekshiruv) |

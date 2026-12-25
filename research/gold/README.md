@@ -58,6 +58,5 @@ DATA=/yoʻl/gold6 python3 time_of_day.py             # vaqt qonuniyati → out/t
 DATA=/yoʻl/gold6 python3 rules.py                    # gipotezalar, Judas, breakout, momentum, gap, FOMC, trend → out/rules.json
 DATA=/yoʻl/gold6 node ../walk_gold.js /tmp/walk_full.json
 DATA=/yoʻl/gold6 WALK=/tmp/walk_full.json python3 robot.py   # robot setaplari → out/robot.json
-python3 make_card.py                                 # → assets/goldrep-data.js (sayt kartasi)
 ```
-`out/*.pkl` — oraliq fayllar (gitda yoʻq). Saytdagi karta — `assets/goldrep.js`, Strategiyalar sahifasida «Oltin harakati».
+`out/*.pkl` — oraliq fayllar (gitda yoʻq).

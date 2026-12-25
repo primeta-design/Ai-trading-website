@@ -3,728 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AI treyding tahlilchisi</title>
-<meta name="description" content="Oltin (XAUUSD) signali: kuchli daraja oldindan, foydani qulflash xabari, jonli grafik, narx prognozi, lot va risk hisobi, savdo jurnali.">
+<title>AI treyding</title>
+<meta name="description" content="Oltin (XAUUSD): Day trade va Skalping signallari, har signalning toʻliq tahlili, strategiya va backtest.">
 <meta name="theme-color" content="#1240e0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="AI Treyding">
+<meta name="apple-mobile-web-app-title" content="AI treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=72">
+<link rel="stylesheet" href="assets/style.css?v=73">
+<script src="assets/config.js?v=73"></script>
 </head>
 <body>
 <div id="auth" class="auth" hidden>
  <div class="authc">
-  <div class="aub"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1240e0"/><path d="M14 8v24M26 6v22" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="11" y="13" width="6" height="12" rx="1.5" fill="#fff"/><rect x="23" y="10" width="6" height="11" rx="1.5" fill="#5fe0a6"/></svg><b>AI treyding tahlilchisi</b></div>
-  <h2 id="auh">Saytga kirish</h2>
-  <p id="aun" class="mute">Emailingizni kiriting — unga 6 xonali kod yuboramiz. Faqat taklif qilingan emaillar kira oladi.</p>
-  <form id="auf1" class="auf">
-   <div><label for="aue">Email</label><input id="aue" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></div><div id="ausc" hidden><label for="ausci">Birinchi kirish kodi (Railway → Deployments → Logs)</label><input id="ausci" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div id="aupw" hidden><label for="aup">Parol</label><input id="aup" type="password" autocomplete="current-password"></div><div id="aupw2" hidden><label for="aup2">Parolni takrorlang</label><input id="aup2" type="password" autocomplete="new-password"></div>
-   <button id="aus" class="p" type="submit">Kod yuborish</button>
+  <p class="aub"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1240e0"/><path d="M14 8v24M26 6v22" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="11" y="13" width="6" height="12" rx="1.5" fill="#fff"/><rect x="23" y="10" width="6" height="11" rx="1.5" fill="#5fe0a6"/></svg><b>AI treyding</b></p>
+  <h2 id="auh"></h2>
+  <p id="aun" class="mute"></p>
+  <form id="auf1">
+   <div><label for="aue">Email</label><input id="aue" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required></div>
+   <div id="ausc" hidden><label for="ausci" data-t>Birinchi kirish kodi (Railway → Deployments → Logs)</label><input id="ausci" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+   <div><label for="aup" data-t>Parol</label><input id="aup" type="password" autocomplete="current-password"></div>
+   <div id="aupw2" hidden><label for="aup2" data-t>Parolni takrorlang</label><input id="aup2" type="password" autocomplete="new-password"></div>
+   <button id="aus" class="p" type="submit"></button>
   </form>
-  <form id="auf2" class="auf" hidden>
-   <div><label for="auc">Pochtangizga kelgan kod</label><input id="auc" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></div>
-   <button class="p" type="submit">Saytga kirish</button>
-   <div class="row"><button type="button" class="q" id="auback">Boshqa email</button><button type="button" class="q" id="aures">Kodni qayta yuborish</button></div>
+  <form id="auf3" hidden>
+   <div><label for="aut" data-t>Authenticator ilovasidagi kod</label><input id="aut" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="14" required></div>
+   <button class="p" type="submit" data-t>Tasdiqlash</button>
   </form>
-  <form id="auf3" class="auf" hidden>
-   <div><label for="aut">Authenticator ilovasidagi kod</label><input id="aut" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></div>
-   <button class="p" type="submit">Tasdiqlash</button>
-  </form>
-  <p id="aum" class="aum" aria-live="polite"></p>
-  <button type="button" id="auoff" class="q sm" hidden>Server ishlamayaptimi? Shu qurilmada kirishni vaqtincha oʻchirish</button>
+  <p id="aum" class="bad" role="alert"></p>
  </div>
 </div>
-<header class="hdr">
-<div class="w">
- <div class="hw">
-  <div class="brand"><button id="menu" class="menu" type="button" aria-label="Menyu" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></svg></button><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff" fill-opacity=".16"/><path d="M14 8v24M26 6v22" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="11" y="13" width="6" height="12" rx="1.5" fill="#fff"/><rect x="23" y="10" width="6" height="11" rx="1.5" fill="#5fe0a6"/></svg><div><h1>AI treyding</h1><p id="pgt" class="pgt">Bugun</p></div></div>
-  <div class="hr"><div id="clk"><span id="now" class="n">--:--</span><span id="kz" class="kz">Sessiya…</span></div><a id="t-ai" class="gear paid" href="#ai" aria-label="Pullik xizmat: AI tahlil" title="Pullik xizmat (AI)"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.9 4.9L18 9.8l-5.1 1.9L11 16.6l-1.9-4.9L4 9.8l5.1-1.9z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></g></svg></a><a id="gear" class="gear" href="#sozlama" aria-label="Sozlama"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></g></svg></a></div>
- </div>
- <div id="rib" class="rib" role="img" aria-label="Bugungi savdo sessiyalari"></div>
- <div class="rlab" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
- <p id="kzn"><span id="kzr"></span><span id="kzx"></span></p>
-</div>
-</header>
+
+<header class="hdr"><div class="hw">
+ <button type="button" id="menu" class="mb" aria-controls="side" aria-expanded="false" data-ta="aria-label" aria-label="Menyu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <a class="brand" href="#bugun"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff" fill-opacity=".16"/><path d="M14 8v24M26 6v22" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="11" y="13" width="6" height="12" rx="1.5" fill="#fff"/><rect x="23" y="10" width="6" height="11" rx="1.5" fill="#5fe0a6"/></svg><span><b>AI treyding</b><small id="pgt"></small></span></a>
+ <div id="rib" class="rib" role="img"></div>
+ <p id="clk"><b id="now" class="n">--:--</b><span id="ses" class="ses"></span></p>
+</div></header>
+<p id="net" class="net" role="status" hidden></p>
 <div id="scrim" class="scrim" hidden></div>
-<nav id="drawer" class="drawer" aria-label="Boʻlimlar" hidden>
- <div class="dh"><b>AI treyding</b><button id="dclose" class="dclose" type="button" aria-label="Menyuni yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></svg></button></div>
- <a data-nav="bugun" href="#bugun"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><span>Bugun</span><small>Oltin yoʻnalishi va yangiliklar</small></a>
- <p class="dsec">Savdo</p>
- <a data-nav="asosiy" href="#asosiy"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></g></svg><span>Day trade</span><small>Signal, lot, konfluens</small></a>
- <a data-nav="prognoz" href="#prognoz"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l4-4 4 3"/><path d="M11 14l10-8M11 14l10 5"/><path d="M11 14h10" stroke-dasharray="2.5 3"/></g></svg><span>Prognoz</span><small>Narx zonasi, ehtimollar, aniqlik</small></a>
- <a data-nav="skalping" href="#skalping"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></g></svg><span>Skalping</span><small>M1 · tez kirish</small></a>
- <a data-nav="signal" href="#signal" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="3"/></g></svg><span>Signallar<i class="nd" hidden></i></span><small>Robot bergan signallar, yangisi tepada</small></a>
- <a data-nav="grafik" href="#grafik"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v18M17 5v14"/><rect x="4.5" y="7" width="5" height="9" rx="1"/><rect x="14.5" y="9" width="5" height="6" rx="1"/></g></svg><span>Grafik</span><small>Jonli grafik, zonalar, TradingView</small></a>
- <p class="dsec">Natijalar</p>
- <a data-nav="signallar" href="#signallar"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></g></svg><span>Signallar tahlili</span><small>Statistika va izohlar</small></a>
- <a data-nav="strategiya" href="#strategiya"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></g></svg><span>Strategiyalar</span><small>Qaysi biri tarixda ishlaydi</small></a>
- <a data-nav="jurnal" href="#jurnal"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h10a3 3 0 0 1 3 3v15H9a3 3 0 0 1-3-3z"/><path d="M6 18a3 3 0 0 1 3-3h10"/><path d="M10 8h5M10 11h3"/></g></svg><span>Jurnal</span><small>Savdolaringiz va mashq</small></a>
- <p class="dsec">Boshqa</p>
- <a data-nav="sozlama" href="#sozlama"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></g></svg><span>Sozlamalar</span><small>Hisob, robot, Telegram, MT5</small></a>
- <a data-nav="ai" href="#ai"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.9 4.9L18 9.8l-5.1 1.9L11 16.6l-1.9-4.9L4 9.8l5.1-1.9z"/></g></svg><span>Pullik AI</span><small>Claude tahlili</small></a>
+
+<div class="shell">
+<nav id="side" class="side" data-ta="aria-label" aria-label="Sahifalar">
+ <div class="sh"><b>AI treyding</b><button type="button" id="sx" class="mb" data-ta="aria-label" aria-label="Menyuni yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <a href="#bugun" data-p="today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span><b data-t>Bugun</b><small data-t>Narx, prognoz, yangiliklar</small></span></a>
+ <a href="#day" data-p="trade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M17 5v14"/><rect x="4.5" y="7" width="5" height="9" rx="1"/><rect x="14.5" y="9" width="5" height="6" rx="1"/></svg><span><b>Trade</b><small data-t>Day trade va Skalping, grafik</small></span></a>
+ <a href="#signal" data-p="signal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="3"/></svg><span><b data-t>Signallar</b><small data-t>Holati va toʻliq tahlili</small></span><i id="ndot" hidden></i></a>
+ <a href="#strategiya" data-p="strat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg><span><b data-t>Strategiyalar</b><small data-t>Strategiyamiz va backtest</small></span></a>
+ <a href="#ai" data-p="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.9 4.9L18 9.8l-5.1 1.9L11 16.6l-1.9-4.9L4 9.8l5.1-1.9z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span><b>AI</b><small data-t>Claude tahlili</small></span></a>
+ <a href="#sozlama" data-p="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span><b data-t>Sozlama</b><small data-t>Balans, risk, Telegram</small></span></a>
 </nav>
 
-<section id="v-bugun" class="band" hidden aria-labelledby="hbg">
-<div class="w home">
- <h2 id="hbg" class="sr">Bugun</h2>
- <div id="today" class="today"></div>
- <section id="plan" class="card" aria-labelledby="hplan">
-  <div class="fh"><h2 id="hplan" class="h3">Bugungi reja</h2><span id="plsym" class="mute"></span></div>
-  <div id="plbody"></div>
- </section>
- <details id="newsd" class="card"><summary><span class="h3">Jonli yangiliklar (TradingView)</span></summary>
-  <div class="tvg">
-   
-   <div><iframe id="tvnews" class="tvf" title="Yangiliklar" loading="lazy"></iframe><p class="lst" style="margin-top:8px"><a id="tvnewsa" href="https://www.tradingview.com/news/" target="_blank" rel="noopener">Barcha yangiliklar TradingViewʼda ↗</a></p></div>
-  </div>
- </details>
-</div>
+<main>
+<section id="v-today" hidden><h1 class="sr" data-t>Bugun</h1><div id="td" class="tdg"></div></section>
+
+<section id="v-trade" hidden>
+ <h1 class="sr">Trade</h1>
+ <div class="bar">
+  <div class="seg" id="mode" role="group" data-ta="aria-label" aria-label="Savdo turi"><button type="button" data-m="d"><b>Day trade</b><small data-t>500 pipsgacha · 4 soat</small></button><button type="button" data-m="s"><b data-t>Skalping</b><small data-t>300 pipsgacha · 2 soat</small></button></div>
+  <p class="px"><span>XAUUSD</span><b id="px" class="n">—</b></p>
+  <p id="mst" class="mst"></p>
+ </div>
+ <div class="tg">
+  <section id="card" class="card"></section>
+  <section class="card chc"><div class="chh"><h2 data-t>Jonli grafik</h2><div id="tfs" class="tfs" role="group" data-ta="aria-label" aria-label="Taymfreym"><button type="button">M1</button><button type="button">M5</button><button type="button">M15</button><button type="button">H1</button></div><button type="button" id="full" class="ic" data-ta="aria-label" aria-label="Butun ekran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="chb"><div id="chart"></div><p id="chu" class="che" hidden></p><p id="chd" class="che dn" hidden></p><p id="chm" class="chm"></p></div></section>
+  <div id="more" class="mo"></div>
+ </div>
 </section>
 
-<section id="v-asosiy" class="band" hidden aria-labelledby="ha">
-<div class="w home">
- <h2 id="ha" class="sr">Day trade</h2>
- <nav class="ptabs" aria-label="Savdo sahifalari" hidden><a href="#asosiy" aria-current="page">Day trade</a><a href="#skalping">Skalping</a><a href="#signal">Signallar<i class="nd" hidden></i></a></nav>
- <section id="setup" class="card start" hidden aria-labelledby="hsu">
-  <div class="fh"><h2 id="hsu" class="h3">Sozlash: 3 qadam</h2><span id="sup" class="mute">0/3</span></div>
-  <ol class="setup">
-   <li id="su1"><div class="sut"><b>Twelve Data kalitini ulang</b><span class="mute" id="su1d">Jonli narxlar uchun. Bepul.</span></div>
-    <div class="sb">
-     <p class="mute"><a href="https://twelvedata.com/register" target="_blank" rel="noopener">twelvedata.com</a> da bepul roʻyxatdan oʻting, <b>API Keys</b> boʻlimidagi kalitni nusxalang va shu yerga joylang.</p>
-     <div><label for="hk">API kalit</label><div class="key"><input id="hk" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="hkp" type="button" class="q">Joylash</button></div></div>
-     <div class="acts"><button id="hkc" class="p">Saqlash va tekshirish</button></div>
-     <p id="hks" class="mute" aria-live="polite"></p>
-    </div></li>
-   <li id="su2"><div class="sut"><b>Balans va riskni kiriting</b><span class="mute" id="su2d">Lot shu boʻyicha hisoblanadi.</span></div>
-    <div class="sb">
-     <div class="g2"><div><label for="hbal">Balans</label><input id="hbal" type="number" inputmode="decimal" min="0" step="any"></div><div><label for="hacct">Hisob</label><select id="hacct"><option value="USD">Standart</option><option value="USC">Cent (USC)</option></select></div></div>
-     <div><span class="lab">Bitta savdoda risk</span><div class="chips" role="group" aria-label="Tez risk tanlash"><button type="button" data-r="0.5">0.5%</button><button type="button" data-r="1">1%</button><button type="button" data-r="2">2%</button></div></div>
-     <div class="acts"><button id="hbok" class="p">Davom etish</button></div>
-    </div></li>
-   <li id="su3"><div class="sut"><b>Bildirishnomalarni yoqing</b><span class="mute" id="su3d">Signal chiqqanda va foydani qulflash vaqtida xabar keladi.</span></div>
-    <div class="sb">
-     <div class="acts"><button id="hntf" class="p">Yoqish</button><button id="hnsk" class="q">Keyinroq</button></div>
-     <p id="hns" class="mute" aria-live="polite"></p>
-    </div></li>
-  </ol>
- </section>
- <div id="trades1" class="trades"></div>
-
- <div hidden><select id="sym" aria-label="Instrument"><option value="XAUUSD">XAUUSD — oltin</option></select><div id="csw" hidden><input id="csym" autocomplete="off" aria-label="Instrument belgisi"></div></div>
- <div class="srow"><button id="ltog" type="button" class="sm">Kuzatuvni toʻxtatish</button><span id="lstat" class="mute"></span></div>
- <a id="fcmini" class="card fcmini" href="#prognoz" hidden></a>
- <div class="ap">
-  <div class="apl">
-  <div class="card">
-   <div class="sh">
-    <svg viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="arc2" cx="50" cy="50" r="42" fill="none" stroke="var(--cob)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><text id="sc2" x="50" y="60" text-anchor="middle" font-size="30" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" fill="var(--ink)">–</text></svg>
-    <div><p class="mute">Day trade roboti · 4 soatgacha</p><p id="gr2" class="gr">Maʼlumot kutilmoqda</p><p id="st2" class="mute"></p></div>
-   </div>
-   <div id="zn2" class="znb" hidden></div>
-   <div id="ac2" class="acb" hidden></div>
-   <p id="nx2" class="nxl" hidden></p>
-   <p class="big"><span id="ld2">—</span><span id="lot2">–</span><small>lot</small></p>
-   <dl id="lv2" class="lvls"></dl>
-   <p id="mw2" class="warn" hidden></p>
-   <dl id="cx2" class="lvls"></dl>
-   <div class="acts"><button id="take2" class="p hide-off" disabled>Savdoga kirdim</button><button id="ai2">Claude tahlili</button><button id="stop2" hidden>Toʻxtatish</button><button id="use2" class="hide-off" disabled>Lot hisobiga</button><button id="open2" hidden>Lot hisobini ochish</button></div>
-   <button class="q sm" data-tadd="1" style="justify-self:start">+ Savdo qoʻshish</button>
-   <p id="ais" class="mute" aria-live="polite">Claude shu shamlar maʼlumotini va grafik rasmini koʻrib, avto-tahlilni qayta tekshiradi (Claude API kaliti kerak).</p>
-  </div>
-  <section id="dttab" class="card" hidden aria-label="Robot bergan signallar"></section>
-  </div>
-  <div class="card">
-   <h3>Konfluens</h3>
-   <div id="td2" class="tdw" hidden></div>
-   <details class="zcd" data-zh></details>
-   <ul id="ck2" class="ck"></ul>
-   <div id="sum2"></div>
-   <details id="dayhow"><summary>Signal qanday ishlaydi</summary>
-    <ol class="steps"><li>⭐ Kuchli daraja — yaxlit $100 narx (3,500, 3,600 …). Unga kamida 24 soat tegilmagan boʻlishi shart.</li><li>Daraja 5 strategiya bilan tekshiriladi: trend, SMC, ICT, Fibonachchi va eski High/Low. Kamida 3 tasi rozi boʻlmasa, signal berilmaydi.</li><li>Narx darajani kesib oʻtsa, shu tomonga bozor narxida darhol kiring. Yoki Buy Stop / Sell Stop orderni oldindan qoʻying — faqat tekshiruvdan oʻtgan darajaga.</li><li>SL = 2×ATR(M15), 50–150 pips. Nishon — SL dan 4 barobar uzoq, koʻpi bilan 500 pips.</li><li>Narx +30 pips ga yetsa, SL ni kirishdan +10 pips ga suring: endi savdo zarar bilan tugamaydi (narx keskin sakragan paytdan tashqari).</li><li>Eng koʻpi 4 soat, kunlik tanaffusdan oldin yoping (Nyu-York vaqti bilan 16:55).</li><li>Signal berilmaydi: kuchli USD yangiligi atrofida, juma kechqurun, yakshanba kechasi, bayram oldidan va spred keng boʻlsa.</li></ol>
-    <p class="mute">Har savdo yutmaydi: 100 tadan ≈17 tasi zarar, va bitta zarar ikkita oʻrtacha yutuqqa teng. Shuning uchun SL shart, lotni oshirmang. Skalping sahifasi ham shu darajalarda signal beradi — faqat bittasiga kiring. Moliyaviy maslahat emas: avval demo hisobda sinang.</p>
-   </details>
-   <h3>Reaksiya xaritasi</h3>
-   <p class="mute lvh">Narx qayerda reaksiya berishi mumkin: Fibonachchi, swing, yaxlit narx, kecha va hafta High/Low darajalari. Bu maʼlumot uchun — signalga ball qoʻshmaydi.</p>
-   <div id="lvmap" class="lvm"></div>
-   <p class="mute">Narxlar maʼlumot manbaidan (OANDA yoki Twelve Data) olinadi — brokeringiz narxidan biroz farq qilishi mumkin.</p>
-  </div>
- </div>
- <section id="day" class="card day" aria-labelledby="hday">
-  <div class="fh"><h2 id="hday" class="h3">Kunlik himoya</h2><span id="dayst" class="pill on">Normal</span></div>
-  <div class="dayg">
-   <div><span class="mute">Natija</span><b id="dayr" class="n">0R</b><span id="dayp" class="mute"></span></div>
-   <div><span class="mute">Savdolar</span><b id="dayn" class="n">0/5</b><span id="days" class="mute"></span></div>
-   <div><span class="mute">Zarar limiti</span><b id="dayl" class="n">—</b><span id="dayu" class="mute"></span></div>
-  </div>
-  <div class="meter" aria-hidden="true"><i id="daym"></i></div>
-  <p id="daytx" class="mute"></p>
- </section>
- <section class="card" id="logcard" aria-labelledby="hlog"><h2 id="hlog" class="h3">Oxirgi xabarlar</h2><ul id="log"><li class="mute">Hali xabar yoʻq. Robot setap topsa yoki ochiq savdoda oʻzgarish boʻlsa, shu yerda koʻrinadi.</li></ul></section>
-</div>
+<section id="v-signal" hidden>
+ <div class="bar"><div class="h"><h1 data-t>Signallar</h1><p id="since" class="mute"></p></div><div class="seg fl" id="flt" role="group" data-ta="aria-label" aria-label="Savdo turi"><button type="button" data-f="" data-t>Hammasi</button><button type="button" data-f="d">Day trade</button><button type="button" data-f="s" data-t>Skalping</button></div></div>
+ <dl id="tot" class="tot"></dl>
+ <section id="s-op" hidden><h2 data-t>Ochiq savdo</h2><div class="lh" aria-hidden="true"><span></span><span data-t>Signal</span><span data-t>Kirish</span><span>SL</span><span data-t>Nishon</span><span data-t>Holat</span><span data-t>Vaqt</span><span data-t>Natija</span><span></span></div><div id="ops" class="list"></div></section>
+ <section id="s-zn"><h2 data-t>Hozirgi zonalar</h2><div class="lh" aria-hidden="true"><span></span><span data-t>Zona</span><span data-t>Kirish</span><span>SL</span><span data-t>Nishon</span><span data-t>Holat</span><span data-t>Vaqt</span><span data-t>Masofa</span><span></span></div><div id="zones" class="list"></div></section>
+ <section id="s-sg"><h2 data-t>Berilgan signallar</h2><div class="lh" aria-hidden="true"><span></span><span data-t>Signal</span><span data-t>Kirish</span><span>SL</span><span data-t>Nishon</span><span data-t>Holat</span><span data-t>Vaqt</span><span data-t>Natija</span><span></span></div><div id="sigs" class="list"></div></section>
+ <p id="sgn" class="mute ft"></p>
 </section>
 
-<section id="v-prognoz" class="band" hidden aria-labelledby="hpr">
-<div class="w fcp">
- <h2 id="hpr" class="sr">Prognoz</h2>
- <div class="fccol">
- <section class="card fcm" aria-label="Narx zonasi">
-  <div class="fch"><span class="fcs" translate="no">XAUUSD</span><select id="fsym" aria-label="Instrument" hidden></select><b id="fcpx" class="n fcpx" translate="no">—</b><p id="fcup" class="mute"></p></div>
-  <div class="seg" id="fchz" role="group" aria-label="Prognoz muddati"><button type="button" data-h="1" aria-pressed="false">1 soat</button><button type="button" data-h="4" aria-pressed="true">4 soat</button><button type="button" data-h="24" aria-pressed="false">24 soat</button></div>
-  <p id="fcst" class="mute" aria-live="polite">Prognoz hisoblanmoqda…</p>
-  <div id="fcz" class="fcz" hidden><p id="fczt"></p><p class="fczv n" translate="no"><span id="fclo"></span><i>–</i><span id="fchi"></span></p><p id="fczp" class="mute"></p><p id="fczq" class="fczq"></p></div>
-  <figure id="fcc" class="fcc" hidden></figure>
-  <dl id="fcb" class="fcb" hidden></dl>
-  <p id="fcnw" class="warn" hidden></p>
- </section>
- <section class="card fcdep fca" hidden aria-labelledby="hfa">
-  <h3 id="hfa">Prognoz qanchalik toʻgʻri chiqadi</h3>
-  <div class="seg" id="fcper" role="group" aria-label="Davr"><button type="button" data-p="y5" aria-pressed="true">5 yil</button><button type="button" data-p="d30" aria-pressed="false">30 kun</button><button type="button" data-p="live" aria-pressed="false">Jonli</button></div>
-  <p id="fcpd" class="mute"></p>
-  <table id="fcac" class="st fcac"></table>
-  <table id="fcac2" class="st fcac"></table>
-  <div id="fcjw" hidden><h4>Oxirgi prognozlar <small class="mute">80% zona</small></h4><ul id="fcj" class="fcj"></ul></div>
-  <details><summary>Bu raqamlar nimani bildiradi</summary>
-   <p>«80% zona» — 100 ta prognozdan taxminan 80 tasida narx shu oraliqdan chiqmaydi, 20 tasida chiqadi. Tekshiruvda ham shunday boʻlsa, prognoz halol.</p>
-   <p>«Narx darajasi» — sayt «yetadi» yoki «yetmaydi» deb kamida 80% ishonch bilan aytgan holatlar. Uzoq darajalar uchun «yetmaydi» deyish oson, shuning uchun foiz yuqori.</p>
-   <p>Bu raqamlar savdo foydasi emas. Narx qaysi tomonga ketishini hech kim aniq bila olmaydi: yoʻnalish qatori shuni koʻrsatadi. Moliyaviy maslahat emas.</p>
-  </details>
- </section>
- </div>
- <div class="fccol">
- <section class="card fcdep fck1" hidden aria-labelledby="hfk">
-  <h3 id="hfk">Shamlar qanday yopiladi</h3>
-  <p class="mute">Hozirgi shamning yashil yoki qizil yopilish ehtimoli. Sham vaqti oʻtgani sari prognoz aniqlashadi.</p>
-  <ul id="fck" class="fck"></ul>
- </section>
- <section class="card fcdep" hidden aria-labelledby="hfl">
-  <h3 id="hfl">Narx shu darajaga yetadimi?</h3>
-  <div><label for="fcin">Narx darajasi</label><input id="fcin" type="text" inputmode="decimal" autocomplete="off"></div>
-  <p id="fcir" aria-live="polite"></p>
-  <table class="st fct"><thead><tr><th scope="col">Narx darajasi</th><th scope="col">1 soat</th><th scope="col">4 soat</th><th scope="col">24 soat</th></tr></thead><tbody id="fclv"></tbody></table>
- </section>
- <section class="card fcdep fch1" hidden aria-labelledby="hfh">
-  <h3 id="hfh">Keyingi 24 soat: qachon harakat boʻladi</h3>
-  <p class="mute">Har soatda narx bir tomonga odatda qancha yuradi.</p>
-  <div id="fch24"></div>
-  <p id="fchs"></p>
- </section>
- <section id="fcdc" class="card" hidden aria-labelledby="hfd">
-  <h3 id="hfd">Yoʻnalish</h3>
-  <ul id="fcd" class="fcd"></ul>
-  <p class="mute">Bu deyarli tanga tashlash: 5 yillik sinovda model 1 soatlik yoʻnalishni 51.6%, 4 soatlikni 51.8% toʻgʻri topgan. Shu sababli signal emas. Kirish uchun Day trade sahifasidagi ⭐ signalni kuting.</p>
- </section>
- </div>
-</div>
+<section id="v-strat" hidden><h1 data-t>Strategiyalar</h1>
+ <div id="st1" class="card"></div>
+ <section class="card" aria-labelledby="hb"><h2 id="hb" data-t>Backtest</h2><p class="mute" data-t>Strategiyamiz oʻtgan narxlarda qanday ishlagan — haqiqiy OANDA narxlari, spred bilan.</p>
+  <div class="ctl"><div class="seg" id="btm" role="group" data-ta="aria-label" aria-label="Savdo turi"><button type="button" data-v="d">Day trade</button><button type="button" data-v="s" data-t>Skalping</button></div><div class="seg" id="btp" role="group" data-ta="aria-label" aria-label="Davr"><button type="button" data-v="3" data-t>3 oy</button><button type="button" data-v="6" data-t>6 oy</button><button type="button" data-v="12" data-t>1 yil</button><button type="button" data-v="0" data-t>3 yil</button></div><label class="chk"><input type="checkbox" id="btz"><span data-t>Faqat ochiq zonalar (3+/5)</span></label></div>
+  <div id="bto"></div></section>
+ <section class="card" aria-labelledby="ha"><div class="fh"><h2 id="ha" data-t>Hamma strategiyalar</h2><div class="seg" id="lbm" role="group" data-ta="aria-label" aria-label="Savdo turi"><button type="button" data-v="d">Day trade</button><button type="button" data-v="s" data-t>Skalping</button></div></div><div id="lab"></div></section>
 </section>
 
-<section id="v-grafik" class="band" hidden aria-labelledby="hg2">
-<div class="w">
- <div class="gbar">
-  <h2 id="hg2" class="sr">Grafik</h2>
-  <div class="a-s" hidden><label for="gsym">Instrument</label><select id="gsym"></select></div>
-  <div class="a-t"><span class="lab">Taymfreym</span><div class="seg" id="tfs" role="group" aria-label="Taymfreym"><button data-tf="M1" aria-pressed="false">M1</button><button data-tf="M5" aria-pressed="false">M5</button><button data-tf="M15" aria-pressed="true">M15</button><button data-tf="H1" aria-pressed="false">H1</button><button data-tf="H4" aria-pressed="false">H4</button><button data-tf="D1" aria-pressed="false">D1</button></div></div>
-  <div class="a-r"><label for="rf">Yangilash</label><select id="rf"><option value="60000">har 1 daqiqa</option><option value="120000" selected>har 2 daqiqa</option><option value="300000">har 5 daqiqa</option></select></div>
- </div>
- <div class="seg vseg" id="gview" role="group" aria-label="Grafik koʻrinishi"><button data-v="robot" aria-pressed="true">Robot tahlili</button><button data-v="tv" aria-pressed="false">TradingView</button></div>
- <div id="gtools" class="gtools">
-  <div class="chips lay" id="glay" role="group" aria-label="Grafik qatlamlari"><button type="button" data-l="set">Setap</button><button type="button" data-l="ob">OB</button><button type="button" data-l="fvg">FVG</button><button type="button" data-l="gz">Golden zone</button><button type="button" data-l="liq">Likvidlik</button><button type="button" data-l="st">Struktura</button><button type="button" data-l="pd">Premium / Discount</button></div>
-  <details class="gindw" id="gindw"><summary>Indikatorlar <b class="gindn" id="gindn"></b></summary>
-   <div class="chips lay gind" id="gind" role="group" aria-label="Indikator qatlamlari"><button type="button" data-i="e20" style="--ic:var(--i1)">EMA 20</button><button type="button" data-i="e50" style="--ic:var(--i2)">EMA 50</button><button type="button" data-i="e200" style="--ic:var(--i3)">EMA 200</button><button type="button" data-i="bb" style="--ic:var(--mute)">Bollinger</button><button type="button" data-i="st" style="--ic:linear-gradient(90deg,var(--buy) 50%,var(--sell) 50%)">Supertrend</button><button type="button" data-i="vwap" style="--ic:var(--i4)">VWAP</button><button type="button" data-i="don" style="--ic:var(--mute)">Donchian</button><button type="button" data-i="as" style="--ic:var(--cob)">Osiyo diapazoni</button></div>
-   <p id="gindh" class="mute ghint" hidden></p>
-  </details>
-  <div class="dtools" id="gdraw" role="group" aria-label="Chizish asboblari"><button type="button" data-d="h" aria-pressed="false" title="Gorizontal chiziq">―</button><button type="button" data-d="t" aria-pressed="false" title="Trend chizigʻi">╱</button><button type="button" data-d="r" aria-pressed="false" title="Toʻrtburchak (zona)">▭</button><button type="button" data-d="f" aria-pressed="false" title="Fibonacci">Fib</button><button type="button" data-d="u" title="Oxirgi chizmani oʻchirish">↶</button><button type="button" data-d="x" title="Hamma chizmalarni oʻchirish">✕</button><button type="button" id="gfs" title="Toʻliq ekran">⛶</button></div>
-  <p id="ghint" class="mute ghint" aria-live="polite"></p>
- </div>
- <div id="chart"><div id="clg" class="clg" translate="no"></div><span id="glive" class="glive" hidden>jonli</span><div id="gba" class="gba" hidden title="Spred (Ask − Bid)"><span class="bb" translate="no">Bid <b></b></span><span class="bs" translate="no"></span><span class="ba" translate="no">Ask <b></b></span></div><div id="gclk" class="cdclk" title="Qurilma vaqti" aria-hidden="true"><b translate="no"></b><i translate="no"></i></div><div id="cmsg"><div><p id="cmt">Grafik yuklanmoqda…</p><p id="cmd" class="mute"></p><button id="conn" class="p" hidden>Sozlamani ochish</button></div></div></div>
- <iframe id="tvc" class="tvf" title="TradingView grafigi" hidden allow="clipboard-write; fullscreen"></iframe>
- <div id="tvcd" class="cdstrip" hidden><span class="cdl">Sham yopilishigacha</span><span class="cdv" translate="no"></span><span class="cdx" hidden><span>Bozor yopiq — ochilishiga</span> <b class="cdo" translate="no"></b></span><span class="cdk" translate="no"></span><p class="cdn">TradingViewʼning oʻz sanogʻi ham bor: ⚙ (grafik pastki-oʻngida) → Labels → Countdown to bar close. Vidjet buni har yuklanganda unutadi, shuning uchun sanoq bu yerda ham koʻrsatiladi. «Robot tahlili» grafigida u narx tagida oʻzi chiqadi.</p></div>
- <p id="tvnote" class="mute tvnote" hidden>Bu — TradingView’ning oʻz grafigi: chapda chizish asboblari, yuqorida taymfreym, indikatorlar va shamlar turi. Taymfreym roʻyxatiga ★ bilan oʻzingizga keraklilarini qoʻshing. Robot topgan zonalar (setap, OB, FVG, likvidlik) «Robot tahlili» koʻrinishida.</p>
- <p id="lst" class="lst" aria-live="polite"></p>
- <section id="texnik" class="txc" aria-labelledby="txh" hidden></section>
- <div id="trades2" class="trades"></div>
- <div id="gsu" class="gsu" aria-live="polite"></div>
-</div>
+<section id="v-ai" hidden><h1 data-t>AI tahlil</h1><p class="mute sub" data-t>Claude oltin grafigini, zonalarni va yangiliklarni oʻqib, oʻz fikrini aytadi. Pullik: oʻz Claude kalitingiz bilan ishlaydi.</p>
+ <div class="aig"><section class="card"><form id="aif">
+   <label for="aiq" data-t>Savolingiz (ixtiyoriy)</label><textarea id="aiq" rows="2" maxlength="600"></textarea>
+   <div id="aish" class="aish"></div>
+   <label class="chk"><input type="checkbox" id="aiw"><span data-t>Internetdan yangiliklarni ham qidirsin</span></label>
+   <div class="row"><button type="submit" id="aig" class="p" data-t>Tahlil qilish</button><label class="btn" for="aifi" data-t>Skrinshot qoʻshish</label><input id="aifi" type="file" accept="image/png,image/jpeg,image/webp" multiple class="sr"><button type="button" id="aix" class="q" hidden data-t>Toʻxtatish</button></div>
+   <p id="ais" class="mute" role="status"></p></form>
+   <details class="fold" id="aik"><summary data-t>Claude kaliti va model</summary><ol class="stp"><li><a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a> <span data-t>da hisob oching va balansni toʻldiring.</span></li><li data-t>API Keys boʻlimida kalit yarating va shu yerga qoʻying.</li></ol>
+    <form id="aikf"><div><label for="aikey" data-t>Claude API kaliti</label><input id="aikey" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"></div><div><label for="aim" data-t>Model</label><select id="aim"><option value="claude-sonnet-5-6">Claude Sonnet 5.6</option><option value="claude-opus-5-6">Claude Opus 5.6</option><option value="claude-haiku-5-5">Claude Haiku 5.5</option></select></div><div class="row"><button type="submit" data-t>Saqlash va tekshirish</button><button type="button" id="aikx" class="q dg" data-t>Kalitni oʻchirish</button></div><p id="aiks" class="mute" role="status"></p></form><p class="mute" data-t>Kalit faqat shu qurilmada saqlanadi va serverimizga yuborilmaydi.</p></details>
+  </section><section id="aio" class="card"></section></div>
 </section>
 
-<section id="v-signal" class="band" hidden aria-labelledby="hsi">
-<div class="w sgp">
- <h2 id="hsi" class="sr">Signallar</h2>
- <nav class="ptabs" aria-label="Savdo sahifalari" hidden><a href="#asosiy">Day trade</a><a href="#skalping">Skalping</a><a href="#signal" aria-current="page">Signallar<i class="nd" hidden></i></a></nav>
- <div id="sigtab" class="card"></div>
-</div>
-</section>
-
-<section id="v-skalping" class="band" hidden aria-labelledby="hsk">
-<div class="w">
- <nav class="ptabs" aria-label="Savdo sahifalari" hidden><a href="#asosiy">Day trade</a><a href="#skalping" aria-current="page">Skalping</a><a href="#signal">Signallar<i class="nd" hidden></i></a></nav>
- <div class="gbar gsk">
-  <h2 id="hsk" class="sr">Skalping</h2>
-  <div class="a-s" hidden><label for="ssym">Instrument</label><select id="ssym"></select></div>
-  <div class="a-t"><span class="lab">Taymfreym</span><div class="seg" id="stfs" role="group" aria-label="Skalping grafigi taymfreymi"><button data-tf="M1" aria-pressed="true">M1</button><button data-tf="M5" aria-pressed="false">M5</button></div></div>
-  <div class="a-r"><label for="srf">Yangilash</label><select id="srf"><option value="30000">har 30 s</option><option value="60000" selected>har 1 daqiqa</option><option value="120000">har 2 daqiqa</option></select></div>
-  <div class="seg vseg a-v" id="sview" role="group" aria-label="Grafik koʻrinishi"><button data-v="robot" aria-pressed="true">Robot tahlili</button><button data-v="tv" aria-pressed="false">TradingView</button></div>
- </div>
- <div id="schart"><div id="sba" class="gba" hidden title="Spred (Ask − Bid)"><span class="bb" translate="no">Bid <b></b></span><span class="bs" translate="no"></span><span class="ba" translate="no">Ask <b></b></span></div><div id="slv" class="slv" hidden aria-live="off"></div><div id="sclk" class="cdclk" title="Qurilma vaqti" aria-hidden="true"><b translate="no"></b><i translate="no"></i></div><div id="smsg"><div><p id="smt">Skalping grafigi</p><p id="smd" class="mute"></p><button id="sconn" class="p" hidden>Sozlamani ochish</button></div></div></div>
- <iframe id="stv" class="tvf" title="TradingView grafigi" hidden allow="clipboard-write; fullscreen"></iframe>
- <div id="stvcd" class="cdstrip" hidden><span class="cdl">Sham yopilishigacha</span><span class="cdv" translate="no"></span><span class="cdx" hidden><span>Bozor yopiq — ochilishiga</span> <b class="cdo" translate="no"></b></span><span class="cdk" translate="no"></span><p class="cdn">TradingViewʼning oʻz sanogʻi ham bor: ⚙ (grafik pastki-oʻngida) → Labels → Countdown to bar close. Vidjet buni har yuklanganda unutadi, shuning uchun sanoq bu yerda ham koʻrsatiladi. «Robot tahlili» grafigida u narx tagida oʻzi chiqadi.</p></div>
- <p id="stvnote" class="mute tvnote" hidden>Bu — TradingView’ning oʻz grafigi (chizish asboblari chapda). Robot zonalari «Robot tahlili» koʻrinishida.</p>
- <p id="slst" class="lst" aria-live="polite"></p>
- <div class="srow"><button id="stog" class="sm">Kuzatuvni toʻxtatish</button><span id="sstat" class="mute"></span></div>
- <div id="trades3" class="trades"></div>
- <div class="ap">
-  <div class="card">
-   <div class="sh">
-    <svg viewBox="0 0 100 100" width="96" height="96" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="arc3" cx="50" cy="50" r="42" fill="none" stroke="var(--cob)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><text id="sc3" x="50" y="60" text-anchor="middle" font-size="30" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" fill="var(--ink)">–</text></svg>
-    <div><p class="mute">Skalp robot · 2 soatgacha</p><p id="gr3" class="gr">Maʼlumot kutilmoqda</p><p id="st3" class="mute"></p></div>
-   </div>
-   <div id="zn3" class="znb" hidden></div>
-   <div id="ac3" class="acb" hidden></div>
-   <p id="nx3" class="nxl" hidden></p>
-   <p class="big"><span id="ld3">—</span><span id="lot3">–</span><small>lot</small></p>
-   <dl id="lv3" class="lvls"></dl>
-   <p id="mw3" class="warn" hidden></p>
-   <dl id="cx3" class="lvls"></dl>
-   <p id="cm3" class="mute"></p>
-   <div class="acts"><button id="stake" class="p hide-off" disabled>Savdoga kirdim</button></div>
-   <button class="q sm" data-tadd="1" style="justify-self:start">+ Savdo qoʻshish</button>
-   <label class="chk" id="sctgw" hidden><input id="sctg" type="checkbox"> ⭐ skalping signallari haqida xabar berish — sayt va Telegram</label>
-   <p class="mute">Skalp riski, spred, leverage va kunlik limit: <a href="#sozlama">Sozlamalar</a></p>
-  </div>
-  <section id="sctab" class="card" hidden aria-label="Robot bergan signallar"></section>
-  <div class="card">
-   <h3>Konfluens</h3>
-   <div id="td3" class="tdw" hidden></div>
-   <details class="zcd" data-zh></details>
-   <ul id="sck" class="ck"></ul>
-   <div id="ssum"></div>
-   <details><summary>Qanday ishlaydi</summary>
-    <ol class="steps"><li>⭐ Kuchli daraja — yaxlit $100 narx (3,500, 3,600 …), kamida 24 soat tegilmagan.</li><li>Daraja 5 strategiya bilan tekshiriladi: trend, SMC, ICT, Fibonachchi va eski High/Low. Kamida 3 tasi rozi boʻlmasa, signal berilmaydi.</li><li>Narx uni kesib oʻtsa, shu tomonga bozor narxida darhol kiring: 10–30 soniya ichida.</li><li>SL 100 pips, nishon +300 pips. Eng koʻpi 2 soat.</li><li>Narx +20 pips ga yetsa, SL ni kirishdan +7.5 pips ga suring: spreddan keyin 5 pips sof foyda qulflanadi.</li></ol>
-    <p class="mute">Day trade bilan farqi faqat chiqishda: bu yerda foyda tezroq qulflanadi va savdo qisqaroq, Day trade esa kattaroq harakatni kutadi va tarixda oʻrtacha koʻproq olgan. Darajalar bir xil — faqat bittasiga kiring.</p>
-    <p class="mute">Brokeringiz spredi 2.5 pips dan keng boʻlsa, natija shuncha yomonroq boʻladi. Moliyaviy maslahat emas: faqat demo hisobda sinang.</p>
-   </details>
-  </div>
- </div>
-</div>
-</section>
-
-<section id="v-signallar" class="band" hidden aria-labelledby="hsg">
- <div class="w">
-  <div class="sgh"><div><h2 id="hsg">Signallar tahlili</h2><p id="sgst" class="mute" aria-live="polite"></p><p class="sgsk"><a href="#signal">Faqat signallar roʻyxati</a></p></div><div class="seg sgview" id="sgview" role="group" aria-label="Koʻrinish"><button type="button" data-v="tab" aria-pressed="true">Jadval</button><button type="button" data-v="board" aria-pressed="false">Doska</button><button type="button" data-v="list" aria-pressed="false">Kartalar</button></div></div>
-  <div id="sgoff" class="card" hidden><p style="margin:0">Signallar 24/7 serverda yigʻiladi. Sayt Railway serveridan ochilganda shu yerda har bir setap va uning natijasi koʻrinadi.</p></div>
-  <div id="sgsum" class="card sgsum"></div>
-  <div id="sgdiag"></div>
-  <details class="card" id="tpwhy"><summary><span class="h3">Nega 10 pips olib yopib boʻlmaydi?</span></summary><div class="tpbox"></div></details>
-  <details class="card" id="lvwhy"><summary><span class="h3">Haftasiga nechta signal?</span></summary><div id="lvbox"></div></details>
-  <details class="card" id="fbwhy"><summary><span class="h3">Fibonachchi va SNR haqiqatan ishlaydimi?</span></summary><div id="fbbox"></div></details>
-  <div class="sgbar" id="sgbar">
-   <div class="seg sgseg" id="sgflt" role="group" aria-label="Holat boʻyicha"><button type="button" data-f="all" aria-pressed="true">Hammasi <span class="cnt" data-c="all"></span></button><button type="button" data-f="wait" aria-pressed="false">Kutish <span class="cnt" data-c="wait"></span></button><button type="button" data-f="live" aria-pressed="false">Faol <span class="cnt" data-c="live"></span></button><button type="button" data-f="done" aria-pressed="false">Natija <span class="cnt" data-c="done"></span></button><button type="button" data-f="cancel" aria-pressed="false" title="Narx kirish darajasiga qaytmadi — limit order ishlamadi. Zarar emas.">Kirilmadi <span class="cnt" data-c="cancel"></span></button></div>
-   <div class="sgsels">
-    <label class="sgsel"><span class="sr">Savdo turi</span><select id="sgsrc"><option value="all">Hamma signal</option><option value="intra">Day trade</option><option value="scalp">Eski skalping</option></select></label>
-    <label class="sgsel" hidden><span class="sr">Instrument</span><select id="sgsym"><option value="">Barcha juftlik</option></select></label>
-    <label class="sgsel"><span class="sr">Davr</span><select id="sgper"><option value="0">Butun davr</option><option value="30">Oxirgi 30 kun</option><option value="7">Oxirgi 7 kun</option></select></label>
-   </div>
-  </div>
-  <p id="sgdup" class="sgdup" hidden></p>
-  <div id="sgtabw" class="sgtabw"><table class="sgtab"><thead><tr><th scope="col">Vaqt</th><th scope="col">Yoʻnalish</th><th scope="col">Ehtimol</th><th scope="col">Kirish</th><th scope="col">SL</th><th scope="col">Qulf / TP1</th><th scope="col">Nishon</th><th scope="col">Holat</th><th scope="col">Natija</th><th scope="col">Siz</th></tr></thead><tbody id="sgtb"></tbody></table></div>
-  <div id="sgboard" class="sgboard" hidden></div>
-  <ol id="sglist" class="sglist" hidden></ol>
-  <p id="sgmore" class="sgmore" hidden><button type="button" id="sgmoreb">Koʻproq koʻrsatish</button></p>
- </div>
-</section>
-<section id="v-strategiya" class="band" hidden aria-labelledby="hst">
- <div class="w stp">
-  <h2 id="hst" class="sr">Strategiyalar</h2>
-  <details class="card" id="goldrep"><summary><span class="gdsum"><span class="h3">Oltin harakati: yashirin algoritm bormi?</span><small class="mute" id="goldreps"></small></span></summary>
-   <div id="goldrepb" class="gd"></div>
-  </details>
-  <details class="card" id="playbook"><summary><span class="gdsum"><span class="h3">Oltin qoʻllanma: gʻoyalaringiz sinovi</span><small class="mute" id="playbooks"></small></span></summary>
-   <div id="playbookb" class="gd"></div>
-  </details>
-  <section class="card" aria-labelledby="hst2">
-   <div class="fh"><h3 id="hst2" class="h3">Strategiyalar laboratoriyasi</h3><span class="mute">roʻyxatdagi 248 ta</span></div>
-   <div class="stctl">
-    <div hidden><label for="stsym">Instrument</label><select id="stsym"></select></div>
-    <div><span class="lab">Rejim</span><div class="seg" id="stmode" role="group" aria-label="Rejim"><button type="button" data-m="d" aria-pressed="true">Day trade · M15</button><button type="button" data-m="s" aria-pressed="false">Skalping · M5</button></div></div>
-   </div>
-   <div id="sthead" aria-live="polite"></div>
-  </section>
-  <section id="stnow" class="card" hidden></section>
-  <section id="stres" class="card" hidden aria-labelledby="hst3">
-   <h3 id="hst3" class="h3">Natijalar</h3>
-   <div class="seg" id="stflt" role="group" aria-label="Natijalar filtri"><button type="button" data-f="good" aria-pressed="true">Eng yaxshi</button><button type="button" data-f="all" aria-pressed="false">Hammasi</button><button type="button" data-f="bad" aria-pressed="false">Zararlilar</button></div>
-   <div id="stlist"></div>
-  </section>
-  <details class="card" id="sthow"><summary><span class="h3">Qanday sinaladi</span></summary>
-   <div class="stexp">
-    <p>Roʻyxatdagi har bir strategiya alohida qoida sifatida yozilgan va tarixda <b>bir xil sharoitda</b> sinaladi: signal shamidan keyingi sham ochilishida kirish (zona strategiyalarida — oʻsha darajada limit), SL strategiyaniki yoki 1.5 ATR, TP 2R (oʻrtachaga qaytish strategiyalarida — oʻrtacha qiymat), spred va sirpanish ayriladi. Day trade savdosi 4 soat, skalping 1 soat ichida yopiladi.</p>
-    <p><b>Isbotlangan</b> — kamida 30 savdo, oʻrtacha natija +0.05R dan yuqori, foyda omili 1.15 dan yuqori, tarixning ikkala yarmida ham foyda va yuzlab sinov ichida tasodifan chiqib qolmagani tekshirilgan (Benjamini–Hochberg, 10%). Faqat shular ballga qoʻshiladi.</p>
-    <p><b>Istiqbolli</b> — ikkala yarmida ham foyda, lekin isbot yetarli emas. Koʻrsatiladi, ball bermaydi.</p>
-    <p>Bir vaqtda kiradigan strategiyalar bitta guruhga birlashtiriladi: 5 ta oʻxshash signal 5 barobar ishonch degani emas, shuning uchun ballda har guruhdan bittasi hisoblanadi.</p>
-    <p class="mute">Natija har kuni yangilanadi. Oʻtmishdagi natija kelajakni kafolatlamaydi. Bu moliyaviy maslahat emas.</p>
-   </div>
-  </details>
-  <section id="stall" class="card" hidden></section>
- </div>
-</section>
-<section id="v-ai" class="band" hidden aria-labelledby="hai">
-<div class="w">
- <h2 id="hai">Pullik xizmat · AI tahlil</h2><p class="mute" style="margin-top:6px">Bu sahifa Claude (Anthropic) API kaliti bilan ishlaydi — har soʻrov uchun Anthropic hisobingizdan pul yechiladi. Signallar, grafik va lot hisobi bepul qoladi.</p>
-  <div class="card" id="ckey">
-   <h3>Claude API kaliti (ixtiyoriy)</h3>
-   <p class="mute">Skrinshot tahlili, «Claude tahlili» tugmasi va yangiliklar tahlili uchun.</p>
-   <ol class="steps"><li><a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a> da hisob oching va balansni toʻldiring.</li><li><b>API Keys</b> boʻlimida kalit yarating.</li><li>Shu yerga joylang va saqlang.</li></ol>
-   <div><label for="kan">Claude API kaliti</label><div class="key"><input id="kan" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="kanv" type="button" class="q">Koʻrsatish</button></div></div>
-   <div><label for="model">Model</label><select id="model"><option value="claude-sonnet-5-5">Claude Sonnet 5.5 — tez va arzon</option><option value="claude-opus-5-5">Claude Opus 5.5 — eng chuqur</option><option value="claude-haiku-5-5">Claude Haiku 5.5 — eng arzon</option></select></div>
-   <div class="acts"><button id="kanc" class="p">Saqlash va tekshirish</button><button id="kanx" class="q dg">Kalitni oʻchirish</button></div>
-   <p id="kans" class="mute" aria-live="polite"></p>
-   <p class="mute">Claude API kaliti obunadan alohida, ishlatilganiga qarab toʻlanadi. Kalit faqat shu qurilmada saqlanadi.</p>
-  </div>
- <div class="aig">
-  <section class="card" aria-labelledby="hg">
-   <h3 id="hg">Claude bilan skrinshot tahlili</h3>
-   <div hidden><label for="asym">Instrument</label><select id="asym"></select></div>
-   <p class="mute">H4, H1 va M15 skrinshotlarini yuklang — Claude darajalarni topib, lotni hisoblaydi (Claude API kaliti kerak).</p>
-   <label class="drop" for="files"><span>Skrinshot yuklash<br><span class="mute">yoki shu yerga tashlang, joylang</span></span><input id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
-   <div id="th" class="th"></div>
-   <div><label for="note">Izoh (ixtiyoriy)</label><input id="note" autocomplete="off" placeholder="masalan: H4, H1, M15 · London sessiyasi"></div>
-   <label class="chk"><input id="wfund" type="checkbox" checked> Fundamental tahlil ham (internetdan yangiliklar)</label>
-   <div class="acts"><button id="go" class="p">Tahlil qilish</button><button id="stop" hidden>Toʻxtatish</button></div>
-   <p id="st" class="mute" aria-live="polite"></p>
-  </section>
-  <section id="sig" class="card" aria-labelledby="hs">
-   <div class="sh">
-    <svg viewBox="0 0 100 100" width="108" height="108" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="var(--cob)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/><text id="sc" x="50" y="60" text-anchor="middle" font-size="30" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" fill="var(--ink)">–</text></svg>
-    <div><h3 id="hs">Signal va lot</h3><p id="gr" class="gr">Tahlil yoʻq</p><p id="sm" class="mute"></p></div>
-   </div>
-   <div id="ac0" class="acb" hidden></div>
-   <p id="samp" class="tag" hidden>Namuna: raqamlar oʻylab topilgan, savdo uchun emas. Grafik tabidagi robotdan foydalaning yoki skrinshot yuklang.</p>
-   <p id="gate" class="warn" hidden></p>
-   <svg id="map" role="img" aria-label="Kirish, stop-loss, take-profit va zonalar xaritasi"></svg>
-   <p class="big"><span id="ld">—</span><span id="lot">–</span><small>lot</small></p>
-   <dl id="kv" class="kv"></dl>
-   <div class="g4">
-    <div><label for="e">Kirish</label><input id="e" type="number" inputmode="decimal" step="any"></div>
-    <div><label for="sl">Stop-loss</label><input id="sl" type="number" inputmode="decimal" step="any"></div>
-    <div><label for="t1">TP1</label><input id="t1" type="number" inputmode="decimal" step="any"></div>
-    <div><label for="t2">TP2</label><input id="t2" type="number" inputmode="decimal" step="any"></div>
-   </div>
-   <div class="acts"><button id="jtrack" class="p">Savdoga kirdim</button><button id="jsave">Jurnalga saqlash</button></div>
-   <p id="jsm" class="mute" aria-live="polite" hidden></p>
-   <p id="cm" class="mute"></p>
-   <p class="mute">Bal — 100 dan nechta shart bajarilgani. Bu yutish ehtimoli emas: haqiqiy aniqlikni Jurnal koʻrsatadi.</p>
-   <h3>Konfluens</h3>
-   <ul id="ck" class="ck"></ul>
-   <div id="sum"></div>
-   <details><summary>Tuzilma: BOS / CHoCH, OB, FVG, likvidlik</summary><div id="det"></div></details>
-   <details><summary>MT5 yoki TradingViewʼda alert qoʻyish</summary>
-    <p class="mute" style="margin:8px 0">Brauzer yopiq boʻlsa ham xabar kelishi uchun shu darajalarni MT5 yoki TradingView alertiga kiriting.</p>
-    <ul id="tva" class="lv"></ul>
-    <ol class="steps" style="margin-top:8px"><li>Grafikda soat belgisi (Alert) → <b>Price</b>.</li><li><b>Crossing</b> ni tanlang va narxni kiriting.</li><li><b>Notify in app</b> ni yoqing → <b>Create</b>.</li></ol>
-    <div class="row" style="margin-top:8px"><button id="cpy" class="sm">Signal matnini nusxalash</button><span id="cpm" class="mute" aria-live="polite"></span></div>
-   </details>
-  </section>
- </div>
- <section class="aif" aria-labelledby="hf">
-  <div class="fh"><h2 id="hf" class="h3">Fundamental va yangiliklar (Claude)</h2><button id="fgo" class="sm">Yangilash</button></div>
-  <p id="fst" class="mute" aria-live="polite" style="margin-top:8px"></p>
-  <div class="fg">
-   <div class="card"><p class="mute">Fundamental yoʻnalish</p><b id="fb" class="n">—</b><p id="fp" style="margin:0"></p><ul id="fd" class="ls"></ul><p id="fs" style="margin:0"></p><p id="fr" class="mute"></p></div>
-   <div class="card"><h3>Iqtisodiy taqvim</h3><div class="scroll"><table class="stack" id="ev"><thead><tr><th>Vaqt</th><th>Valyuta</th><th>Voqea</th><th>Taʼsir</th><th>Prognoz / oldingi / haqiqiy</th></tr></thead><tbody></tbody></table></div><p id="evn" class="mute"></p></div>
-   <div class="card wd"><h3>Soʻnggi yangiliklar</h3><ul id="hl" class="ls"></ul><p class="mute">Manbalar</p><ul id="src" class="ls"></ul></div>
-  </div>
- </section>
-</div>
-</section>
-
-<section id="v-jurnal" class="band" hidden aria-labelledby="hj">
-<div class="w">
- <h2 id="hj">Jurnal</h2>
- <div class="seg jseg" id="jvseg" role="group" aria-label="Jurnal boʻlimlari"><button type="button" data-jv="savdo" aria-pressed="true">Savdolarim</button><button type="button" data-jv="robot" aria-pressed="false">Robot</button><button type="button" data-jv="bt" aria-pressed="false">Backtest</button><button type="button" data-jv="mashq" aria-pressed="false">Mashq</button></div>
-
- <div id="jv-savdo">
-  <p class="mute" id="jintro">Kuzatilgan savdolar shu yerga oʻzi yoziladi. Jurnal shu qurilmada saqlanadi — vaqti-vaqti bilan yuklab oling.</p>
-  <div class="js">
-   <div class="card"><p class="mute">Yutuq ulushi</p><b id="jw" class="n">—</b><p id="jn" class="mute"></p></div>
-   <div class="card"><div id="jb"></div></div>
-  </div>
-  <div id="jan"></div>
-  <div class="scroll"><table class="stack" id="jt"><thead><tr><th>Sana</th><th>Savdo</th><th>Bal</th><th>Darajalar</th><th>Natija</th><th>Amal</th></tr></thead><tbody></tbody></table></div>
-  <div class="acts" style="margin-top:12px"><button id="jexp">Yuklab olish</button><label class="btn" for="jimp" style="margin:0">Fayldan tiklash<input id="jimp" type="file" accept="application/json,.json" class="sr"></label></div>
-  <p id="jst" class="mute" aria-live="polite"></p>
-  <details class="card mt5i"><summary><span class="h3">MT5 savdolarini import qilish</span></summary>
-   <ol class="steps"><li>MT5 da pastdagi <b>Tarix</b> (History) oynasini oching.</li><li>Oʻng tugma → <b>Hisobot</b> (Report) → <b>HTML</b> ni tanlang va saqlang.</li><li>Faylni shu yerga yuklang — yopilgan pozitsiyalar jurnalga qoʻshiladi.</li></ol>
-   <div class="acts"><label class="btn p" for="mt5f" style="margin:0">MT5 hisobotini yuklash<input id="mt5f" type="file" accept=".html,.htm,text/html" class="sr"></label></div>
-   <p id="mt5s" class="mute" aria-live="polite"></p>
-  </details>
- </div>
-
- <div id="jv-robot" hidden>
-  <p class="mute">Robotning har bir oltin signali shu yerda oʻzi kuzatiladi — siz kirgan-kirmaganingizdan qatʼi nazar. Chiqish — tanlangan reja boʻyicha: foyda qulflanadi, nishon yoki 4 soat.</p>
-  <div class="fbar"><div class="seg" id="rsper" role="group" aria-label="Davr"><button type="button" data-v="7">7 kun</button><button type="button" data-v="30">30 kun</button><button type="button" data-v="all">Hammasi</button></div><div class="seg" id="rssrc" role="group" aria-label="Robot"><button type="button" data-v="all">Hammasi</button><button type="button" data-v="intra">Intraday</button><button type="button" data-v="scalp">Skalp</button></div></div>
-  <div id="rsout"></div>
-  <button id="rsclr" type="button" class="q dg sm" style="justify-self:start">Statistikani tozalash</button>
- </div>
-
- <div id="jv-bt" hidden>
-  <p class="mute">Robotni oʻtgan shamlarda sinash: har sham yopilganda u nimani koʻrgan boʻlsa, xuddi shuni qiladi. Natija oʻtmish haqida — kelajakni kafolatlamaydi. Spred hisobga olingan; komissiya, sirpanish va yangilik filtri hisobga olinmagan.</p>
-  <div class="card btc">
-   <div hidden><span class="lab">Robot</span><div class="seg" id="btk" role="group" aria-label="Robot"><button type="button" data-v="intra" aria-pressed="true">Intraday · M15</button><button type="button" data-v="scalp" aria-pressed="false">Skalp · M1</button></div></div>
-   <div><label for="btn">Davr</label><select id="btn"></select></div>
-   <div class="acts"><button id="btgo" class="p">Backtestni boshlash</button><button id="btx" hidden>Toʻxtatish</button></div>
-   <progress id="btp" max="1" value="0" hidden></progress>
-   <p id="bts" class="mute" aria-live="polite">Day trade qoidasi va tanlangan chiqish rejasi bilan. Shamlar OANDA dan (serverda) yoki Twelve Data dan olinadi.</p>
-  </div>
-  <div id="btout"></div>
-  <details class="card" id="btwhy"><summary><span class="h3">Nega 10 pips olib yopib boʻlmaydi?</span></summary><div class="tpbox"></div></details>
-  <details class="card" id="acwhy"><summary><span class="h3">Ehtimol foizi qanday hisoblanadi?</span></summary>
-   <p class="mute" style="margin:8px 0">Foiz — shu qoida bilan oʻtgan savdolarning nechtasi foydani qulflagani: narx qulf narxiga SL dan oldin yetgan. Robotning jonli savdolari qoʻshilgani sari raqam oʻzi yangilanadi.</p>
-   <p class="mute" style="margin:8px 0">«Zararsiz» — oʻrtacha natija nolga teng boʻlishi uchun kerak boʻlgan ulush. Haqiqiy ulush undan past boʻlsa, savdo oʻrtacha zarar beradi.</p>
-   <div id="actab"></div>
-  </details>
- </div>
-
- <div id="jv-mashq" hidden>
-  <p class="mute">Oʻtgan kunning tasodifiy joyi ochiladi — keyingi shamlarni bilmaysiz. BUY yoki SELL bosing, soʻng shamlarni birma-bir oching. Pul ishlatilmaydi.</p>
-  <div class="fbar"><div class="seg" id="drtf" role="group" aria-label="Taymfreym"><button type="button" data-v="M15" aria-pressed="true">M15</button><button type="button" data-v="M5" aria-pressed="false">M5</button></div><label class="chk"><input id="drrob" type="checkbox" checked> Robot darajalari (M15)</label><button id="drnew" type="button" class="p">Yangi mashq</button></div>
-  <p id="drt" class="lst"></p>
-  <div id="drchart"></div>
-  <div class="drc">
-   <button id="drbuy" type="button" class="buyb" disabled>BUY</button><button id="drsell" type="button" class="sellb" disabled>SELL</button>
-   <button id="drstep" type="button" disabled>Keyingi sham</button><button id="drplay" type="button" disabled>Avto</button><button id="drend" type="button" disabled>Natijagacha</button>
-  </div>
-  <p id="drst" class="mute" aria-live="polite">«Yangi mashq» ni bosing.</p>
-  <p id="drsum" class="mute"></p>
- </div>
-</div>
-</section>
-
-<section id="v-sozlama" class="band" hidden aria-labelledby="hz">
-<div class="w">
- <h2 id="hz">Sozlamalar</h2>
- <p id="zintro" class="mute" style="margin-top:8px">Hamma sozlama shu qurilmada saqlanadi. Kalitlar faqat Twelve Data va Anthropic serverlariga yuboriladi — begona qurilmada kiritmang.</p>
+<section id="v-set" hidden>
+ <h1 data-t>Sozlama</h1>
  <div class="sg">
-  <h3 class="ssec" id="zs1">Savdo va risk</h3>
-  <div class="card">
-   <h3>Hisob va risk</h3>
-   <div class="g2">
-    <div><label for="bal">Balans</label><input id="bal" type="number" inputmode="decimal" min="0" step="any" value="1000"></div>
-    <div><label for="acct">Hisob</label><select id="acct"><option value="USD">Standart</option><option value="USC">Cent (USC)</option></select></div>
-   </div>
-   <div><label for="risk">Bitta savdoda risk, %</label><div class="g2"><input id="risk" type="number" inputmode="decimal" min="0" step="0.1" value="1"><div class="chips" role="group" aria-label="Tez risk tanlash"><button type="button" data-r="0.5">0.5%</button><button type="button" data-r="1">1%</button><button type="button" data-r="2">2%</button></div></div></div>
-   <p class="mute rsn">Kichik hisobda bitta stop ham sezilarli boʻladi. Real pulga oʻtishdan oldin demo hisobda kamida 30–50 ta savdoni kuzating va yoʻqotsangiz ham hayotingizga zarar qilmaydigan pul bilan savdo qiling. Hech bir tizim yoʻqotishsiz savdoni kafolatlamaydi.</p>
-   <h4 class="sub">Kunlik himoya</h4>
-   <div class="g3">
-    <div><label for="dlim">Kunlik zarar limiti, %</label><input id="dlim" type="number" inputmode="decimal" min="0.5" step="0.5" value="3"></div>
-    <div><label for="dmax">Kuniga koʻpi bilan savdo</label><input id="dmax" type="number" inputmode="numeric" min="1" step="1" value="5"></div>
-    <div><label for="dstk">Ketma-ket stopdan keyin tanaffus</label><input id="dstk" type="number" inputmode="numeric" min="1" step="1" value="2"></div>
-   </div>
-   <details><summary>Kontrakt sozlamalari</summary>
-    <div class="g2" style="margin-top:8px">
-     <div><label for="cs">1 lot hajmi</label><input id="cs" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
-     <div id="kw" hidden><label for="kurs" id="kl">USD/JPY kursi</label><input id="kurs" type="number" inputmode="decimal" min="0" step="any"></div>
-    </div>
-    <p class="mute" style="margin-top:8px">Lot balans va riskdan hisoblanadi. Brokeringizda kontrakt hajmi boshqacha boʻlsa, «Kontrakt sozlamalari»da oʻzgartiring.</p>
-   </details>
-  </div>
-  <div class="card" id="plcard">
-   <h3>Foydani olish rejasi</h3>
-   <p class="mute">Signal bir xil — faqat foydani qachon qulflash farq qiladi. Yangi signallarga amal qiladi, ochiq savdo oʻz rejasi bilan tugaydi.</p>
-   <div class="plo" id="plo" role="radiogroup" aria-label="Foydani olish rejasi"></div>
-   <p id="plst" class="mute" aria-live="polite"></p>
-  </div>
-  <div class="card" id="costcard">
-   <h3>Broker xarajatlari</h3>
-   <div class="g2">
-    <div><label for="sspr">Spred (narxda)</label><input id="sspr" type="number" inputmode="decimal" min="0" step="any" placeholder="masalan 0.20"></div>
-    <div><label for="cmm">Komissiya, lot boshiga (bir tomonga)</label><input id="cmm" type="number" inputmode="decimal" min="0" step="any" placeholder="masalan 3.5"></div>
-    <div><label for="swl">Swap long, lot boshiga kechasiga</label><input id="swl" type="number" inputmode="decimal" step="any" placeholder="masalan −60"></div>
-    <div><label for="sws">Swap short, lot boshiga kechasiga</label><input id="sws" type="number" inputmode="decimal" step="any" placeholder="masalan 5"></div>
-    <div><label for="swn">Pozitsiyani ushlab turish</label><select id="swn"><option value="0">Shu kun ichida yopiladi</option><option value="1">1 ta rollover</option><option value="2">2 ta rollover</option><option value="3">3 ta rollover</option><option value="5">5 ta rollover (hafta)</option></select></div>
-    <div><label for="swd">Uch baravar swap kuni</label><select id="swd"><option value="wed">Chorshanba</option><option value="fri">Juma</option><option value="none">Yoʻq</option></select></div>
-   </div>
-   <p class="mute">Spred — Ask va Bid farqi (narxda); boʻsh boʻlsa instrumentning odatiy spredi olinadi (oltin ≈ 0.25). Komissiya va swapni brokeringizdan oling: MT5 da Market Watch → XAUUSD → oʻng tugma → Specification. Hisob valyutasida kiriting; swapda MT5 belgisi: minus — toʻlov, plyus — tushum. Rollover NY 17:00 da deb hisoblanadi, hafta oxiri rollover yoʻq. Boʻsh maydon — 0.</p>
-  </div>
-  <div class="card" hidden>
-   <h3>Skalping</h3>
-   <div class="g2">
-    <div><label for="srisk">Skalpda risk, %</label><input id="srisk" type="number" inputmode="decimal" min="0" step="0.1" value="1"></div>
-    <div><label for="slev">Leverage</label><select id="slev"><option value="100">1:100</option><option value="200">1:200</option><option value="500" selected>1:500</option><option value="1000">1:1000</option><option value="2000">1:2000</option></select></div>
-   </div>
-   <p class="mute">Skalpda spred («Broker xarajatlari»dagi) stopga qoʻshiladi, lot shunga qarab kamayadi.</p>
-  </div>
-  <h3 class="ssec" id="zs2">Xabarlar</h3>
-  <div class="card">
-   <h3>Ogohlantirishlar</h3>
-   <div hidden><b id="thv">90</b><input id="thr" type="range" min="60" max="100" step="1" value="90" aria-label="Bal"><b id="sthv">75</b><input id="sthr" type="range" min="50" max="80" step="1" value="75" aria-label="Bal"></div>
-   <label class="chk"><input id="snd" type="checkbox"> Ovozli ogohlantirish</label>
-   <div class="row"><button id="ntf">Telefon bildirishnomalarini yoqish</button><span id="ntfs" class="mute" aria-live="polite"></span></div>
-   <p class="mute">Xabarlar: ⭐ kuchli daraja yaqinlashganda, signal chiqqanda va foydani qulflash (SL ni surish) vaqti kelganda. Sayt ochiq turgan qurilmada va Telegramda keladi.</p>
-  </div>
-  <div class="card" id="tgcard">
-   <h3>Telegram bot — 24/7 xabar</h3><div id="tgsrv" hidden><p class="mute">Bot 24/7 ishlaydi: ⭐ kuchli daraja, signal va «SL ni suring» xabarlarini yuboradi. Har signal ostida <b>Kirdim / Kirmadim / Oʻtkazib yubordim</b> tugmalari bor.</p><p id="tgss" class="tag">Holat tekshirilmoqda…</p><div class="row"><button type="button" id="tglink" class="p">Botni ulash</button><button type="button" id="tgun" class="q" hidden>Uzish</button></div><p id="tgl" class="mute" hidden></p>
-    <label class="chk"><input id="tglot" type="checkbox" checked> Xabarda lot hajmini koʻrsatish (balans va risk boʻyicha)</label>
-    <label class="chk"><input id="tgzn" type="checkbox" checked> Narx kuchli darajaga yaqinlashganda oldindan xabar berish</label>
-    <input id="tgcx" type="checkbox" checked hidden><input id="tgall" type="checkbox" hidden>
-    <p class="mute">Bot tili saytdagi til bilan bir xil. Telegramda: <b id="tgcmds" translate="no">/holat, /zona, /skalp, /signallar, /stat, /prognoz, /til en</b>.</p></div>
-   <p class="mute">Sayt yopiq, telefon qulflangan boʻlsa ham setap, ertalabki reja va kuzatilayotgan savdo xabarlari Telegramga keladi. Bot sizning Google hisobingizda (Apps Script) har daqiqada bepul ishlaydi. Shu kodning oʻzida kirish tizimi ham bor. Oʻrnatish kompyuterda qulayroq — taxminan 5 daqiqa.</p>
-   <ol class="steps">
-    <li>Telegramda <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> → <b>/newbot</b> → botga nom bering. U bergan <b>token</b>ni pastga joylang.</li>
-    <li>«Bot kodini nusxalash» ni bosing — kod ichiga tokeningiz va sozlamangiz oʻzi qoʻshiladi.</li>
-    <li><a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> da yangi loyiha: ichidagi hamma narsani oʻchiring, joylang, 💾 saqlang.</li>
-    <li>Yuqoridagi roʻyxatdan <b>ornatish</b> ni tanlab <b>Run</b> bosing → <b>Advanced → Go to … (unsafe) → Allow</b> (bu oʻz skriptingiz).</li>
-    <li>Telegramda botingizga pastdagi kodni yuboring — bir daqiqada «Ulandi ✅» keladi.</li>
-   </ol>
-   <div><label for="tgk">Bot tokeni</label><div class="key"><input id="tgk" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="tgkv" type="button" class="q">Koʻrsatish</button></div></div>
-   <div class="g3">
-    <div><label for="tgwin">Kuzatish vaqti</label><select id="tgwin"><option value="kz">Kill zone atrofida</option><option value="all">Ish kuni davomida</option></select></div>
-    <div><label for="tgsc">Skalp xabarlari</label><select id="tgsc"><option value="1">Ha</option><option value="0">Yoʻq</option></select></div>
-    <div><label for="tgbr">Ertalabki reja</label><select id="tgbr"><option value="lo">London oldidan</option><option value="ny">New York oldidan</option><option value="off">Yubormasin</option></select></div>
-   </div>
-   <div class="acts"><button id="tgcode2" type="button" class="p">Bot kodini nusxalash</button></div>
-   <textarea id="tgblob" class="blob" readonly hidden aria-label="Kalit matni"></textarea>
-   <p id="tgs" class="mute" aria-live="polite"></p>
-   <div class="tgc"><span class="mute">Botga yuboriladigan kod</span><b id="tgcode" class="n">—</b><button id="tgcc" type="button" class="sm">Nusxalash</button><button id="tgnew" type="button" class="sm q">Yangi kod</button></div>
-   <p class="mute">Kalit matnida Twelve Data va bot kalitlari bor — uni faqat Apps Scriptʼdagi AITT_BOT ga joylang, hech kimga yubormang. Keyin balans yoki instrumentni botga yozib oʻzgartirasiz: <b>/balans 1500</b>, <b>/risk 1</b>, <b>/instrument EURUSD</b>. Bot buyruqlari: <b>/holat</b>, <b>/reja</b>, <b>/kirdim</b>, <b>/yopdim</b>, <b>/pauza</b>. Kod fayli: <a href="bot/Code.gs" download>Code.gs</a>.</p>
-  </div>
-  <h3 class="ssec" id="zs3">Robot va maʼlumot</h3>
-  <div class="card" id="mt5card">
-   <h3>MT5 (Exness) signal koʻrsatkichi</h3>
-   <div id="mt5srv" hidden>
-    <p class="mute">Kompyuterdagi MT5 shamlarni serverga yuboradi: soʻrov limiti yoʻq, narx aynan brokeringizniki. Server topgan setaplarni MT5 grafigida ham chizadi. Savdo qilmaydi. Kompyuter oʻchsa, robot oʻzi asosiy manbaga (OANDA yoki Twelve Data) qaytadi.</p>
-    <p id="m5st" class="tag" aria-live="polite">Holat tekshirilmoqda…</p>
-    <div id="m5own" hidden>
-     <details class="m5how"><summary>Qanday ulash — 5 qadam</summary><ol class="steps">
-      <li>Kompyuterga <b>MetaTrader 5</b> ni oʻrnating va hisobingizga kiring (Exness yoki OANDA demo ham boʻladi). Telefon va brauzerdagi MT5 bunga yaramaydi.</li>
-      <li><a href="mt5/AITT_Feed.mq5" download>AITT_Feed.mq5</a> ni yuklab oling. MT5 da <b>File → Open Data Folder → MQL5 → Experts</b> ga qoʻying, MetaEditor’da oching va <b>Compile</b> ni bosing.</li>
-      <li><b>Tools → Options → Expert Advisors</b>: «Allow WebRequest for listed URL» ni belgilang va roʻyxatga <b class="m5url">sayt manzili</b> ni qoʻshing.</li>
-      <li>Pastdagi <b>Kalit yaratish</b> ni bosing va kalitni nusxalang.</li>
-      <li>Navigator’dan <b>AITT_Feed</b> ni istalgan grafikka torting: <b>InpServer</b> — <b class="m5url">sayt manzili</b>, <b>InpKey</b> — kalit. Bir daqiqa ichida shu yerda «Ulangan» chiqadi.</li>
-     </ol></details>
-     <div class="row"><button type="button" id="m5key" class="p">Kalit yaratish</button><button type="button" id="m5off" class="q" hidden>MT5 ni uzish</button></div>
-     <div id="m5kw" hidden>
-      <label for="m5k">Kalit — faqat hozir koʻrinadi</label>
-      <div class="key"><input id="m5k" type="text" readonly spellcheck="false" autocomplete="off" autocapitalize="off"><button type="button" id="m5kc" class="q">Nusxalash</button></div>
-      <p class="mute">Kalitni faqat MT5 dagi EA ga qoʻying, hech kimga yubormang. Yangi kalit yaratsangiz, eskisi darhol ishlamay qoladi.</p>
-     </div>
-    </div>
-   </div>
-   <p class="mute">Telegram bot topgan darajalarni MT5 grafigida brokeringiz narxida chizadi va telefoningizdagi MetaTrader ilovasiga push xabar yuboradi. Savdo qilmaydi. MT5 kompyuterda (yoki VPSʼda) ochiq turishi kerak.</p>
-   <ol class="steps">
-    <li>Avval Telegram botni oʻrnating.</li>
-    <li>Apps Scriptʼda <b>Deploy</b> → <b>New deployment</b> → turi <b>Web app</b>, <b>Execute as: Me</b>, <b>Who has access: Anyone</b> → <b>Deploy</b>. Berilgan manzilni (…/exec) nusxalang.</li>
-    <li><a href="mt5/AITT_Signals.mq5" download>AITT_Signals.mq5</a> ni yuklab oling. MT5 da <b>Fayl → Maʼlumotlar papkasini ochish → MQL5 → Experts</b> ga qoʻying, MetaEditorʼda oching va <b>Compile</b> ni bosing.</li>
-    <li><b>Servis → Sozlamalar → Ekspert maslahatchilari</b>: «WebRequest» roʻyxatiga <b>https://script.google.com</b> va <b>https://script.googleusercontent.com</b> ni qoʻshing.</li>
-    <li>Push uchun: <b>Servis → Sozlamalar → Bildirishnomalar</b> ga telefoningizdagi MetaQuotes ID ni kiriting.</li>
-    <li>Ekspertni XAUUSD grafigiga torting: <b>InpUrl</b> — Web app manzili, <b>InpKey</b> — yuqoridagi kod.</li>
-   </ol>
-  </div>
-  <div class="card">
-   <h3 id="tdkh">Twelve Data kaliti</h3>
-   <p class="mute">Jonli narxlar, robotlar va savdo kuzatuvi uchun kerak. Bepul.</p>
-   <ol class="steps"><li><a href="https://twelvedata.com/register" target="_blank" rel="noopener">twelvedata.com</a> da bepul hisob oching.</li><li>Kabinetdagi <b>API Keys</b> boʻlimidan kalitni nusxalang.</li><li>Shu yerga joylang va saqlang.</li></ol>
-   <div><label for="ktd">Twelve Data API kaliti</label><div class="key"><input id="ktd" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"><button id="ktdv" type="button" class="q">Koʻrsatish</button></div></div>
-   <div class="acts"><button id="ktdc" class="p">Saqlash va tekshirish</button><button id="ktdx" class="q dg">Kalitni oʻchirish</button></div>
-   <p id="ktds" class="mute" aria-live="polite"></p>
-   <p class="mute">Bepul tarif: daqiqasiga 8, kuniga 800 soʻrov. Intraday robot «har 2 daqiqa» rejimida taxminan 21 soatga, oltinda (M5 ham olinadi) 15 soatga yetadi. Skalp robot yoqilsa, soatiga yana 60–70 soʻrov ketadi (jami taxminan 8 soat).</p>
-  </div>
-  <h3 class="ssec" id="zs4">Hisob va kirish</h3>
-  <div class="card" id="acard">
-   <h3>Hisob va sinxronlash</h3>
-   <div id="aon" hidden>
-    <p class="who"><b id="awho">—</b> <span id="arole" class="pill on">egasi</span></p>
-    <p id="ast" class="mute" aria-live="polite"></p>
-    <label class="chk"><input id="syk" type="checkbox" checked> API kalitlarini ham sinxronlash</label>
-    <div class="acts"><button id="asn" type="button">Hozir sinxronlash</button><button id="alink" type="button" class="q">Boshqa qurilma havolasi</button><button id="aout" type="button" class="q dg">Chiqish</button></div>
-    <h4 class="sub">Ikki bosqichli himoya</h4>
-    <p id="a2s" class="mute"></p>
-    <div id="a2set" hidden>
-     <p class="mute">Google Authenticator (yoki shunga oʻxshash ilova)da <b>yangi kalit</b> qoʻshing: telefonda «Ilovada ochish» ni bosing yoki kalitni qoʻlda kiriting.</p>
-     <p class="tgc"><span class="mute">Kalit</span><b id="a2k" class="n">—</b><a id="a2u" class="btn sm" href="#">Ilovada ochish</a></p>
-    </div>
-    <div id="a2f" class="key" hidden><input id="a2c" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 xonali kod" aria-label="Authenticator kodi"><button id="a2ok" type="button" class="p">Tasdiqlash</button></div>
-    <div class="acts"><button id="a2b" type="button">Authenticatorʼni yoqish</button></div><pre id="a2rc" class="blob" hidden></pre><div id="apw" hidden><h4 class="sub">Parolni oʻzgartirish</h4><div class="key"><input id="apo" type="password" autocomplete="current-password" placeholder="Hozirgi parol" aria-label="Hozirgi parol"><input id="apn" type="password" autocomplete="new-password" placeholder="Yangi parol (8+ belgi)" aria-label="Yangi parol"><button id="apok" type="button">Saqlash</button></div><p id="apm" class="mute" aria-live="polite"></p></div>
-   </div>
-   <div id="aoff">
-    <p class="mute">Kirish tizimi hali ulanmagan: hozir maʼlumot faqat shu qurilmada. Ulasangiz, sayt faqat taklif qilingan emailga kelgan kod bilan ochiladi va hamma qurilmada bir xil boʻladi.</p>
-    <ol class="steps"><li>Telegram bot kartasidagi «Bot kodini nusxalash» bilan Apps Scriptʼga yangi kodni joylang (kirish tizimi shu kodda).</li><li>Apps Scriptʼda <b>Deploy → New deployment → Web app</b>: <b>Execute as: Me</b>, <b>Who has access: Anyone</b> → <b>Deploy</b>, ruxsat bering.</li><li>Berilgan …/exec manzilini shu yerga joylang. Kirish — Google hisobingiz emaili bilan.</li></ol>
-    <div><label for="aapi">Web app manzili</label><div class="key"><input id="aapi" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"><button id="aapis" type="button" class="p">Ulash</button></div></div>
-    <p id="aapim" class="mute" aria-live="polite"></p>
-   </div>
-  </div>
-  <div class="card" id="ucard" hidden>
-   <h3>Foydalanuvchilar</h3>
-   <p class="mute">Taklif qilingan odam faqat shu emaili bilan kiradi: kod oʻsha pochtaga keladi. Har kimning jurnali va sozlamasi alohida.</p>
-   <div><label for="uinv">Email</label><div class="key"><input id="uinv" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="dostim@gmail.com"><button id="uinb" type="button" class="p">Taklif qilish</button></div></div>
-   <p id="ums" class="mute" aria-live="polite"></p>
-   <ul id="ulist" class="ulist"></ul>
-  </div>
-  <div class="card">
-   <h3>Til</h3>
-   <p class="mute">Sayt va Telegram bot shu tilda yozadi.</p>
-   <div class="seg" id="zlang" role="group" aria-label="Til"><button type="button" data-lang="uz" aria-pressed="true">Oʻzbek</button><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="ru" aria-pressed="false">Русский</button></div>
-  </div>
-  <div class="card">
-   <h3>Ilova sifatida oʻrnatish</h3>
-   <p style="margin:0">Saytni telefon bosh ekraniga qoʻshsangiz, oddiy ilovadek ochiladi.</p>
-   <ol class="steps"><li>Android (Chrome): menyu ⋮ → «Ilovani oʻrnatish» yoki «Bosh ekranga qoʻshish».</li><li>iPhone (Safari): Ulashish → «Bosh ekranga».</li></ol>
-   <button id="inst" class="p" hidden>Hozir oʻrnatish</button>
-  </div>
+ <div class="sgc">
+  <section class="card"><h2 data-t>Balans va risk</h2><p class="mute" data-t>Lot shu boʻyicha hisoblanadi — saytda ham, Telegramda ham.</p>
+   <div class="g2"><div><label for="bal" data-t>Balans</label><input id="bal" type="number" inputmode="decimal" min="1" step="any"></div><div><label for="acct" data-t>Hisob turi</label><select id="acct"><option value="USD" data-t>Standart ($)</option><option value="USC" data-t>Cent (USC)</option></select></div></div>
+   <div><span class="lab" id="rkl" data-t>Bitta savdoda risk</span><div class="seg" id="risk" role="group" aria-labelledby="rkl"><button type="button" data-r="0.5">0.5%</button><button type="button" data-r="1">1%</button><button type="button" data-r="2">2%</button><button type="button" data-r="3">3%</button></div></div>
+   <p id="bals" class="mute" aria-live="polite"></p></section>
+  <section class="card o4"><h2 data-t>Hisob</h2><div class="row"><p><b id="who"></b><br><span id="role" class="mute"></span></p><button type="button" id="out" class="q dg"></button></div>
+   <details class="fold" id="d-pw"><summary data-t>Parolni oʻzgartirish</summary><form id="pwf"><input type="email" id="pwe" autocomplete="username" hidden><div><label for="apo" data-t>Hozirgi parol</label><input id="apo" type="password" autocomplete="current-password" required></div><div><label for="apn" data-t>Yangi parol (kamida 8 belgi)</label><input id="apn" type="password" autocomplete="new-password" minlength="8" required></div><button type="submit" data-t>Saqlash</button><p id="apm" class="mute" aria-live="polite"></p></form></details>
+   <details class="fold" id="d-2f"><summary data-t>Ikki bosqichli himoya</summary><p id="a2s" class="mute"></p><div id="a2k" hidden></div><form id="a2f" hidden><label for="a2c" data-t>Authenticator ilovasidagi kod</label><div class="row"><input id="a2c" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required><button type="submit" class="p" data-t>Tasdiqlash</button></div></form><button type="button" id="a2b"></button><pre id="a2r" hidden></pre></details>
+   <details class="fold" id="d-us" hidden><summary data-t>Foydalanuvchilar</summary><form id="uf" class="row"><input id="uinv" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="email@gmail.com" data-ta="aria-label" aria-label="Taklif qilinadigan email"><button type="submit" class="p" data-t>Taklif qilish</button></form><p id="ums" class="mute" aria-live="polite"></p><ul id="ulist"></ul></details></section>
+ </div><div class="sgc">
+  <section class="card o2"><h2 data-t>Xabarlar</h2>
+   <div class="row"><p id="tgs" class="mute" aria-live="polite"></p><button type="button" id="tgl" class="p" data-t>Telegramni ulash</button><button type="button" id="tgu" class="q" hidden data-t>Uzish</button></div>
+   <label class="chk"><input type="checkbox" id="c-dt"><span data-t>Day trade signallari</span></label><label class="chk"><input type="checkbox" id="c-sk"><span data-t>Skalping signallari</span></label><label class="chk"><input type="checkbox" id="c-zn"><span data-t>Zona yaqinlashganda oldindan xabar</span></label>
+   <h3 data-t>Shu qurilmada</h3><label class="chk"><input type="checkbox" id="c-snd"><span data-t>Ovoz</span></label><label class="chk"><input type="checkbox" id="c-ntf"><span data-t>Bildirishnoma</span></label><p id="ntfs" class="mute" aria-live="polite"></p></section>
+  <section class="card o3"><h2 id="hl" data-t>Til</h2><div class="seg" id="lang" role="group" aria-labelledby="hl"><button type="button" data-l="uz">Oʻzbek</button><button type="button" data-l="en">English</button><button type="button" data-l="ru">Русский</button></div><button type="button" id="inst" hidden data-t>Ilova qilib oʻrnatish</button><p id="sys" class="mute"></p></section>
  </div>
-</div>
+ </div>
 </section>
+<footer class="ft"><p class="mute"><span data-t>Kafolat emas, moliyaviy maslahat emas. Har savdoda SL qoʻying.</span> <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a></p></footer>
+</main>
+</div>
 
-
-<footer class="band" style="padding-block:24px"><p class="w mute">Bu vosita qaror qabul qilishga yordam beradi, moliyaviy maslahat emas. Avto-tahlil va AI grafikni notoʻgʻri talqin qilishi mumkin: darajalarni tekshiring va har savdoda stop-loss qoʻying. Grafik: TradingView Lightweight Charts™ va TradingView vidjetlari. Narxlar: OANDA yoki Twelve Data.</p></footer>
-<dialog id="tdlg" aria-labelledby="tdh">
- <form id="tdf" novalidate>
-  <h3 id="tdh">Savdoni kuzatishga olish</h3>
-  <p id="tdsym" class="mute"></p>
-  <div class="g2">
-   <div><label for="tde">Kirish narxi</label><input id="tde" type="number" inputmode="decimal" step="any"></div>
-   <div><label for="tdsl">Stop-loss</label><input id="tdsl" type="number" inputmode="decimal" step="any"></div>
-   <div><label for="tdt1" id="tdt1l">TP1</label><input id="tdt1" type="number" inputmode="decimal" step="any"></div>
-   <div class="tdold"><label for="tdt2">TP2 (ixtiyoriy)</label><input id="tdt2" type="number" inputmode="decimal" step="any"></div>
-   <div class="tdold"><label for="tdt3">TP3 (ixtiyoriy)</label><input id="tdt3" type="number" inputmode="decimal" step="any"></div>
-   <div><label for="tdl">Lot</label><input id="tdl" type="number" inputmode="decimal" min="0" step="0.01"></div>
-  </div>
-  <div hidden><input id="tdm" type="checkbox" aria-label="Skalp"></div>
-  <div id="tdplw"><label for="tdpl">Foydani olish rejasi</label><select id="tdpl"><option value="q">Tez foyda: +30 pips da SL +10 ga</option><option value="b">Muvozanatli: +60 pips da SL +10 ga</option><option value="p">Sabrli: SL surilmaydi</option><option value="s">Skalping: +20 pips da SL +7.5 ga</option><option value="">Rejasiz (oʻzim boshqaraman)</option></select></div>
-  <label class="chk"><input id="tdlim" type="checkbox"> Limit order: narx kirishga qaytganda ochiladi</label>
-  <p id="tddir" class="mute"></p>
-  <p id="tdmsg" class="mute" aria-live="polite"></p>
-  <div class="acts"><button id="tdok" class="p" type="submit">Kuzatishni boshlash</button><button id="tdno" type="button">Bekor qilish</button><button id="tddel" type="button" class="dg" hidden>Savdoni oʻchirish</button></div>
- </form>
-</dialog>
-<div id="toast" role="alert" hidden><div class="tb"><p id="ttm" class="ttm"></p><p id="tt"></p><p id="tts" class="tts" hidden></p></div><button id="tx" class="sm">Yopish</button></div>
-
-<script defer src="assets/vendor/lightweight-charts.standalone.production.js?v=72"></script>
-<script defer src="assets/engine.js?v=72"></script>
-<script defer src="assets/levels.js?v=72"></script>
-<script defer src="assets/zone.js?v=72"></script>
-<script defer src="assets/scalp.js?v=72"></script>
-<script defer src="assets/trend.js?v=72"></script>
-<script defer src="assets/config.js?v=72"></script>
-<script defer src="assets/lab.js?v=72"></script>
-<script defer src="assets/forecast.js?v=72"></script>
-<script defer src="assets/cd.js?v=72"></script>
-<script src="assets/i18n-dict.js?v=72"></script>
-<script src="assets/i18n.js?v=72"></script>
-<script defer src="assets/ind.js?v=72"></script>
-<script defer src="assets/playbook-data.js?v=72"></script>
-<script defer src="assets/app.js?v=72"></script>
-<script defer src="assets/shell.js?v=72"></script>
-<script defer src="assets/today.js?v=72"></script>
-<script defer src="assets/sig.js?v=72"></script>
-<script defer src="assets/prognoz.js?v=72"></script>
-<script defer src="assets/draw.js?v=72"></script>
-<script defer src="assets/strats.js?v=72"></script>
-<script defer src="assets/goldrep-data.js?v=72"></script>
-<script defer src="assets/goldrep.js?v=72"></script>
-<script defer src="assets/playbook.js?v=72"></script>
-<script defer src="assets/tech.js?v=72"></script>
+<div id="toast" class="toast" role="alert" hidden><p id="tt"></p><a id="tgo" class="btn p" href="#day" data-t>Koʻrish</a><button type="button" id="tx" class="ic" data-ta="aria-label" aria-label="Yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<script src="assets/texts.js?v=73"></script>
+<script src="assets/i18n.js?v=73"></script>
+<script src="assets/vendor/lightweight-charts.standalone.production.js?v=73"></script>
+<script src="assets/cd.js?v=73"></script>
+<script src="assets/app.js?v=73"></script>
+<script src="assets/chart.js?v=73"></script>
+<script src="assets/trade.js?v=73"></script>
+<script src="assets/signals.js?v=73"></script>
+<script src="assets/today.js?v=73"></script>
+<script src="assets/strats.js?v=73"></script>
+<script src="assets/ai.js?v=73"></script>
+<script src="assets/settings.js?v=73"></script>
 </body>
 </html>

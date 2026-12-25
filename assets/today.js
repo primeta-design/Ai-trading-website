@@ -1,65 +1,46 @@
-/* «Bugun» sahifasi: hozirgi holat, yangiliklar va ssenariylar, instrumentlar boʻyicha kun yoʻnalishi, robotning faol gʻoyalari.
-   Maʼlumot serverdan (today RPC, 60 s kesh). app.js oynasi: window.APP (auCall, SRV, S). */
-(function(){
- const A=()=>window.APP||{};
- const el=id=>document.getElementById(id);
- const T={d:null,timer:0,busy:false,err:''};
- const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
- const dayW=t=>{const a=new Date(t),b=new Date();a.setHours(0,0,0,0);b.setHours(0,0,0,0);const k=Math.round((a-b)/864e5);return k===0?'bugun':k===1?'ertaga':k===-1?'kecha':''};
- const inT=t=>{const m=Math.round((t-Date.now())/6e4);if(m<=0)return 'hozir';const h=Math.floor(m/60),r=m%60;return h>=48?`${Math.round(h/24)} kundan keyin`:h?(r?`${h} soat ${r} daqiqadan keyin`:`${h} soatdan keyin`):`${m} daqiqadan keyin`},wh=t=>{const k=dayW(t);return k?`<span>${k}</span> <span>${hm(t)}</span>`:`<span>${A().dtU?A().dtU(t):hm(t)}</span>`};
- const fx=(v,dp)=>v==null||!isFinite(v)?'—':(+v).toFixed(dp);
- const ar=d=>d>0?'<span class="up">↑</span>':d<0?'<span class="dn">↓</span>':'<span class="mute">↔</span>';
- const ORDER=['XAUUSD'];   /* v56: faqat oltin */
- function effList(aff,s){return aff.slice().sort((a,b)=>ORDER.indexOf(a[0])-ORDER.indexOf(b[0])).slice(0,6).map(([sym,e])=>`<span class="fxi" translate="no">${sym} ${ar(e*s)}</span>`).join('')}
- function evHTML(e){
-  const hi=e.imp==='high',num=[e.fc&&`Prognoz ${esc(e.fc)}`,e.pv&&`Oldingi ${esc(e.pv)}`,e.ac&&`Haqiqiy ${esc(e.ac)}`].filter(Boolean).join(' · ');
-  let sc='';
-  if(e.kind==='data'){
-   const hint=e.pol<0?'(raqam prognozdan past)':'(raqam prognozdan yuqori)',hint2=e.pol<0?'(raqam prognozdan yuqori)':'(raqam prognozdan past)';
-   sc=`<div class="scn"><p><b class="up">Kutilganidan yaxshi chiqsa</b> <span class="mute">${hint}</span>: <span translate="no">${e.cur}</span> kuchayadi</p><div class="fxl">${effList(e.aff,1)}</div></div>
-    <div class="scn"><p><b class="dn">Yomon chiqsa</b> <span class="mute">${hint2}</span>: <span translate="no">${e.cur}</span> zaiflashadi</p><div class="fxl">${effList(e.aff,-1)}</div></div>`;
-  }else if(e.kind==='tone'){
-   sc=`<div class="scn"><p><b class="up">Qattiq ohang (hawkish)</b>: <span translate="no">${e.cur}</span> kuchayadi</p><div class="fxl">${effList(e.aff,1)}</div></div>
-    <div class="scn"><p><b class="dn">Yumshoq ohang (dovish)</b>: <span translate="no">${e.cur}</span> zaiflashadi</p><div class="fxl">${effList(e.aff,-1)}</div></div>`;
-  }
-  let rx='';
-  if(e.react){const r=e.react,mv=Object.entries(r.moves).map(([s,p])=>`<span class="fxi" translate="no">${s} <span class="${p>0?'up':p<0?'dn':'mute'}">${p>0?'+':''}${p.toFixed(2)}%</span></span>`).join('');
-   rx=`<div class="rx"><p><b>Chiqdi · bozor reaksiyasi (15 daqiqa)</b>: ${r.cur>0?`<span translate="no">${e.cur}</span> kuchaydi`:r.cur<0?`<span translate="no">${e.cur}</span> zaiflashdi`:'aniq yoʻnalish yoʻq'}</p><div class="fxl">${mv}</div></div>`}
-  else if(e.done)rx=`<p class="mute rx">Chiqdi${hi?' — reaksiya hisoblanmoqda':''}</p>`;
-  return `<li class="ev${hi?' hi':''}${e.done?' done':''}"><div class="evh"><time>${hm(e.t)}</time><span class="mute">${dayW(e.t)}</span><span class="cur" translate="no">${esc(e.cur)}</span><span class="imp ${hi?'hi':''}">${hi?'Kuchli':'Oʻrta'}</span></div>
-   <p class="evt" translate="no">${esc(e.title)}</p>${num?`<p class="mute evn">${num}</p>`:''}${e.done?'':sc}${rx}</li>`;
+/* BUGUN sahifasi: bir qarashda oltin holati — narx va kun oraligʻi, yoʻnalish, zonalar, prognoz, yangiliklar va signallar hisobi. Batafsili ^ bilan ochiladi.
+   Maʼlumot: RPC «today» (60 s) — lib/today.js; zonalar va robot holati — umumiy «now» dan. */
+(() => {
+ 'use strict';
+ const A = window.APP, { S, T, $, esc, put, fold, rpc, errT, f2, f0, pip, hm, dhm, dur, now, side, robot, MIN, H } = A, U = A.UI, D = { v: null, at: 0, busy: false, err: '' };
+ const ar = v => (v > 0 ? '<b class="buy">▲</b>' : v < 0 ? '<b class="sell">▼</b>' : '<b>–</b>'), chg = (p, o) => (p - o) * 10;
+ const card = (t, r, b, c) => `<section class="card ${c || ''}"><div class="fh"><h2>${t}</h2>${r || ''}</div>${b}</section>`;
+
+ function gold() {
+  const g = D.v && D.v.g, p = S.p != null ? S.p : g && g.p, [c, w] = robot(), st = `<span class="mst ${c}">${w}</span>`; if (!g || !g.d) return card(T('Oltin hozir'), st, `<p class="mute">${D.err || T('Yuklanmoqda…')}</p>`, 'ag');
+  const lo = Math.min(g.d.l, p), hi = Math.max(g.d.h, p), k = hi > lo ? (p - lo) / (hi - lo) * 100 : 50, m = chg(p, g.d.o), [d1, h4, h1] = g.tr, up = [d1, h4, h1].filter(v => v > 0).length, dn = [d1, h4, h1].filter(v => v < 0).length, off = S.d && U.isOff() ? U.stopT(S.d.stop) : null;
+  const tx = up === 3 ? T('Yuqoriga — uchala taymfreym ham') : dn === 3 ? T('Pastga — uchala taymfreym ham') : up === 2 ? T('Koʻproq yuqoriga') : dn === 2 ? T('Koʻproq pastga') : T('Aralash');
+  return card(T('Oltin hozir'), st, `${off ? `<p class="wr"><b>${off[0]}.</b> ${off[1]}</p>` : ''}<p class="big"><b class="n">${f2(p)}</b><span class="${m >= 0 ? 'buy' : 'sell'}">${S.d && S.d.stop.k === 'closed' ? T('oxirgi kunda {0} pips', pip(m)) : T('bugun {0} pips', pip(m))}</span></p>
+   <div class="rg" role="img" aria-label="${esc(T('Kunning eng past va eng yuqori narxi orasida'))}"><i></i><s style="left:${k.toFixed(1)}%"></s><span>${f2(lo)}<small>${T('eng past')}</small></span><span>${f2(hi)}<small>${T('eng yuqori')}</small></span></div>
+   <p class="dr"><span>${T('Yoʻnalish')}: <b>${tx}</b></span><span>D1 ${ar(d1)} H4 ${ar(h4)} H1 ${ar(h1)}</span></p>
+   ${fold('lv', T('Muhim narxlar'), '', `<dl class="kv">${[g.pd && [T('Kecha'), `High <b>${f2(g.pd.h)}</b> · Low <b>${f2(g.pd.l)}</b>`], g.pw && [T('Oʻtgan hafta'), `High <b>${f2(g.pw.h)}</b> · Low <b>${f2(g.pw.l)}</b>`], g.adr && [T('Kunlik yurish'), T('odatda {0} pips, bu kun {1} pips', f0(g.adr), f0((hi - lo) * 10))]].filter(Boolean).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="mute">${T('Yoʻnalish — EMA 20/50 boʻyicha. Bu kirish signali emas: kirishni robot signali beradi.')}</p>`, false)}`, 'ag');
  }
- function biasHTML(b){
-  const pos=b.pos>=.7?'premium':b.pos<=.3?'discount':'oʻrtada';
-  const dir=b.bias>0?'<span class="bdir up">BUY</span>':b.bias<0?'<span class="bdir dn">SELL</span>':'<span class="bdir mute">aralash</span>';
-  const su=b.setup&&(b.setup.kd==='lv'||!A().normOn||A().normOn())?`<span class="pill ${b.setup.dir==='buy'?'pb':'ps'}">Signal: <span translate="no">${b.setup.dir.toUpperCase()}</span> · ${b.setup.st==='open'?'savdo ochiq':'zona kutilmoqda'}</span>`:'';
-  const nw=b.news?`<span class="pill pw">Yangilik: <span translate="no">${esc(b.news.cur)}</span> ${b.news.m>0?b.news.m+' daqiqadan keyin':'hozir'}</span>`:'';
-  const sw=b.sweep==='pdh'?'<span class="pill">Kechagi maksimum olindi</span>':b.sweep==='pdl'?'<span class="pill">Kechagi minimum olindi</span>':'';
-  const ex=sw+su+nw;
-  return `<li class="bi"><button type="button" class="bih" data-sym="${b.sym}"><b class="bs" translate="no">${b.sym}</b><span class="px" translate="no">${fx(b.price,b.dp)}</span><span class="bc ${b.chg>0?'up':b.chg<0?'dn':'mute'}" translate="no">${b.chg>0?'+':''}${b.chg.toFixed(2)}%</span><span class="btr" translate="no">H4 ${ar(b.tr4)} · H1 ${ar(b.tr1)}</span><span class="bpos mute">${pos}</span>${dir}</button>${ex?`<div class="bits">${ex}</div>`:''}</li>`;
+ function zones() {
+  const Z = U.zones(), o = S.d && (S.d.open.d || S.d.open.s), W = (S.d && S.d.lv && S.d.lv.wait) || [];
+  return card(T('Zonalar'), `<a href="#${S.m === 's' ? 'skalping' : 'day'}">Trade</a>`, `${o ? `<a class="zr op" href="#${o.m === 's' ? 'skalping' : 'day'}">${U.ring(o.z, 'sm')}<span><b class="${U.cs(o.s)}">${U.arr(o.s)} ${side(o.s)} ${f0(o.L)}</b><small>${T('Savdo ochiq')}</small></span><b class="n ${U.livePips(o) >= 0 ? 'buy' : 'sell'}">${U.livePips(o) == null ? '—' : pip(U.livePips(o))}</b></a>` : ''}
+   ${Z.length ? Z.map(x => `<a class="zr" href="#${S.m === 's' ? 'skalping' : 'day'}">${U.ring(x.z, 'sm')}<span><b class="${U.cs(x.s)}">${U.arr(x.s)} ${side(x.s)} ${f0(x.L)}</b><small>${U.pass(x.z) ? T('Ochiq zona') : T('Kuchsiz zona')}</small></span><span class="r"><b class="n">${f0(U.dist(x))}</b><small>${T('pips qoldi')}</small></span></a>`).join('') : `<p class="mute">${S.d ? T('Hozir ochiq zona yoʻq. Yaqin darajalarga oxirgi 24 soatda tegilgan.') : T('Yuklanmoqda…')}</p>`}${W.slice(0, 1).map(w => `<p class="mute">${T('{0} yaqinda tegilgan. Qayta tegilmasa, {1} dan keyin zona boʻladi.', f0(w.L), dhm(w.t))}</p>`).join('')}`, 'az');
  }
- function ideaHTML(i){
-  const z=i.mk?null:i.el&&i.eh?`${fx(i.el,i.dp)}–${fx(i.eh,i.dp)}`:fx(i.e,i.dp);
-  return `<li class="idea"><a href="#signallar"><b class="ids" translate="no">${i.sym} <span class="${i.dir==='buy'?'up':'dn'}">${String(i.dir).toUpperCase()}</span></b><span class="pill ${i.st==='open'?'pb':''}">${i.st!=='open'?'Kutilmoqda':i.lk!=null&&i.fl&&i.fl.tp1?'Foyda qulflangan':'Savdo ochiq'}</span><span class="idl2 mute"><span class="nw">${!i.pl?'Eski qoida':i.kd==='lv'?'⭐ Kuchli signal':'Oddiy signal'}</span><span> · </span>${i.pl&&A().accChip?A().accChip({e:i.e,sl:i.sl0!=null?i.sl0:i.sl,t1:i.t1,mode:i.src==='scalp'?'scalp':'swing',sym:i.sym,mkt:!!i.mk,eng:i.eng,pl:i.pl,kd:i.kd}):''}${z?`<span class="nw">Zona <span translate="no">${z}</span> ·</span>`:`<span class="nw">Kirish <span translate="no">${fx(i.e,i.dp)}</span> (darhol)<span> ·</span></span>`} <span class="nw">SL <span translate="no">${fx(i.sl,i.dp)}</span> ·</span> ${i.pl?`${i.lk!=null&&!(i.fl&&i.fl.tp1)?`<span class="nw">Qulf <span translate="no">${fx(i.t1,i.dp)}</span> ·</span> `:''}<span class="nw">Nishon <span translate="no">${fx(i.t3,i.dp)}</span></span>`:`<span class="nw">TP1 <span translate="no">${fx(i.t1,i.dp)}</span></span>`}</span></a></li>`;
+ function forecast() {
+  const f = D.v && D.v.fc, n = S.d && S.d.fc, z = f && f.z; if (!D.v) return ''; const Z = U.zones(), row = (h, a) => (a ? `<div><dt>${T('{0} soat', h)}</dt><dd><b class="n">${f0(a[0])} – ${f0(a[1])}</b></dd></div>` : ''), C = f && f.c, cn = (k, t) => { const q = C && C[k]; if (!q) return ''; const up = q.p >= .5; return `<div><dt>${t}</dt><dd><b class="${up ? 'buy' : 'sell'}">${up ? T('▲ yuqori yopiladi') : T('▼ past yopiladi')}</b> ${Math.round(Math.max(q.p, 1 - q.p) * 100)}%</dd></div>`; };
+  if (!z || !(z[1] || z[4] || z[24])) return card(T('Prognoz'), '', `<p class="mute">${T('Bozor yopiq — prognoz bozor ochilganda chiqadi.')}</p>`, 'af');
+  const a = f.rep && f.rep.s && f.rep.s.z && f.rep.s.z[4], rc = n && n.r ? Z.filter(x => n.r[x.L] != null).map(x => `<span class="nb">${side(x.s)} ${f0(x.L)} — <b>${n.r[x.L]}%</b></span>`).join(' ') : '';
+  return card(T('Prognoz'), `<span class="mute">${T('80% ehtimol')}</span>`, `<dl class="kv">${row(1, z[1])}${row(4, z[4])}${row(24, z[24])}${rc ? `<div><dt>${T('24 soatda yetish')}</dt><dd>${rc}</dd></div>` : ''}</dl>${fold('fc', T('Sham yopilishi va aniqlik'), '', `<dl class="kv">${cn('H4', T('H4 shami'))}${cn('D1', T('Kunlik sham'))}${a && a[0] >= 30 ? `<div><dt>${T('Aniqlik')}</dt><dd>${T('oxirgi 30 kunda 4 soatlik oraliqlarning {0}% i toʻgʻri chiqdi', Math.round(a[2] / a[0] * 100))}</dd></div>` : ''}</dl><p class="mute">${T('Oraliq — narx chiqib ketmasligi kutilgan chegaralar. Yoʻnalish prognozi emas va kirish signali emas.')}</p>`, false)}`, 'af');
  }
- function render(){
-  const box=el('today');if(!box)return;
-  if(!A().SRV){box.innerHTML='<section class="card"><p class="mute">Bu sahifa serverda (Railway) ishlaydi.</p></section>';return}
-  const d=T.d;if(!d){box.innerHTML=`<section class="card"><p class="mute">${T.err?esc(T.err):'Yuklanmoqda…'}</p></section>`;return}
-  const nx=d.next?`<p class="tnx">Keyingi kuchli yangilik: <b translate="no">${esc(d.next.cur)} · ${esc(d.next.title)}</b> — ${wh(d.next.t)}, <span>${inT(d.next.t)}</span></p>`:'<p class="tnx">Yaqin kunlarda kuchli yangilik yoʻq.</p>';
-  const evs=d.events.filter(e=>!e.done||Date.now()-e.t<12*36e5);
-  box.innerHTML=`<section class="card tnow"><div class="fh"><h3>Hozir</h3><span class="pill">${esc(d.ses?d.ses.label:'')}</span></div>${nx}<p class="mute">Kuchli yangilikdan 60 daqiqa oldin va 30 daqiqa keyin robot yangi signal bermaydi — bu vaqtda savdo xavfli.</p>${d.newsErr?`<p class="mute">${esc(d.newsErr)}</p>`:''}</section>
-  <section class="card"><div class="fh"><h3>Oltinga taʼsir qiladigan yangiliklar</h3><span class="mute">${evs.length} ta</span></div>${evs.length?`<ul class="evl">${evs.map(evHTML).join('')}</ul>`:'<p class="mute">Bugun va ertaga muhim yangilik yoʻq.</p>'}<p class="mute">Ssenariy — yangilik qaysi tomonga itarishi mumkinligi. Bozor baʼzan teskari reaksiya beradi: chiqqandan keyin narx tasdiqlashini kuting.</p></section>
-  <section class="card"><div class="fh"><h3>Oltin: kun yoʻnalishi</h3><a href="#asosiy" class="mute">⭐ Kuchli darajalar</a></div>${d.bias.length?`<div class="bhd" aria-hidden="true"><span>Juftlik</span><span>Narx</span><span>Kun</span><span>Trend</span><span>Diapazon</span><span>Yoʻnalish</span></div><ul class="bil">${d.bias.map(biasHTML).join('')}</ul>`:'<p class="mute">Maʼlumot kutilmoqda.</p>'}<p class="mute">Yoʻnalish — H4 va H1 dagi EMA 20/50 trendi bir xil boʻlsa BUY yoki SELL, boʻlmasa «aralash». Bu kirish signali emas: kirishni robot signali beradi.</p></section>
-  <section class="card"><div class="fh"><h3>Robotning ochiq savdolari</h3><a href="#signal" class="mute">Hammasi</a></div>${d.ideas.length?`<ul class="idl">${d.ideas.slice(0,5).map(ideaHTML).join('')}</ul>${d.ideas.length>5?`<p class="mute">Yana ${d.ideas.length-5} ta — «Signallar tahlili»da.</p>`:''}`:'<p class="mute">Hozir ochiq savdo yoʻq. Signal chiqishi bilan shu yerda va Telegramda koʻrinadi.</p>'}</section>`;
+ const chipN = e => `<em class="st ${e.hi ? 'n' : 'w'}">${e.hi ? T('Kuchli') : T('Oʻrta')}</em>`;
+ function ev(e) {
+  const t = now(), num = [e.fc && `${T('prognoz')} ${esc(e.fc)}`, e.pv && `${T('oldingi')} ${esc(e.pv)}`, e.ac && `${T('chiqdi')} <b>${esc(e.ac)}</b>`].filter(Boolean).join(' · '), up = `<b class="buy">${T('oltin odatda koʻtariladi')}</b>`, dn = `<b class="sell">${T('oltin odatda tushadi')}</b>`;
+  const sc = e.k === 'tone' ? `<li>${T('Qattiq ohang (foiz yuqori qoladi)')}: ${dn}</li><li>${T('Yumshoq ohang (foiz tushadi)')}: ${up}</li>` : `<li>${T('Raqam prognozdan yuqori chiqsa')}: ${e.neg ? up : dn}</li><li>${T('Raqam prognozdan past chiqsa')}: ${e.neg ? dn : up}</li>`;
+  return `<details class="nw ${e.t < t ? 'old' : ''}"><summary><time>${dhm(e.t)}</time><span>${esc(e.title)}</span>${chipN(e)}</summary>${num ? `<p class="mute">${num}</p>` : ''}${e.rx != null ? `<p>${T('Chiqqandan keyin 15 daqiqada oltin {0} pips yurdi.', `<b class="${e.rx >= 0 ? 'buy' : 'sell'}">${pip(e.rx)}</b>`)}</p>` : `<ul>${sc}</ul>`}</details>`;
  }
- async function load(){
-  if(T.busy||!A().SRV)return;T.busy=true;
-  try{const r=await A().auCall('today');if(!r.ok)throw r;T.d=r;T.err=''}catch(e){T.err=A().auErr?A().auErr(e):'Xato'}finally{T.busy=false}
-  render();
+ function news() {
+  const E = D.v ? D.v.ev : null; if (!E) return card(T('Yangiliklar'), '', `<p class="mute">${D.err || T('Yuklanmoqda…')}</p>`, 'an'); const t = now(), F = E.filter(e => e.t >= t - 30 * MIN), P = E.filter(e => e.t < t - 30 * MIN), nx = F.find(e => e.hi && e.t > t);
+  return card(T('Yangiliklar'), '<span class="mute">USD</span>', `<p>${nx ? T('Keyingi kuchli yangilik: {0} — {1} dan keyin.', `<b>${esc(nx.title)}</b>`, dur(nx.t - t)) + (nx.t - t < 24 * H ? ' ' + T('Signal berilmaydi: {0}–{1}.', hm(nx.t - 60 * MIN), hm(nx.t + 30 * MIN)) : '') : T('Yaqin kunlarda kuchli yangilik yoʻq.')}</p>${F.slice(0, 5).map(ev).join('')}${F.length > 5 ? fold('nf', T('Keyingi yangiliklar'), String(F.length - 5), F.slice(5).map(ev).join(''), false) : ''}${P.length ? fold('np', T('Chiqqan yangiliklar'), String(P.length), P.slice().reverse().map(ev).join(''), false) : ''}<p class="mute">${T('Bozor baʼzan teskari reaksiya beradi — yangilik vaqtida savdoga kirmang.')}</p>`, 'an');
  }
- window.todayRender=function(){render();load();clearInterval(T.timer);T.timer=setInterval(()=>{if(A().S.tab!=='bugun'){clearInterval(T.timer);return}if(!document.hidden)load()},6e4)};
- document.addEventListener('click',e=>{const b=e.target.closest('#today .bih');if(!b)return;const s=el('sym');if(s){s.value=b.dataset.sym;s.dispatchEvent(new Event('change',{bubbles:true}))}location.hash='#asosiy'});
- if(A().S&&A().S.tab==='bugun')window.todayRender();
+ function sigs() {
+  const s = S.d && S.d.sum; if (!s) return ''; const q = k => s.d[k] + s.s[k], p = q('p'), n = q('n') + q('o');
+  return card(`${T('Signallar')} <small class="mute">${T('{0} dan beri', I18N.day(S.d.start))}</small>`, `<a href="#signal">${T('Hammasi')}</a>`, `${n ? `<dl class="tl t4">${[[T('Berildi'), n, ''], [T('Ishladi'), q('w'), 'buy'], [T('Ishlamadi'), q('l'), 'sell'], [T('Jami'), q('n') ? pip(p) : '0', p > 0 ? 'buy' : p < 0 ? 'sell' : '']].map(([a, b, c]) => `<div><dt>${a}</dt><dd class="n ${b === 0 ? '' : c}">${b}</dd></div>`).join('')}</dl>` : `<p>${T('Hali signal berilmadi.')} ${T('Oʻrtacha haftasiga 2 ta signal boʻladi.')}</p>`}`, 'as');
+ }
+ function render() { put($('td'), gold() + zones() + forecast() + news() + sigs()); if (Date.now() - D.at > 6e4) load(); }
+ async function load() { if (D.busy) return; D.busy = true; try { D.v = await rpc('today'); D.err = ''; } catch (e) { D.err = errT(e); } finally { D.busy = false; D.at = Date.now(); } if (S.tab === 'today') render(); }
+ A.VIEW.today = { open: () => { if (Date.now() - D.at > 3e4) load(); }, render, tick: render };
 })();

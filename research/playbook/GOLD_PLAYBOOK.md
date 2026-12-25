@@ -96,7 +96,6 @@ WALK=/yoʻl/recs.json node research/playbook/extra.js
 node research/playbook/scalp_time.js
 BASEONLY=1 P1=60 node research/playbook/scalp_om.js <m1.json> 39600 XAUUSD 0.25 <out.json>
 node research/playbook/p1_summary.js <baseDir> <p1Dir>
-node research/playbook/make_card.js            # assets/playbook-data.js
 ```
 
 Batafsil — `research/playbook/README.md`. Oʻtmishdagi natija kelajakni kafolatlamaydi: avval **demo hisobda** sinang, riskni kichik ushlang (har savdoda 0.5–1%).

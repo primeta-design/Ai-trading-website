@@ -20,7 +20,6 @@ Foydalanuvchi gʻoyalari (D1/H4/H1 hamfikrligi, SNR, yopilish + retest, engulfin
 | `scalp_time.js` | 120 ta toʻldirilgan skalp nomzodini M1 da N daqiqa chegarasi bilan qayta oʻynaydi (TP1/SL/vaqt) → `out/scalp_time.json` (`SPR`, `KINDS`) |
 | `scalp_om.js` | `research/reentry_test.js` nusxasi: toʻliq dvigatel (`LAB.advance`) bilan; `OM` — ochiq savdo cheklovi, `PM` — kutish, `P1` — TP1 gacha muddat (daqiqa; 0 — yoʻq), `BASEONLY=1` — faqat asosiy nomzodlar |
 | `p1_summary.js` | `node p1_summary.js <asosiy_papka> <p1_papka> [60]` — dvigatel sinovi xulosasi → `out/engine_p1.json` |
-| `make_card.js` | `out/*.json` dan `assets/playbook-data.js` yasaydi (karta maʼlumoti) |
 
 `out/` — tayyor natijalar (kichik JSON): `study.json` (spred $0.40), `study_gross.json` (spredsiz), `extra*.json`, `scalp_time.json`, `engine_p1.json`.
 

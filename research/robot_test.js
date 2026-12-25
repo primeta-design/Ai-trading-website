@@ -22,6 +22,7 @@ function memDb() {
     const rows = a => ({ rows: a });
     if (/^INSERT INTO signals/.test(s)) { if (R.some(x => x.uk === p[0])) return rows([]); const x = { id: ++id, uk: p[0], src: p[1], sym: p[2], dir: p[3], sc: p[4], st: p[5], rec: JSON.parse(p[6]), feat: JSON.parse(p[7]), msgs: [{ c: 1, m: id }], marks: {}, created_at: new Date(NOW) }; R.push(x); return rows([{ id: x.id }]); }
     if (/^UPDATE signals SET rec=\$2, st=\$3/.test(s)) { const x = R.find(v => v.id === p[0]); Object.assign(x, { rec: JSON.parse(p[1]), st: p[2], res: p[3], r: p[4] }); return rows([]); }
+    if (/^UPDATE signals SET rec = rec \|\| \$2::jsonb/.test(s)) { Object.assign(R.find(v => v.id === p[0]).rec, JSON.parse(p[1])); return rows([]); }
     if (/^UPDATE signals SET rec=\$2 WHERE/.test(s)) { R.find(v => v.id === p[0]).rec = JSON.parse(p[1]); return rows([]); }
     if (/WHERE uk=\$1/.test(s)) return rows(R.filter(x => x.uk === p[0]));
     if (/st='open' AND rec->>'pl' IS NOT NULL/.test(s)) return rows(R.filter(x => x.sym === p[0] && x.st === 'open' && x.rec.pl).map(x => ({ ...x, rec: JSON.parse(JSON.stringify(x.rec)) })));
