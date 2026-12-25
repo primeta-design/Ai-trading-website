@@ -23,7 +23,7 @@
   o.leg = leg(agg(B, UP[sec] || sec * 4)); return o;
  }
 
- /* R — A.CH.mk() grafigi; o: {sec(), on(k), scan(), plan(), osc (canvas), label(k), hold() — grafik ustidagi yozuvlar joyi [x, y, w, h]} */
+ /* R — A.CH.mk() grafigi; o: {sec(), on(k), scan(), plan(), draws() — AI chizmalari, hot() — ajratib koʻrsatiladigan chizma raqami, osc (canvas), label(k), hold() — grafik ustidagi yozuvlar joyi [x, y, w, h]} */
  function mk(R, o) {
   const c = R.chart, s = R.series, ts = c.timeScale(), cv = o.osc; let X = null, Q = null, qid = '', upd = null, cur = null, raf = 0;
   const kick = () => { if (upd) upd(); if (!raf) raf = requestAnimationFrame(() => { raf = 0; strips(); }); };
@@ -34,7 +34,7 @@
   }
   const ix = t => { const B = R.bars; let a = 0, b = B.length; while (a < b) { const m = (a + b) >> 1; if (B[m].time < t) a = m + 1; else b = m; } return a; };
   // ---------- narx grafigi ustida ----------
-  const frame = (t, f) => { if (!X || !R.bars.length) return; t.useMediaCoordinateSpace(({ context: x, mediaSize: z }) => { x.save(); x.lineJoin = 'round'; f(x, z.width, z.height, i => ts.logicalToCoordinate(i), p => s.priceToCoordinate(p)); x.restore(); }); };
+  const frame = (t, f) => { if (!X || !R.bars.length) return; t.useMediaCoordinateSpace(({ context: x, mediaSize: z }) => { x.save(); x.lineJoin = 'round'; f(x, z.width, z.height, i => { const a = Math.floor(i), p = ts.logicalToCoordinate(a); return i === a ? p : p + (ts.logicalToCoordinate(a + 1) - p) * (i - a); }, p => s.priceToCoordinate(p)); x.restore(); }); };   // kutubxona faqat butun indeksni oladi — orasi hisoblanadi
   let T = [], O = [];   // yorliqlar: [matn, x, y, rang, tartib, ikkinchi y]; O — band joylar
   /* narxga yaqin kuchli SNR lar: shu taymfreymniki va kattalariniki (H1, H4) — bir joydagisidan kattasi qoladi, har tomonda koʻpi bilan 3 ta */
   const snrs = big => { const w = .9 * Q.at, sec = o.sec(), B = big.filter(z => ({ H1: 3600, H4: 14400 })[z.tf] > sec), A1 = [...B.map(z => ({ ...z, k: z.n + (z.tf === 'H4' ? 4 : 2) })), ...Q.sn.map(z => ({ p: z.p, hi: z.hi, lo: z.lo, n: z.n, tf: '', k: z.n }))].sort((a, b) => b.k - a.k), out = []; for (const z of A1) if (!out.some(q => Math.abs(q.p - z.p) < w)) out.push(z); const near = s => out.filter(z => (z.p - Q.px) * s >= 0).sort((a, b) => (a.p - b.p) * s).slice(0, 3); return [...near(1), ...near(-1)]; };
@@ -62,12 +62,32 @@
    if (o.on('vwap') && X.sec <= 3600) curve(X.vwap, C.i4, 1.6, [6, 4], i => !i || X.day[i] === X.day[i - 1]);
    if (o.on('ema')) { const [a, b, d] = emas(X.sec); if (n > 230) curve(X.e(d), C.i3, 1.6); curve(X.e(b), C.mute, 1.6); curve(X.e(a), C.i1, 1.6); }
    if (o.on('st')) for (const d of [1, -1]) curve(X.st.v, dir(d), 1.8, [], i => X.st.dir[i] === d);
+   if (o.on('ai')) mine(x, W, H, xi, yp, n);
+  }
+  /* AI sahifasidagi javob chizmalari (assets/ans.js yoki Claude): l — chiziq, z — zona, t — trend chizigʻi (tegishlari raqamlangan), b — flat, m — belgi. Bittasi tanlangan boʻlsa, qolganlari xira; o — katta taymfreymniki, faqat tanlanganda chiziladi */
+  function mine(x, W, H, xi, yp, n) {
+   const C = R.C, F = R.fade, B = R.bars, sec = o.sec(), hot = o.hot(), at = t => (t < B[0].time ? (t - B[0].time) / sec : t > B[n - 1].time ? n - 1 + (t - B[n - 1].time) / sec : ix(t)), L = o.draws(), seg = (a, b, c, d) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); };
+   L.forEach((q, i) => {
+    if (q.o && hot !== i) return; const off = hot != null && hot !== i, a = off ? .25 : 1, k = q.s > 0 ? C.buy : q.s < 0 ? C.sell : C.cob, g = q.g || 2, w = .6 + g * .6 + (hot === i ? 1 : 0), tag = (t, l, y, y2) => { if (t && !off) T.push([t, l, y, k, hot === i ? -2 : -1, y2, 1]); }; x.setLineDash([]); x.strokeStyle = F(k, a); x.lineWidth = w;
+    if (q.k === 'l') { const y = yp(q.p); if (y == null || y < 0 || y > H) return; if (q.hi > q.lo) { const y1 = yp(q.hi), y2 = yp(q.lo); x.fillStyle = F(k, .1 * a); x.fillRect(0, y1, W, Math.max(1, y2 - y1)); } if (g < 2) x.setLineDash([6, 4]); seg(0, y, W, y); tag(q.t, 6, y - 12, y + 12); }
+    else if (q.k === 'z' || q.k === 'b') { const y1 = yp(q.hi), y2 = yp(q.lo), x1 = q.t1 ? Math.max(-4, xi(at(q.t1))) : -4, x2 = q.k === 'b' && q.t2 ? xi(at(q.t2)) : W + 4; if (y1 == null || y2 == null || y2 < 0 || y1 > H || x2 < 0 || x1 > W) return; const h = Math.max(2, y2 - y1); x.fillStyle = F(k, (q.k === 'b' ? .1 : .09 + g * .035) * a); x.fillRect(x1, y1, x2 - x1, h); x.lineWidth = hot === i ? 2 : 1.2; x.strokeStyle = F(k, .75 * a); x.strokeRect(x1, y1, x2 - x1, h); if (h > 24) tag(q.t, Math.max(6, x1 + 6), y1 + 12, y2 - 12); else tag(q.t, Math.max(6, x1 + 6), y1 - 12, y2 + 12); }
+    else if (q.k === 't') {
+     const i1 = at(q.a[0]), i2 = at(q.b[0]); if (i1 === i2) return; const Y = j => yp(q.a[1] + (q.b[1] - q.a[1]) * (j - i1) / (i2 - i1)), e = n + 60, m = q.x ? at(q.x) : e, y1 = Y(i1), y2 = Y(m); if (y1 == null || y2 == null) return; seg(xi(i1), y1, xi(m), y2); if (q.x) { x.setLineDash([3, 5]); seg(xi(m), y2, xi(e), Y(e)); x.setLineDash([]); if (!off) T.push([tr('yorildi'), { m: xi(m) }, y2 + (q.s < 0 ? 14 : -14), k, 0]); }
+     const p = Math.max(i1, 0), z = Math.min(m, n - 1), lx = Math.max(6, Math.min(W - 130, xi(p + (z - p) * .45))), j = ts.coordinateToLogical(lx), ly = Y(j == null ? p : j); if (ly != null) tag(q.t, lx, ly + (q.s > 0 ? 20 : -20), ly + (q.s > 0 ? -20 : 20));
+     (q.tt || []).slice(-6).forEach((t, c, A1) => { const j = at(t), X1 = xi(j), y = Y(j); if (X1 < 4 || X1 > W - 4 || y == null || y < 6 || y > H - 6) return; x.fillStyle = C.bg; x.strokeStyle = F(k, a); x.lineWidth = 1.4; x.beginPath(); x.arc(X1, y, 7, 0, 7); x.fill(); x.stroke(); x.fillStyle = F(k, a); x.font = '700 10px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String((q.tt.length - A1.length) + c + 1), X1, y + .5); x.textAlign = 'left'; O.push([X1 - 8, y, 16, 16]); });
+    }
+    else if (q.k === 'm') { const X1 = xi(at(q.t1)), y = yp(q.p); if (y == null || X1 < 0 || X1 > W || y < 0 || y > H) return; const d = q.s < 0 ? -1 : 1, y0 = y + d * 6; x.fillStyle = F(k, a); x.beginPath(); x.moveTo(X1, y0); x.lineTo(X1 - 6, y0 + d * 10); x.lineTo(X1 + 6, y0 + d * 10); x.fill(); O.push([X1 - 7, y0 + d * 5, 14, 12]); if (q.t && !off) T.push([q.t, { m: X1 }, y0 + d * 20, k, -1, y0 - d * 20, 1]); }
+   });
   }
   /* yorliqlar: bir-birining, narx chizigʻi yorligʻining va burchakdagi yozuvlarning ustiga chiqadigani yozilmaydi (muhimrogʻi qoladi); chiziq yorligʻi ustiga sigʻmasa — ostiga */
   function labels(x, W, H) {
    x.font = '600 11px Inter, system-ui, sans-serif'; x.textBaseline = 'middle'; const put = o.hold().map(r => [r[0], r[1] + r[3] / 2, r[2], r[3]]).concat(O); for (const q of R.lined) { const y = s.priceToCoordinate(q.p); if (y != null && q.t) { const w = x.measureText(q.t).width + 16; put.push([W - w, y, w, 18]); } }
    for (const m of R._m || []) { const b = R.bars[ix(m.time)], y = b && s.priceToCoordinate(m.position === 'belowBar' ? b.low : b.high); if (y != null) put.push([ts.logicalToCoordinate(ix(m.time)) - 20, y + (m.position === 'belowBar' ? 24 : -24), 40, 40]); }
-   for (const [t, a, y0, k, , y2] of T.sort((p, q) => p[4] - q[4])) { const w = x.measureText(t).width, l = typeof a === 'object' ? a.m - w / 2 : a < 0 ? -a - w : a, free = y => y >= 8 && y <= H - 8 && l >= 1 && l + w <= W && !put.some(r => l - 3 < r[0] + r[2] && l + w + 3 > r[0] && Math.abs(y - r[1]) < 7 + r[3] / 2), y = free(y0) ? y0 : y2 != null && free(y2) ? y2 : null; if (y == null) continue; put.push([l, y, w, 14]); x.fillStyle = R.fade(R.C.bg, .8); x.fillRect(l - 3, y - 7, w + 6, 14); x.fillStyle = k; x.fillText(t, l, y + .5); }
+   for (const [t, a, y0, k, , y2, sol] of T.sort((p, q) => p[4] - q[4])) {   // sol — AI chizmasi: rangli yorliq, joy band boʻlsa oʻngga suriladi (javobdagi yorliq yoʻqolmasin)
+    const w = x.measureText(t).width, hh = sol ? 9 : 7, fit = (l, y) => y != null && y >= hh + 1 && y <= H - hh - 1 && l >= 1 && l + w <= W && !put.some(r => l - 3 < r[0] + r[2] && l + w + 3 > r[0] && Math.abs(y - r[1]) < hh + r[3] / 2); let l = typeof a === 'object' ? a.m - w / 2 : a < 0 ? -a - w : a, y = fit(l, y0) ? y0 : fit(l, y2) ? y2 : null;
+    if (y == null && sol) for (let j = 1, l0 = l; j < 24 && y == null; j++) { l = l0 + j * 24; y = fit(l, y0) ? y0 : fit(l, y2) ? y2 : null; } if (y == null) continue; put.push([l, y, w, hh * 2]);
+    if (sol) { x.fillStyle = k; x.beginPath(); x.roundRect(l - 5, y - 9, w + 10, 18, 5); x.fill(); x.fillStyle = R.C.bg; } else { x.fillStyle = R.fade(R.C.bg, .8); x.fillRect(l - 3, y - 7, w + 6, 14); x.fillStyle = k; } x.fillText(t, l, y + .5);
+   }
   }
   const view = (z, f) => ({ zOrder: () => z, renderer: () => ({ draw: t => frame(t, f) }) }), V = [view('bottom', under), view('normal', labels)];
   s.attachPrimitive({ attached(p) { upd = p.requestUpdate; }, detached() { upd = null; }, updateAllViews() { }, paneViews: () => V });

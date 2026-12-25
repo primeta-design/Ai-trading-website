@@ -52,5 +52,18 @@
     }
     return null;
   }
-  return { atrA, pivots, snr, trend, flat };
+  /* ---------- AI chizmalari ----------
+     Claude «draw» vositasi yuborgan roʻyxat → grafik tushunadigan koʻrinish (sayt ham, server ham ishlatadi). Notoʻgʻri narx, vaqt va ortiqcha maydonlar tashlanadi.
+     Kiruvchi: {type: level | zone | trendline | range | arrow, price, price2, time1, time2, label, side: support | resistance | buy | sell | neutral}
+     Chiquvchi: {k: l | z | t | b | m, s: +1 tayanch/BUY, −1 qarshilik/SELL, 0, t: yorliq, p | hi, lo | a: [vaqt, narx], b: [vaqt, narx] | t1, t2} */
+  const sec = v => { if (typeof v === 'number') return v > 1e12 ? Math.round(v / 1e3) : v > 1e9 ? Math.round(v) : null; const m = /^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2})(?::\d{2})?)?/.exec(String(v || '')); const t = m ? Date.parse(`${m[1]}T${m[2] || '00:00'}:00Z`) : NaN; return t > 0 ? t / 1e3 : null; };
+  function draws(L, px) {
+    const num = v => (typeof v === 'number' || (typeof v === 'string' && v.trim()) ? +v : NaN), okp = v => v > 0 && (!px || Math.abs(v - px) < .3 * px), r2 = v => Math.round(v * 100) / 100, out = [];
+    for (const x of (Array.isArray(L) ? L : []).slice(0, 40)) {
+      if (!x || typeof x !== 'object') continue; const p = num(x.price), q = num(x.price2), a = sec(x.time1), b = sec(x.time2), s = /^(support|buy)$/.test(x.side) ? 1 : /^(resistance|sell)$/.test(x.side) ? -1 : 0, t = String(x.label == null ? '' : x.label).replace(/\s+/g, ' ').trim().slice(0, 48); if (!okp(p)) continue;
+      if (x.type === 'level') out.push({ k: 'l', p: r2(p), s, t }); else if (x.type === 'zone' && okp(q)) out.push({ k: 'z', hi: r2(Math.max(p, q)), lo: r2(Math.min(p, q)), t1: a, s, t }); else if (x.type === 'trendline' && okp(q) && a && b && a !== b) out.push({ k: 't', a: a < b ? [a, r2(p)] : [b, r2(q)], b: a < b ? [b, r2(q)] : [a, r2(p)], s, t }); else if (x.type === 'range' && okp(q) && a) out.push({ k: 'b', hi: r2(Math.max(p, q)), lo: r2(Math.min(p, q)), t1: b ? Math.min(a, b) : a, t2: b ? Math.max(a, b) : null, s, t }); else if (x.type === 'arrow' && a) out.push({ k: 'm', p: r2(p), t1: a, s: s || 1, t });
+    }
+    return out;
+  }
+  return { atrA, pivots, snr, trend, flat, draws };
 });

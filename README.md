@@ -14,10 +14,20 @@ Robot oltin narxini 24/7 kuzatadi, kuchli zonani oldindan koʻrsatadi, narx uni 
 | **Trade** | Ikki tab: **Day trade** va **Skalping**. Setap kartasi (kirish, SL, qulf, nishon, lot), jonli grafik M1–D1, zona tekshiruvi. Grafikda har taymfreym trendi va — faqat maʼlumot sifatida — trend chizigʻi (tegishlari bilan), SNR, flat va retest, SMC, ICT, Fibonachchi, High/Low, EMA, VWAP, Bollinger, Supertrend, RSI, MACD; ostida hozir signal berayotgan strategiyalar va 13 indikator jadvali |
 | **Signallar** | Ochiq savdo, hozirgi zonalar va 24-dekabr 2026 dan beri berilgan har bir signal. Qator ochilsa — toʻliq tahlil: qachon berilgani, foyda qachon qulflangani, TP yoki SL qachon olingani, narx yoʻli, eng katta foyda va minus, xulosa |
 | **Strategiyalar** | Ishlatayotgan strategiyamiz, uning 2024-yildan backtesti va roʻyxatdagi 248 strategiyaning har kungi sinovi: natija, oldingi sinovdan nima oʻzgargani, oxirgi 30 kunda ishlagani va ishlamagani |
-| **AI** | Claude tahlili (oʻz API kalitingiz bilan; kalit faqat brauzeringizda saqlanadi) |
+| **AI** | Chapda suhbat, oʻngda jonli grafik. «Qanaqa kuchli SNR bor?», «juda kuchli zonalar», «3,700 kuchlimi?» deb soʻraladi — javob hamma strategiya bilan tekshiriladi va grafikka chiziladi (qator bosilsa, oʻsha chizma ajralib turadi). Uch xil javob beruvchi: bepul **tezkor tahlil**, **oʻz Claude hisobingiz** (pastda) va API kalit bilan shu yerning oʻzida yozishish |
 | **Sozlama** | Balans, risk, Telegram, bildirishnoma, til (oʻzbek, ingliz, rus), hisob |
 
 Uzun matnlar ^ bilan yigʻiladi va ochiq-yopiqligi eslab qolinadi.
+
+## Oʻz Claudeʼingizni ulash
+
+Har kim oʻz emailiga ochilgan Claude hisobidan foydalanadi (bepul tarif ham boʻladi). Sayt Claude uchun ulagich (MCP) beradi: Claude tahlilni saytdan oladi, chizmasi va xulosasi AI sahifasida chiqadi.
+
+1. Saytda: AI → «Claudeʼni ulash» → **Havolani nusxalash**.
+2. Claudeʼda: [Connectors](https://claude.ai/customize/connectors) → **Add custom connector** → nomi «AI treyding», manzili — shu havola → Authentication: **No sign-in**.
+3. Claudeʼga: «Oltinni tahlil qil va grafigimga chiz».
+
+Havola — shaxsiy kalit: uni bilgan odam tahlilni koʻra oladi va grafigingizga chiza oladi, lekin savdo ocholmaydi, balans va emailni koʻrmaydi. «Yangi havola yaratish» eskisini oʻchiradi. Asboblar: `gold_analysis`, `gold_candles`, `check_price`, `robot_status`, `draw_on_chart`, `clear_chart`.
 
 ## Strategiya: kuchli zona yorilishi
 
@@ -35,6 +45,8 @@ Signal berilmaydi: NY 16:00–18:05, juma 13:00 dan keyin, yakshanba kechasi, ba
 
 **2024–2026 tarixida** (OANDA narxlari, spred bilan, tekshiruvsiz): Day trade 227 savdo, 83% foydada, oʻrtacha +31 pips; Skalping 220 savdo, 82%, +19 pips. Bitta zarar bir nechta kichik foydaga teng, qoida shu tarixda tanlangan — haqiqiy natija pastroq chiqishi mumkin. Yangilanib turadigan hisob — Strategiyalar → Backtest.
 
+SNR, trend chizigʻi (3-tegish) va flat → yorilish → retest ham sinab koʻrilgan (2006–2026, 3,500 ga yaqin savdo, `research/lines`): aniqlikni barqaror oshirmadi, shuning uchun ular grafikda, zona tekshiruvida va AI javoblarida **qoʻshimcha maʼlumot** boʻlib turadi, signal qoidasiga kirmaydi.
+
 ## Tuzilishi
 
 | Fayl | Vazifasi |
@@ -46,9 +58,12 @@ Signal berilmaydi: NY 16:00–18:05, juma 13:00 dan keyin, yakshanba kechasi, ba
 | `lib/today.js`, `lib/forecast.js`, `lib/news.js` | Bugun sahifasi, prognoz, yangiliklar taqvimi |
 | `lib/keyhist.js`, `lib/btest.js`, `lib/stratlab.js`, `lib/strat/` | Backtest va strategiyalar laboratoriyasi |
 | `lib/scan.js` | Grafik uchun maʼlumot: trend, indikatorlar, darajalar, hozirgi strategiya signallari |
+| `lib/analyze.js`, `lib/brief.js` | AI sahifasi va Claude uchun toʻliq tahlil: SNR, trend chizigʻi, flat, SMC, ICT, Fibonachchi; 9 strategiya bilan tekshirilgan zonalar |
+| `lib/mcp.js`, `lib/board.js` | Claude ulagichi (MCP) va Claude chizgan taxta, shaxsiy havola |
 | `lib/market.js`, `lib/oanda.js`, `lib/db.js`, `lib/auth.js`, `lib/sec.js` | Narx manbalari, Postgres, kirish tizimi |
 | `assets/app.js` | Sayt asosi: kirish, menyu, aloqa, signal oynasi |
 | `assets/today.js`, `trade.js`, `signals.js`, `strats.js`, `ai.js`, `settings.js`, `chart.js`, `layers.js` | Sahifalar, grafik va uning ustidagi qatlamlar |
+| `assets/ans.js` | AI sahifasidagi tezkor javoblar: savolni tushunish, matn va chizmalar |
 | `assets/ind.js`, `assets/lines.js` | Indikatorlar; SNR, trend chizigʻi va flat (sayt ham, server ham ishlatadi) |
 | `assets/i18n.js`, `assets/texts.js` | Uch til: kalit — oʻzbekcha matn |
 | `assets/engine.js`, `levels.js`, `zone.js`, `trend.js`, `lab.js`, `scalp.js`, `forecast.js` | Hisob-kitob (serverda ishlaydi) |
@@ -59,5 +74,5 @@ Signal berilmaydi: NY 16:00–18:05, juma 13:00 dan keyin, yakshanba kechasi, ba
 Railway: repo + Postgres, oʻzgaruvchilar — `env.example`. Birinchi kirish kodi server loglarida chiqadi. `main` ga push qilinsa, oʻzi yangilanadi. Holat: `/healthz?s=1`.
 
 ```
-for t in alerts cost dup forecast fresh hold keys levels robot rounds sc scan sclong site trend zone; do node research/${t}_test.js; done
+for t in ai alerts cost dup forecast fresh hold keys levels robot rounds sc scan sclong site trend zone; do node research/${t}_test.js; done
 ```

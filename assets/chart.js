@@ -20,7 +20,7 @@
    for (const [y, k] of [[sl, C.sell], [tp, C.buy]]) if (y != null) { x.fillStyle = fade(k, box.dim ? .07 : .14); x.fillRect(a, Math.min(e, y), w, Math.abs(y - e)); } }); };
   s.attachPrimitive({ attached(p) { upd = p.requestUpdate; }, detached() { upd = null; }, updateAllViews() { }, paneViews: (v => () => v)([{ zOrder: () => 'bottom', renderer: () => ({ draw }) }]) });
   if (o.count && window.CD) { CD.colors(C.buy, C.sell); CD.attach(s, () => { const b = B[B.length - 1], sec = o.count(); return b && sec ? { t: b.time, o: b.open, c: b.close, sec, grace: 90 } : null; }); }
-  const lines = l => { LD = l; for (const p of L) s.removePriceLine(p); L = l.map(x => s.createPriceLine({ price: x.p, color: x.o ? fade(C[x.c], x.o) : C[x.c], lineWidth: x.w || 1, lineStyle: x.d ? 2 : 0, axisLabelVisible: x.a !== false, title: x.t || '' })); };
+  const lines = l => { LD = l; for (const p of L) s.removePriceLine(p); L = l.map(x => s.createPriceLine({ price: x.p, color: x.o ? fade(C[x.c], x.o) : C[x.c], lineWidth: x.w || 1, lineStyle: x.d ? 2 : 0, lineVisible: x.v !== 0, axisLabelVisible: x.a !== false, title: x.t || '' })); };
   const R = {
    chart: c, series: s, fade, get bars() { return B; }, get C() { return C; }, get lined() { return LD; },
    set(d, n) { const first = !B.length; B = d; s.setData(d); if (n && (first || n > 0)) c.timeScale().setVisibleLogicalRange({ from: Math.max(0, d.length - n), to: d.length + (o.right == null ? 8 : o.right) }); },

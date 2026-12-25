@@ -2,7 +2,7 @@
    Sahifalar (chap menyu): Bugun (today.js), Trade (trade.js, grafik — chart.js), Signallar (signals.js), Strategiyalar (strats.js), AI (ai.js), Sozlama (settings.js). Hisob serverda: RPC «now» (3 s), «sigs», «sig», «today», «bt», «strats». */
 (() => {
  'use strict';
- const V = '75', T = I18N.T, $ = i => document.getElementById(i), MIN = 6e4, H = 36e5, DAY = 864e5;
+ const V = '76', T = I18N.T, $ = i => document.getElementById(i), MIN = 6e4, H = 36e5, DAY = 864e5;
  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
  const LS = { get: k => { try { return JSON.parse(localStorage.getItem('aitt.' + k)); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem('aitt.' + k, JSON.stringify(v)); } catch (e) { } } };
  const S = { d: null, p: null, pt: 0, skew: 0, tab: '', m: 'd', me: null, cfg: {}, snd: LS.get('snd') === true, ntf: LS.get('ntf') === true, fail: 0 };
@@ -85,7 +85,7 @@
  /* jonli narx: har soniyada, bozor ochiq va sahifa koʻrinib turganda */
  let tb = false;
  async function tick() {
-  if (tb || !S.me || document.hidden || !['today', 'trade', 'signal'].includes(S.tab) || !openMkt()) return; tb = true;
+  if (tb || !S.me || document.hidden || !['today', 'trade', 'signal', 'ai'].includes(S.tab) || !openMkt()) return; tb = true;
   try { const r = await fetch('/api/tick', { cache: 'no-store', credentials: 'same-origin' }), j = r.ok ? await r.json() : null; if (j && j.ok && j.p > 0) { S.p = j.p; S.b = j.b; S.a = j.a; S.pt = Math.max(S.pt, now()); S.lv = Date.now(); const v = VIEW[S.tab]; price(); if (v && v.tick) v.tick(j.p); } } catch (e) { } finally { tb = false; }
  }
 
@@ -100,6 +100,7 @@
    const o = r.open[m], w = `${TY(m)}: `; if (o && !o.lkd && t - o.t < 3 * MIN) say('n' + m + o.id, w + T('{0} {1} — hozir kiring: {2}. SL {3}, nishon {4}.', sd(o.s), f0(o.L), f2(o.e), f2(o.sl), f2(o.tp)), m === 's' ? '#skalping' : '#day');
    if (o && o.lkd && t - (o.la || 0) < 5 * MIN) say('l' + m + o.id, w + T('SL ni {0} ga suring — foyda qulflanadi.', f2(o.sn)), m === 's' ? '#skalping' : '#day');
   }
+  if (a && r.bv > a.bv && S.tab !== 'ai') say('b' + r.bv, T('Claude grafigingizga chizdi.'), '#ai');
   if (a) for (const x of r.end) if (t - x.xt < 3 * MIN) say('e' + x.m + x.id, `${TY(x.m)}: ` + T('{0} {1} yopildi: {2} pips.', sd(x.s), f0(x.L), pip(x.p)), '#signal');
  }
  $('tx').addEventListener('click', () => { $('toast').hidden = true; }); $('tgo').addEventListener('click', () => { $('toast').hidden = true; });

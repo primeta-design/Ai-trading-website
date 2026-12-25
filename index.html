@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-title" content="AI treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=75">
-<script src="assets/config.js?v=75"></script>
+<link rel="stylesheet" href="assets/style.css?v=76">
+<script src="assets/config.js?v=76"></script>
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -53,7 +53,7 @@
  <a href="#day" data-p="trade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M17 5v14"/><rect x="4.5" y="7" width="5" height="9" rx="1"/><rect x="14.5" y="9" width="5" height="6" rx="1"/></svg><span><b>Trade</b><small data-t>Day trade va Skalping, grafik</small></span></a>
  <a href="#signal" data-p="signal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="3"/></svg><span><b data-t>Signallar</b><small data-t>Holati va toʻliq tahlili</small></span><i id="ndot" hidden></i></a>
  <a href="#strategiya" data-p="strat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg><span><b data-t>Strategiyalar</b><small data-t>Strategiyamiz va backtest</small></span></a>
- <a href="#ai" data-p="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.9 4.9L18 9.8l-5.1 1.9L11 16.6l-1.9-4.9L4 9.8l5.1-1.9z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span><b>AI</b><small data-t>Claude tahlili</small></span></a>
+ <a href="#ai" data-p="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.9 4.9L18 9.8l-5.1 1.9L11 16.6l-1.9-4.9L4 9.8l5.1-1.9z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span><b>AI</b><small data-t>Soʻrang — grafikka chizadi</small></span></a>
  <a href="#sozlama" data-p="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span><b data-t>Sozlama</b><small data-t>Balans, risk, Telegram</small></span></a>
 </nav>
 
@@ -93,16 +93,31 @@
  <section class="card" aria-labelledby="ha"><div class="fh"><h2 id="ha" data-t>Hamma strategiyalar</h2><div class="seg" id="lbm" role="group" data-ta="aria-label" aria-label="Savdo turi"><button type="button" data-v="d">Day trade</button><button type="button" data-v="s" data-t>Skalping</button></div></div><div id="lab"></div></section>
 </section>
 
-<section id="v-ai" hidden><h1 data-t>AI tahlil</h1><p class="mute sub" data-t>Claude oltin grafigini, zonalarni va yangiliklarni oʻqib, oʻz fikrini aytadi. Pullik: oʻz Claude kalitingiz bilan ishlaydi.</p>
- <div class="aig"><section class="card"><form id="aif">
-   <label for="aiq" data-t>Savolingiz (ixtiyoriy)</label><textarea id="aiq" rows="2" maxlength="600"></textarea>
-   <div id="aish" class="aish"></div>
-   <label class="chk"><input type="checkbox" id="aiw"><span data-t>Internetdan yangiliklarni ham qidirsin</span></label>
-   <div class="row"><button type="submit" id="aig" class="p" data-t>Tahlil qilish</button><label class="btn" for="aifi" data-t>Skrinshot qoʻshish</label><input id="aifi" type="file" accept="image/png,image/jpeg,image/webp" multiple class="sr"><button type="button" id="aix" class="q" hidden data-t>Toʻxtatish</button></div>
-   <p id="ais" class="mute" role="status"></p></form>
-   <details class="fold" id="aik"><summary data-t>Claude kaliti va model</summary><ol class="stp"><li><a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a> <span data-t>da hisob oching va balansni toʻldiring.</span></li><li data-t>API Keys boʻlimida kalit yarating va shu yerga qoʻying.</li></ol>
-    <form id="aikf"><div><label for="aikey" data-t>Claude API kaliti</label><input id="aikey" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"></div><div><label for="aim" data-t>Model</label><select id="aim"><option value="claude-sonnet-5-6">Claude Sonnet 5.6</option><option value="claude-opus-5-6">Claude Opus 5.6</option><option value="claude-haiku-5-5">Claude Haiku 5.5</option></select></div><div class="row"><button type="submit" data-t>Saqlash va tekshirish</button><button type="button" id="aikx" class="q dg" data-t>Kalitni oʻchirish</button></div><p id="aiks" class="mute" role="status"></p></form><p class="mute" data-t>Kalit faqat shu qurilmada saqlanadi va serverimizga yuborilmaydi.</p></details>
-  </section><section id="aio" class="card"></section></div>
+<section id="v-ai" hidden><h1 class="sr" data-t>AI tahlil</h1>
+ <div class="aig" id="aig">
+  <section id="aic" class="card aic em0" data-ta="aria-label" aria-label="AI suhbati">
+   <div class="ach"><p id="aist" class="mst"></p><button type="button" id="aicn" class="q" data-t>Claudeʼni ulash</button><button type="button" id="ainw" class="ic q" data-ta="aria-label,title" aria-label="Yangi suhbat" title="Yangi suhbat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6"/><path d="M18.4 3.6a2 2 0 0 1 2.8 2.8L12.5 15 9 16l1-3.5z"/></svg></button></div>
+   <div id="aim" class="aim" role="log"></div>
+   <div id="aie" class="aie"><p id="aih" class="aih"></p><p class="mute" data-t>Oltin haqida soʻrang — hamma strategiya bilan tekshirib, grafikka chizib beraman.</p></div>
+   <form id="aif" class="aif"><div class="aifb"><div id="aish" class="aish"></div><label class="sr" for="aiq" data-t>Savolingiz</label><textarea id="aiq" rows="1" maxlength="2000" enterkeyhint="send" data-ta="placeholder" placeholder="Oltin haqida savol yozing…"></textarea>
+    <div class="aib"><input id="aifi" type="file" accept="image/png,image/jpeg,image/webp" multiple class="sr"><label class="ic btn" for="aifi" data-ta="title" title="Skrinshot qoʻshish"><span class="sr" data-t>Skrinshot qoʻshish</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></label><select id="aien" data-ta="aria-label" aria-label="Kim javob beradi"></select><button type="submit" id="aigo" class="ic p"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M12 19V5M6 11l6-6 6 6"/><rect class="sq" x="7" y="7" width="10" height="10" rx="2"/></svg></button></div></div></form>
+   <div id="aisg" class="asg"></div>
+   <button type="button" id="aior" class="q" data-t>Yoki oʻz Claude hisobingizni ulang</button>
+   <div id="aik" class="aik" hidden>
+    <div class="fh"><h2 data-t>Claudeʼni ulash</h2><button type="button" id="aikc" class="ic q" data-ta="aria-label" aria-label="Yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <h3><span data-t>Oʻz Claude hisobingiz bilan</span> <em class="st y" data-t>tavsiya</em></h3>
+    <p class="mute" data-t>Emailingizga ochilgan Claude hisobi ishlaydi, bepul tarif ham boʻladi. Claude oltinni tahlil qiladi, chizmasi va xulosasi shu sahifada chiqadi.</p>
+    <ol class="stp"><li><p data-t>Shaxsiy havolangizni nusxalang.</p><div class="row"><button type="button" id="ailc" class="p" disabled data-t>Havolani nusxalash</button><code id="ailk"></code></div></li>
+     <li><p data-t>Claudeʼda Connectors sahifasini oching va emailingiz bilan kiring. «Add custom connector» ni bosing: nomi — AI treyding, manzili — shu havola. Authentication soʻralsa — «No sign-in».</p><a class="btn" href="https://claude.ai/customize/connectors" target="_blank" rel="noopener" data-t>Claudeʼni ochish</a></li>
+     <li><p data-t>Claudeʼga yozing: «Oltinni tahlil qil va grafigimga chiz». Ruxsat soʻrasa — «Always allow».</p></li></ol>
+    <p id="ails" class="mst" role="status"></p>
+    <p class="mute" data-t>Havola — shaxsiy kalitingiz, hech kimga bermang. U orqali savdo ochib boʻlmaydi, balansingiz ham koʻrinmaydi.</p>
+    <button type="button" id="ailn" class="q" data-t>Yangi havola yaratish</button>
+    <details class="fold" id="aikd"><summary data-t>API kalit bilan shu yerda yozishish</summary><ol class="stp"><li><a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a> <span data-t>da hisob oching va balansni toʻldiring.</span></li><li data-t>API Keys boʻlimida kalit yarating va shu yerga qoʻying.</li></ol>
+     <form id="aikf"><div><label for="aikey" data-t>Claude API kaliti</label><input id="aikey" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"></div><div class="row"><button type="submit" data-t>Saqlash va tekshirish</button><button type="button" id="aikx" class="q dg" hidden data-t>Kalitni oʻchirish</button></div><p id="aiks" class="mute" role="status"></p></form><p class="mute" data-t>Har savol uchun shu hisobdan pul yechiladi. Kalit faqat shu qurilmada saqlanadi va serverimizga yuborilmaydi.</p></details>
+   </div>
+  </section>
+ </div>
 </section>
 
 <section id="v-set" hidden>
@@ -131,21 +146,22 @@
 </div>
 
 <div id="toast" class="toast" role="alert" hidden><p id="tt"></p><a id="tgo" class="btn p" href="#day" data-t>Koʻrish</a><button type="button" id="tx" class="ic" data-ta="aria-label" aria-label="Yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-<script src="assets/texts.js?v=75"></script>
-<script src="assets/i18n.js?v=75"></script>
-<script src="assets/vendor/lightweight-charts.standalone.production.js?v=75"></script>
-<script src="assets/cd.js?v=75"></script>
-<script src="assets/engine.js?v=75"></script>
-<script src="assets/ind.js?v=75"></script>
-<script src="assets/lines.js?v=75"></script>
-<script src="assets/app.js?v=75"></script>
-<script src="assets/chart.js?v=75"></script>
-<script src="assets/layers.js?v=75"></script>
-<script src="assets/trade.js?v=75"></script>
-<script src="assets/signals.js?v=75"></script>
-<script src="assets/today.js?v=75"></script>
-<script src="assets/strats.js?v=75"></script>
-<script src="assets/ai.js?v=75"></script>
-<script src="assets/settings.js?v=75"></script>
+<script src="assets/texts.js?v=76"></script>
+<script src="assets/i18n.js?v=76"></script>
+<script src="assets/vendor/lightweight-charts.standalone.production.js?v=76"></script>
+<script src="assets/cd.js?v=76"></script>
+<script src="assets/engine.js?v=76"></script>
+<script src="assets/ind.js?v=76"></script>
+<script src="assets/lines.js?v=76"></script>
+<script src="assets/app.js?v=76"></script>
+<script src="assets/chart.js?v=76"></script>
+<script src="assets/layers.js?v=76"></script>
+<script src="assets/trade.js?v=76"></script>
+<script src="assets/signals.js?v=76"></script>
+<script src="assets/today.js?v=76"></script>
+<script src="assets/strats.js?v=76"></script>
+<script src="assets/ans.js?v=76"></script>
+<script src="assets/ai.js?v=76"></script>
+<script src="assets/settings.js?v=76"></script>
 </body>
 </html>
