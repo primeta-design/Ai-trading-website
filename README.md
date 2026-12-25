@@ -23,9 +23,10 @@ Uzun matnlar ^ bilan yigʻiladi va ochiq-yopiqligi eslab qolinadi.
 
 Har kim oʻz emailiga ochilgan Claude hisobidan foydalanadi (bepul tarif ham boʻladi). Sayt Claude uchun ulagich (MCP) beradi: Claude tahlilni saytdan oladi, chizmasi va xulosasi AI sahifasida chiqadi.
 
-1. Saytda: AI → «Claudeʼni ulash» → **Havolani nusxalash**.
-2. Claudeʼda: [Connectors](https://claude.ai/customize/connectors) → **Add custom connector** → nomi «AI treyding», manzili — shu havola → Authentication: **No sign-in**.
-3. Claudeʼga: «Oltinni tahlil qil va grafigimga chiz».
+1. Saytda: AI → «Claudeʼni ulash» → **Nusxalash va Claudeʼni ochish**.
+2. Claudeʼda: **+ Add** → **Add custom connector** → URL joyiga havola → **Continue**.
+3. Nomi «AI treyding», **Sign-in method**: **No sign-in** → **Add**.
+4. Saytdagi «Oltinni tahlil qil va grafigimga chiz» tugmasi savolni Claudeʼda ochadi — uni yuboring.
 
 Havola — shaxsiy kalit: uni bilgan odam tahlilni koʻra oladi va grafigingizga chiza oladi, lekin savdo ocholmaydi, balans va emailni koʻrmaydi. «Yangi havola yaratish» eskisini oʻchiradi. Asboblar: `gold_analysis`, `gold_candles`, `check_price`, `robot_status`, `draw_on_chart`, `clear_chart`.
 

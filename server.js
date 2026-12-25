@@ -107,7 +107,7 @@ async function main() {
   /* Claude ulagichi: havoladagi kalit — foydalanuvchining oʻzi (sessiya kerak emas). Notoʻgʻri kalit — 404 */
   app.all('/mcp/:key', express.text({ type: () => true, limit: '1mb' }), wrap(async (req, res) => {
     res.set('Cache-Control', 'no-store'); const uid = mcp && auth.limit('mcpip:' + req.ip, 600, 60e3) ? await board.user(req.params.key) : null; if (!uid) return res.status(404).json({ error: 'not_found' });
-    if (!auth.limit('mcp:' + uid, 120, 60e3)) return res.status(429).json({ error: 'rate_limited' }); if (req.method === 'POST') await board.use(uid); await mcp.handle(req, res, uid);
+    if (!auth.limit('mcp:' + uid, 120, 60e3)) return res.status(429).json({ error: 'rate_limited' }); if (/"method"\s*:\s*"tools\//.test(req.body || '')) await board.use(uid); await mcp.handle(req, res, uid);   // «ulangan» belgisi: Claude asboblarni soʻraganda, qoʻshish oynasidagi dastlabki tekshiruvda emas
   }));
   app.post('/api/rpc', express.text({ type: '*/*', limit: '4mb' }), wrap(async (req, res) => {
     res.set('Cache-Control', 'no-store');
