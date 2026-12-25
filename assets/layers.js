@@ -83,9 +83,9 @@
   function labels(x, W, H) {
    x.font = '600 11px Inter, system-ui, sans-serif'; x.textBaseline = 'middle'; const put = o.hold().map(r => [r[0], r[1] + r[3] / 2, r[2], r[3]]).concat(O); for (const q of R.lined) { const y = s.priceToCoordinate(q.p); if (y != null && q.t) { const w = x.measureText(q.t).width + 16; put.push([W - w, y, w, 18]); } }
    for (const m of R._m || []) { const b = R.bars[ix(m.time)], y = b && s.priceToCoordinate(m.position === 'belowBar' ? b.low : b.high); if (y != null) put.push([ts.logicalToCoordinate(ix(m.time)) - 20, y + (m.position === 'belowBar' ? 24 : -24), 40, 40]); }
-   for (const [t, a, y0, k, , y2, sol] of T.sort((p, q) => p[4] - q[4])) {   // sol — AI chizmasi: rangli yorliq, joy band boʻlsa oʻngga suriladi (javobdagi yorliq yoʻqolmasin)
+   for (const [t, a, y0, k, , y2, sol] of T.sort((p, q) => p[4] - q[4])) {   // sol — AI chizmasi: rangli yorliq, joy band boʻlsa yonga suriladi (javobdagi yorliq yoʻqolmasin)
     const w = x.measureText(t).width, hh = sol ? 9 : 7, fit = (l, y) => y != null && y >= hh + 1 && y <= H - hh - 1 && l >= 1 && l + w <= W && !put.some(r => l - 3 < r[0] + r[2] && l + w + 3 > r[0] && Math.abs(y - r[1]) < hh + r[3] / 2); let l = typeof a === 'object' ? a.m - w / 2 : a < 0 ? -a - w : a, y = fit(l, y0) ? y0 : fit(l, y2) ? y2 : null;
-    if (y == null && sol) for (let j = 1, l0 = l; j < 24 && y == null; j++) { l = l0 + j * 24; y = fit(l, y0) ? y0 : fit(l, y2) ? y2 : null; } if (y == null) continue; put.push([l, y, w, hh * 2]);
+    if (y == null && sol) for (let j = 1, l0 = l; j < 48 && y == null; j++) { l = l0 + (j % 2 ? 12 : -12) * (j + j % 2); y = fit(l, y0) ? y0 : fit(l, y2) ? y2 : null; } if (y == null) continue; put.push([l, y, w, hh * 2]);
     if (sol) { x.fillStyle = k; x.beginPath(); x.roundRect(l - 5, y - 9, w + 10, 18, 5); x.fill(); x.fillStyle = R.C.bg; } else { x.fillStyle = R.fade(R.C.bg, .8); x.fillRect(l - 3, y - 7, w + 6, 14); x.fillStyle = k; } x.fillText(t, l, y + .5);
    }
   }
