@@ -208,7 +208,7 @@ button.rw1:hover{background:var(--zone)}button.rw1[aria-pressed=true]{background
 .aie{display:none;text-align:center}.aih{font:700 30px/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin-bottom:6px}#aior{display:none;align-self:center;font-size:14px}
 .em0 .aim{display:none}.em0 .aie{display:block;padding:18px 8px 6px}.em0 #aior{display:inline-flex}.em0 .asg{justify-content:center}
 .aic:not(.em0)>.asg{order:3;gap:5px}.aic:not(.em0)>.asg button{min-height:32px;padding:3px 11px;font-size:13px}.aic:not(.em0)>.aif{order:4}
-.skf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#aikr{margin:-6px 0 0 -12px}#aism:empty,#aind:empty,#ainl:empty{display:none}.pan>:not(.aik){display:none!important}.aik{display:grid;gap:12px;align-content:start}.aik h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.aik .fh h2{font-size:20px}
+.skf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#aikr{margin:-6px 0 0 -12px}#ccd{justify-self:start;margin-left:-12px}#ccl{width:100%}.btn.off{opacity:.6;pointer-events:none}#aism:empty,#ccm:empty,#aind:empty,#ainl:empty,#aian:empty{display:none}.aik .skf{display:grid}.pan>:not(.aik){display:none!important}.aik{display:grid;gap:12px;align-content:start}.aik h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.aik .fh h2{font-size:20px}
 .stp{display:grid;gap:12px;padding-left:20px;list-style:decimal;font-size:14.5px}.stp li>p{margin-bottom:8px}.stp li::marker{font-weight:700;color:var(--link)}.aik code{font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}.aik kbd{display:inline-block;padding:0 8px;border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;background:var(--zone);font:600 13px/1.6 Inter,system-ui,sans-serif;white-space:nowrap}.lnk{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin:4px 0 0!important}.lnk button{min-height:32px;padding:4px 6px;font-size:13px}#ailst .ok{color:var(--mute)}#ailst .ok::marker{content:"✓  ";color:var(--buy)}.ph{display:none}#aikf{display:grid;gap:10px}.aik .fold{border-top:1px solid var(--line)}#ailn{justify-self:start;padding-inline:0}
 .zt caption{padding:12px 0 2px;text-align:left;color:var(--mute);font-size:13px;font-weight:600}
 @media(max-width:699px){.ph{display:block}}
@@ -217,11 +217,12 @@ button.rw1:hover{background:var(--zone)}button.rw1[aria-pressed=true]{background
  .msg{scroll-margin-top:calc(var(--ch,320px) + 10px)}.aic{min-height:calc(100dvh - var(--ch,320px) - 26px)}.aim{flex:1}.aic:not(.em0)>.aif{position:sticky;bottom:0;z-index:5;margin:0 -12px -12px;padding:0 12px 10px;border-radius:0 0 var(--rc) var(--rc);background:var(--bg);box-shadow:0 -10px 14px var(--bg)}.aic{scroll-margin-top:var(--ch,320px)}
 }
 @media(min-width:1000px){
- .aig{grid-template-columns:minmax(350px,410px) minmax(0,1fr);gap:16px;height:calc(100dvh - 121px);min-height:470px}.aic{min-height:0;overflow:hidden}.aim{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-right:-8px;padding-right:12px;scrollbar-width:thin}
+ .aig{grid-template-columns:minmax(350px,410px) minmax(0,1fr);gap:16px;height:calc(100dvh - 121px);min-height:400px}.aic{min-height:0;overflow:hidden}.aim{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-right:-8px;padding-right:12px;scrollbar-width:thin}
  .em0{justify-content:center}.em0 .ach{position:absolute;inset:10px 12px auto}.aik{overflow-y:auto;margin-right:-8px;padding-right:10px;scrollbar-width:thin}.pan{justify-content:flex-start}
  .aig .chc{grid-area:auto;position:static;align-self:stretch;height:auto}.aig .chb{min-height:200px}.aig .chn,.aig .trn span{display:none}
 }
 main:has(#v-ai:not([hidden])){max-width:1900px}.lys .cv{width:7px;height:7px;margin:0 2px 3px 1px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.lys [aria-expanded=true] .cv{transform:rotate(-135deg);margin-bottom:-4px}
+@media(min-width:1000px) and (max-height:620px){.em0 .aie{padding:22px 8px 0}.em0 .aie .aih{font-size:22px}.em0 .aie .mute{display:none}.em0 .asg button{min-height:32px;padding:3px 11px;font-size:13px}.em0 #aior{min-height:34px;padding-block:0}}
 @media(min-width:1000px) and (max-height:760px){.aic:not(.em0)>.asg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.aic:not(.em0)>.asg button{padding-inline:9px}}
 @media(min-width:1000px){main:has(#v-ai:not([hidden])){padding-bottom:9px}main:has(#v-ai:not([hidden]))>.ft{padding-top:8px}}
 .full .aig .chc{position:fixed;inset:0;z-index:40;margin:0;height:auto}.full .aig .chb{flex:1;height:auto}

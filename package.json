@@ -1,7 +1,7 @@
 {
   "name": "aitt-server",
   "private": true,
-  "version": "79.0.0",
+  "version": "80.0.0",
   "description": "AI treyding — oltin (XAUUSD) signallari: sayt, robot va Telegram bot (24/7 server)",
   "main": "server.js",
   "engines": {
@@ -15,5 +15,8 @@
     "express": "^4.21.2",
     "pg": "^8.13.1",
     "zod": "^4.6.7"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/claude-code-linux-x64": "2.1.358"
   }
 }

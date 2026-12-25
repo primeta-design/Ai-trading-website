@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-title" content="AI treyding">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=79">
-<script src="assets/config.js?v=79"></script>
+<link rel="stylesheet" href="assets/style.css?v=80">
+<script src="assets/config.js?v=80"></script>
 </head>
 <body>
 <div id="auth" class="auth" hidden>
@@ -102,15 +102,20 @@
    <form id="aif" class="aif"><div class="aifb"><div id="aish" class="aish"></div><label class="sr" for="aiq" data-t>Savolingiz</label><textarea id="aiq" rows="1" maxlength="2000" enterkeyhint="send" data-ta="placeholder" placeholder="Oltin haqida savol yozing…"></textarea>
     <div class="aib"><input id="aifi" type="file" accept="image/png,image/jpeg,image/webp" multiple class="sr"><label class="ic btn" for="aifi" data-ta="title" title="Skrinshot qoʻshish"><span class="sr" data-t>Skrinshot qoʻshish</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></label><select id="aien" data-ta="aria-label" aria-label="Kim javob beradi"></select><button type="submit" id="aigo" class="ic p"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M12 19V5M6 11l6-6 6 6"/><rect class="sq" x="7" y="7" width="10" height="10" rx="2"/></svg></button></div></div></form>
    <div id="aisg" class="asg"></div>
-   <button type="button" id="aior" class="q" hidden data-t>Erkin savollarga ham shu yerda javob olish uchun AIʼni yoqing</button>
+   <button type="button" id="aior" class="q" hidden data-t>Istalgan savolga shu yerda javob olish uchun Claudeʼni ulang</button>
    <div id="aik" class="aik" hidden>
     <div class="fh"><h2 data-t>AI sozlamasi</h2><button type="button" id="aikc" class="ic q" data-ta="aria-label" aria-label="Yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <p id="ains" class="mst" role="status"></p>
     <p id="aind" class="mute"></p>
-    <ol id="ainl" class="stp"></ol>
-    <form id="aisf" class="skf" hidden><label class="sr" for="aisk" data-t>Claude API kaliti</label><input id="aisk" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="sk-ant-…"><button type="submit" class="p" data-t>Saqlash</button></form>
-    <p id="aism" class="mute" role="status"></p>
-    <div id="aikr" class="row" hidden><button type="button" id="airt" class="q" data-t>Qayta tekshirish</button><button type="button" id="aikd0" class="q dg" data-t>Kalitni oʻchirish</button></div>
+    <ol id="ccs" class="stp" hidden><li><p data-t>Shu tugmani bosing. Yangi oynada Claude hisobingizga emailingiz bilan kiring va ruxsat bering.</p><a id="ccl" class="btn p" target="_blank" rel="noopener"></a></li>
+     <li><p data-t>Chiqqan kodni nusxalab, shu yerga qoʻying:</p><form id="ccf" class="skf"><label class="sr" for="cck" data-t>Kod</label><input id="cck" type="text" autocomplete="off" spellcheck="false" autocapitalize="off"><button type="submit" class="p" data-t>Ulash</button></form></li></ol>
+    <p id="ccm" class="mute" role="status"></p>
+    <button type="button" id="ccd" class="q dg" hidden data-t>Claudeʼni uzish</button>
+    <details class="fold" id="aika" hidden><summary data-t>API kalit bilan (hamma foydalanuvchiga)</summary><p class="mute" id="aian"></p>
+     <ol id="ainl" class="stp"></ol>
+     <form id="aisf" class="skf" hidden><label class="sr" for="aisk" data-t>Claude API kaliti</label><input id="aisk" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="sk-ant-…"><button type="submit" class="p" data-t>Saqlash</button></form>
+     <p id="aism" class="mute" role="status"></p>
+     <div id="aikr" class="row" hidden><button type="button" id="airt" class="q" data-t>Qayta tekshirish</button><button type="button" id="aikd0" class="q dg" data-t>Kalitni oʻchirish</button></div></details>
     <details class="fold" id="aikm"><summary data-t>Claude ilovasidan ham chizish (ixtiyoriy)</summary><p class="mute" data-t>Claude ilovasida yozgan savolingiz boʻyicha ham chizma va xulosa shu sahifaga keladi. Bu shart emas.</p>
      <p id="ails" class="mst" role="status"></p><ol id="ailst" class="stp"></ol>
      <p class="mute" data-t>Havola — shaxsiy kalitingiz, hech kimga bermang. U orqali savdo ochib boʻlmaydi, balansingiz ham koʻrinmaydi.</p>
@@ -148,23 +153,23 @@
 </div>
 
 <div id="toast" class="toast" role="alert" hidden><p id="tt"></p><a id="tgo" class="btn p" href="#day" data-t>Koʻrish</a><button type="button" id="tx" class="ic" data-ta="aria-label" aria-label="Yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-<script src="assets/texts.js?v=79"></script>
-<script src="assets/i18n.js?v=79"></script>
-<script src="assets/vendor/lightweight-charts.standalone.production.js?v=79"></script>
-<script src="assets/cd.js?v=79"></script>
-<script src="assets/engine.js?v=79"></script>
-<script src="assets/ind.js?v=79"></script>
-<script src="assets/lines.js?v=79"></script>
-<script src="assets/app.js?v=79"></script>
-<script src="assets/chart.js?v=79"></script>
-<script src="assets/layers.js?v=79"></script>
-<script src="assets/trade.js?v=79"></script>
-<script src="assets/signals.js?v=79"></script>
-<script src="assets/today.js?v=79"></script>
-<script src="assets/strats.js?v=79"></script>
-<script src="assets/claude.js?v=79"></script>
-<script src="assets/ans.js?v=79"></script>
-<script src="assets/ai.js?v=79"></script>
-<script src="assets/settings.js?v=79"></script>
+<script src="assets/texts.js?v=80"></script>
+<script src="assets/i18n.js?v=80"></script>
+<script src="assets/vendor/lightweight-charts.standalone.production.js?v=80"></script>
+<script src="assets/cd.js?v=80"></script>
+<script src="assets/engine.js?v=80"></script>
+<script src="assets/ind.js?v=80"></script>
+<script src="assets/lines.js?v=80"></script>
+<script src="assets/app.js?v=80"></script>
+<script src="assets/chart.js?v=80"></script>
+<script src="assets/layers.js?v=80"></script>
+<script src="assets/trade.js?v=80"></script>
+<script src="assets/signals.js?v=80"></script>
+<script src="assets/today.js?v=80"></script>
+<script src="assets/strats.js?v=80"></script>
+<script src="assets/claude.js?v=80"></script>
+<script src="assets/ans.js?v=80"></script>
+<script src="assets/ai.js?v=80"></script>
+<script src="assets/settings.js?v=80"></script>
 </body>
 </html>

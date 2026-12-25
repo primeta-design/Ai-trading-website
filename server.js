@@ -1,7 +1,7 @@
 'use strict';
 // AI treyding — 24/7 server (Railway): sayt, kirish tizimi, narx keshi, robot, Telegram bot.
 const express = require('express'), path = require('path'), fs = require('fs');
-const db = require('./lib/db'), S = require('./lib/sec'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), SC = require('./lib/sc'), SITE = require('./lib/site'), PATH = require('./lib/path'), BOT = require('./lib/bot'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), KEYHIST = require('./lib/keyhist'), BTEST = require('./lib/btest'), FORECAST = require('./lib/forecast'), TODAY = require('./lib/today'), STRAT = require('./lib/strat'), STRATLAB = require('./lib/stratlab'), SCAN = require('./lib/scan'), ANALYZE = require('./lib/analyze'), { brief, checked } = require('./lib/brief'), BOARD = require('./lib/board'), AI = require('./lib/ai');
+const db = require('./lib/db'), S = require('./lib/sec'), AUTH = require('./lib/auth'), MKT = require('./lib/market'), BRAIN = require('./lib/brain'), SC = require('./lib/sc'), SITE = require('./lib/site'), PATH = require('./lib/path'), BOT = require('./lib/bot'), TG = require('./lib/tg'), OANDA = require('./lib/oanda'), NEWS = require('./lib/news'), KEYHIST = require('./lib/keyhist'), BTEST = require('./lib/btest'), FORECAST = require('./lib/forecast'), TODAY = require('./lib/today'), STRAT = require('./lib/strat'), STRATLAB = require('./lib/stratlab'), SCAN = require('./lib/scan'), ANALYZE = require('./lib/analyze'), { brief, checked } = require('./lib/brief'), BOARD = require('./lib/board'), AI = require('./lib/ai'), CC = require('./lib/cc');
 const ROOT = __dirname, PORT = +process.env.PORT || 8080, SYM = 'XAUUSD';
 const VER = ((fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8').match(/aitt-v(\d+)/) || [])[1]) || '';
 const log = (...a) => console.log(new Date().toISOString().slice(5, 19).replace('T', ' '), ...a);
@@ -36,8 +36,9 @@ async function main() {
   // AI sahifasi: hamma strategiya bilan tahlil, Claude chizadigan taxta va Claude ulagichi (oʻz Claude hisobidan). Ulagich yuklanmasa ham sayt ishlayveradi
   const analyze = ANALYZE.make({ G: brain, scan, price: () => brain.st.lvl[SYM], keys: () => brain.keyView(SYM), news, log }), board = BOARD.make({ db, S });
   let mcp = null; try { mcp = require('./lib/mcp').make({ board, analyze, scan, site, ver: VER, log }); } catch (e) { log('Claude ulagichi ishga tushmadi: ' + ((e && e.message) || e)); }
-  // Sahifaning oʻzida Claude javobi (sayt egasining API kaliti bilan); kalit boʻlmasa — faqat bepul tezkor tahlil
-  const ai = AI.make({ key: process.env.ANTHROPIC_API_KEY, base: process.env.ANTHROPIC_BASE, model: process.env.AI_MODEL, deep: process.env.AI_MODEL_DEEP, perUser: +process.env.AI_DAILY || 60, perDay: +process.env.AI_BUDGET || 3, db, S, analyze, scan, site, today, log }); ai.check();
+  // Sahifaning oʻzida Claude javobi: egasiga — oʻz Claude tarifi bilan (lib/cc.js), hammaga — API kalit boʻlsa; ikkalasi ham boʻlmasa — faqat bepul tezkor tahlil
+  const cc = CC.make({ db, S, log, base: process.env.CLAUDE_BASE }); cc.start();
+  const ai = AI.make({ cc, key: process.env.ANTHROPIC_API_KEY, base: process.env.ANTHROPIC_BASE, model: process.env.AI_MODEL, deep: process.env.AI_MODEL_DEEP, perUser: +process.env.AI_DAILY || 60, perDay: +process.env.AI_BUDGET || 3, db, S, analyze, scan, site, today, log }); ai.check();
   const hist = KEYHIST.make({ db, oanda, LAB, TREND, log }), bt = BTEST.make({ db, oanda, hist, ZONE: brain.ZONE, log }), histRun = async n => { if (await hist.start() === -1 && n < 30) return setTimeout(() => histRun(n + 1), 12e4).unref(); if (await bt.start() === -1 && n < 30) setTimeout(() => histRun(n + 1), 3e5).unref(); };
 
   // ---------- kirish tizimi va sozlamalar ----------
@@ -50,14 +51,18 @@ async function main() {
   }
   const ACT = Object.assign({}, auth.ACT, {
     me: { need: 'full', fn: async x => { const r = await auth.ACT.me.fn(x); if (r.ok) Object.assign(r, { cfg: await cfg(x.u), v: VER }); return r; } },
-    now: { need: 'full', fn: async ({ u }) => Object.assign({ ok: true }, await site.now(), await board.mark(u.id), await ai.view(u.role === 'owner')) },   // «Trade» sahifasi (har 3 soniyada); bv — Claude taxtasi oxirgi oʻzgargan, cu — Claude oxirgi murojaat qilgan vaqt; ai — sahifaning oʻzida Claude javobi yoqilganmi
+    now: { need: 'full', fn: async ({ u }) => Object.assign({ ok: true }, await site.now(), await board.mark(u.id), await ai.view(u.role === 'owner', u.id)) },   // «Trade» sahifasi (har 3 soniyada); bv — Claude taxtasi oxirgi oʻzgargan, cu — Claude oxirgi murojaat qilgan vaqt; ai — sahifaning oʻzida Claude javobi yoqilganmi
     sigs: { need: 'full', fn: async () => Object.assign({ ok: true }, await site.list()) },                // «Signal» sahifasi: START dan beri hamma signal
     sig: { need: 'full', rl: ['sig', 600, 6e5], fn: async ({ b }) => { const id = Math.floor(+b.id); if (!(id > 0 && id < 2e9) || !['d', 's'].includes(b.m)) return { ok: false, err: 'bad' }; const r = await site.one(b.m, id); return r ? { ok: true, sig: r } : { ok: false, err: 'none' }; } },   // bitta signalning narx yoʻli
     today: { need: 'full', fn: async () => Object.assign({ ok: true }, await today.get()) },               // «Bugun» sahifasi
     scan: { need: 'full', fn: async ({ b }) => { const [v, f] = await Promise.all([scan.get(b.m === 's' ? 's' : 'd'), analyze.get().catch(() => null)]); return Object.assign({ ok: true }, v, { xz: f ? (f.rz || []).map(x => ({ L: x.L, ...x.k })) : [] }); } },   // «Trade» grafigi: trend, indikatorlar, darajalar va hozir signal berayotgan strategiyalar (faqat maʼlumot)
     analyze: { need: 'full', rl: ['anl', 240, 6e5], fn: async ({ b }) => { if (b.p != null) { if (!(+b.p > 0 && +b.p < 1e6)) return { ok: false, err: 'bad' }; const c = await analyze.check(+b.p); return b.ai ? { ok: true, ai: checked(c) } : { ok: true, chk: c }; } const f = await analyze.get(); return b.ai ? { ok: true, ai: brief(f) } : Object.assign({ ok: true }, f); } },   // AI sahifasi: hamma strategiya bilan tahlil; p — bitta narxni tekshirish; ai — Claude uchun matn
     ai_data: { need: 'full', rl: ['aid', 120, 6e5], fn: async () => { const { analysis, robot, news } = await ai.data(); return { ok: true, analysis, robot, news }; } },   // oʻz kaliti bilan brauzerdan soʻraydiganlar uchun: Claudeʼga qoʻshiladigan maʼlumot
-    ai_key: { need: 'owner', rl: ['aik', 30, 36e5], fn: async ({ b, u, req }) => { const er = typeof b.k === 'string' ? await ai.setKey(b.k) : b.del === true ? (await ai.dropKey(), '') : await ai.recheck(); if (b.k || b.del) db.audit(u.id, b.del ? 'ai.key.del' : 'ai.key.set', er || 'ok', req.ip); return { ok: true, er, ...(await ai.view(true)) }; } },   // Claude API kaliti: k — saqlash, del — oʻchirish, boʻsh — qayta tekshirish
+    ai_key: { need: 'owner', rl: ['aik', 30, 36e5], fn: async ({ b, u, req }) => { const er = typeof b.k === 'string' ? await ai.setKey(b.k) : b.del === true ? (await ai.dropKey(), '') : await ai.recheck(); if (b.k || b.del) db.audit(u.id, b.del ? 'ai.key.del' : 'ai.key.set', er || 'ok', req.ip); return { ok: true, er, ...(await ai.view(true, u.id)) }; } },   // Claude API kaliti: k — saqlash, del — oʻchirish, boʻsh — qayta tekshirish
+    cc_login: { need: 'owner', rl: ['ccl', 30, 36e5], fn: async () => ({ ok: true, ...(await cc.login()) }) },   // oʻz Claude tarifini ulash: Anthropicʼning kirish havolasi
+    cc_code: { need: 'owner', rl: ['ccc', 30, 36e5], fn: async ({ b, u, req }) => { const er = await cc.code(b.code, u.id); db.audit(u.id, 'claude.link', er || 'ok', req.ip); return { ok: true, er, ...(await ai.view(true, u.id)) }; } },
+    cc_stop: { need: 'owner', fn: async () => { cc.stop(); return { ok: true }; } },
+    cc_drop: { need: 'owner', fn: async ({ u, req }) => { await cc.drop(); db.audit(u.id, 'claude.unlink', null, req.ip); return { ok: true, er: '', ...(await ai.view(true, u.id)) }; } },
     board: { need: 'full', fn: async ({ u }) => Object.assign({ ok: true }, await board.get(u.id)) },   // Claude ilovasi chizgan chizmalar va xulosalar
     board_clear: { need: 'full', fn: async ({ u }) => { await board.clear(u.id); return { ok: true }; } },
     mcp_link: { need: 'full', rl: ['mcpl', 30, 36e5], fn: async ({ b, u, req }) => { if (!mcp) return { ok: false, err: 'server' }; return { ok: true, url: `https://${req.get('host')}/mcp/${await board.link(u.id, b.fresh === true)}`, used: (await board.get(u.id)).u || 0 }; } },   // shaxsiy ulanish havolasi
@@ -87,7 +92,7 @@ async function main() {
   // Holat (shaxsiy maʼlumotsiz): ?s=1 — sayt hisobi, darajalar va toʻsiq; ?s=2 — qoida tarixi (&l=1 — qatorlari bilan)
   app.get('/healthz', async (req, res) => {
     const o = { ok: true, v: VER }, q = req.query;
-    if (q.s === '1') { try { const n = await Promise.race([site.now(), new Promise(r => setTimeout(() => r(null), 2500))]); if (n) Object.assign(o, { start: n.start, live: n.live, src: n.src, stop: n.stop.k, sum: n.sum, open: { d: !!n.open.d, s: !!n.open.s }, lv: n.lv && [...n.lv.u, ...n.lv.d].map(x => [x.L, x.z ? x.z.ok.join('') : null]), fc: !!n.fc, hb: n.hb, news: news.st.all.length || news.st.err || 0, err: brain.status().err || undefined }); } catch (e) { o.err = String((e && e.message) || e).slice(0, 120); } }
+    if (q.s === '1') { try { const n = await Promise.race([site.now(), new Promise(r => setTimeout(() => r(null), 2500))]); if (n) Object.assign(o, { cc: cc.st.ver, start: n.start, live: n.live, src: n.src, stop: n.stop.k, sum: n.sum, open: { d: !!n.open.d, s: !!n.open.s }, lv: n.lv && [...n.lv.u, ...n.lv.d].map(x => [x.L, x.z ? x.z.ok.join('') : null]), fc: !!n.fc, hb: n.hb, news: news.st.all.length || news.st.err || 0, err: brain.status().err || undefined }); } catch (e) { o.err = String((e && e.message) || e).slice(0, 120); } }
     if (q.s === '2') Object.assign(o, { hist: hist.view(), plans: Object.fromEntries(['q', 'b', 'p'].map(k => [k, SC.sum(hist.list(k))])) }, q.l === '1' ? { rows: hist.list('q').map(r => [r.t / 1e3, r.s, r.L, r.age, r.e, r.sl0, r.t1, r.t3, r.p, r.res, r.xt / 1e3].join(',')) } : {});
     res.json(o);
   });
@@ -141,9 +146,9 @@ async function main() {
   if (process.env.FORECAST !== '0') forecast.start(+process.env.FORECAST_DELAY || 15e3);
   if (process.env.STRATS !== '0') strat.start(+process.env.STRATS_DELAY || 90e3);
   setInterval(() => db.q("DELETE FROM sessions WHERE expires_at < now(); DELETE FROM invites WHERE expires_at < now() - interval '30 days'; DELETE FROM kv WHERE k LIKE 'tgc:%' AND updated_at < now() - interval '1 day'; DELETE FROM kv WHERE k LIKE 'ai:%' AND updated_at < now() - interval '40 days'").catch(() => {}), 36e5).unref();
-  const bye = () => { log('toʻxtatilmoqda…'); brain.stop(); sc.stop(); way.stop(); hist.stop(); forecast.stop(); if (tg) tg.stop(); srv.close(() => db.end().then(() => process.exit(0))); setTimeout(() => process.exit(0), 5e3).unref(); };
+  const bye = () => { log('toʻxtatilmoqda…'); cc.stop(); brain.stop(); sc.stop(); way.stop(); hist.stop(); forecast.stop(); if (tg) tg.stop(); srv.close(() => db.end().then(() => process.exit(0))); setTimeout(() => process.exit(0), 5e3).unref(); };
   process.on('SIGTERM', bye); process.on('SIGINT', bye);
-  return { app, srv, brain, sc, hist, bt, site, way, bot, mk, tg, auth, forecast, today, strat, scan, analyze, board, ai };
+  return { app, srv, brain, sc, hist, bt, site, way, bot, mk, tg, auth, forecast, today, strat, scan, analyze, board, ai, cc };
 }
 if (require.main === module) main().catch(e => { console.error('Ishga tushmadi:', e.message || e); process.exit(1); });
 module.exports = { main };
