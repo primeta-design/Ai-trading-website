@@ -1,7 +1,7 @@
 {
   "name": "aitt-server",
   "private": true,
-  "version": "80.0.0",
+  "version": "81.0.0",
   "description": "AI treyding — oltin (XAUUSD) signallari: sayt, robot va Telegram bot (24/7 server)",
   "main": "server.js",
   "engines": {
