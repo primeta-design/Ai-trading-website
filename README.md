@@ -14,7 +14,7 @@ Robot oltin narxini 24/7 kuzatadi, kuchli zonani oldindan koʻrsatadi, narx uni 
 | **Trade** | Ikki tab: **Day trade** va **Skalping**. Setap kartasi (kirish, SL, qulf, nishon, lot), jonli grafik M1–D1, zona tekshiruvi. Grafikda har taymfreym trendi va — faqat maʼlumot sifatida — trend chizigʻi (tegishlari bilan), SNR, flat va retest, SMC, ICT, Fibonachchi, High/Low, EMA, VWAP, Bollinger, Supertrend, RSI, MACD; ostida hozir signal berayotgan strategiyalar va 13 indikator jadvali |
 | **Signallar** | Ochiq savdo, hozirgi zonalar va 24-dekabr 2026 dan beri berilgan har bir signal. Qator ochilsa — toʻliq tahlil: qachon berilgani, foyda qachon qulflangani, TP yoki SL qachon olingani, narx yoʻli, eng katta foyda va minus, xulosa |
 | **Strategiyalar** | Ishlatayotgan strategiyamiz, uning 2024-yildan backtesti va roʻyxatdagi 248 strategiyaning har kungi sinovi: natija, oldingi sinovdan nima oʻzgargani, oxirgi 30 kunda ishlagani va ishlamagani |
-| **AI** | Chapda suhbat, oʻngda jonli grafik. Savol ham, javob ham shu sahifada: «oltin nega tushdi?», «qanaqa kuchli SNR bor?», «3,700 kuchlimi?» — hamma strategiya bilan tekshiriladi va grafikka chiziladi (qator bosilsa, oʻsha chizma ajralib turadi). Ikki xil javob: bepul **tezkor tahlil** (doim ishlaydi) va istalgan savolga **Claude** — egasiga oʻz tarifi bilan, API kalitsiz (pastda) |
+| **AI** | Chapda suhbat, oʻngda jonli grafik. Savol ham, javob ham shu sahifada: «oltin nega tushdi?», «qanaqa kuchli SNR bor?», «3,700 kuchlimi?» — hamma strategiya bilan tekshiriladi va grafikka chiziladi (qator bosilsa, oʻsha chizma ajralib turadi). Ikki xil javob: bepul **tezkor tahlil** (doim ishlaydi) va istalgan savolga **Claude** — egasiga oʻz tarifi bilan, API kalitsiz (pastda). Skalping, «tasdiq bormi», «BUY yoki SELL», «necha foiz» savollarida ikkalasida ham **tasdiqlar jadvali** chiqadi (pastda) |
 | **Sozlama** | Balans, risk, Telegram, bildirishnoma, til (oʻzbek, ingliz, rus), hisob |
 
 Uzun matnlar ^ bilan yigʻiladi va ochiq-yopiqligi eslab qolinadi.
@@ -30,6 +30,12 @@ Serverda Anthropicʼning rasmiy dasturi — Claude Code (`@anthropic-ai/claude-c
 Limit tugasa yoki Claude band boʻlsa, sababi aytiladi va bepul tahlil javob beradi. AI savdo ocholmaydi va aniqlik vaʼda qilmaydi.
 
 **Ixtiyoriy.** «Sozlash» oynasida shaxsiy havola (MCP ulagich) bor: Claude ilovasida yozilgan savolning chizmasi ham shu sahifaga keladi. Havolani bilgan odam tahlilni koʻradi va grafigingizga chizadi, lekin savdo ocholmaydi, balans va emailni koʻrmaydi. Asboblar: `gold_analysis`, `gold_candles`, `check_price`, `robot_status`, `draw_on_chart`, `clear_chart`.
+
+## Skalping tasdiqlari
+
+AI sahifasida skalping haqida soʻralsa, BUY va SELL uchun 7 ta tekshiruv chiqadi: kuchli zona, M15 yopilishi, sweep, M5 burilishi, trend, indikatorlar, vaqt va yangilik. Yonida — shunday holatlar 2024–2026 tarixida necha foiz foydada yopilgani va zarar qilmaslik uchun nechasi kerakligi. Hisob — `lib/conf.js`, jonli va tarixiy sinov bitta kodda.
+
+118 652 savdolik sinov natijasi (`research/conf`): tasdiq koʻpaysa ham foiz oshmaydi (47–49%, kerak ≈50%). Faqat toʻrt taymfreymda ham trend tomonga savdo zararsiz chegaraga yetgan. Shuning uchun jadval — maʼlumot, signal emas; robot unga qarab kirmaydi.
 
 ## Strategiya: kuchli zona yorilishi
 
@@ -61,6 +67,7 @@ SNR, trend chizigʻi (3-tegish) va flat → yorilish → retest ham sinab koʻri
 | `lib/keyhist.js`, `lib/btest.js`, `lib/stratlab.js`, `lib/strat/` | Backtest va strategiyalar laboratoriyasi |
 | `lib/scan.js` | Grafik uchun maʼlumot: trend, indikatorlar, darajalar, hozirgi strategiya signallari |
 | `lib/analyze.js`, `lib/brief.js` | AI sahifasi va Claude uchun toʻliq tahlil: SNR, trend chizigʻi, flat, SMC, ICT, Fibonachchi; 9 strategiya bilan tekshirilgan zonalar |
+| `lib/conf.js`, `lib/conf.json` | Skalping tasdiqlari: 7 tekshiruv va tarixiy foizlar |
 | `lib/ai.js`, `lib/cc.js`, `assets/claude.js` | Sahifaning oʻzidagi Claude javobi: oʻz tarifi (Claude Code) yoki API kalit, limit, oqim; suhbat yadrosi |
 | `lib/mcp.js`, `lib/board.js` | Claude ulagichi (MCP) va Claude chizgan taxta, shaxsiy havola |
 | `lib/market.js`, `lib/oanda.js`, `lib/db.js`, `lib/auth.js`, `lib/sec.js` | Narx manbalari, Postgres, kirish tizimi |
@@ -77,5 +84,5 @@ SNR, trend chizigʻi (3-tegish) va flat → yorilish → retest ham sinab koʻri
 Railway: repo + Postgres, oʻzgaruvchilar — `env.example`. Birinchi kirish kodi server loglarida chiqadi. `main` ga push qilinsa, oʻzi yangilanadi. Holat: `/healthz?s=1`.
 
 ```
-for t in ai alerts cost dup forecast fresh hold keys levels robot rounds sc scan sclong site trend zone; do node research/${t}_test.js; done
+for t in ai alerts cc claude conf cost dup forecast fresh hold keys levels robot rounds sc scan sclong site trend zone; do node research/${t}_test.js; done
 ```

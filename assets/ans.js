@@ -1,7 +1,8 @@
 /* AI sahifasidagi tezkor javoblar: savol → mavzu (SNR, zona, trend, flat, order blok, «nega tushdi», lot, natijalar, atamalar …) → hamma strategiya tahlilidan (RPC «analyze», lib/analyze.js) matn va grafik chizmalari.
    Bepul va bir zumda: sunʼiy intellekt emas, faqat hisoblangan raqamlar. Erkin savollarga Claude javob beradi (lib/ai.js).
    parse(matn, narx) → {I: [mavzular], tf, p, s — soʻralgan tomon, m — savdo turi, g — atamalar}; ask(parse natijasi, F — tahlil, c — muhit) → {b: [boʻlaklar], d: [chizmalar], tf}
-   Boʻlaklar: {h} sarlavha, {p, c} matn (c: mute | warn | lead), {r: {k — chizma raqami, tf — uning taymfreymi, a — narx, s — tomon, g — kuch 1–3, t — nomi, m — izoh}} qator, {x: [mavzu…]} taklif tugmalari («ai» — AIʼni yoqish). */
+   conf(matn, savdo turi) → javobda skalping tasdiqlari jadvali kerakmi; card(tahlil) — oʻsha jadval (lib/conf.js; matnlari — ai.js da).
+   Boʻlaklar: {h} sarlavha, {p, c} matn (c: mute | warn | lead), {r: {k — chizma raqami, tf — uning taymfreymi, a — narx, s — tomon, g — kuch 1–3, t — nomi, m — izoh}} qator, {x: [mavzu…]} taklif tugmalari («ai» — AIʼni yoqish), {k} tasdiqlar jadvalining davomi. */
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.ANS = factory(); })(typeof self !== 'undefined' ? self : this, function () {
  'use strict';
  const SEC = { M1: 60, M5: 300, M15: 900, H1: 3600, H4: 14400, D1: 86400 }, TFS = Object.keys(SEC);
@@ -16,7 +17,7 @@
   entry: /\bkir(sam|aym|ish|ib|sa|may|amiz)|кирса|\bbuy\b|\bsell\b|\bsignal|сигнал|sotsam|olsam|sotay|olay|savdo och|ochay|ochsam|\benter|\bentry|войти|вход|купить|продать|покупать|продавать|\bsl\b|\btp\b|stop ?los|take ?profit|nishon|стоп|тейк|nima qil|what should i do|что делать/, full: /toliq|to liq|\bhamma|analiz|analy|tahlil|анализ|та[ҳх]лил|т[ўу]ли[қк]|полн|\bfull\b|umumiy|vaziyat|holat|ситуац|overview|chizib ber|\bchiz\b|narx|\bprice|цен[аы]|bozor|рынок|\bmarket|oltin|\bgold|золот/, hello: /^(salom|assalom|hi\b|hello|hey\b|привет|салом|здравст|rahmat|raxmat|thank|спасибо)|kimsan|nima qila olasan|who are you|кто ты/,
   why: /\bnega\b|nima ?uchun|\bnimaga\b|sababi|nima sabab|\bwhy\b|почему|причин/, lot: /\blot(s|ni|da|im|ga|lik|larni)?\b|(^| )лот|\brisk|риск/, res: /natija|statist|hisobot|nechta (signal|savdo)|necha foiz|aniqli[kg]|(foyda|pips|yutuq) (qancha|nech)|(qancha|nechta|necha) (foyda|pips|yutuq)|win ?rate|accura|results?\b|результат|статист|точност/, best: /(qaysi|eng yaxshi|best|which|какая|лучш).*(strateg|стратег)|(strateg|стратег).*(yaxshi|ishla|best|лучш|работа)/,
   hours: /qachon (ochil|yopil)|ochiladi|yopiladi|bozor (ochiq|yopiq|vaqt)|sessiya|session|сесси|когда откр|market (open|close|hour)/
- }, ORD = ['gloss', 'price', 'gz', 'why', 'dir', 'lot', 'rk', 'entry', 'zone', 'snr', 'trend', 'flat', 'smc', 'fib', 'hl', 'ind', 'res', 'best', 'sig', 'hours', 'news'];
+ }, ORD = ['gloss', 'price', 'cf', 'gz', 'why', 'dir', 'lot', 'rk', 'entry', 'zone', 'snr', 'trend', 'flat', 'smc', 'fib', 'hl', 'ind', 'res', 'best', 'sig', 'hours', 'news'];
  /* atamalar: «FVG nima?» → qisqa taʼrif (kalit — assets/texts.js dagi matn) */
  const GL = [
   [/\bfvg\b|imbal/, 'FVG — tez harakatda uchta sham orasida qolgan boʻshliq. Narx koʻpincha shu joyga qaytib, keyin yana shu tomonga yuradi.'], [/order ?blo|\bob\b|ордер/, 'Order blok (OB) — kuchli harakatdan oldingi oxirgi teskari sham. Katta buyurtmalar shu yerda qolgan deb hisoblanadi, shuning uchun narx qaytsa, reaksiya kutiladi.'],
@@ -24,8 +25,16 @@
   [/\bote\b|\bfib|фиб/, 'OTE — oxirgi harakatning 0.618–0.79 qaytish oraligʻi (Fibonachchi). Trend tomonga kirish uchun qulay joy deb qaraladi.'], [/likvid|liquid|ликвид|sweep|свип|\beq[hl]\b/, 'Likvidlik — stop-losslar toʻplangan joy: teng choʻqqilar ustida (EQH) va teng tublar ostida (EQL). Sweep — narx shu stoplarni olib, orqaga qaytishi.'], [/retest|ретест/, 'Retest — narx chiziqni yorib oʻtgach, unga qaytib tegishi. Chiziq ushlab qolsa, harakat yorilgan tomonga davom etishi kutiladi.'],
   [/\bflat|флэт|флет/, 'Flat — narx tor oraliqda u yoqdan-bu yoqqa yurishi. Qaysi tomonga yopilish bilan chiqsa, yoʻnalish oʻsha tomon deb kutiladi, lekin soxta yorilish ham koʻp boʻladi.'], [/trend ?(line|chiz)|линия тренда/, 'Trend chizigʻi — tublar ostidan yoki choʻqqilar ustidan oʻtgan chiziq. Ikki tegish uni chizadi, uchinchisi tasdiqlaydi.'], [/\bpips?|пипс|пункт/, 'Pips — narx oʻlchovi: oltinda 1 pips = $0.10. 0.01 lotda 1 pips 10 sent, 0.10 lotda 1 dollar turadi.'], [/\bsl\b|\btp\b|stop ?los|take ?prof/, 'SL (stop-loss) — savdo notoʻgʻri chiqsa, zararni cheklab yopadigan narx. TP (take-profit) — foyda olinadigan narx.']
  ];
- function parse(q, px) {
-  let t = ' ' + String(q || '').toLowerCase().replace(/[ʻʼ’‘'`´]/g, '').replace(/ob[ -]?havo/g, '').replace(/\s+/g, ' ').trim() + ' '; const o = { I: [], tf: '', p: null };
+ const norm = q => ' ' + String(q || '').toLowerCase().replace(/[ʻʼ’‘'`´]/g, '').replace(/ob[ -]?havo/g, '').replace(/\s+/g, ' ').trim() + ' ';
+ /* tasdiqlar jadvali: skalping, «tasdiq bormi», «BUY yoki SELL», «necha foiz» savollariga. m — saytda tanlangan savdo turi: umumiy «kirsam boʻladimi» faqat Skalpingda. Robotning natijasi, strategiyalar, atama va aniq narx haqidagi savol — boshqa mavzu */
+ function conf(q, m) {
+  const t = norm(q), s = /skalp|scalp|скальп/.test(t), c = /tasdi[qg]|тасди[қк]|confirm|подтвер/.test(t); if (s && /(nima|degani) ?\?? $|what('?s| is) scalp|что такое/.test(t) || !c && /natija|statist|hisobot|\bresults?\b|результат|статист/.test(t)) return false; if (s || c) return true;
+  if (/day ?tr[ea]|дей ?тр|robot|робот|strateg|стратег/.test(t) || /(?<![\d.])\d[ ,]?\d{3}(?!\d)/.test(t)) return false; if (/\bbuy|\bsell|\bsot(sam|ay|ish)|\bol(sam|ay(mi)?)\b|купить|продать|покупать|продавать|\blong\b|\bshort\b|лонг|шорт/.test(t)) return true;
+  if (/foiz|(necha|qancha) ?%|процент|percent|aniqli[kg]|ehtimol|точност|вероятн|accura|probab|win ?rate/.test(t) && !/signal|сигнал|balans|баланс|balance|risk|риск|\blot|лот/.test(t)) return true; return m === 's' && RX.entry.test(t) && !/signal|сигнал/.test(t);
+ }
+ const card = F => (F && F.cf && F.cf.h && F.cf.h[0] && F.stop !== 'closed' ? F.cf : null);
+ function parse(q, px, md) {
+  let t = norm(q); const o = { I: [], tf: '', p: null };
   const m = /\b(m1|m5|m15|h1|h4|d1)\b/.exec(t) || [null, /\b15 ?(min|daq|мин)/.test(t) ? 'm15' : /\b5 ?(min|daq|мин)/.test(t) ? 'm5' : /\b4 ?(soat|h\b|hour|час)/.test(t) ? 'h4' : /\b1 ?(soat|h\b|hour|час)/.test(t) ? 'h1' : /kunlik|daily|дневн/.test(t) ? 'd1' : '']; o.tf = (m[1] || '').toUpperCase(); if (o.tf === 'M1') o.tf = 'M5'; o.s = /tush|pasay|arzonla|\bfall|\bfell|drop|\bdown\b|упал|пада[ею]|снизил/.test(t) ? -1 : /kotar|qimmatla|\bosd|oshdi|\bris(e|ing)|\brose|\bup\b|вырос|раст[её]т|поднял/.test(t) ? 1 : 0; o.m = /skalp|scalp|скальп/.test(t) ? 's' : /day ?tr[ea]|дей ?тр/.test(t) ? 'd' : '';
   for (const x of t.matchAll(/(?<![\d.])(\d{1,2}[ ,]\d{3}|\d{4,5})(\.\d{1,2})?(?![\d])/g)) { const v = +(x[1].replace(/[ ,]/, '') + (x[2] || '')); if (px > 0 && v > px * .75 && v < px * 1.25) { o.p = v; o.I.push('price'); break; } }
   const u = t.replace(/(trend|тренд\S*)[ -]?(line|layn|chizi|chizig|liniya|лини)\S*/g, ' trend ').replace(/supertrend/g, ' rsi ');   // «trend line» — SNR chizigʻi emas; Supertrend — indikator
@@ -35,6 +44,7 @@
   if (o.I.includes('sig') && (o.I.includes('zone') || o.I.includes('snr') || o.I.includes('trend') || o.I.includes('smc') || o.I.includes('flat') || /tekshir|check|провер/.test(t))) { o.I = o.I.filter(k => k !== 'sig'); if (!o.I.length) o.I.push('zone'); }
   if (o.I.includes('dir') && (o.I.includes('flat') || o.I.includes('trend') || o.p != null)) o.I = o.I.filter(k => k !== 'dir');   // «flat qaysi tomonga yorildi», «3,700 dan tushadimi» — aniq mavzu ustun
   if (o.I.includes('flat') && o.I.includes('snr') && !/\bsnr\b|tayanch|qarshilik|support|resist|поддерж|сопротив/.test(u)) o.I = o.I.filter(k => k !== 'snr');   // «chiziqni yorib oʻtdimi» — flat haqida
+  if (conf(q, md)) o.I = ['cf', ...o.I.filter(k => !['entry', 'dir', 'sig', 'lot'].includes(k))];   // jadval robot holatini ham, lotni ham aytadi
   if (o.p != null) o.I = o.I.filter(k => k !== 'zone' && k !== 'snr');   // «3,700 kuchli zonami?» — faqat shu narx haqida
   if (!o.I.length && RX.hello.test(t.trim())) o.I.push('hello'); if (!o.I.length && RX.full.test(t)) o.I.push('full'); o.I = o.I.sort((a, b) => ORD.indexOf(a) - ORD.indexOf(b)).slice(0, 4); return o;
  }
@@ -86,6 +96,14 @@
    ind() { h(T('Indikatorlar')); for (const k of TFS) { const v = F.vt && F.vt[k]; if (v) r({ a: k, s: F.tr[k], g: 0, t: `▲ ${v[0]}   ▼ ${v[1]}`, m: T(F.tr[k] > 0 ? 'trend yuqoriga' : F.tr[k] < 0 ? 'trend pastga' : 'trend yoʻq') }); } p(T('13 ta indikatorning hozirgi holati. Bashorat emas.'), 'mute'); },
    sig() { h(T('Hozir signal berayotgan strategiyalar')); const ST = { proven: 'isbotlangan', maybe: 'istiqbolli', none: 'ustunligi yoʻq', bad: 'zararli', few: 'savdo kam' }; for (const s of [1, -1]) { const L = (F.sig || []).filter(x => x.d === s); p(`${s > 0 ? '▲ BUY' : '▼ SELL'}: ${L.length}`, 'lead'); if (L.length) p(L.slice(0, 8).map(x => x.n + (ST[x.st] ? ` (${T(ST[x.st])})` : '')).join(', ') + (L.length > 8 ? '…' : '')); } p(T('Belgisi yoʻqlarining tarixda ustunligi yoʻq. Robot bularga qarab kirmaydi.'), 'mute'); },
    news() { h(T('Yangiliklar')); const n = (c.d && (c.d.stop && c.d.stop.k === 'news' ? c.d.stop : c.d.news)) || F.news; p(n ? T('Keyingi kuchli yangilik: {0} — {1}. 60 daqiqa oldin va 30 daqiqa keyin kirmang.', dhm(n.t), n.title || n.n || n.cur || 'USD') : T('Yaqin kunlarda kuchli dollar yangiligi koʻrinmayapti.')); },
+   /* tasdiqlar jadvali ostidagi xulosa: tasdiq bormi, tarixdagi foiz, keyingi shart, xavf, robot */
+   cf() {
+    const x = card(F), U = c.ui; if (!x) return A.entry(); tf = tf || 'M5'; const H = x.h, d = x.d / 10, good = [0, 1].filter(i => H[i][0] - H[i][1] >= 3), nm = ['BUY', 'SELL'], cur = v => ((c.cfg || {}).acct === 'USC' ? f0(v) + ' USC' : '$' + f2(v));
+    p(good.length ? T('Shu sinovda {0} biroz ustun boʻlgan, lekin kafolat emas.', good.map(i => nm[i]).join(', ')) : T('Tarixda ustunlik yoʻq: BUY ham, SELL ham tanga tashlash bilan deyarli bir xil. Tasdiq koʻpaysa ham foiz oshmagan.')); const al = [1, -1].findIndex(v => x.tr.every(y => y === v)); if (al >= 0) p(T('Toʻrt taymfreymda ham trend {0} tomonda. Tarixda eng yaxshi holat shu, lekin u ham faqat zararsiz chegaraga yetgan. Trendga qarshi {1} eng yomoni.', nm[al], nm[1 - al]));
+    const g = [0, 1].filter(i => !x.c[3][i] && x.g[i]); if (g.length) p(T('Keyingi tasdiq:') + ' ' + g.map(i => T(i ? 'M5 shami {0} dan pastda yopilsa — SELL' : 'M5 shami {0} dan yuqorida yopilsa — BUY', f2(x.g[i]))).join(', ') + '.'); for (const i of g) put({ k: 'l', p: x.g[i], s: i ? -1 : 1, g: 2, t: `${nm[i]} · M5` }); x.z.forEach((z, i) => { if (z) put({ k: 'z', lo: z[0], hi: z[1], s: i ? -1 : 1, g: zg(z[2]), t: T('Zona {0}/9', z[2]) }); });
+    const l = c.lot ? c.lot(px, px - d) : null; p(T('Baribir kirsangiz: SL {0} pips — BUY uchun {1}, SELL uchun {2}.', x.d, f2(px - d), f2(px + d)) + (l ? ' ' + T('{0} lotda bu {1}, balansingizning {2}%.', l.l.toFixed(2), cur(l.loss), l.pc >= 10 ? Math.round(l.pc) : +l.pc.toFixed(1)) : ''), l && l.pc >= 5 ? 'warn' : ''); b.push({ k: 1 });   // {k} — shu joyda jadvalning davomi: 7 tekshiruv
+    const o = c.d && (c.d.open.s || c.d.open.d); if (o && U.fresh(o)) return A.entry(); const R = RZ(); if (R.length) { p(T('Robot nimani kutyapti'), 'lead'); q.m = 's'; R.forEach(rzR); }
+   },
    entry() {
     tf = tf || 'M15'; const d = c.d, U = c.ui, o = d && (d.open[q.m || c.m] || d.open.d || d.open.s), sd = s => (s > 0 ? 'BUY' : 'SELL');
     if (o) { const f = U.fresh(o), v = U.livePips(o); h(f ? T('{0} — hozir kirsa boʻladi', sd(o.s)) : T('Kech — savdo allaqachon ochiq')); p(T('Robot {0} da {1} {2} signalini berdi: kirish {3}, SL {4}, nishon {5}.', dhm(o.t), sd(o.s), f0(o.L), f2(o.e), f2(o.sn), f2(o.tp)) + (v == null ? '' : ' ' + T('Hozir {0} pips.', (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v)))); put({ k: 'l', p: o.e, s: 0, g: 3, t: T('Kirish') }); put({ k: 'l', p: o.sn, s: -1, g: 2, t: 'SL' }); put({ k: 'l', p: o.tp, s: 1, g: 2, t: T('Nishon') }); if (!f) p(T('Yangi kirish uchun kech — keyingi signalni kuting.')); }
@@ -123,5 +141,5 @@
   }
   return { b, d: D, tf: D.length ? tf : '' };
  }
- return { parse, ask, SEC };
+ return { parse, ask, conf, card, SEC };
 });
