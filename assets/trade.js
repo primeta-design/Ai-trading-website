@@ -135,7 +135,7 @@
  function mine(L, r) {
   const B = G.c.bars, E = B.slice(-seen()), hi = Math.max(...E.map(b => b.high)), lo = Math.min(...E.map(b => b.low)), w = .7 * (hi - lo), V = r ? [...r] : [], T0 = [];
   for (const q of DR.hot != null && DR.items[DR.hot] ? [DR.items[DR.hot]] : DR.items.filter(q => !q.o)) { if (q.k === 'l') L.push({ p: q.p, c: q.s > 0 ? 'buy' : q.s < 0 ? 'sell' : 'cob', v: 0 }); V.push(...(q.k === 'l' || q.k === 'm' ? [q.p] : q.k === 't' ? [] : [q.hi, q.lo]).filter(p => p < hi + w && p > lo - w)); if (q.k === 't') T0.push(q.a[0]); else if (q.k === 'b') T0.push(q.t1); }
-  if (DR.fit) { DR.fit = 0; const n = B.length, m = Math.max(seen(), Math.round($('chart').clientWidth / 3.4)), i = T0.length ? B.findIndex(b => b.time >= Math.min(...T0)) : n, from = Math.max(0, n - m, Math.min(n - seen(), (i < 0 ? n : i) - 8)); G.c.chart.timeScale().setVisibleLogicalRange({ from, to: n + 9 }); }
+  if (DR.fit) { DR.fit = 0; G.c.auto(); const n = B.length, m = Math.max(seen(), Math.round($('chart').clientWidth / 3.4)), i = T0.length ? B.findIndex(b => b.time >= Math.min(...T0)) : n, from = Math.max(0, n - m, Math.min(n - seen(), (i < 0 ? n : i) - 8)); G.c.chart.timeScale().setVisibleLogicalRange({ from, to: n + 9 }); }
   return V.length ? [Math.min(...V), Math.max(...V)] : null;
  }
  /* zona grafikdan tashqarida boʻlsa — chetda koʻrsatiladi */
@@ -162,7 +162,7 @@
  const quote = () => { const e = $('baq'), on = S.d && S.d.stop.k !== 'closed' && S.b > 0 && S.a >= S.b && Date.now() - (S.lv || 0) < 1e4; e.hidden = !on; if (on) put(e, `<span>Bid </span><b>${f2(S.b)}</b><i title="${esc(T('spred'))}">${(S.a - S.b).toFixed(2)}</i><span>Ask </span><b>${f2(S.a)}</b>`); };
  function chart() {
   if (!G.c) {
-   if (!window.LightweightCharts) { G.err = T('Grafik yuklanmadi — sahifani yangilang.'); return note(); } G.c = A.CH.mk($('chart'), { count: () => (G.tf ? TF[G.tf][1] : 0), wheel: true }); G.c.chart.timeScale().subscribeVisibleLogicalRangeChange(() => edge()); G.c.chart.subscribeCrosshairMove(p => { const i = p && p.logical != null && p.point && G.c.bars[p.logical] ? p.logical : null; if (i !== G.h) { G.h = i; stat(); } });
+   if (!window.LightweightCharts) { G.err = T('Grafik yuklanmadi — sahifani yangilang.'); return note(); } G.c = A.CH.mk($('chart'), { count: () => (G.tf ? TF[G.tf][1] : 0), wheel: true, moved: edge }); G.c.chart.timeScale().subscribeVisibleLogicalRangeChange(() => edge()); G.c.chart.subscribeCrosshairMove(p => { const i = p && p.logical != null && p.point && G.c.bars[p.logical] ? p.logical : null; if (i !== G.h) { G.h = i; stat(); } });
    G.l = A.LY.mk(G.c, { sec: () => (G.tf ? TF[G.tf][1] : 0), on, scan: () => Q.v, plan: smcPlan, draws: () => (ai() ? DR.items : []), hot: () => DR.hot, osc: $('osc'), label: n => (LN[n] ? T(LN[n]) : n), hold });
   }
   head(); legend(); const live = S.d && S.d.stop.k !== 'closed'; if (G.tf !== tf() || Date.now() - G.at > (live ? (tf() === 'M1' ? 2e4 : 3e4) : 6e5)) load(); marks(); edge(); note(); quote(); stat();
@@ -187,7 +187,7 @@
  $('tfs').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; saveTf(b.dataset.k); G.key = ''; ai() ? chart() : render(); });
  $('lys').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; const k = b.dataset.l, v = b.getAttribute('aria-pressed') !== 'true' ? 1 : 0, O = ai() ? OA : ON; if (k === 'x') return A.VIEW.ai.wipe(); if (k === '+') { OA.more = OA.more ? 0 : 1; LS.set('la', OA); return legend(); } if (k === '*') for (const x of ai() ? LA : LY) O[x[0]] = v; else O[k] = v; LS.set(ai() ? 'la' : 'ly', O); G.key = ''; legend(); marks(); G.l.kick(); });
  $('card').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; sel[S.m] = +b.dataset.s; G.key = ''; render(); const q = $('card').querySelector(`[data-s="${b.dataset.s}"]`); if (q) q.focus(); });
- const full = on => { document.body.classList.toggle('full', on); $('full').setAttribute('aria-pressed', String(on)); setTimeout(edge, 80); };
+ const full = on => { document.body.classList.toggle('full', on); $('full').setAttribute('aria-pressed', String(on)); if (G.c) G.c.free(on); setTimeout(edge, 80); };
  $('full').addEventListener('click', () => full(!document.body.classList.contains('full'))); addEventListener('keydown', e => { if (e.key === 'Escape') full(false); });
  setInterval(() => { if ((S.tab === 'trade' || ai()) && !document.hidden && G.c) stat(); }, 1e3);
  /* narx ustiga bosilsa — MT5 ga qoʻyish uchun nusxa olinadi */
