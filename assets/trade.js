@@ -7,15 +7,15 @@
  const pass = z => !!z && z.n >= 3, cs = s => (s > 0 ? 'buy' : 'sell'), arr = s => (s > 0 ? '▲' : '▼'), dist = x => (S.p != null ? Math.max(0, Math.round((x.L - S.p) * x.s * 10)) : x.d);
 
  // ---------- umumiy boʻlaklar (Signal sahifasi ham ishlatadi) ----------
- const ZN = [['Trend', 'D1, H4, H1 yoʻnalishi', ['D1', 'H4', 'H1']], ['SMC', 'H1 va M15 tuzilmasi', ['tuzilma', 'BOS', 'order blok']], ['ICT', 'M15 va H1', ['FVG', 'sweep', 'likvidlik']], ['Fibonachchi', 'H1 va H4 chiziqlari', null], ['High / Low', 'eski choʻqqi va tublar', null]], ZK = ['tr', 'smc', 'ict', 'fib', 'snr'];
- /* Halqa: 5 strategiya — 5 boʻlak. Yashil — rozi, kulrang — rozi emas; 3 tadan kam boʻlsa hammasi sariq (kuchsiz zona) */
+ const ZN = [['Trend', 'D1, H4, H1 yoʻnalishi', ['D1', 'H4', 'H1']], ['SMC', 'H1 va M15 tuzilmasi', ['tuzilma', 'BOS', 'order blok']], ['ICT', 'M15 va H1', ['FVG', 'sweep', 'likvidlik']], ['Fibonachchi', 'H1 va H4 chiziqlari', null], ['High / Low', 'eski choʻqqi va tublar', null]], ZK = ['tr', 'smc', 'ict', 'fib', 'snr'], ZI = ['Trend', 'Kuchli zona', 'M5 burilishi'];
+ /* Halqa: zona — 5 strategiya (5 boʻlak), AI signali — 3 sabab (3 boʻlak). Yashil — rozi, kulrang — rozi emas; 3 tadan kam boʻlsa hammasi sariq (kuchsiz) */
  function ring(z, c = '') {
-  const C = 263.9, g = C / 5, n = z ? z.n : 0, ok = z ? z.ok : [0, 0, 0, 0, 0], lab = z ? T('Tekshiruv {0}/5', n) + ': ' + ZN.map((x, i) => `${T(x[0])} ${ok[i] ? '✓' : '✗'}`).join(', ') : T('Zona tekshirilmagan');
-  return `<svg class="ring ${pass(z) ? 'ok' : z ? 'wk' : ''} ${c}" viewBox="0 0 100 100" role="img" aria-label="${esc(lab)}"><title>${esc(lab)}</title>${ok.map((v, i) => `<circle cx="50" cy="50" r="42" pathLength="${C}" stroke-dasharray="${(g - 9).toFixed(1)} 300" stroke-dashoffset="${(-i * g - 4.5).toFixed(1)}" transform="rotate(-90 50 50)" class="${v ? 'y' : ''}"/>`).join('')}<text x="50" y="59">${z ? n : '–'}<tspan>/5</tspan></text></svg>`;
+  const ok = z ? z.ok : [0, 0, 0, 0, 0], N = ok.length, C = 263.9, g = C / N, n = z ? z.n : 0, lab = z ? T(N === 3 ? 'Tasdiq {0}/3' : 'Tekshiruv {0}/5', n) + ': ' + (N === 3 ? ZI : ZN.map(x => x[0])).map((x, i) => `${T(x)} ${ok[i] ? '✓' : '✗'}`).join(', ') : T('Zona tekshirilmagan');
+  return `<svg class="ring ${pass(z) ? 'ok' : z ? 'wk' : ''} ${c}" viewBox="0 0 100 100" role="img" aria-label="${esc(lab)}"><title>${esc(lab)}</title>${ok.map((v, i) => `<circle cx="50" cy="50" r="42" pathLength="${C}" stroke-dasharray="${(g - 9).toFixed(1)} 300" stroke-dashoffset="${(-i * g - 4.5).toFixed(1)}" transform="rotate(-90 50 50)" class="${v ? 'y' : ''}"/>`).join('')}<text x="50" y="59">${z ? n : '–'}<tspan>/${N}</tspan></text></svg>`;
  }
  const words = (z, i) => { const v = z[ZK[i]], P = ZN[i][2]; return P ? P.filter((_, j) => v[j]).map(w => T(w)).join(', ') : v ? (v.includes(' · ') ? v : T(v)) : ''; };
  const chips = z => (z ? `<ul class="zch">${ZN.map((x, i) => `<li class="${z.ok[i] ? 'y' : ''}"><b>${z.ok[i] ? '✓' : '✗'} ${T(x[0])}</b><span>${esc(words(z, i)) || '—'}</span></li>`).join('')}</ul>` : '');
- const tiles = L => `<dl class="tl">${L.map(([a, v, b, c]) => `<div><dt>${a}</dt><dd><button type="button" class="cp ${c || ''}" data-cp="${v == null ? '' : (+v).toFixed(2)}" title="${esc(T('Nusxa olish'))}">${f2(v)}</button><small>${b || ''}</small></dd></div>`).join('')}</dl>`;
+ const tiles = (L, k = '') => `<dl class="tl ${k}">${L.map(([a, v, b, c]) => `<div><dt>${a}</dt><dd><button type="button" class="cp ${c || ''}" data-cp="${v == null ? '' : (+v).toFixed(2)}" title="${esc(T('Nusxa olish'))}">${f2(v)}</button><small>${b || ''}</small></dd></div>`).join('')}</dl>`;
  const pp = (a, b) => f0(Math.abs(a - b) * 10) + ' pips';
  const plan = (x, m) => (m === 's' ? { e: x.px, ...x.sc } : { e: x.px, sl: x.sl, t1: x.t1, lk: x.lk, tp: x.tp });
  /* lot, SL va nishondagi pul. lk — foyda qulflangan boʻlsa: SL dagi foyda (pips) */
@@ -35,6 +35,29 @@
  /* kirsa boʻladimi: Day trade 3 daqiqa, skalping 1 daqiqa (kech kirilsa ustunlik kamayadi) */
  const fresh = o => !o.lkd && now() - o.t < (o.m === 's' ? 1 : 3) * MIN, livePips = o => (S.p != null && S.d.live ? Math.round(((S.p - o.e) * o.s * 10 - 2.5) * 10) / 10 : o.now);
  A.UI = { ZN, pass, cs, arr, dist, ring, words, chips, tiles, pp, plan, lotLine, stopT, isOff, skipT, zones, fresh, livePips, loc: m => loc(m) };
+
+ // ---------- AI signali (lib/idea.js): 3 sabab, foiz, isbot va natija — Trade, Signallar va AI sahifalarida bir xil koʻrinadi ----------
+ const PF = [['n', 'tarixda zararli'], ['', 'isbot yoʻq'], ['o', 'isbot kuchsiz'], ['y', 'isbotlangan']], SRC = { b: 'bot topdi', c: 'suhbatdan', s: 'SMC rejasi' }, DEAD = { exp: 'Sharti vaqtida bajarilmadi.', gone: 'Narx kirish sharti bajarilmasdan nishonga yetdi.', brk: 'SL narxi kirishdan oldin buzildi.', new: 'Oʻrniga yangi gʻoya berildi.' };
+ const ist = r => (r.st === 'wait' ? ['o', 'Kutilmoqda'] : r.st === 'open' ? (r.lkd ? ['y', 'Foyda qulflangan'] : ['o', 'Savdo ochiq']) : r.p == null ? ['w', 'Kirilmadi'] : r.p > 0 ? ['y', 'Ishladi'] : ['n', 'Ishlamadi']), okT = r => { const n = r.z ? r.z.n : 0; return [n === 3 ? 'y' : 'w', T(n === 3 ? 'Tasdiqlandi {0}/3' : r.st === 'wait' ? 'Tasdiq {0}/3' : 'Tasdiqlanmadi {0}/3', n)]; };
+ /* h — [foydada %, kerak %, nechta savdo, isbot 0–3] */
+ const isb = h => (h ? `<em class="st ${PF[h[3]][0]}">${T(PF[h[3]][1])}</em>` : ''), pct = (h, x = isb(h)) => (h ? `<div class="pc"><p><b class="n ${h[3] > 1 ? 'buy' : h[3] ? '' : 'sell'}">${h[0]}%</b> ${T('foydada')}<span>${T('kerak {0}%', h[1])}</span>${x}</p><div class="pcb" aria-hidden="true"><i style="width:${h[0]}%"></i><s style="left:${h[1]}%"></s></div><small>${T('2024-yildan beri shunday {0} savdo, spred bilan', f0(h[2]))}</small></div>` : `<p class="mute">${T('Tarixiy foiz hisoblanmoqda…')}</p>`);
+ /* kirish sharti */
+ const trg = r => [r.zn && !r.zt && r.st === 'wait' ? T('Avval narx {0}–{1} zonasiga yetsin.', f2(r.zn[0]), f2(r.zn[1])) : '', r.kd === 'm5' ? T(r.s > 0 ? 'M5 shami {0} dan yuqorida yopilsa — kirish.' : 'M5 shami {0} dan pastda yopilsa — kirish.', f2(r.L)) : r.kd === 'lim' ? T('Narx {0} ga yetsa — kirish.', f2(r.L)) : r.kd === 'stp' ? T(r.s > 0 ? 'Narx {0} dan yuqoriga yorib oʻtsa — kirish.' : 'Narx {0} dan pastga yorib oʻtsa — kirish.', f2(r.L)) : T('Kirish — hozir, bozor narxida.')].filter(Boolean).join(' ');
+ const why3 = r => { const z = r.z; if (!z) return ''; const [a, b, k] = z.zn || [null, null, 0], D = [T('{0}/4 taymfreym {1} tomonda', z.al, side(r.s)), a == null ? T('narx yonida kuchli zona yoʻq') : `${b == null ? f2(a) : f2(a) + '–' + f2(b)} · ${T('9 strategiyadan {0} tasi rozi', k)}`, T(z.ok[2] ? 'M5 shu tomonga burildi' : 'hali burilmagan')]; return `<ul class="y3">${ZI.map((n, i) => `<li class="${z.ok[i] ? 'y' : ''}"><b>${z.ok[i] ? '✓' : '✗'}</b><span>${T(n)}<small>${D[i]}</small></span></li>`).join('')}</ul>`; };
+ /* qisqasi — bitta qatorda (karta uchun); toʻliq izohi — why3 (Signallar sahifasi) */
+ const why1 = r => (r.z ? `<p class="y1">${ZI.map((n, i) => `<span class="${r.z.ok[i] ? 'y' : ''}"><b>${r.z.ok[i] ? '✓' : '✗'}</b> ${T(n)}${i === 0 ? ` ${r.z.al}/4` : i === 1 ? ` ${(r.z.zn && r.z.zn[2]) || 0}/9` : ''}</span>`).join('')}</p>` : '');
+ function idea(r) {
+  const w = r.st === 'wait', p = r.st === 'open' ? livePips(r) : r.p, [c, t] = ist(r), [c2, t2] = okT(r);
+  return `<section class="idc ${cs(r.s)}"><div class="idh"><p><b class="${cs(r.s)}">${arr(r.s)} ${side(r.s)} ${f2(r.e)}</b><small>AI signal · ${T(SRC[r.src])}</small></p>${p == null ? '' : `<b class="n ${p > 0 ? 'buy' : 'sell'}">${pip(p)}<small> pips</small></b>`}</div><p class="ids"><em class="st ${c}">${T(t)}</em><em class="st ${c2}">${t2}</em>${isb(r.h)}</p>${w ? `<p>${trg(r)} <span class="mute">${T('{0} gacha kutiladi.', new Date(r.exp).toDateString() === new Date(now()).toDateString() ? hm(r.exp) : dhm(r.exp))}</span></p>` : DEAD[r.res] ? `<p class="mute">${T(DEAD[r.res])}</p>` : ''}
+   ${tiles([[T('Kirish'), r.e, ''], [r.lkd && r.st === 'open' ? T('SL (surilgan)') : 'SL', r.st === 'open' ? r.sn : r.sl, pp(r.st === 'open' ? r.sn : r.sl, r.e), r.lkd ? 'buy' : 'sell'], [T('Nishon'), r.tp, pp(r.tp, r.e), 'buy']], 't3')}${r.st === 'open' && !r.lkd && r.lk != null ? `<p class="nx">${T('Narx {0} ga yetsa, SL ni {1} ga suring — foyda qulflanadi.', f2(r.t1), f2(r.lk))}</p>` : ''}${pct(r.h, '')}${why1(r)}</section>`;
+ }
+ const ideas = () => (S.d && S.d.a && S.d.a.L) || [], ideaOn = () => { const L = ideas().filter(r => r.ow && r.st === 'open'); return L.find(r => r.src === 'b') || L[0] || null; };
+ Object.assign(A.UI, { idea, ideas, ideaOn, ist, okT, pct, trg, why3, DEAD, SRC });
+ /* «AI signal» boʻlimi (Skalping): hozir BUY va SELL uchun 3 sababdan qaysilari bor; ochiq va kutilayotgan gʻoyalar */
+ function aiSig() {
+  const a = S.d.a; if (S.m !== 's' || !a) return ''; const v = a.v, L = ideas().filter(r => r.ow && r.st !== 'closed'), X = v && [v.b, v.s], n = x => x.ok[0] + x.ok[1] + x.ok[2], cell = (x, i) => { const y = x.ok[i], [t, u] = [[x.al + '/4', ''], [y ? x.z[2] + '/9' : '', x.z ? `${f0(x.z[0])}–${f0(x.z[1])}` : '—'], [y ? T('bor') : '', y ? '' : x.g ? `${x.s > 0 ? '>' : '<'} ${f2(x.g)}` : '—']][i]; return `<td class="${y ? 'y' : ''}"><b>${y ? '✓' : '✗'}</b>${t ? ` <span>${t}</span>` : ''}${u ? `<small>${u}</small>` : ''}</td>`; }, sub = ['M15, H1, H4, D1', '9 strategiyadan 5+ tasi', 'M5 shami yopilishi'];
+  return fold('ais', 'AI signal', X ? X.map(x => `<span class="${n(x) === 3 ? 'y' : ''}">${side(x.s)} ${n(x)}/3</span>`).join(' ') : '', `${L.map(idea).join('')}<p>${T('Uch sabab bir tomonda birga kelsa, bot signal beradi — shu yerda va Telegramda.')}</p>${X ? `<table class="zt"><thead><tr><th scope="col">${T('Sabab')}</th>${X.map(x => `<th scope="col" class="${cs(x.s)}">${arr(x.s)} ${side(x.s)}</th>`).join('')}</tr></thead><tbody>${ZI.map((t, i) => `<tr><th scope="row">${T(t)}<small>${T(sub[i])}</small></th>${X.map(x => cell(x, i)).join('')}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">${T('Natija')}</th>${X.map(x => `<td class="${n(x) === 3 ? 'y' : 'w'}"><b>${n(x)}/3</b><small>${T(n(x) === 3 ? 'signal' : 'kutilmoqda')}</small></td>`).join('')}</tr></tfoot></table>` : ''}${pct(a.h)}<a class="btn" href="#signal" data-flt="a">${T('AI signallari natijasi')}</a>`, true);
+ }
 
  // ---------- setap kartasi ----------
  function bar(o) {   // SL — kirish — qulf — nishon, hozirgi narx
@@ -85,12 +108,14 @@
   if (Q.busy || (Q.m === S.m && Date.now() < Q.nx)) return; Q.busy = true; const m = S.m;
   try { const r = await rpc('scan', { m }); Q.v = r; Q.m = m; Q.nx = Date.now() + (S.d && S.d.stop.k === 'closed' ? 12e4 : 2e4); } catch (e) { Q.nx = Date.now() + 1e4; Q.m = m; } finally { Q.busy = false; if (S.tab === 'trade' || ai()) { G.key = ''; ai() ? chart() : render(); if (G.l) G.l.kick(); } }
  }
- /* SMC rejasi holati */
- const PS = { wait: 'narx OTE zonasiga qaytishi kutilmoqda', zone: 'narx OTE zonasida, M1 da CHoCH kutilmoqda', go: 'M1 da CHoCH chiqdi', pending: 'M1 da CHoCH chiqdi, narx biroz uzoqlashdi', late: 'narx uzoqlashib ketdi', stale: 'impuls eskirgan', weak: 'belgilari kuchsiz' };
+ /* grafikdagi SMC rejasi: holati, tasdigʻi va tarixdagi foizi (grafik ostida) */
+ const PS = { wait: 'narx OTE zonasiga qaytishi kutilmoqda', zone: 'narx OTE zonasida, M1 da CHoCH kutilmoqda', go: 'M1 da CHoCH chiqdi', pending: 'M1 da CHoCH chiqdi, narx biroz uzoqlashdi' }, SOK = ['go', 'pending', 'zone', 'wait'];
+ const cap = x => x[0].toUpperCase() + x.slice(1);
+ function smcNote() { const P = smcPlan(), x = P && S.d.a && S.d.a.smc, e = $('chp'), z = x && x.s === P.d && x.z, h = z && x.h; e.hidden = !P; if (P) put(e, `<b class="${cs(P.d)}">SMC ${arr(P.d)} ${side(P.d)} ${f2(P.e)}</b> ${z ? `<em class="st ${z.n === 3 ? 'y' : 'w'}">${T(z.n === 3 ? 'Tasdiqlandi {0}/3' : 'Tasdiqlanmadi {0}/3', z.n)}</em> ` : ''}${cap(T(PS[P.st]))}. ${z && !z.al ? T('Trendga qarshi: 4 ta taymfreym ham boshqa tomonda.') + ' ' : ''}${h ? T('Tarixda shunday savdolarning {0}% i foydada, kerak {1}%.', h[0], h[1]) : ''}`); }
  function sigs() {
-  const v = Q.v, L = v && Q.m === S.m && v.sig; if (!L) return ''; const O = { proven: 0, maybe: 1, none: 2, few: 3, bad: 4 }, P = v.pl, k = S.m === 's' ? 'M5' : 'M15', n = S.m === 's' ? 4 : 3;
+  const v = Q.v, L = v && Q.m === S.m && v.sig; if (!L) return ''; const O = { proven: 0, maybe: 1, none: 2, few: 3, bad: 4 }, k = S.m === 's' ? 'M5' : 'M15', n = S.m === 's' ? 4 : 3;
   const col = d => { const A1 = L.filter(x => x.d === d).sort((a, b) => (O[a.st] ?? 9) - (O[b.st] ?? 9) || b.a - a.a); return `<div><h3 class="${cs(d)}">${arr(d)} ${side(d)} ${A1.length}</h3>${A1.length ? `<ul class="sl">${A1.map(x => `<li><b>${esc(x.n)}</b>${['proven', 'maybe', 'bad'].includes(x.st) ? chip(x.st) : ''}</li>`).join('')}</ul>` : `<p class="mute">${T('hozircha yoʻq')}</p>`}</div>`; }, c = d => L.filter(x => x.d === d).length;
-  return fold('sig', T('Strategiyalar hozir'), `<span class="buy">▲ ${c(1)}</span><span class="sell">▼ ${c(-1)}</span>`, `<p class="mute">${T('Oxirgi {0} ta {1} shamda signal bergan strategiyalar. Belgisi yoʻqlarining tarixda ustunligi yoʻq. Faqat maʼlumot — robot bularga qarab kirmaydi.', n, k)}</p><div class="two">${col(1)}${col(-1)}</div>${P ? `<p class="nx">${T('SMC rejasi')}: <b class="${cs(P.d)}">${arr(P.d)} ${side(P.d)} ${f2(P.e)}</b>, SL ${f2(P.sl)}, TP1 ${f2(P.t[0])} — ${T(PS[P.st] || 'belgilari kuchsiz')}.</p><p class="mute">${T('SMC rejasi sinovda foyda bermagan: 497 savdo, oʻrtacha −0.06R. Signal sifatida ishlatmang.')}</p>` : ''}`, false);
+  return fold('sig', T('Strategiyalar hozir'), `<span class="buy">▲ ${c(1)}</span><span class="sell">▼ ${c(-1)}</span>`, `<p class="mute">${T('Oxirgi {0} ta {1} shamda signal bergan strategiyalar. Belgisi yoʻqlarining tarixda ustunligi yoʻq. Faqat maʼlumot — robot bularga qarab kirmaydi.', n, k)}</p><div class="two">${col(1)}${col(-1)}</div>`, false);
  }
  function inds() {
   const v = Q.v; if (!v || !v.tf) return ''; const ks = Object.keys(TF), c = tf(), D = IND.DEF, at = (k, i) => { const x = v.tf[k]; return !x ? null : i === 't' ? x.t : i === 's' ? x.s : x.v ? x.v[i] : null; }, cnt = k => { const a = D.map((_, i) => at(k, i)); return [a.filter(x => x > 0).length, a.filter(x => x < 0).length]; }, [b, s] = cnt(c);
@@ -103,11 +128,13 @@
  const seen = () => Math.max(50, Math.min(TF[tf()][2], Math.round(($('chart').clientWidth - 70) / 5)));   // boshida koʻrinadigan shamlar soni
  const ai = () => S.tab === 'ai', vw = () => (ai() ? 'a' : S.m), tf = () => { const k = vw(), v = (LS.get('tf') || {})[k]; return TF[v] ? v : k === 's' ? 'M1' : k === 'a' ? 'H1' : 'M15'; };
  /* qatlamlar: [kalit, nom, izoh] — tugmalar ham legenda, ham yoqib-oʻchirish */
- const LY = [['tr', 'Trend', 'trend chizigʻi: 1, 2, 3 — nechanchi tegish, yorilgani va retest'], ['snr', 'SNR', 'narx kamida 3 marta qaytgan joylar, × — necha marta'], ['flat', 'Flat', 'yon oraliq: yorilish tomoni va retest'], ['smc', 'SMC', 'BOS, CHoCH, order blok (OB)'], ['ict', 'ICT', 'FVG, sweep, teng choʻqqi va tublar (EQH, EQL)'], ['fib', 'Fibonachchi', 'oxirgi impuls: OTE zonasi (0.618–0.79), 0, 0.5 va 1.0'], ['hl', 'High / Low', 'kechagi (PDH, PDL), oʻtgan haftadagi (PWH, PWL), sessiya va H1/H4 choʻqqi va tublari'], ['pl', 'SMC rejasi', 'M1 va M5 da, robot zonasi uzoqda boʻlganda: kirish, SL va TP1–TP3. Signal emas'], ['ema', 'EMA', ''], ['vwap', 'VWAP', 'kun boshidan oʻrtacha narx'], ['bb', 'Bollinger', '20, 2'], ['st', 'Supertrend', '10, 3'], ['rsi', 'RSI', '14'], ['macd', 'MACD', '12, 26, 9']];
+ const LY = [['tr', 'Trend', 'trend chizigʻi: 1, 2, 3 — nechanchi tegish, yorilgani va retest'], ['snr', 'SNR', 'narx kamida 3 marta qaytgan joylar, × — necha marta'], ['flat', 'Flat', 'yon oraliq: yorilish tomoni va retest'], ['smc', 'SMC', 'BOS, CHoCH, order blok (OB)'], ['ict', 'ICT', 'FVG, sweep, teng choʻqqi va tublar (EQH, EQL)'], ['fib', 'Fibonachchi', 'oxirgi impuls: OTE zonasi (0.618–0.79), 0, 0.5 va 1.0'], ['hl', 'High / Low', 'kechagi (PDH, PDL), oʻtgan haftadagi (PWH, PWL), sessiya va H1/H4 choʻqqi va tublari'], ['pl', 'SMC rejasi', 'M1 va M5 da, robot zonasi uzoqda boʻlganda: kirish, SL va TP1–TP3, tasdigʻi va tarixdagi foizi. Tasdiqlanmagani kulrang'], ['ema', 'EMA', ''], ['vwap', 'VWAP', 'kun boshidan oʻrtacha narx'], ['bb', 'Bollinger', '20, 2'], ['st', 'Supertrend', '10, 3'], ['rsi', 'RSI', '14'], ['macd', 'MACD', '12, 26, 9']];
  const LA = [['ai', 'AI chizmalari', 'oxirgi javobdagi chiziq va zonalar'], ['rz', 'Robot zonalari', 'BUY va SELL zonasi, kirish, SL va nishon'], ...LY.filter(x => x[0] !== 'pl')], DR = { items: [], hot: null, id: 0, fit: 0 };   // LA, DR — AI sahifasidagi grafik
  const ON = { ...Object.fromEntries(LY.map(x => [x[0], 1])), ...(LS.get('ly') || {}) }, OA = { ai: 1, ...(LS.get('la') || {}) }, on = k => !!(ai() ? OA : ON)[k], near = q => { const k = tf(); return dist(q) <= (k === 'M1' || k === 'M5' ? 150 : k === 'M15' || k === 'H1' ? 1200 : 1e4); };
- /* SMC rejasi faqat M1 va M5 da va robotning oʻz zonasi uzoqda, savdosi yoʻq boʻlganda chiziladi — ikki reja aralashmasin */
- const smcPlan = () => { const k = tf(), P = Q.v && Q.v.pl; return P && !ai() && ON.pl && (k === 'M1' || k === 'M5') && S.d && !S.d.open[S.m] && !zones().some(near) ? P : null; };
+ /* grafikdagi savdo: robotniki, Skalpingda u boʻlmasa — ochiq AI signali */
+ const onCh = () => S.d.open[S.m] || (S.m === 's' && !ai() ? ideaOn() : null);
+ /* SMC rejasi faqat M1 va M5 da, hali yaroqli boʻlsa (eskirgan yoki kuchsizi chizilmaydi) va robotning oʻz zonasi uzoqda, savdosi yoʻq boʻlganda chiziladi — ikki reja aralashmasin */
+ const smcPlan = () => { const k = tf(), P = Q.v && Q.v.pl; return P && SOK.includes(P.st) && !ai() && ON.pl && (k === 'M1' || k === 'M5') && S.d && !onCh() && !zones().some(near) ? P : null; };
  const LN = { AsH: 'Osiyo High', AsL: 'Osiyo Low', LoH: 'London High', LoL: 'London Low' };
  async function load() {
   const k = tf(); if (G.busy === k) return; G.busy = k;
@@ -119,14 +146,14 @@
  }
  /* chiziqlar: ochiq savdo — kirish, SL, qulf, nishon va quti; kutilayotgan zona — xuddi shu reja, ikkinchi tomoni — bitta chiziq; robot zonasi uzoqda boʻlsa — SMC rejasi (ingichka) */
  function marks() {
-  if (!G.c || !S.d) return; const a = ai(), rz = !a || OA.rz, o = rz ? S.d.open[S.m] : null, x = rz && !o ? best() : null, Z = rz ? zones() : [], k = tf(), W = smcPlan(), key = JSON.stringify([vw(), k, S.m, I18N.lang, a && [DR.id, OA.ai, G.tf === k], o ? [o.id, o.sn, o.lkd] : x && [x.L, x.sl, x.tp, near(x)], o ? 0 : Z.map(q => [q.L, near(q)]), W && [W.e, W.sl, W.t, W.st], G.c.bars.length > 0]); if (G.key === key) return; G.key = key;
+  if (!G.c || !S.d) return; const a = ai(), rz = !a || OA.rz, o = rz ? onCh() : null, x = rz && !o ? best() : null, Z = rz ? zones() : [], k = tf(), W = smcPlan(), wh = W && S.d.a && S.d.a.smc && S.d.a.smc.s === W.d ? S.d.a.smc : null, key = JSON.stringify([vw(), k, S.m, I18N.lang, a && [DR.id, OA.ai, G.tf === k], o ? [o.m, o.id, o.sn, o.lkd] : x && [x.L, x.sl, x.tp, near(x)], o ? 0 : Z.map(q => [q.L, near(q)]), W && [W.e, W.sl, W.t, W.st, wh && [wh.z && wh.z.n, wh.h]], G.c.bars.length > 0]); if (G.key === key) return; G.key = key;
   const L = []; let r = null, P = null;
-  if (o) { P = o; L.push({ p: o.e, c: 'cob', t: T('Kirish'), w: 2 }, { p: o.sn, c: o.lkd ? 'buy' : 'sell', t: 'SL', w: 2 }); if (!o.lkd && o.lk != null) L.push({ p: o.t1, c: 'buy', t: T('Qulf'), d: 1 }); L.push({ p: o.tp, c: 'buy', t: T('Nishon'), w: 2 }); r = [Math.min(o.e, o.sn, o.t1 == null ? o.e : o.t1), Math.max(o.e, o.sn, o.t1 == null ? o.e : o.t1)]; G.c.box({ t: Math.floor(o.t / 1e3 / TF[k][1]) * TF[k][1], e: o.e, sl: o.lkd ? null : o.sl, tp: o.tp }); G.c.marks([{ time: Math.floor(o.t / 1e3 / TF[k][1]) * TF[k][1], position: o.s > 0 ? 'belowBar' : 'aboveBar', color: o.s > 0 ? 'buy' : 'sell', shape: o.s > 0 ? 'arrowUp' : 'arrowDown', text: side(o.s) }]); }
+  if (o) { P = o; L.push({ p: o.e, c: 'cob', t: o.m === 'a' ? 'AI ' + T('Kirish') : T('Kirish'), w: 2 }, { p: o.sn, c: o.lkd ? 'buy' : 'sell', t: 'SL', w: 2 }); if (!o.lkd && o.lk != null) L.push({ p: o.t1, c: 'buy', t: T('Qulf'), d: 1 }); L.push({ p: o.tp, c: 'buy', t: T('Nishon'), w: 2 }); r = [Math.min(o.e, o.sn, o.t1 == null ? o.e : o.t1), Math.max(o.e, o.sn, o.t1 == null ? o.e : o.t1)]; G.c.box({ t: Math.floor(o.t / 1e3 / TF[k][1]) * TF[k][1], e: o.e, sl: o.lkd ? null : o.sl, tp: o.tp }); G.c.marks([{ time: Math.floor(o.t / 1e3 / TF[k][1]) * TF[k][1], position: o.s > 0 ? 'belowBar' : 'aboveBar', color: o.s > 0 ? 'buy' : 'sell', shape: o.s > 0 ? 'arrowUp' : 'arrowDown', text: side(o.s) }]); }
   else {
    G.c.marks([]); if (x) { P = plan(x, S.m); L.push({ p: P.e, c: cs(x.s), t: `${side(x.s)} ${f0(x.L)}`, w: 2 }); if (P.sl != null) { L.push({ p: P.sl, c: 'sell', t: 'SL', d: 1 }); L.push({ p: P.tp, c: 'buy', t: T('Nishon'), d: 1 }); G.c.box({ e: P.e, sl: P.sl, tp: P.tp, dim: 1 }); } } else G.c.box(null);
    for (const q of Z) { if (q !== x) L.push({ p: q.px, c: cs(q.s), t: `${side(q.s)} ${f0(q.L)}`, d: 1 }); if (near(q)) r = r ? [Math.min(r[0], q.px), Math.max(r[1], q.px)] : [q.px, q.px]; }
-   if (W) { const a = ['late', 'stale', 'weak'].includes(W.st) ? .45 : .9, E = G.c.bars.slice(-seen()), hi = Math.max(...E.map(b => b.high)), lo = Math.min(...E.map(b => b.low)), V = [W.e, W.sl, W.t[0]].filter(p => p < hi + .6 * (hi - lo) && p > lo - .6 * (hi - lo));   /* juda uzoq chiziqlar grafikni siqib qoʻymasin */
-    L.push({ p: W.e, c: 'cob', t: 'SMC ' + T('Kirish'), o: a }, { p: W.sl, c: 'sell', t: 'SMC SL', o: a }); W.t.forEach((p, i) => { if (p != null) L.push({ p, c: 'buy', t: 'TP' + (i + 1), d: i > 0, o: a }); }); if (V.length) r = [Math.min(...V), Math.max(...V)]; }
+   if (W) { const y = wh && wh.z && wh.z.n === 3 && wh.h && wh.h[3] > 1, a = y ? .9 : .45, g = c => (y ? c : 'mute'), E = G.c.bars.slice(-seen()), hi = Math.max(...E.map(b => b.high)), lo = Math.min(...E.map(b => b.low)), V = [W.e, W.sl, W.t[0]].filter(p => p < hi + .6 * (hi - lo) && p > lo - .6 * (hi - lo));   /* juda uzoq chiziqlar grafikni siqib qoʻymasin */
+    L.push({ p: W.e, c: g('cob'), t: wh && wh.z ? `SMC ${wh.z.n}/3${wh.h ? ` · ${wh.h[0]}%` : ''}` : 'SMC ' + T('Kirish'), o: a }, { p: W.sl, c: g('sell'), t: 'SMC SL', o: a }); W.t.forEach((p, i) => { if (p != null) L.push({ p, c: g('buy'), t: 'TP' + (i + 1), d: i > 0, o: a }); });   /* tasdiqlanmagan reja kulrang chiziladi */ if (V.length) r = [Math.min(...V), Math.max(...V)]; }
   }
   if (a && OA.ai && G.tf === k && G.c.bars.length) r = mine(L, r);
   G.c.lines(L); G.c.range(r); setTimeout(edge, 60);
@@ -165,7 +192,7 @@
    if (!window.LightweightCharts) { G.err = T('Grafik yuklanmadi — sahifani yangilang.'); return note(); } G.c = A.CH.mk($('chart'), { count: () => (G.tf ? TF[G.tf][1] : 0), wheel: true, moved: edge }); G.c.chart.timeScale().subscribeVisibleLogicalRangeChange(() => edge()); G.c.chart.subscribeCrosshairMove(p => { const i = p && p.logical != null && p.point && G.c.bars[p.logical] ? p.logical : null; if (i !== G.h) { G.h = i; stat(); } });
    G.l = A.LY.mk(G.c, { sec: () => (G.tf ? TF[G.tf][1] : 0), on, scan: () => Q.v, plan: smcPlan, draws: () => (ai() ? DR.items : []), hot: () => DR.hot, osc: $('osc'), label: n => (LN[n] ? T(LN[n]) : n), hold });
   }
-  head(); legend(); const live = S.d && S.d.stop.k !== 'closed'; if (G.tf !== tf() || Date.now() - G.at > (live ? (tf() === 'M1' ? 2e4 : 3e4) : 6e5)) load(); marks(); edge(); note(); quote(); stat();
+  head(); legend(); const live = S.d && S.d.stop.k !== 'closed'; if (G.tf !== tf() || Date.now() - G.at > (live ? (tf() === 'M1' ? 2e4 : 3e4) : 6e5)) load(); marks(); smcNote(); edge(); note(); quote(); stat();
  }
 
  // ---------- bitta grafik ikki sahifada: Trade va AI ----------
@@ -180,9 +207,9 @@
  // ---------- sahifa ----------
  function render() {
   put($('card'), card()); for (const b of $('mode').children) b.setAttribute('aria-pressed', String(b.dataset.m === S.m)); if (!S.d) return; scan();
-  put($('more'), check() + sigs() + inds() + info()); chart();
+  put($('more'), aiSig() + check() + sigs() + inds() + info()); chart();
  }
- A.VIEW.trade = { open: () => A.BD.dock($('more').parentNode, $('more')), render, tick: p => { tick(p); put($('card'), card()); }, close: () => full(false) };
+ A.VIEW.trade = { open: () => A.BD.dock($('more').parentNode, $('more')), render, tick: p => { tick(p); put($('card'), card()); if (ideaOn()) put($('more'), aiSig() + check() + sigs() + inds() + info()); }, close: () => full(false) };
  $('mode').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) location.hash = b.dataset.m === 's' ? '#skalping' : '#day'; });
  $('tfs').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; saveTf(b.dataset.k); G.key = ''; ai() ? chart() : render(); });
  $('lys').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; const k = b.dataset.l, v = b.getAttribute('aria-pressed') !== 'true' ? 1 : 0, O = ai() ? OA : ON; if (k === 'x') return A.VIEW.ai.wipe(); if (k === '+') { OA.more = OA.more ? 0 : 1; LS.set('la', OA); return legend(); } if (k === '*') for (const x of ai() ? LA : LY) O[x[0]] = v; else O[k] = v; LS.set(ai() ? 'la' : 'ly', O); G.key = ''; legend(); marks(); G.l.kick(); });

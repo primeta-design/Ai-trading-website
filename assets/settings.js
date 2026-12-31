@@ -9,8 +9,8 @@
   const c = S.cfg, me = S.me; if (!me) return; const on = document.activeElement;
   if (on !== $('bal')) $('bal').value = c.bal || ''; $('acct').value = c.acct; for (const b of $('risk').children) b.setAttribute('aria-pressed', String(+b.dataset.r === c.risk));
   const l = lot(3600, 3590); if (l && !$('bals').textContent) say($('bals'), T('Masalan, SL 100 pips boʻlsa: {0} lot, xavf {1}%.', l.l.toFixed(2), l.pc >= 10 ? Math.round(l.pc) : +l.pc.toFixed(1)));
-  for (const k of ['dt', 'sk', 'zn']) $('c-' + k).checked = !!c[k]; $('c-snd').checked = S.snd; $('c-ntf').checked = S.ntf && 'Notification' in window && Notification.permission === 'granted';
-  if (tg) { txt($('tgs'), !tg.on ? T('Serverda Telegram bot ulanmagan.') : tg.err ? T('Telegram bot hozir ishlamayapti.') : tg.n ? T('Telegram ulangan: @{0}', tg.bot) : T('Telegram ulanmagan. Tugmani bosing va ochilgan botda «Start» ni bosing.')); $('tgl').hidden = !tg.on || tg.n > 0; $('tgu').hidden = !tg.n; } for (const k of ['dt', 'sk', 'zn']) $('c-' + k).closest('.chk').classList.toggle('off', !!tg && !tg.n);
+  for (const k of ['dt', 'sk', 'ai', 'zn']) $('c-' + k).checked = !!c[k]; $('c-snd').checked = S.snd; $('c-ntf').checked = S.ntf && 'Notification' in window && Notification.permission === 'granted';
+  if (tg) { txt($('tgs'), !tg.on ? T('Serverda Telegram bot ulanmagan.') : tg.err ? T('Telegram bot hozir ishlamayapti.') : tg.n ? T('Telegram ulangan: @{0}', tg.bot) : T('Telegram ulanmagan. Tugmani bosing va ochilgan botda «Start» ni bosing.')); $('tgl').hidden = !tg.on || tg.n > 0; $('tgu').hidden = !tg.n; } for (const k of ['dt', 'sk', 'ai', 'zn']) $('c-' + k).closest('.chk').classList.toggle('off', !!tg && !tg.n);
   for (const b of $('lang').children) b.setAttribute('aria-pressed', String(b.dataset.l === I18N.lang));
   txt($('sys'), S.d ? T('Versiya {0} · narx: {1}', A.V, S.d.src || '—') + (S.d.hb == null ? '' : ' · ' + T('robot {0} oldin tekshirdi', dur(S.d.hb))) : T('Versiya {0}', A.V));
   txt($('who'), me.email); txt($('role'), me.role === 'owner' ? T('sayt egasi') : T('foydalanuvchi')); if (!$('out').dataset.ok) txt($('out'), T('Chiqish'));
@@ -27,7 +27,7 @@
  $('acct').addEventListener('change', () => save({ acct: $('acct').value }, $('bals')));
  $('risk').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) save({ risk: +b.dataset.r }, $('bals')); });
  // xabarlar
- for (const k of ['dt', 'sk', 'zn']) $('c-' + k).addEventListener('change', e => save({ [k]: e.target.checked }));
+ for (const k of ['dt', 'sk', 'ai', 'zn']) $('c-' + k).addEventListener('change', e => save({ [k]: e.target.checked }));
  $('tgl').addEventListener('click', async () => { const w = window.open('', '_blank'); try { const r = await rpc('tg_link'); if (w) { w.opener = null; w.location = r.link; } else location.href = r.link; clearInterval(pt); let n = 0; pt = setInterval(async () => { await status(); if ((tg && tg.n) || ++n > 40) { clearInterval(pt); pt = 0; } }, 3e3); } catch (e) { if (w) w.close(); $('tgs')._x = null; say($('tgs'), errT(e), 1); } });
  const twice = (b, t, f) => { if (b.dataset.ok) { delete b.dataset.ok; clearTimeout(b._t); return f(); } b.dataset.ok = 1; const o = b.textContent; b._x = null; b.textContent = t; b._t = setTimeout(() => { delete b.dataset.ok; b.textContent = o; }, 4e3); };
  $('tgu').addEventListener('click', e => twice(e.currentTarget, T('Rostdan uzilsinmi?'), async () => { try { await rpc('tg_unlink'); } catch (x) { } $('tgu').textContent = T('Uzish'); status(); }));

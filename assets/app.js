@@ -2,7 +2,7 @@
    Sahifalar (chap menyu): Bugun (today.js), Trade (trade.js, grafik — chart.js), Signallar (signals.js), Strategiyalar (strats.js), AI (ai.js), Sozlama (settings.js). Hisob serverda: RPC «now» (3 s), «sigs», «sig», «today», «bt», «strats». */
 (() => {
  'use strict';
- const V = '81', T = I18N.T, $ = i => document.getElementById(i), MIN = 6e4, H = 36e5, DAY = 864e5;
+ const V = '84', T = I18N.T, $ = i => document.getElementById(i), MIN = 6e4, H = 36e5, DAY = 864e5;
  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
  const LS = { get: k => { try { return JSON.parse(localStorage.getItem('aitt.' + k)); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem('aitt.' + k, JSON.stringify(v)); } catch (e) { } } };
  const S = { d: null, p: null, pt: 0, skew: 0, tab: '', m: 'd', me: null, cfg: {}, snd: LS.get('snd') === true, ntf: LS.get('ntf') === true, fail: 0 };
@@ -91,7 +91,7 @@
 
  // ---------- signal xabarlari (oyna, ovoz, brauzer bildirishnomasi) ----------
  let ac = null, tm = 0; const seen = new Set(LS.get('seen') || []);
- const sd = s => (s > 0 ? 'BUY' : 'SELL'), TY = m => (m === 's' ? T('Skalping') : 'Day trade');
+ const sd = s => (s > 0 ? 'BUY' : 'SELL'), TY = m => (m === 's' ? T('Skalping') : m === 'a' ? 'AI signal' : 'Day trade');
  function beep() { if (!S.snd) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume && ac.resume(); const t = ac.currentTime; for (let i = 0; i < 3; i++) { const o = ac.createOscillator(), g = ac.createGain(), s = t + i * .28; o.frequency.value = i === 2 ? 1175 : 880; g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.25, s + .02); g.gain.exponentialRampToValueAtTime(.0001, s + .2); o.connect(g); g.connect(ac.destination); o.start(s); o.stop(s + .22); } } catch (e) { } }
  function push(m, go) { try { if (!S.ntf || !('Notification' in window) || Notification.permission !== 'granted') return; const o = { body: m, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'aitt' + Date.now(), vibrate: [200, 100, 200], data: { go } }; if (navigator.serviceWorker) navigator.serviceWorker.ready.then(r => r.showNotification('AI treyding', o)).catch(() => { }); else new Notification('AI treyding', o); } catch (e) { } }
  function say(k, m, go) { if (seen.has(k)) return; seen.add(k); LS.set('seen', [...seen].slice(-60)); $('tt').textContent = m; $('tgo').href = go; $('toast').hidden = false; clearTimeout(tm); tm = setTimeout(() => { $('toast').hidden = true; }, 45e3); beep(); push(m, go); }
@@ -99,6 +99,11 @@
   const t = now(); for (const m of ['d', 's']) {
    const o = r.open[m], w = `${TY(m)}: `; if (o && !o.lkd && t - o.t < 3 * MIN) say('n' + m + o.id, w + T('{0} {1} — hozir kiring: {2}. SL {3}, nishon {4}.', sd(o.s), f0(o.L), f2(o.e), f2(o.sl), f2(o.tp)), m === 's' ? '#skalping' : '#day');
    if (o && o.lkd && t - (o.la || 0) < 5 * MIN) say('l' + m + o.id, w + T('SL ni {0} ga suring — foyda qulflanadi.', f2(o.sn)), m === 's' ? '#skalping' : '#day');
+  }
+  /* AI signallari: bot topgani va suhbatdagi gʻoya (sharti bajarilganda); SMC rejasi — faqat tasdiqlangan boʻlsa */
+  for (const o of (r.a && r.a.L) || []) {
+   if (o.src === 's' && !(o.z && o.z.n === 3 && o.h && o.h[3] > 1)) continue; if (o.st === 'open' && !o.lkd && t - o.t < 3 * MIN) say('na' + o.id, 'AI signal: ' + T('{0} — sharti bajarildi, hozir kiring: {1}. SL {2}, nishon {3}.', sd(o.s), f2(o.e), f2(o.sl), f2(o.tp)), '#skalping');
+   if (o.st === 'open' && o.lkd && t - (o.la || 0) < 5 * MIN) say('la' + o.id, 'AI signal: ' + T('SL ni {0} ga suring — foyda qulflanadi.', f2(o.sn)), '#skalping'); if (a && o.st === 'closed' && o.p != null && t - o.xt < 3 * MIN) say('ea' + o.id, 'AI signal: ' + T('{0} {1} yopildi: {2} pips.', sd(o.s), f2(o.e), pip(o.p)), '#signal');
   }
   if (a && r.bv > a.bv && S.tab !== 'ai') say('b' + r.bv, T('Claude grafigingizga chizdi.'), '#ai');
   if (a) for (const x of r.end) if (t - x.xt < 3 * MIN) say('e' + x.m + x.id, `${TY(x.m)}: ` + T('{0} {1} yopildi: {2} pips.', sd(x.s), f0(x.L), pip(x.p)), '#signal');
@@ -127,7 +132,7 @@
   if (was !== t) { scrollTo(0, 0); if (VIEW[was] && VIEW[was].close) VIEW[was].close(); } if (VIEW[t] && VIEW[t].open) VIEW[t].open(was !== t); render(); if (was !== t && was) poll();
  }
  function render() {
-  if (!S.me) return; clock(); price(); txt($('pgt'), T(TT[S.tab] || '')); title(); const d = S.d, st = $('mst'), [c, w] = robot(); $('ndot').hidden = !(d && (d.open.d || d.open.s)); txt(st, w); st.className = 'mst ' + c;
+  if (!S.me) return; clock(); price(); txt($('pgt'), T(TT[S.tab] || '')); title(); const d = S.d, st = $('mst'), [c, w] = robot(); $('ndot').hidden = !(d && (d.open.d || d.open.s || (d.a && d.a.L.some(r => r.st === 'open')))); txt(st, w); st.className = 'mst ' + c;
   $('px').classList.toggle('old', !(d && d.live)); if (VIEW[S.tab] && VIEW[S.tab].render) VIEW[S.tab].render();
  }
  /* brauzer yorligʻi: ochiq savdo boʻlsa — u, boʻlmasa sahifa nomi */

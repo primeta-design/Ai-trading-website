@@ -1,6 +1,6 @@
 # AI treyding — oltin (XAUUSD) signallari
 
-Robot oltin narxini 24/7 kuzatadi, kuchli zonani oldindan koʻrsatadi, narx uni kesib oʻtganda signal beradi va savdo yopilguncha kuzatadi. Signallar saytda va Telegramda chiqadi.
+Robot oltin narxini 24/7 kuzatadi, kuchli zonani oldindan koʻrsatadi, narx uni kesib oʻtganda signal beradi va savdo yopilguncha kuzatadi. Bundan tashqari, uch sabab birga kelganda **AI signal** beradi va Claude suhbatda bergan gʻoyalarni ham signal kabi hisobga oladi. Signallar saytda va Telegramda chiqadi.
 
 **Sayt:** https://ai-trading-website-trading-web.up.railway.app (GitHub Pages manzili ham shu yerga olib keladi)
 
@@ -11,10 +11,10 @@ Robot oltin narxini 24/7 kuzatadi, kuchli zonani oldindan koʻrsatadi, narx uni 
 | Sahifa | Nima bor |
 | --- | --- |
 | **Bugun** | Oltin narxi va kun oraligʻi, yoʻnalish (D1/H4/H1), zonalar, prognoz (narx 80% ehtimol bilan qoladigan oraliq), USD yangiliklari, signallar hisobi |
-| **Trade** | Ikki tab: **Day trade** va **Skalping**. Setap kartasi (kirish, SL, qulf, nishon, lot), jonli grafik M1–D1, zona tekshiruvi. Grafikda har taymfreym trendi va — faqat maʼlumot sifatida — trend chizigʻi (tegishlari bilan), SNR, flat va retest, SMC, ICT, Fibonachchi, High/Low, EMA, VWAP, Bollinger, Supertrend, RSI, MACD; ostida hozir signal berayotgan strategiyalar va 13 indikator jadvali. Oʻng tomondagi narxlar ustuni yuqoriga yoki pastga tortilsa (barmoq yoki sichqoncha bilan), grafik tepaga-pastga kattalashadi va kichrayadi; «Avto» — asl holati |
-| **Signallar** | Ochiq savdo, hozirgi zonalar va 24-dekabr 2026 dan beri berilgan har bir signal. Qator ochilsa — toʻliq tahlil: qachon berilgani, foyda qachon qulflangani, TP yoki SL qachon olingani, narx yoʻli, eng katta foyda va minus, xulosa |
-| **Strategiyalar** | Ishlatayotgan strategiyamiz, uning 2024-yildan backtesti va roʻyxatdagi 248 strategiyaning har kungi sinovi: natija, oldingi sinovdan nima oʻzgargani, oxirgi 30 kunda ishlagani va ishlamagani |
-| **AI** | Chapda suhbat, oʻngda jonli grafik. Savol ham, javob ham shu sahifada: «oltin nega tushdi?», «qanaqa kuchli SNR bor?», «3,700 kuchlimi?» — hamma strategiya bilan tekshiriladi va grafikka chiziladi (qator bosilsa, oʻsha chizma ajralib turadi). Ikki xil javob: bepul **tezkor tahlil** (doim ishlaydi) va istalgan savolga **Claude** — egasiga oʻz tarifi bilan, API kalitsiz (pastda). Skalping, «tasdiq bormi», «BUY yoki SELL», «necha foiz» savollarida ikkalasida ham **tasdiqlar jadvali** chiqadi (pastda) |
+| **Trade** | Ikki tab: **Day trade** va **Skalping**. Setap kartasi (kirish, SL, qulf, nishon, lot), jonli grafik M1–D1, zona tekshiruvi. Skalpingda **AI signal** boʻlimi: BUY va SELL uchun uch sababdan qaysilari bor, tarixdagi foiz va isboti (pastda). Grafikda har taymfreym trendi va — faqat maʼlumot sifatida — trend chizigʻi (tegishlari bilan), SNR, flat va retest, SMC, ICT, Fibonachchi, High/Low, EMA, VWAP, Bollinger, Supertrend, RSI, MACD; ostida hozir signal berayotgan strategiyalar va 13 indikator jadvali. Oʻng tomondagi narxlar ustuni yuqoriga yoki pastga tortilsa (barmoq yoki sichqoncha bilan), grafik tepaga-pastga kattalashadi va kichrayadi; «Avto» — asl holati |
+| **Signallar** | Ochiq savdo, hozirgi zonalar, kutilayotgan AI gʻoyalari va 24-dekabr 2026 dan beri berilgan har bir signal: Day trade, Skalping, AI. Qator ochilsa — toʻliq tahlil: qachon berilgani, foyda qachon qulflangani, TP yoki SL qachon olingani, narx yoʻli, eng katta foyda va minus, xulosa |
+| **Strategiyalar** | Ishlatayotgan strategiyamiz va AI signal qoidasi, ularning 2024-yildan backtesti va roʻyxatdagi 248 strategiyaning har kungi sinovi: natija, oldingi sinovdan nima oʻzgargani, oxirgi 30 kunda ishlagani va ishlamagani |
+| **AI** | Chapda suhbat, oʻngda jonli grafik. Savol ham, javob ham shu sahifada: «oltin nega tushdi?», «qanaqa kuchli SNR bor?», «3,700 kuchlimi?» — hamma strategiya bilan tekshiriladi va grafikka chiziladi (qator bosilsa, oʻsha chizma ajralib turadi). Ikki xil javob: bepul **tezkor tahlil** (doim ishlaydi) va istalgan savolga **Claude** — egasiga oʻz tarifi bilan, API kalitsiz (pastda). Skalping, «tasdiq bormi», «BUY yoki SELL», «necha foiz» savollarida ikkalasida ham **tasdiqlar jadvali** chiqadi (pastda). Claude aytgan savdo rejasi javob ostida karta boʻlib chiqadi: sharti, foizi, tasdigʻi va jonli natijasi |
 | **Sozlama** | Balans, risk, Telegram, bildirishnoma, til (oʻzbek, ingliz, rus), hisob |
 
 Uzun matnlar ^ bilan yigʻiladi va ochiq-yopiqligi eslab qolinadi.
@@ -36,6 +36,18 @@ Limit tugasa yoki Claude band boʻlsa, sababi aytiladi va bepul tahlil javob ber
 AI sahifasida skalping haqida soʻralsa, BUY va SELL uchun 7 ta tekshiruv chiqadi: kuchli zona, M15 yopilishi, sweep, M5 burilishi, trend, indikatorlar, vaqt va yangilik. Yonida — shunday holatlar 2024–2026 tarixida necha foiz foydada yopilgani va zarar qilmaslik uchun nechasi kerakligi. Hisob — `lib/conf.js`, jonli va tarixiy sinov bitta kodda.
 
 118 652 savdolik sinov natijasi (`research/conf`): tasdiq koʻpaysa ham foiz oshmaydi (47–49%, kerak ≈50%). Faqat toʻrt taymfreymda ham trend tomonga savdo zararsiz chegaraga yetgan. Shuning uchun jadval — maʼlumot, signal emas; robot unga qarab kirmaydi.
+
+## AI signal: uch sabab birga
+
+| Sabab | Sharti |
+| --- | --- |
+| Trend | M15, H1, H4 va D1 — hammasi shu tomonda |
+| Kuchli zona | oxirgi bir soatning cheti 9 strategiyadan 5+ tasi koʻrsatgan joyda |
+| M5 burilishi | M5 shami oxirgi choʻqqi yoki tubdan nariga yopildi |
+
+Uchalasi birga boʻlsa, bot signal beradi: SL 50–110 pips, +30 pips da SL +10 ga suriladi, nishon SL ning 2 barobari (200 pipsgacha), eng koʻpi 2 soat. Claude suhbatda bergan gʻoya va grafikdagi SMC rejasi ham shu uch sabab bilan tekshiriladi (`n/3`), sharti bajarilsa savdo kabi oxirigacha kuzatiladi. Hisobga SMC rejasining faqat 3/3 tasdiqlangani kiradi. Telegramda oʻchirish: `/ai off` yoki Sozlama → AI signallari.
+
+**2024–2026 tarixida** (OANDA narxlari, spred bilan, `research/idea`): 974 savdo, 69% foydada, zarar qilmaslik uchun 67% kerak, oʻrtacha +2.8 pips. Ustunlik kichik — isbot kuchsiz, kafolat emas. Trendga qarshi gʻoyalar eng yomon natija bergan. Hisob har oy yangilanadi: Strategiyalar → Backtest → AI, `/healthz?s=3`.
 
 ## Strategiya: kuchli zona yorilishi
 
@@ -67,6 +79,7 @@ SNR, trend chizigʻi (3-tegish) va flat → yorilish → retest ham sinab koʻri
 | `lib/keyhist.js`, `lib/btest.js`, `lib/stratlab.js`, `lib/strat/` | Backtest va strategiyalar laboratoriyasi |
 | `lib/scan.js` | Grafik uchun maʼlumot: trend, indikatorlar, darajalar, hozirgi strategiya signallari |
 | `lib/analyze.js`, `lib/brief.js` | AI sahifasi va Claude uchun toʻliq tahlil: SNR, trend chizigʻi, flat, SMC, ICT, Fibonachchi; 9 strategiya bilan tekshirilgan zonalar |
+| `lib/idea.js`, `lib/ideahist.js` | AI signallari: uch sabab, Claude gʻoyalari va SMC rejasini kuzatish; ularning tarixiy foizi va isboti |
 | `lib/conf.js`, `lib/conf.json` | Skalping tasdiqlari: 7 tekshiruv va tarixiy foizlar |
 | `lib/ai.js`, `lib/cc.js`, `assets/claude.js` | Sahifaning oʻzidagi Claude javobi: oʻz tarifi (Claude Code) yoki API kalit, limit, oqim; suhbat yadrosi |
 | `lib/mcp.js`, `lib/board.js` | Claude ulagichi (MCP) va Claude chizgan taxta, shaxsiy havola |
@@ -84,5 +97,5 @@ SNR, trend chizigʻi (3-tegish) va flat → yorilish → retest ham sinab koʻri
 Railway: repo + Postgres, oʻzgaruvchilar — `env.example`. Birinchi kirish kodi server loglarida chiqadi. `main` ga push qilinsa, oʻzi yangilanadi. Holat: `/healthz?s=1`.
 
 ```
-for t in ai alerts cc claude conf cost dup forecast fresh hold keys levels robot rounds sc scan sclong site trend zone; do node research/${t}_test.js; done
+for t in ai alerts cc claude conf cost dup forecast fresh hold idea keys levels robot rounds sc scan sclong site trend zone; do node research/${t}_test.js; done
 ```
