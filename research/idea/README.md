@@ -36,7 +36,7 @@ Birinchi qatorda bir vaqtda faqat bitta savdo hisoblangan (jonlidagidek), qolgan
 
 Uch sabab, yarim yilliklar boʻyicha (oʻrtacha pips): 2024-I +7.9, 2024-II −2.4, 2025-I +5.1, 2025-II +6.4, 2026-I −4.1, 2026-II +7.6.
 
-**Xulosa.** Uch sabab birga boʻlsa natija boshqa hamma holatdan yaxshi va zararsiz chegaradan yuqori, lekin farq kichik (t ≈ 1.2): isbot — **kuchsiz**. OANDA demoning oʻrtacha spredi tarixda 5.7 pips, ustunlik esa 2.8 pips — spredi keng brokerda u yoʻqoladi. Trendga qarshi gʻoyalar eng yomoni.
+**Xulosa.** Uch sabab birga boʻlsa natija boshqa hamma holatdan yaxshi va zararsiz chegaradan yuqori, lekin farq kichik (t ≈ 1.0): isbot — **kuchsiz**. OANDA demoning oʻrtacha spredi tarixda 5.7 pips, ustunlik esa 2.8 pips — spredi keng brokerda u yoʻqoladi. Trendga qarshi gʻoyalar eng yomoni.
 
 Sinab koʻrilgan va yordam bermagan narsalar: 29 belgili model (gradient boosting) trend qoidasidan yaxshi chiqmadi; grafikdagi SMC rejasi (2026 iyul–dekabr, 487 ta) TP1 ga 62% yetgan, kerak 58–63% — ustunligi yoʻq.
 
