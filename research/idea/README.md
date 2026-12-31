@@ -36,7 +36,9 @@ Birinchi qatorda bir vaqtda faqat bitta savdo hisoblangan (jonlidagidek), qolgan
 
 Uch sabab, yarim yilliklar boʻyicha (oʻrtacha pips): 2024-I +7.9, 2024-II −2.4, 2025-I +5.1, 2025-II +6.4, 2026-I −4.1, 2026-II +7.6.
 
-**Xulosa.** Uch sabab birga boʻlsa natija boshqa hamma holatdan yaxshi va zararsiz chegaradan yuqori, lekin farq kichik (t ≈ 1.0): isbot — **kuchsiz**. OANDA demoning oʻrtacha spredi tarixda 5.7 pips, ustunlik esa 2.8 pips — spredi keng brokerda u yoʻqoladi. Trendga qarshi gʻoyalar eng yomoni.
+**Xulosa.** Uch sabab birga boʻlsa natija boshqa hamma holatdan yaxshi va zararsiz chegaradan yuqori, lekin farq kichik: t ≈ 1.0, «isbot kuchsiz» chegarasidan bir oz past, shuning uchun saytda hozir **«isbot yoʻq»** deb turadi. Boshqa manbada (Twelve Data, M5) ham shunga yaqin: 930 savdo, 65.8%, kerak 62.2%, t ≈ 1.3. OANDA demoning oʻrtacha spredi tarixda 5.7 pips, ustunlik esa 2.8 pips — spredi keng brokerda u yoʻqoladi. Trendga qarshi gʻoyalar eng yomoni.
+
+Qulfsiz variant (nishon SL ning 1.5–3 barobari, Twelve Data) oʻrtacha koʻproq bergan (+7 pips, t ≈ 2.1), lekin savdolarning yarmidan koʻpi zarar bilan yopilgan (47% foydada). Foydani erta qulflash tanlangan: kichik foyda boʻlsa ham olinadi.
 
 Sinab koʻrilgan va yordam bermagan narsalar: 29 belgili model (gradient boosting) trend qoidasidan yaxshi chiqmadi; grafikdagi SMC rejasi (2026 iyul–dekabr, 487 ta) TP1 ga 62% yetgan, kerak 58–63% — ustunligi yoʻq.
 

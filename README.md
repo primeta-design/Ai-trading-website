@@ -47,7 +47,7 @@ AI sahifasida skalping haqida soʻralsa, BUY va SELL uchun 7 ta tekshiruv chiqad
 
 Uchalasi birga boʻlsa, bot signal beradi: SL 50–110 pips, +30 pips da SL +10 ga suriladi, nishon SL ning 2 barobari (200 pipsgacha), eng koʻpi 2 soat. Claude suhbatda bergan gʻoya va grafikdagi SMC rejasi ham shu uch sabab bilan tekshiriladi (`n/3`), sharti bajarilsa savdo kabi oxirigacha kuzatiladi. Hisobga SMC rejasining faqat 3/3 tasdiqlangani kiradi. Telegramda oʻchirish: `/ai off` yoki Sozlama → AI signallari.
 
-**2024–2026 tarixida** (OANDA narxlari, spred bilan, `research/idea`): 974 savdo, 69% foydada, zarar qilmaslik uchun 67% kerak, oʻrtacha +2.8 pips. Ustunlik kichik — isbot kuchsiz, kafolat emas. Trendga qarshi gʻoyalar eng yomon natija bergan. Hisob har oy yangilanadi: Strategiyalar → Backtest → AI, `/healthz?s=3`.
+**2024–2026 tarixida** (OANDA narxlari, spred bilan, `research/idea`): 974 savdo, 69.4% foydada, zarar qilmaslik uchun 66.5% kerak, oʻrtacha +2.8 pips. Farq kichik va hali isbotlanmagan (t ≈ 1) — sayt buni ochiq yozadi. Trendga qarshi gʻoyalar eng yomon natija bergan. Hisob har oy yangilanadi: Strategiyalar → Backtest → AI, `/healthz?s=3`.
 
 ## Strategiya: kuchli zona yorilishi
 
