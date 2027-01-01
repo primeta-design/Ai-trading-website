@@ -101,7 +101,7 @@
     const x = card(F), U = c.ui; if (!x) return A.entry(); tf = tf || 'M5'; const H = x.h, d = x.d / 10, good = [0, 1].filter(i => H[i][0] - H[i][1] >= 3), nm = ['BUY', 'SELL'], cur = v => ((c.cfg || {}).acct === 'USC' ? f0(v) + ' USC' : '$' + f2(v));
     p(good.length ? T('Shu sinovda {0} biroz ustun boʻlgan, lekin kafolat emas.', good.map(i => nm[i]).join(', ')) : T('Tarixda ustunlik yoʻq: BUY ham, SELL ham tanga tashlash bilan deyarli bir xil. Tasdiq koʻpaysa ham foiz oshmagan.')); const al = [1, -1].findIndex(v => x.tr.every(y => y === v)); if (al >= 0) p(T('Toʻrt taymfreymda ham trend {0} tomonda. Tarixda eng yaxshi holat shu, lekin u ham faqat zararsiz chegaraga yetgan. Trendga qarshi {1} eng yomoni.', nm[al], nm[1 - al]));
     const g = [0, 1].filter(i => !x.c[3][i] && x.g[i]); if (g.length) p(T('Keyingi tasdiq:') + ' ' + g.map(i => T(i ? 'M5 shami {0} dan pastda yopilsa — SELL' : 'M5 shami {0} dan yuqorida yopilsa — BUY', f2(x.g[i]))).join(', ') + '.'); for (const i of g) put({ k: 'l', p: x.g[i], s: i ? -1 : 1, g: 2, t: `${nm[i]} · M5` });
-    const av = c.d && c.d.a && c.d.a.v; if (av) { const n = y => y.ok[0] + y.ok[1] + y.ok[2], y = n(av.s) > n(av.b) ? av.s : av.b, sd = y.s > 0 ? 'BUY' : 'SELL', no = [!y.ok[0] && T('trend ({0}/4)', y.al), !y.ok[1] && (y.z ? T('narx {0}–{1} zonasiga yetishi', f2(y.z[0]), f2(y.z[1])) : T('kuchli zona')), !y.ok[2] && (y.g ? T(y.s > 0 ? 'M5 shami {0} dan yuqorida yopilishi' : 'M5 shami {0} dan pastda yopilishi', f2(y.g)) : T('M5 burilishi'))].filter(Boolean); p(no.length ? T('AI signal: {0} uchun 3 sababdan {1} tasi bor. Yetishmayapti: {2}.', sd, n(y), no.join(', ')) : T('AI signal: {0} uchun uch sabab ham bor.', sd)); } x.z.forEach((z, i) => { if (z) put({ k: 'z', lo: z[0], hi: z[1], s: i ? -1 : 1, g: zg(z[2]), t: T('Zona {0}/9', z[2]) }); });
+    { const t = lack(c.d && c.d.a && c.d.a.v, T, f2); if (t) p(t); } x.z.forEach((z, i) => { if (z) put({ k: 'z', lo: z[0], hi: z[1], s: i ? -1 : 1, g: zg(z[2]), t: T('Zona {0}/9', z[2]) }); });
     const l = c.lot ? c.lot(px, px - d) : null; p(T('Baribir kirsangiz: SL {0} pips — BUY uchun {1}, SELL uchun {2}.', x.d, f2(px - d), f2(px + d)) + (l ? ' ' + T('{0} lotda bu {1}, balansingizning {2}%.', l.l.toFixed(2), cur(l.loss), l.pc >= 10 ? Math.round(l.pc) : +l.pc.toFixed(1)) : ''), l && l.pc >= 5 ? 'warn' : ''); b.push({ k: 1 });   // {k} — shu joyda jadvalning davomi: 7 tekshiruv
     const o = c.d && (c.d.open.s || c.d.open.d); if (o && U.fresh(o)) return A.entry(); const R = RZ(); if (R.length) { p(T('Robot nimani kutyapti'), 'lead'); q.m = 's'; R.forEach(rzR); }
    },
@@ -142,5 +142,11 @@
   }
   return { b, d: D, tf: D.length ? tf : '' };
  }
- return { parse, ask, conf, card, SEC };
+ /* AI signal (lib/idea.js): yaqinroq tomonda uch sababdan nechtasi bor va nima yetishmayapti — bitta gap. av — RPC now → a.v */
+ function lack(av, T, f2) {
+  if (!av) return ''; const n = y => y.ok[0] + y.ok[1] + y.ok[2], y = n(av.s) > n(av.b) ? av.s : av.b, sd = y.s > 0 ? 'BUY' : 'SELL';
+  const no = [!y.ok[0] && T('trend ({0}/4)', y.al), !y.ok[1] && (y.z ? T('narx {0}–{1} zonasiga yetishi', f2(y.z[0]), f2(y.z[1])) : T('kuchli zona')), !y.ok[2] && (y.g ? T(y.s > 0 ? 'M5 shami {0} dan yuqorida yopilishi' : 'M5 shami {0} dan pastda yopilishi', f2(y.g)) : T('M5 burilishi'))].filter(Boolean);
+  return no.length ? T('AI signal: {0} uchun 3 sababdan {1} tasi bor. Yetishmayapti: {2}.', sd, n(y), no.join(', ')) : T('AI signal: {0} uchun uch sabab ham bor.', sd);
+ }
+ return { parse, ask, conf, card, lack, SEC };
 });

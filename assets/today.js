@@ -38,7 +38,7 @@
  }
  function sigs() {
   const s = S.d && S.d.sum; if (!s) return ''; const ai = (S.d.a && S.d.a.sum) || {}, q = k => s.d[k] + s.s[k] + (ai[k] || 0), p = q('p'), n = q('n') + q('o');
-  return card(`${T('Signallar')} <small class="mute">${T('{0} dan beri', I18N.day(S.d.start))}</small>`, `<a href="#signal">${T('Hammasi')}</a>`, `${n ? `<dl class="tl t4">${[[T('Berildi'), n, ''], [T('Ishladi'), q('w'), 'buy'], [T('Ishlamadi'), q('l'), 'sell'], [T('Jami'), q('n') ? pip(p) : '0', p > 0 ? 'buy' : p < 0 ? 'sell' : '']].map(([a, b, c]) => `<div><dt>${a}</dt><dd class="n ${b === 0 ? '' : c}">${b}</dd></div>`).join('')}</dl>` : `<p>${T('Hali signal berilmadi.')} ${T('Oʻrtacha haftasiga 2 ta signal boʻladi.')}</p>`}`, 'as');
+  return card(`${T('Signallar')} <small class="mute">${T('{0} dan beri', I18N.day(S.d.start))}</small>`, `<a href="#signal">${T('Hammasi')}</a>`, `${n ? `<dl class="tl t4">${[[T('Berildi'), n, ''], [T('Ishladi'), q('w'), 'buy'], [T('Ishlamadi'), q('l'), 'sell'], [T('Jami'), q('n') ? pip(p) : '0', p > 0 ? 'buy' : p < 0 ? 'sell' : '']].map(([a, b, c]) => `<div><dt>${a}</dt><dd class="n ${b === 0 ? '' : c}">${b}</dd></div>`).join('')}</dl>` : `<p>${T('Hali signal berilmadi.')} ${T('Oʻrtacha haftasiga 2 ta zona signali va 6 ta AI signal boʻladi.')}</p>`}`, 'as');
  }
  function render() { put($('td'), gold() + zones() + forecast() + news() + sigs()); if (Date.now() - D.at > 6e4) load(); }
  async function load() { if (D.busy) return; D.busy = true; try { D.v = await rpc('today'); D.err = ''; } catch (e) { D.err = errT(e); } finally { D.busy = false; D.at = Date.now(); } if (S.tab === 'today') render(); }
